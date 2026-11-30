@@ -481,6 +481,66 @@ class ReviewBinding(unittest.TestCase):
         self.assertEqual(self.fake.calls, [])
         self.assertEqual((self.outcome(a), self.outcome(b)), ("stale", "stale"))
 
+    def add_source_flag(self):
+        fm, body = PI.parse_markdown(self.draft)
+        fm['reviewer_marks'] = [{'id': 'source-1', 'status': 'pending', 'note': 'Check the sample.'}]
+        PI._write(self.draft, fm, body)
+        return self.seen()
+
+    def resolution(self, seen):
+        return dict(**seen, resolutions=[{'id': 'source-1', 'confirmed': True, 'note': 'Sample checked on page 2.'}])
+
+    def test_resolve_correct_and_approve_in_one_submission(self):
+        seen = self.add_source_flag()
+        v = self.put('verdict', **self.approve(seen))
+        self.put('edit', finding='f1', fields={'claim': {'old': self.fm()['findings'][0]['claim'], 'new': 'Corrected claim.'}})
+        self.put('resolve', **self.resolution(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        self.assertEqual(self.outcome(v), 'applied')
+        self.assertEqual(len(self.fake.calls), 1)
+        self.assertEqual(self.RB.open_obligations(self.fm()), [])
+        self.assertEqual(self.fm()['findings'][0]['claim'], 'Corrected claim.')
+
+    def test_previously_sent_resolution_does_not_require_a_rebuild(self):
+        seen = self.add_source_flag()
+        self.put('resolve', **self.resolution(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        # Still viewing the original portal build; repeat the same resolution
+        # alongside approval after the first send has already been imported.
+        self.put('resolve', submitted='2026-11-11T02:00:00.000Z', stamp='20261111T020000Z', **self.resolution(seen))
+        v = self.put('verdict', submitted='2026-11-11T02:00:00.000Z', stamp='20261111T020000Z', **self.approve(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        self.assertEqual(self.outcome(v), 'applied')
+        self.assertEqual(len(self.fake.calls), 1)
+        self.assertEqual(len(self.fm()['portal_resolutions']), 1)
+
+    def test_resolution_history_cannot_hide_source_changes(self):
+        seen = self.add_source_flag()
+        self.put('resolve', **self.resolution(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        fm, body = PI.parse_markdown(self.draft)
+        fm['findings'][0]['claim'] = 'Changed since the source check.'
+        PI._write(self.draft, fm, body)
+        v = self.put('verdict', submitted='2026-11-11T02:00:00.000Z', stamp='20261111T020000Z', **self.approve(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        self.assertEqual(self.outcome(v), 'stale')
+        self.assertEqual(self.fake.calls, [])
+
+    def test_resolution_binding_is_scoped_to_the_authenticated_reviewer(self):
+        seen = self.add_source_flag()
+        self.put('resolve', **self.resolution(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        rec = dict(**seen, reviewer='other@example.org')
+        self.assertFalse(PI._resolution_binding_matches(rec, self.fm(), self.RB.review_digest(self.fm())))
+
+    def test_failed_correction_blocks_same_submission_approval(self):
+        seen = self.seen()
+        self.put('edit', finding='f1', passages_edited=[{'index': -1, 'old': {}, 'new': {}}])
+        v = self.put('verdict', **self.approve(seen))
+        PI.run(execute=True, promote=True, only_kind=None)
+        self.assertEqual(self.outcome(v), 'stale')
+        self.assertEqual(self.fake.calls, [])
+
     def test_own_edit_in_the_same_send_then_approve(self):
         seen = self.seen()                                    # the reviewer saw the draft before their edit
         n_v = self.put("verdict", **self.approve(seen))        # the portal numbers the verdict 01 …

@@ -152,6 +152,17 @@ writes them to the repository as one commit (one file per decision) and
 the page confirms. What you leave as "not checked" stays open for
 another reviewer.
 
+**Correct a quotation.** Open **Edit quoted passage** below a quote, correct the
+text and PDF page number against the paper, then **Save correction**. For a
+sentence crossing pages, fix each page's fragment separately to retain its page
+reference. The corrected quote appears immediately and its old passage check is
+cleared; check the corrected version before sending your review. **Undo
+correction** restores the original text before submission. Original and corrected
+text, page numbers, reviewer and date are retained in the edit audit. The importer
+refuses a correction if the original passage has changed since it was opened.
+The PDF itself is not rewritten; its existing highlights may need regeneration.
+Use **Edit claim or measurement** to change the finding's proposed claim.
+
 **Check shared samples once.** Mark a `supports sample` passage as checked and
 matching sample checks are reused across findings and drafts from the same paper
 in this browser. A reused check is labelled and its original draft, finding,
@@ -241,23 +252,30 @@ Record kinds, and what the import does with them:
 |---|---|---|
 | `screen` | a screening decision | `screening/candidates.yaml`, `by: <name>` |
 | `verdict` | per-finding answers + overall verdict | the draft's `portal_reviews`; `promote.py` when the reviewer is an approver and `--promote` is given |
-| `edit` | a changed field, added passages | the finding, stamped `edits: {by, date, fields, via: portal}`; skipped as stale if the field changed since |
+| `edit` | a changed field, added or corrected passages | the finding, stamped `edits: {by, date, fields, via: portal}`; skipped as stale if the field changed since |
 | `mark` | a passage no finding covers | the draft's `reviewer_marks`, for `refocus.py` |
 | `resolve` | explicit source-check confirmation and explanation | named reviewer marks set to `done`, retaining the original note and recording the resolving approver, date and inbox record; never approves a finding |
 | `comment` | free text | `portal_comments` |
 | `pdf` | an uploaded paper | pulled from the bucket into `papers/<Key>.pdf` (or `<Cid>_<name>.pdf`, linked to the candidate), checksum verified, then deleted from the bucket |
 
 Open reviewer notes appear under **Source checks to resolve before approval** on
-each draft. A registered approver reads the note and source, explains what they
-verified (including pages), confirms each resolved flag, and chooses **Send
-source-check resolutions**. The importer checks their permission and the exact
-draft version before applying any resolution. Missing explanations, unknown flags
-and outdated versions cannot clear a flag. The original note remains in the record.
+each draft. A registered approver reads each note and source, explains what they
+verified (including pages), and confirms each resolved flag. Once all flags have
+a confirmation and explanation, **approved** becomes available. Agree with every
+finding, choose the overall decision, then **Send this review**. The resolutions,
+any corrections, and the verdict travel together; there is no intermediate
+apply/rebuild/reopen step. **Send source checks only** remains available when you
+want to submit those checks without a finding decision.
 
-Apply the submitted records using the maintainer's home-page controls, then wait
-for publication and reopen the draft. Approval stays disabled while any flag is
-open; resolving flags does not approve the draft. Proposed corrections must be
-submitted and applied before resolving flags against the corrected version.
+The importer applies resolutions first, then corrections, then the verdict. It
+checks approver authority, exact source version, every finding decision and all
+remaining flags. Failed corrections or resolutions block approval in that
+submission. Resolving flags alone never approves a draft. Previously submitted
+resolutions from the same reviewer can be reused against the original version
+only through importer-recorded before/after content digests; source changes and
+another reviewer's resolutions do not receive that exemption. Original notes,
+resolution authors and dates remain in the audit.
+
 **Kept for more review** submits an assessment without approving that draft;
 it does not refer to other drafts in the queue.
 

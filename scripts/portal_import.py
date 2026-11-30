@@ -268,6 +268,28 @@ def apply_edit(rec: dict, by: str, execute: bool, state: dict) -> str:
         return f"skip: no finding {rec.get('finding')} in {p.name}"
     if _has_record(f.get("edits"), _record_id(rec)):
         return Outcome(f"{p.name} {f.get('id')}: already applied ({_record_id(rec)})", "applied")
+    corrections = rec.get("passages_edited") or []
+    passages = f.get("source_passages") or []
+    seen = set()
+    if not isinstance(corrections, list):
+        return Outcome("blocked: passage corrections must be a list", "blocked")
+    # Validate all replacements before making any change to this finding.
+    for correction in corrections:
+        if not isinstance(correction, dict):
+            return Outcome("blocked: invalid passage correction", "blocked")
+        index, old, new = correction.get("index"), correction.get("old"), correction.get("new")
+        if type(index) is not int or index < 0 or index >= len(passages) or index in seen:
+            return Outcome("blocked: unknown or duplicate passage index", "blocked")
+        seen.add(index)
+        if not isinstance(old, dict) or not isinstance(new, dict):
+            return Outcome("blocked: passage correction needs original and corrected text", "blocked")
+        if passages[index] != old:
+            return Outcome(f"stale: passage {index} changed since this review; reload the current draft", "stale")
+        if (not isinstance(new.get("quote"), str) or not new["quote"].strip()
+                or type(new.get("page")) is not int or new["page"] < 1
+                or {k: v for k, v in old.items() if k not in ("quote", "page")}
+                != {k: v for k, v in new.items() if k not in ("quote", "page")}):
+            return Outcome("blocked: correct only the quote and positive PDF page number", "blocked")
     applied, stale = [], []
     for k, ch in (rec.get("fields") or {}).items():
         if k not in EDITABLE or not isinstance(ch, dict):
@@ -287,6 +309,9 @@ def apply_edit(rec: dict, by: str, execute: bool, state: dict) -> str:
             continue
         f[k] = ch.get("new")
         applied.append(k)
+    for correction in corrections:
+        passages[correction["index"]] = correction["new"]
+        applied.append("source_passages")
     for q in rec.get("passages_added") or []:
         if isinstance(q, dict) and str(q.get("quote") or "").strip():
             f.setdefault("source_passages", []).append({"section": "added in the review portal", "page": q.get("page"),
@@ -295,7 +320,8 @@ def apply_edit(rec: dict, by: str, execute: bool, state: dict) -> str:
     if applied:
         f.setdefault("edits", []).append({"by": f"human:{by}", "date": str(rec.get("submitted") or "")[:10] or dt.date.today().isoformat(),
                                           "fields": sorted(set(applied)), "via": "portal"}
-                                         | ({"record": _record_id(rec)} if _record_id(rec) else {}))
+                                         | ({"record": _record_id(rec)} if _record_id(rec) else {})
+                                         | ({"passages": corrections} if corrections else {}))
         if execute:
             _write(p, fm, body)
         state.setdefault("touched", set()).add(p)
@@ -340,6 +366,29 @@ def apply_comment(rec: dict, by: str, execute: bool, state: dict) -> str:
     return f"{p.name}: comment by {by}"
 
 
+def _resolution_binding_matches(rec: dict, fm: dict, digest: str) -> bool:
+    """Match the original version through only this reviewer's audited resolutions.
+
+    Every edge connects exact content digests written by the importer. Source edits,
+    new marks and other reviewers' resolutions break the chain. Never use client history.
+    """
+    current = str(rec.get("draft_digest") or "")
+    if not current:
+        return False
+    if current == digest:
+        return True
+    email = str(rec.get("reviewer") or "").lower()
+    if not email:
+        return False
+    for row in fm.get("portal_resolutions") or []:
+        if (isinstance(row, dict) and row.get("reviewer") == email
+                and row.get("before_digest") == current):
+            current = row.get("after_digest")
+            if current == digest:
+                return True
+    return False
+
+
 def apply_resolution(rec: dict, by: str, approver: bool, execute: bool, state: dict) -> str:
     """Resolve explicit marks on exactly the reviewed version; never approve the draft."""
     p = _draft(str(rec.get("id")))
@@ -363,15 +412,26 @@ def apply_resolution(rec: dict, by: str, approver: bool, execute: bool, state: d
     rid = _record_id(rec)
     if rid and all(m.get("resolution_record") == rid and m.get("status") == "done" for m in selected.values()):
         return Outcome(f"{p.name}: resolutions already applied", "applied")
-    # No same-send edit exemption: a resolution must describe the exact displayed draft.
-    if rec.get("draft_digest") != RB.review_digest(fm) or rec.get("finding_ids") != RB.finding_ids(fm):
+    # Resolve before same-send edits; only audited prior resolutions may bridge versions.
+    if not _resolution_binding_matches(rec, fm, RB.review_digest(fm)) or rec.get("finding_ids") != RB.finding_ids(fm):
         return Outcome(f"{p.name}: source-check resolution is stale; review the current draft", "stale")
-    if any(m.get("status") in RB.RESOLVED_MARKS for m in selected.values()):
-        return Outcome(f"{p.name}: flag already resolved; review the current draft", "stale")
+    before_digest = RB.review_digest(fm)
+    applied_ids = []
     for resolution in resolutions:
+        mark = selected[resolution["id"]]
+        if mark.get("status") in RB.RESOLVED_MARKS:
+            if mark.get("resolved_by") != f"human:{by}" or mark.get("result") != resolution["note"].strip():
+                return Outcome(f"{p.name}: flag already resolved differently; review the current draft", "stale")
+            continue
         selected[resolution["id"]].update(status="done", result=resolution["note"].strip(),
             resolved_by=f"human:{by}", resolved_on=str(rec.get("submitted") or "")[:10] or dt.date.today().isoformat(),
             **({"resolution_record": rid} if rid else {}))
+        applied_ids.append(resolution["id"])
+    if applied_ids:
+        fm.setdefault("portal_resolutions", []).append({"by": f"human:{by}",
+            "reviewer": str(rec.get("reviewer") or "").lower(), "submitted": rec.get("submitted"),
+            "before_digest": before_digest, "after_digest": RB.review_digest(fm),
+            "ids": applied_ids, "record": rid})
     if execute:
         _write(p, fm, body)
         state.setdefault("touched", set()).add(p)
@@ -388,17 +448,20 @@ def _binding_problem(rec: dict, p: Path, fm: dict, state: dict) -> str | None:
     and the same server-set `submitted` time) — the reviewer's own edits and marks sent with the
     verdict. Anything the client sends (ids, flags) is never an exemption on its own."""
     want = str(rec.get("draft_digest") or "")
+    send = (str(rec.get("reviewer") or "").lower(), str(rec.get("submitted") or ""))
+    if send in (state.get("failed_sends") or {}).get(str(p.resolve()), []):
+        return "a correction or source-check resolution in this submission could not be applied"
     if not want:
         return "the record does not say which version of the draft was reviewed (sent before content binding)"
     now = RB.review_digest(fm)
     ids = [str(x) for x in rec.get("finding_ids") or []]
     if ids != RB.finding_ids(fm):
         return f"the draft now has findings {', '.join(RB.finding_ids(fm)) or 'none'}; the reviewer saw {', '.join(ids) or 'none'}"
-    if want == now:
+    if _resolution_binding_matches(rec, fm, now):
         return None
     key = str(p.resolve())
     start = (state.get("batch_start") or {}).get(key)
-    if start and want == start:
+    if start and _resolution_binding_matches(rec, fm, start):
         send = (str(rec.get("reviewer") or "").lower(), str(rec.get("submitted") or ""))
         changes = (state.get("changes") or {}).get(key) or []
         if changes and all(c == send for c in changes):
@@ -702,7 +765,8 @@ def _order(files: list[Path], records: dict[Path, dict]) -> list[Path]:
     def key(f: Path):
         r = records.get(f) or {}
         stamp = f.name.split("_", 1)[0].split("-", 1)[0]
-        return (stamp, str(r.get("reviewer") or ""), str(r.get("submitted") or ""), 1 if r.get("kind") == "verdict" else 0, f.name)
+        priority = {"resolve": 0, "edit": 1, "mark": 2, "comment": 3, "verdict": 4}.get(r.get("kind"), 1)
+        return (stamp, str(r.get("reviewer") or ""), str(r.get("submitted") or ""), priority, f.name)
     return sorted(files, key=key)
 
 
@@ -868,6 +932,9 @@ def run(execute: bool, promote: bool, only_kind: str | None, skip_kinds: tuple[s
                 state["changes"].setdefault(str(target.resolve()), []).append(
                     (str(rec.get("reviewer") or "").lower(), str(rec.get("submitted") or "")))
         st = status_of(msg)
+        if target is not None and kind in ("edit", "resolve") and st in ("stale", "blocked", "error", "skipped"):
+            state.setdefault("failed_sends", {}).setdefault(str(target.resolve()), []).append(
+                (str(rec.get("reviewer") or "").lower(), str(rec.get("submitted") or "")))
         statuses[st] = statuses.get(st, 0) + 1
         ok = st in FINAL
         counts[kind] = counts.get(kind, 0) + (1 if ok else 0)

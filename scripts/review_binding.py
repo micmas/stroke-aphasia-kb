@@ -10,7 +10,7 @@ and applies an approval only when the draft is still what the reviewer reviewed 
 The digest covers everything a decision is about: every frontmatter field, every finding, the
 reviewer marks and their status (open marks are obligations that must be resolved first),
 and the edit stamps. It leaves out only the opinion and conversation lists that reviewing itself
-appends (`portal_reviews`, and `portal_comments` on the draft or a finding), so that one person's
+appends (`portal_reviews`, `portal_resolutions`, and `portal_comments` on the draft or a finding), so that one person's
 verdict or comment does not invalidate another's review of the same content.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ import hashlib
 import json
 from pathlib import Path
 
-EXCLUDED_TOP = ("portal_reviews", "portal_comments")
+EXCLUDED_TOP = ("portal_reviews", "portal_comments", "portal_resolutions")
 EXCLUDED_FINDING = ("portal_comments",)
 RESOLVED_MARKS = ("done", "dismissed")
 

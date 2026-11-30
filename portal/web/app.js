@@ -29,6 +29,8 @@ const VOCAB = {
 import { orderScreeningPapers, mergePendingPapers, pendingScreenReceipts } from './paper-intake.js';
 import { applyState } from './apply-state.js';
 import { carryOver, sameBuild } from './review-state.js';
+import { hasFindingEdits, correctedPassage, savePassageCorrection, passageEditsPayload } from './passage-edits.js';
+import { selectedResolutions, approvalReadiness } from './source-resolutions.js';
 import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources } from './shared-sample-checks.js';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankPapers, REVIEW_TOPICS } from './review-priority.js';
@@ -508,7 +510,7 @@ function findingCard(d, f, r, save, pdf) {
       pdf && measure.definition_source.page ? h('button', { class: 'btn', text: 'Show measurement in paper', onclick: () => goToPage(Number(measure.definition_source.page), measure.definition_source.quote) }) : null) : null,
     f.target_audit?.status === 'needs_source_review' ? h('p', { class: 'notice', text: 'Clarify the outcome definition before approval. This audit could not establish a specific behavioural target from the recorded label.' }) : null,
     f.sample ? h('p', { class: 'small', text: `Participants: ${[f.sample.n ? `n = ${f.sample.n}` : '', f.sample.population, f.sample.time_post_onset, f.sample.phase].filter(v => v && !['not_reported', 'not_transcribed'].includes(String(v))).join(' · ')}` }) : null,
-    h('details', { class: 'finding-edit', open: Object.keys(fr.edits).length ? '' : null }, h('summary', { text: 'Correct the finding or its measurement' }),
+    h('details', { class: 'finding-edit', open: Object.keys(fr.edits).length ? '' : null }, h('summary', { text: 'Edit claim or measurement' }),
       h('label', {}, 'Finding', h('textarea', { rows: 3, class: fr.edits.claim !== undefined ? 'changed' : '', onchange: (e) => { const v = e.target.value.trim(); if (v === String(f.claim || '').trim()) delete fr.edits.claim; else fr.edits.claim = v; save(); render(); } }, esc(claimCur))),
       field('target', 'Behaviour / outcome ID'), field('target_kind', 'Outcome category'),
       h('label', {}, 'Assessment or task (one per line)', h('textarea', { rows: 2, onchange: e => measurementEdit('instruments', e.target.value) }, (measure.instruments || []).map(x => x.name).join('\n'))),
@@ -530,7 +532,7 @@ function findingCard(d, f, r, save, pdf) {
     h('h3', { text: '2. Check the source passages' }),
     h('p', { class: 'small muted', text: 'Use “show in paper”, then record whether the passage supports the finding. Leave passages unchecked if you have not inspected them.' }),
     mainPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf)),
-    contextPassages.length ? h('details', { open: contextPassages.some(({ i }) => fr.passages[String(i)] && fr.sampleCheckSources?.[String(i)]?.mode !== 'reused') ? '' : null },
+    contextPassages.length ? h('details', { open: contextPassages.some(({ i }) => fr.passageEdits?.[String(i)] || (fr.passages[String(i)] && fr.sampleCheckSources?.[String(i)]?.mode !== 'reused')) ? '' : null },
       h('summary', { text: `${contextPassages.length} more source passages: methods, participants and limitations${reusedSamples ? ` · ${plural(reusedSamples, 'sample check')} reused` : ''}` }),
       contextPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf))) : null,
     fr.added.map((p, i) => h('div', { class: 'passage', style: 'border-left-color:var(--grape)' }, h('div', { class: 'meta' }, h('span', { class: 'badge badge-kind', text: 'added by you' }), ` page ${p.page} · supports ${p.supports}`, h('button', { class: 'btn', onclick: () => { fr.added.splice(i, 1); save(); render(); }, text: 'remove' })), h('div', { text: `“${p.quote}”` }))),
@@ -541,7 +543,8 @@ function findingCard(d, f, r, save, pdf) {
   return card;
 }
 
-function passageCard(d, f, p, i, fr, r, save, pdf) {
+function passageCard(d, f, original, i, fr, r, save, pdf) {
+  const p = correctedPassage(f, i, fr);
   const pk = String(i);
   const flag = fr.passages[pk] || '';
   const colours = state.kb.rules?.supportsColors || { claim: '#a8c8ff', sample: '#a8e6a3', statistics: '#ffcc99', method: '#fff4a3', region_definition: '#d9b3e6', imaging_details: '#d9b3e6', limitation: '#ffb3b3', confounders: '#cccccc' };
@@ -557,7 +560,44 @@ function passageCard(d, f, p, i, fr, r, save, pdf) {
         [['', 'not checked'], ['fine', 'checked — it is in the paper and supports the field'], ['unsure', 'not sure — someone else should look'], ['not_in_paper', 'not in the paper'], ['wrong_page', 'wrong page'], ['does_not_support', 'does not support the claim'], ['truncated', 'truncated / altered']].map(([v, t]) => h('option', { value: v, selected: flag === v ? '' : null, text: t })))),
     fr.sampleCheckSources?.[pk]?.mode === 'reused' ? h('p', { class: 'small muted', text: 'Already checked by you for the same sample and passage. Reused here; you can change this check.' })
       : sampleCheckKey(d, f, p, fr, sampleContext(d)) ? h('p', { class: 'small muted', text: 'This check is shared with matching sample passages for this paper.' }) : null,
-    h('div', { text: `“${esc(p.quote)}”` }));
+    h('div', { text: `“${esc(p.quote)}”` }), passageEditor(d, f, original, i, fr, r, save));
+}
+
+function passageEditor(d, f, original, i, fr, r, save) {
+  const current = correctedPassage(f, i, fr), changed = Boolean(fr.passageEdits?.[String(i)]);
+  const quote = h('textarea', { rows: 5 }, current.quote);
+  const page = h('input', { type: 'number', min: 1, step: 1, value: current.page || '' });
+  const commit = (text, number) => {
+    try {
+      // Validate before revoking the old check or changing the local review.
+      if (!text.trim() || !Number.isSafeInteger(number) || number < 1) throw new Error('Enter a nonempty quote and a positive whole PDF page number.');
+      const cache = store.get(sampleCacheKey(), { checks: {} });
+      setPassageCheck(d, f, i, r, cache, sampleContext(d), '');
+      store.set(sampleCacheKey(), cache);
+      savePassageCorrection(f, i, fr, text, number); save(); render({ preserveScroll: true });
+    } catch (e) { toast(e.message, true); }
+  };
+  return h('details', { open: changed ? '' : null }, h('summary', { text: changed ? 'Edit quoted passage · correction saved' : 'Edit quoted passage' }),
+    h('p', { class: 'small muted', text: 'Correct spacing, broken words or page headers against the PDF. For sentences crossing pages, correct each page’s fragment separately. Save the correction, then send your review. The original is retained in the edit history.' }),
+    h('label', {}, 'Quoted passage', quote), h('label', {}, 'PDF page number', page),
+    h('div', { class: 'row' }, h('button', { class: 'btn', text: 'Save correction', onclick: () => commit(quote.value, Number(page.value)) }),
+      changed ? h('button', { class: 'btn', text: 'Undo correction', onclick: () => { delete fr.passageEdits[String(i)]; delete fr.passages[String(i)]; save(); render({ preserveScroll: true }); } }) : null),
+    changed ? h('p', { class: 'small', text: 'Correction saved in this browser. Recheck the corrected passage, then Send this review.' }) : null,
+    changed ? h('details', {}, h('summary', { text: `Original text · page ${original.page}` }), h('p', { text: original.quote })) : null);
+}
+
+const isApprover = () => (state.manifest?.approvers || []).includes(String(state.me?.email || '').toLowerCase());
+function refreshApproval(d, r, save) {
+  const ready = approvalReadiness(state.bindings?.[d.path], r, isApprover());
+  const radio = document.querySelector('input[name="overall"][value="approve"]');
+  if (radio) {
+    radio.disabled = ready.blocked;
+    const label = radio.closest('label'); label.classList.toggle('approval-unavailable', ready.blocked);
+    if (!ready.blocked) { label.removeAttribute('title'); label.removeAttribute('aria-describedby'); radio.removeAttribute('aria-describedby'); }
+  }
+  const reason = document.getElementById('approval-unavailable-reason');
+  if (reason) reason.hidden = !ready.blocked;
+  if (ready.blocked && r.verdict === 'approve') { r.verdict = ''; if (radio) radio.checked = false; save(); }
 }
 
 function marksPanel(r, save) {
@@ -572,16 +612,15 @@ function sourceFlagsPanel(d, r, save, pdf) {
   const marks = bound?.reviewer_marks || [];
   if (!marks.length) return null;
   const open = new Set(bound.obligations || []);
-  const authorised = (state.manifest?.approvers || []).includes(String(state.me?.email || '').toLowerCase());
+  const authorised = isApprover();
   r.resolutions ||= {};
-  const hasEdits = Object.values(r.findings).some(x => Object.keys(x.edits || {}).length || x.added?.length) || r.marks.length > 0;
-  const controls = authorised && !r.resolutions_sent && !hasEdits;
+  const controls = authorised;
   const panel = h('section', { class: 'verdict' }, h('h3', { text: 'Source checks to resolve before approval' }),
     h('p', { class: 'small', text: 'Read each note and check the relevant evidence in the paper. A flag is a request for verification; it does not necessarily mean the finding is wrong.' }));
   for (const m of marks) {
     const pending = open.has(String(m.id));
     const x = r.resolutions[m.id] || {};
-    const update = (key, value) => { r.resolutions[m.id] = { ...r.resolutions[m.id], [key]: value }; save(); };
+    const update = (key, value) => { r.resolutions[m.id] = { ...r.resolutions[m.id], [key]: value }; save(); refreshApproval(d, r, save); };
     panel.append(h('div', { class: 'passage' },
       h('b', { text: `${pending ? 'Open' : 'Resolved'} · ${m.id}` }),
       h('p', { text: m.note || 'Check the marked passage and resolve the concern it raises.' }),
@@ -596,11 +635,9 @@ function sourceFlagsPanel(d, r, save, pdf) {
   }
   if (!open.size) return panel;
   panel.append(h('p', { class: 'small', text: !authorised ? 'Only a registered approver can resolve these flags. You can still send your findings, passage checks and comments using “kept for more review”.'
-    : r.resolutions_sent ? 'Resolutions sent. Apply the submitted reviews from the home page, then reload this draft after publication. Approval stays unavailable until those resolutions are applied.'
-    : hasEdits ? 'You have proposed corrections or new evidence. Send that review first, apply it, then reopen the updated draft before resolving its flags.'
-    : 'Sending resolutions does not approve this draft. Apply the submitted reviews from the home page, then reopen the updated draft to make your approval decision.' }));
+    : 'Confirm every open check and explain what you verified. You can then select approved below and send the resolutions with your review. Previously sent checks may be included again; the importer verifies the unchanged source and your earlier resolutions.' }));
   if (controls) {
-    const button = h('button', { class: 'btn', text: 'Send source-check resolutions', onclick: async () => {
+    const button = h('button', { class: 'btn', text: 'Send source checks only', onclick: async () => {
       const rows = [...open].filter(id => r.resolutions[id]?.confirmed).map(id => ({ id, confirmed: true, note: (r.resolutions[id].note || '').trim() }));
       if (!rows.length || rows.some(x => !x.note)) { toast('Confirm each flag you resolved and explain what you checked before sending.', true); return; }
       if (!bound.digest || r.digest !== bound.digest) { toast('This draft changed. Reload and check the current version before resolving flags.', true); return; }
@@ -616,15 +653,14 @@ function sourceFlagsPanel(d, r, save, pdf) {
 }
 
 function verdictPanel(d, r, save) {
-  const obligations = state.bindings?.[d.path]?.obligations || [];
-  const approvalBlocked = obligations.length > 0;
-  const approvalReason = 'Approval is unavailable because this draft has an unresolved source-check or reviewer flag. See “Source checks to resolve before approval” above. Choose “kept for more review” to send your assessment now.';
+  const approvalBlocked = approvalReadiness(state.bindings?.[d.path], r, isApprover()).blocked;
+  const approvalReason = 'Confirm each open source check and add a note about what you verified to enable approval. New evidence marks must be resolved first. You can send an unfinished assessment using “kept for more review”.';
   // A saved approval selection must not remain selected after it becomes unavailable.
   // Keep all finding decisions, passage checks, edits and comments intact.
   if (approvalBlocked && r.verdict === 'approve') { r.verdict = ''; save(); }
   const pending = Object.values(r.findings).filter((x) => x.verdict).length;
   const total = d.findings.length;
-  const edits = Object.entries(r.findings).filter(([, x]) => Object.keys(x.edits).length || x.added.length || Object.keys(x.passages).some((k) => !['fine', 'unsure'].includes(x.passages[k]))).length;
+  const edits = Object.entries(r.findings).filter(([, x]) => hasFindingEdits(x) || Object.keys(x.passages).some((k) => !['fine', 'unsure'].includes(x.passages[k]))).length;
   const nPassages = d.findings.reduce((n, f) => n + (f.source_passages || []).length, 0);
   const checked = Object.values(r.findings).reduce((n, x) => n + Object.keys(x.passages).length, 0);
   const bar = h('div', { class: 'submitbar' });
@@ -635,19 +671,21 @@ function verdictPanel(d, r, save) {
     if (!r.verdict && pending === total) { toast('Give an overall verdict for the draft', true); return; }
     const bound = state.bindings?.[d.path];
     if (bound && r.digest && r.digest !== bound.digest) { toast('This draft changed while you were reviewing it: reload the page and review the current version', true); return; }
-    if ((r.verdict || pending || checked) && !bound) { toast(state.bindingProblem || 'This draft is not in the portal build any more (or the build is older than this page): reload, then review the current version', true); return; }
+    if ((r.verdict || pending || checked || edits) && !bound) { toast(state.bindingProblem || 'This draft is not in the portal build any more (or the build is older than this page): reload, then review the current version', true); return; }
     if (r.verdict === 'approve') {
       const notAgreed = d.findings.filter((f) => r.findings[f.id]?.verdict !== 'agree').map((f) => f.id);
       if (notAgreed.length) { toast(`To approve, agree with every finding (${notAgreed.join(', ')} not agreed), or choose "kept for more review"`, true); return; }
-      if (bound?.obligations?.length) { toast(`This draft has reviewer marks still open (${bound.obligations.join(', ')}): it cannot be approved until they are resolved`, true); return; }
+      if (approvalReadiness(bound, r, isApprover()).blocked) { toast('Resolve every open source check before approval.', true); return; }
     }
     btn.disabled = true; btn.classList.add('working'); btn.textContent = 'Sending…';
     try {
       const records = [];
+      const resolutions = isApprover() ? selectedResolutions(bound, r) : [];
+      if (resolutions.length) records.push({ kind: 'resolve', id: d.path, citation: d.citation, draft_digest: bound.digest, finding_ids: bound.findings, resolutions });
       const perFinding = d.findings.filter((f) => r.findings[f.id]?.verdict || Object.keys(r.findings[f.id]?.passages || {}).length).map((f) => ({ id: f.id, verdict: r.findings[f.id].verdict || null, concern: r.findings[f.id].concern || '', supports_approval: r.findings[f.id].verdict === 'agree', passages: r.findings[f.id].passages, passage_check_sources: passageCheckSources(r.findings[f.id]) }));
       for (const f of d.findings) {
         const x = r.findings[f.id]; if (!x) continue;
-        if (Object.keys(x.edits).length || x.added.length) records.push({ kind: 'edit', id: d.path, citation: d.citation, finding: f.id, fields: Object.fromEntries(Object.entries(x.edits).map(([k, v]) => [k, { old: f[k], new: v }])), passages_added: x.added });
+        if (hasFindingEdits(x)) records.push({ kind: 'edit', id: d.path, citation: d.citation, finding: f.id, fields: Object.fromEntries(Object.entries(x.edits).map(([k, v]) => [k, { old: f[k], new: v }])), passages_added: x.added, passages_edited: passageEditsPayload(f, x) });
       }
       for (const m of r.marks) records.push({ kind: 'mark', id: d.path, citation: d.citation, page: m.page, quote: m.quote, note: m.note || '' });
       // the verdict last: it is about the draft with this send's own edits and marks in it, and it
@@ -679,7 +717,7 @@ function verdictPanel(d, r, save) {
         h('input', { type: 'radio', name: 'overall', value: v, disabled: disabled ? '' : null, checked: r.verdict === v ? '' : null, 'aria-describedby': disabled ? 'approval-unavailable-reason' : null, onchange: () => { r.verdict = v; save(); } }),
         ` ${v === 'agree_defer' ? 'kept for more review' : v === 'approve' ? 'approved' : 'rejected'}`);
     })),
-    approvalBlocked ? h('p', { id: 'approval-unavailable-reason', class: 'small', text: approvalReason }) : null,
+    h('p', { id: 'approval-unavailable-reason', class: 'small', hidden: !approvalBlocked, text: approvalReason }),
     h('p', { class: 'small muted', text: '“Kept for more review” submits your assessment and leaves this draft unapproved. It does not refer to other drafts in the queue.' }),
     h('textarea', { rows: 2, placeholder: 'rationale, 1–3 sentences', onchange: (e) => { r.rationale = e.target.value.trim(); save(); } }, esc(r.rationale)),
     h('p', { class: 'small muted', text: 'Only someone marked approver in the Reviewer team (portal/reviewers.yaml) approves; if that is not you, your verdict is recorded as an opinion the maintainer reads before promoting.' })), bar);
