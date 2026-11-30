@@ -92,7 +92,8 @@ proposals and 26 coverage issues, plus one unattached null/qualifier passage.
 The scope audit holds 199 and 532 field/source selections respectively, largely
 swallowing details incorrectly assigned to clinical/demographic variables. These
 are not counts of unique errors or an accuracy estimate. Both packets remain
-`requires_revision`. Ninety-five targeted software tests pass.
+`requires_revision`. All 389 Python tests pass, with one skipped; this includes
+95 targeted extraction/review/scope tests.
 
 The pilot recovers FEES bolus evidence and PAS/residue aggregation, separates
 oral-feeding follow-up evidence, and retains VFSS timing without importing bedside
