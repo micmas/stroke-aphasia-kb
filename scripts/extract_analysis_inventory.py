@@ -164,14 +164,14 @@ def audit_inventory(result: dict, units: dict, citation: str, profile: str = 'an
     return issues
 
 
-def run(pdf: Path, citation: str, output: Path, model: str, max_tokens: int = 10000, profile: str = 'analyses'):
+def run(pdf: Path, citation: str, output: Path, model: str, max_tokens: int = 10000, profile: str = 'analyses', chapter: str = 'aphasia'):
     if max_tokens <= 0:
         raise ValueError('max_tokens must be positive')
     if profile not in {'analyses', 'relationships'}:
         raise ValueError('Unknown extraction profile')
     if profile == 'relationships':
         from relationship_evidence import run_evidence
-        return run_evidence(pdf, citation, output, model, max_tokens)
+        return run_evidence(pdf, citation, output, model, max_tokens, **({'chapter':chapter} if chapter!='aphasia' else {}))
     output.mkdir(parents=True,exist_ok=False)
     started = time.monotonic()
     meta = {'status':'failed','approved':False,'model':model,'citation':citation,

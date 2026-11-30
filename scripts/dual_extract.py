@@ -68,6 +68,7 @@ def prepare_review(first: Path, second: Path, output: Path) -> Path:
                 raise ValueError('Focused passes used different prompts')
     if arms[0]['meta'].get('profile', 'analyses') != arms[1]['meta'].get('profile', 'analyses'):
         raise ValueError('Independent runs differ in extraction profile')
+    if arms[0]['meta'].get('chapter','aphasia')!=arms[1]['meta'].get('chapter','aphasia'):raise ValueError('Independent runs differ in chapter')
     for key in ['pdf_sha256','citation','prompt_sha256']:
         if not arms[0]['meta'].get(key) or arms[0]['meta'][key] != arms[1]['meta'].get(key):
             raise ValueError(f'Independent runs differ in {key}; reconcile inputs before comparing')
@@ -89,7 +90,13 @@ study summary cannot override original timing/eligibility or subset passages.
 Queued source is preserved, not evidence that its findings were extracted.
 The current automated kb.py review schema is not compatible; source review is manual.
 '''
-    packet={'status':'awaiting_independent_review','approved':False,'arms':arms,
+    chapter=arms[0]['meta'].get('chapter','aphasia')
+    if chapter=='dysphagia':
+        from extraction_chapters import rules
+        instructions = instructions.replace('The current automated kb.py review schema is not compatible; source review is manual.',
+                                            'Use kb.py review to prepare a Dysphagia source-review aid, then check the original paper manually.')
+        instructions+='\n'+rules(chapter)
+    packet={'chapter':chapter,'status':'awaiting_independent_review','approved':False,'arms':arms,
             'source_units':load_json((first/'source-units.json').read_text()),
             'review_instructions':instructions}
     if arms[0]['meta'].get('extraction_method') in {'relationships-literal-v1', 'relationships-literal-v2'}:
@@ -99,13 +106,20 @@ The current automated kb.py review schema is not compatible; source review is ma
                          'All model labels and deterministic search tags are review aids, not verified roles. '
                          'Follow superseded_by links to full passages. Check glyph flags against the PDF. '
                          'Figure interpretation and crop completeness require visual source review.\n')
+        if chapter=='dysphagia':
+            from extraction_chapters import annotate
+            annotate(packet['evidence']['passages'])
         packet['review_instructions'] = instructions
     (output/'packet.json').write_text(json.dumps(packet,indent=2,ensure_ascii=False))
     (output/'review-instructions.txt').write_text(instructions)
     return output/'packet.json'
 
 
-def run_pair(pdf, citation, output, models, max_tokens=10000, segment_chars=None, allow_long_paper=False, profile='analyses'):
+def run_pair(pdf, citation, output, models, max_tokens=10000, segment_chars=None, allow_long_paper=False, profile='analyses', chapter='aphasia'):
+    from extraction_chapters import rules
+    rules(chapter)
+    if chapter == 'dysphagia' and profile != 'relationships':
+        raise ValueError('Dysphagia requires the relationships profile')
     if max_tokens <= 0:
         raise ValueError('max_tokens must be positive')
     if profile not in {'analyses', 'relationships'}:
@@ -123,7 +137,7 @@ def run_pair(pdf, citation, output, models, max_tokens=10000, segment_chars=None
         # Only original PDF and citation enter each run. No prior model output.
         try:
             if segment_chars is None:
-                run(pdf,citation,output/label,model,max_tokens=max_tokens,profile=profile)
+                run(pdf,citation,output/label,model,max_tokens=max_tokens,profile=profile,**({'chapter':chapter} if chapter!='aphasia' else {}))
             else:
                 from source_inventory_segments import run_segmented
                 run_segmented(pdf,citation,output/label,model,max_tokens=max_tokens,segment_chars=segment_chars)

@@ -32,6 +32,10 @@ Use **`kb.py`** for routine preparation, extraction, review and inspection. The
 [workflow guide](docs/HOWTO.md) explains the steps; the
 [command reference](docs/COMMANDS.md) lists the supported entry points.
 
+For included Dysphagia full texts, use the separate
+[Dysphagia extraction workflow](docs/DYSPHAGIA_EXTRACTION.md), including the
+FEES/VFSS profile and `prepare-dysphagia.command` terminal launcher.
+
 ## Collect and sync PDFs
 
 Run `./collect-pdfs.command` to collect licensed open-access PDFs for Aphasia,

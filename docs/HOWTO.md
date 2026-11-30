@@ -4,6 +4,10 @@ Run commands from the repository root using `.venv/bin/python kb.py`.
 Install the environment using the [README](../README.md), and install the local
 models you intend to use in Ollama. See [Models](MODELS.md).
 
+For Dysphagia full-text includes, follow the [Dysphagia workflow](DYSPHAGIA_EXTRACTION.md).
+It uses a separate manifest and FEES/VFSS profile; the Aphasia bibliography and
+draft-mapping steps below do not apply to that chapter.
+
 Literal source evidence, provisional review proposals and approved KB findings are different
 outputs. The pipeline below preserves that distinction.
 

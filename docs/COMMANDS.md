@@ -10,6 +10,7 @@ For setup and the complete procedure, follow [HOWTO](HOWTO.md).
 | `sync --intake` | Download, prepare PDFs and publish metadata together | Writes source files and metadata; no models |
 | `status --jobs` | Show active KB model processes | Read-only |
 | `prepare` | Select registered papers and freeze their source manifest; hold PDFs over 50 pages | Writes manifest; no inference |
+| `prepare-dysphagia` | Freeze full-text-included Dysphagia sources and screening provenance | Writes manifest; no inference; [workflow](DYSPHAGIA_EXTRACTION.md) |
 | `extract` | Two independent local extractions | Preview by default; `--run` starts inference |
 | `review` | Generate an incomplete source-review aid; human verification required | Preview by default; `--run` starts inference |
 | `source-check` | Check and recover reviewed candidates against the main PDF | Preview by default; `--run` starts mapper and checker; `--convert` writes held drafts |

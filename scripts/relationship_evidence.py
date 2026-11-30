@@ -249,9 +249,12 @@ def model_identity(model):
         return {'name': model, 'digest_status': 'unavailable'}
 
 
-def run_evidence(pdf, citation, output, model, max_tokens=20000):
+def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasia'):
     """Independent extraction from original sources; no previous model answers are inputs."""
     from extract import _extract_pdf_text
+    from extraction_chapters import rules,identity
+    chapter_rules=rules(chapter)
+    clause_prompt=CLAUSE_PROMPT+('\n'+chapter_rules if chapter_rules else '')
     from extract_analysis_inventory import source_units
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
@@ -260,6 +263,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
             'extraction_method': 'relationships-literal-v2', 'source_scope': 'main_paper_only',
             'pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(), 'pdf': str(pdf.resolve()),
             'max_output_tokens': max_tokens, 'temperature': 0, 'seed': 7, 'think': False}
+    if chapter!='aphasia':meta.update(identity(chapter))
     issues = []
     try:
         full_units = source_units(_extract_pdf_text(pdf)[0])
@@ -300,7 +304,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
         labels = {}
         for index, chunk in enumerate(chunks, 1):
             print(f'Passages {index}/{len(chunks)} ({model})', flush=True)
-            prompt = CLAUSE_PROMPT.replace('{{CITATION}}', citation).replace('{{SOURCE}}',
+            prompt = clause_prompt.replace('{{CITATION}}', citation).replace('{{SOURCE}}',
                 '\n\n'.join(f'[{key}; PDF page {value["page"]}]\n{value["text"]}' for key, value in chunk))
             try:
                 data = infer_json(prompt, output / 'clauses' / f'window-{index:02d}', model,
@@ -320,7 +324,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
                             'All model labels and search tags are hints, not approved claims. '
                             'No passage is discarded because of its classification.'}
         write_json(output / 'raw.json', result)
-        identity = {'clause_prompt': CLAUSE_PROMPT, 'table_prompt': TABLE_PROMPT,
+        identity = {'clause_prompt': clause_prompt, 'table_prompt': TABLE_PROMPT,
                     'source_hash': hashlib.sha256((output / 'source-units.json').read_bytes()).hexdigest()}
         meta['prompt_sha256'] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         meta.update(status='requires_review', issues=issues, passage_count=len(originals), table_count=len(tables))

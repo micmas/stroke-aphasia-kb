@@ -14,6 +14,7 @@ COMMANDS = {
     'sync': (None, [], 'Download portal PDFs and publish receipts; never run models'),
     'intake': ('intake_papers.py', [], 'Prepare downloaded PDFs; no model extraction'),
     'prepare': ('prepare_dual_batch.py', [], 'Create a frozen paper manifest'),
+    'prepare-dysphagia': ('prepare_dysphagia_batch.py', [], 'Freeze full-text included Dysphagia papers for extraction'),
     'extract': ('batch_dual_extract.py', [], 'Preview or run two independent local extractions'),
     'review': ('review_dual_extract.py', [], 'Preview or generate a local source-review aid; never approve findings'),
     'source-check': ('source_check_relationships.py', [], 'Check reviewed candidates against the main PDF; optionally create held drafts'),
@@ -176,7 +177,7 @@ def main(argv=None):
             argv = [argv[1], '--help']
         else:
             print('Usage: python kb.py COMMAND [options]\n')
-            for heading, names in [('PDF download and preparation', ['sync', 'intake']), ('Provisional source pipeline', ['prepare', 'extract', 'review', 'source-check', 'convert']), ('Existing KB drafts and data', ['drafts', 'inspect', 'validate']), ('Read-only overview', ['status'])]:
+            for heading, names in [('PDF download and preparation', ['sync', 'intake']), ('Provisional source pipeline', ['prepare', 'prepare-dysphagia', 'extract', 'review', 'source-check', 'convert']), ('Existing KB drafts and data', ['drafts', 'inspect', 'validate']), ('Read-only overview', ['status'])]:
                 print(heading + ':')
                 for name in names:
                     print(f'  {name:10} {COMMANDS[name][2]}')
