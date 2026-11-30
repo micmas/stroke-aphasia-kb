@@ -1,5 +1,5 @@
 """Upload completed local Dysphagia review aids privately; never approve findings."""
-import argparse, datetime, gzip, hashlib, html, json, mimetypes, os, re
+import argparse, datetime, gzip, hashlib, html, json, mimetypes, os, re, subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from collect_open_access import R2
@@ -44,8 +44,10 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('batch',type=Path);ap.add_argument('--upload',action='store_true');ap.add_argument('--wrangler');args=ap.parse_args()
     root=Path(__file__).resolve().parents[1]
     os.environ.setdefault('CLOUDFLARE_ACCOUNT_ID',json.loads((root/'deployment/open-access.json').read_text())['account_id'])
-    wrangler=args.wrangler or str(root/'portal/node_modules/.bin/wrangler')
-    if Path(wrangler).exists(): os.environ['STROKE_KB_WRANGLER']=wrangler
+    common=subprocess.run(['git','-C',str(root),'rev-parse','--path-format=absolute','--git-common-dir'],capture_output=True,text=True,check=True).stdout.strip()
+    installed=next((p for p in [root/'portal/node_modules/.bin/wrangler',Path(common).parent/'portal/node_modules/.bin/wrangler'] if p.exists()),None)
+    wrangler=args.wrangler or os.environ.get('STROKE_KB_WRANGLER') or str(installed or '')
+    if wrangler and Path(wrangler).is_file(): os.environ['STROKE_KB_WRANGLER']=wrangler
     objects,entries=prepare(args.batch.resolve()); raw=stored=0
     r2=R2('dysphagia-kb-private') if args.upload else None
     for key,(data,kind,compress) in objects.items():
