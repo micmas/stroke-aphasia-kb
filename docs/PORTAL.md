@@ -152,6 +152,21 @@ writes them to the repository as one commit (one file per decision) and
 the page confirms. What you leave as "not checked" stays open for
 another reviewer.
 
+**Check shared samples once.** Mark a `supports sample` passage as checked and
+matching sample checks are reused across findings and drafts from the same paper
+in this browser. A reused check is labelled and its original draft, finding,
+passage, reviewer and date are included in the submitted review audit. Your
+finding decisions and overall approval are still separate.
+
+Reuse requires identical sample details, recorded subgroup/analysis counts and
+timing, plus the same quoted passage, page and section. A changed sample or PDF,
+a different reviewer, local finding edits, or a concern prevents reuse. Without
+a known PDF version, reuse is limited to the same draft version. Clearing or
+questioning a shared sample check withdraws that shared check; explicit concerns
+are never overwritten. The cache belongs to the signed-in reviewer in this browser,
+so clearing browser storage or using another device requires new checks. Existing
+checks made before this feature are not silently attributed to the signed-in user.
+
 The portal is a snapshot: it is rebuilt a few minutes after what
 reviewers sent has been applied, which the maintainer does with one
 button and which also happens on its own every six hours. Your decisions

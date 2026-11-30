@@ -466,7 +466,8 @@ def apply_verdict(rec: dict, by: str, approver: bool, execute: bool, promote: bo
         entry = {"by": f"human:{by}", "date": str(rec.get("submitted") or "")[:10], "verdict": rec.get("verdict"),
                  "rationale": rec.get("rationale") or "", "approver": approver,
                  "findings": [{k: x.get(k) for k in ("id", "verdict", "concern") if x.get(k) not in (None, "")}
-                              | ({"passages": x["passages"]} if x.get("passages") else {}) for x in per]}
+                              | ({"passages": x["passages"]} if x.get("passages") else {})
+                              | ({"passage_check_sources": x["passage_check_sources"]} if isinstance(x.get("passage_check_sources"), dict) and x["passage_check_sources"] else {}) for x in per]}
         if rec.get("draft_digest"):
             entry["reviewed_digest"] = str(rec["draft_digest"])
         if problem:

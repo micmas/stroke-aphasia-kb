@@ -262,6 +262,27 @@ class Import(unittest.TestCase):
         fm, _ = PI.parse_markdown(self.draft)
         self.assertEqual(RB.open_obligations(fm), ['m1'])
 
+    def test_shared_sample_provenance_is_saved_without_approving_the_finding(self):
+        import review_binding as RB
+        fm, _ = self.PI.parse_markdown(self.draft)
+        origin = {"kind": "shared_sample_check", "mode": "reused", "checked_by": "alex@example.org",
+                  "checked_at": "2026-11-30T04:00:00Z", "pdf_fingerprint": "a" * 16,
+                  "source": {"draft": "drafts/regions/other__TestPaper2020.md", "finding": "f2",
+                             "passage": "0", "draft_digest": "sha256:" + "a" * 64}}
+        record = {"id": str(self.draft.relative_to(self.tmp)), "verdict": None,
+                  "submitted": "2026-11-30", "draft_digest": RB.review_digest(fm),
+                  "finding_ids": RB.finding_ids(fm),
+                  "per_finding": [{"id": "f1", "verdict": None, "supports_approval": False,
+                                   "passages": {"0": "fine"}, "passage_check_sources": {"0": origin}}]}
+        self.PI.apply_verdict(record, "alex", False, True, False, {})
+        saved, _ = self.PI.parse_markdown(self.draft)
+        evidence = saved["portal_reviews"][0]["findings"][0]
+        self.assertEqual(evidence["passage_check_sources"]["0"], origin)
+        self.assertEqual(evidence["passages"], {"0": "fine"})
+        self.assertNotIn("verdict", evidence)
+        self.assertEqual(saved["status"], "draft")
+        self.assertEqual(RB.review_digest(saved), RB.review_digest(fm))
+
     def test_pdf_upload_lands_in_papers(self):
         PI = self.PI
         saved = (PI.PAPERS, PI.PORTAL, dict(PI.FETCH), PI.S.load_candidates)
