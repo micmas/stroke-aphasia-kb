@@ -50,6 +50,7 @@ from __future__ import annotations
 from paper_paths import paper_filename
 
 import argparse
+import copy
 import datetime as dt
 import hashlib
 import json
@@ -310,7 +311,7 @@ def apply_edit(rec: dict, by: str, execute: bool, state: dict) -> str:
         f[k] = ch.get("new")
         applied.append(k)
     for correction in corrections:
-        passages[correction["index"]] = correction["new"]
+        passages[correction["index"]] = copy.deepcopy(correction["new"])
         applied.append("source_passages")
     for q in rec.get("passages_added") or []:
         if isinstance(q, dict) and str(q.get("quote") or "").strip():
@@ -932,7 +933,7 @@ def run(execute: bool, promote: bool, only_kind: str | None, skip_kinds: tuple[s
                 state["changes"].setdefault(str(target.resolve()), []).append(
                     (str(rec.get("reviewer") or "").lower(), str(rec.get("submitted") or "")))
         st = status_of(msg)
-        if target is not None and kind in ("edit", "resolve") and st in ("stale", "blocked", "error", "skipped"):
+        if target is not None and kind in ("edit", "resolve") and st in ("stale", "blocked", "error", "skip"):
             state.setdefault("failed_sends", {}).setdefault(str(target.resolve()), []).append(
                 (str(rec.get("reviewer") or "").lower(), str(rec.get("submitted") or "")))
         statuses[st] = statuses.get(st, 0) + 1

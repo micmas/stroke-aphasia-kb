@@ -274,6 +274,8 @@ class Import(unittest.TestCase):
         saved, _ = PI.parse_markdown(self.draft)
         self.assertEqual(saved['findings'][0]['source_passages'][0], new)
         self.assertEqual(saved['findings'][0]['edits'][0]['passages'][0]['old'], old)
+        self.assertIsNot(saved['findings'][0]['source_passages'][0],
+                         saved['findings'][0]['edits'][0]['passages'][0]['new'])
         before = self.draft.read_bytes()
         PI.apply_edit(rec, 'michele', True, {})  # idempotent import
         self.assertEqual(self.draft.read_bytes(), before)
