@@ -13,6 +13,9 @@ and VFSS (videofluoroscopy; modified barium swallow study) are methods, not seve
 scores, treatments or brain-imaging modalities. A clinical bedside swallowing
 assessment is a different method. Do not equate an esophagram with VFSS from the
 words “barium swallow” alone. Preserve FEESST and sensory testing as reported.
+Brain imaging is not required for a Dysphagia study to have extractable results.
+Generic imaging-provenance/timing slots refer to brain imaging only; swallowing
+assessment belongs in outcome-definition/timing and swallowing-measurement fields.
 
 FEES has a white-out interval during the swallow and does not directly show oral
 or esophageal transport. Preserve what the authors observed before/after that

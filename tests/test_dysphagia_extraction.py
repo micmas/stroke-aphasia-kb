@@ -193,6 +193,7 @@ def test_cues_preserve_originals_and_do_not_assert_findings():
     assert rows[0]['source'] == original[0]['source']
     assert {'instrumental_assessment', 'swallowing_efficiency', 'oral_intake'} <= set(rows[0]['search_tags'])
     assert chapters.rules('aphasia') == ''
+    assert chapters.apply_rules('clinical neuroimaging literature knowledge base') == 'clinical neuroimaging literature knowledge base'
 
 
 def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeypatch):
@@ -207,6 +208,7 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
     def infer(prompt, *args, **kwargs):
         prompts.append(prompt)
         assert 'white-out' in prompt and 'FOIS' in prompt
+        assert 'post-stroke dysphagia literature knowledge base' in prompt
         return {'items': [{'id': sid, 'kind': 'current_result'} for sid in re.findall(r'\[([^;\n]+); PDF page', prompt)]}
     monkeypatch.setattr(evidence, 'infer_json', infer)
     monkeypatch.setattr(evidence, 'prepare_table_sources', lambda *a: [])
@@ -219,6 +221,7 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
     def fake_call(prompt, schema, directory, *args):
         directory.mkdir(parents=True)
         assert 'white-out' in prompt
+        assert 'neuroimaging clinical KB' not in prompt
         if 'slots' in schema['properties']:
             return {'slots': {slot: [] for slot in review.FRAME_SLOTS}, 'outcome_type': 'status_at_assessment',
                     'imaging_vs_outcome': 'not_stated', 'validation_type': 'not_stated'}

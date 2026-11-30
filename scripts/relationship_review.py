@@ -188,7 +188,7 @@ def call(prompt, schema, directory, model, host, budget):
 
 
 def select_frame(rows, output, model, host, budget, chapter='aphasia'):
-    from extraction_chapters import rules
+    from extraction_chapters import apply_rules
     # Bound the source-ID vocabulary as well as the source text. No passages are discarded.
     chunks, chunk, size = [], [], 0
     for row in rows:
@@ -204,7 +204,7 @@ def select_frame(rows, output, model, host, budget, chapter='aphasia'):
         schema = frame_schema({r['evidence_id'] for r in chunk})
         for slot in schema['properties']['slots']['properties'].values():
             slot.update(maxItems=8, uniqueItems=True)
-        frames.append(call(FRAME_PROMPT + rules(chapter) + '\nThis is one source window. Select up to eight distinct IDs per slot. Never repeat an ID within a slot.\n' + source_text(chunk),
+        frames.append(call(apply_rules(FRAME_PROMPT, chapter) + '\nThis is one source window. Select up to eight distinct IDs per slot. Never repeat an ID within a slot.\n' + source_text(chunk),
                            schema, output / 'frame' / f'chunk-{i:03d}', model, host, min(budget, 4000)))
     merged = {'slots': {slot: list(dict.fromkeys(sid for f in frames for sid in f['slots'][slot])) for slot in FRAME_SLOTS}}
     for field in ('outcome_type', 'imaging_vs_outcome', 'validation_type'):
@@ -555,7 +555,7 @@ def render_sheet(output, evidence, frame, units, audit, pdf):
 
 def review_one(run_dir, row, output, model, host, budget, tags):
     from review_dual_extract import model_identity, identities
-    from extraction_chapters import rules,identity,measurement_issues
+    from extraction_chapters import apply_rules, identity, measurement_issues
     chapter=row.get('chapter','aphasia')
     evidence, metas, hashes = load_evidence(run_dir, row)
     reviewer_digest = model_identity(model, tags)
@@ -658,7 +658,7 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                 context_rows.append(r); context_size += len(r['source']['text'])
             context_ids = {r['evidence_id'] for r in context_rows}
             supplied_ids = target_ids | context_ids | nearby_ids
-            prompt = PROPOSAL_PROMPT + rules(chapter) + ('\nFor swallowing_measurement, copy literal labels from supplied sources. Empty text and source_id mean not located. Attach protocol and metric details for THIS outcome only; never fill from external rules.\n' if chapter=='dysphagia' else '') + '\nTABLE INDEX:\n' + json.dumps(table_index)
+            prompt = apply_rules(PROPOSAL_PROMPT, chapter) + ('\nFor swallowing_measurement, copy literal labels from supplied sources. Empty text and source_id mean not located. Attach protocol and metric details for THIS outcome only; never fill from external rules.\n' if chapter=='dysphagia' else '') + '\nTABLE INDEX:\n' + json.dumps(table_index)
             prompt += '\nCONTEXT:\n' + source_text(context_rows) + '\nNEARBY CONTEXT:\n' + source_text([r for r in rows if r['evidence_id'] in nearby_ids-target_ids-context_ids])
             prompt += '\nTARGET IDS: ' + ', '.join(sorted(target_ids)) + '\nTARGET:\n' + source_text(window)
             data = call(prompt, proposal_schema(target_ids, supplied_ids, tables,chapter), output / f'window-{number:02d}', model, host, min(budget, 10000 if chapter=='dysphagia' else 6000))

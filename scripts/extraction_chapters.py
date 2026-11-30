@@ -19,6 +19,14 @@ def identity(chapter):
     return {'chapter':chapter,'chapter_profile':'dysphagia-v1' if chapter=='dysphagia' else 'aphasia-existing',
             'rules_sha256':hashlib.sha256(rules(chapter).encode()).hexdigest()}
 
+def apply_rules(prompt, chapter='aphasia'):
+    guidance = rules(chapter)
+    if not guidance:
+        return prompt
+    prompt = prompt.replace('clinical neuroimaging literature knowledge base', 'post-stroke dysphagia literature knowledge base')
+    prompt = prompt.replace('neuroimaging clinical KB', 'post-stroke dysphagia KB')
+    return prompt + '\n' + guidance
+
 def measurement_schema(ids):
     label={'type':'object','additionalProperties':False,'required':['text','source_id'],
            'properties':{'text':{'type':'string','maxLength':600},'source_id':{'type':'string','enum':['']+sorted(ids)}}}

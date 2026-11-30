@@ -252,9 +252,8 @@ def model_identity(model):
 def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasia'):
     """Independent extraction from original sources; no previous model answers are inputs."""
     from extract import _extract_pdf_text
-    from extraction_chapters import rules,identity
-    chapter_rules=rules(chapter)
-    clause_prompt=CLAUSE_PROMPT+('\n'+chapter_rules if chapter_rules else '')
+    from extraction_chapters import apply_rules, identity as chapter_identity
+    clause_prompt = apply_rules(CLAUSE_PROMPT, chapter)
     from extract_analysis_inventory import source_units
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
@@ -263,7 +262,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
             'extraction_method': 'relationships-literal-v2', 'source_scope': 'main_paper_only',
             'pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(), 'pdf': str(pdf.resolve()),
             'max_output_tokens': max_tokens, 'temperature': 0, 'seed': 7, 'think': False}
-    if chapter!='aphasia':meta.update(identity(chapter))
+    if chapter!='aphasia':meta.update(chapter_identity(chapter))
     issues = []
     try:
         full_units = source_units(_extract_pdf_text(pdf)[0])
