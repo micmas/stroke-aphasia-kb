@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import os
+import subprocess
 import sys
 
 import jsonschema
@@ -19,6 +21,16 @@ import relationship_review as review
 
 PAPER = 'DYS-0123456789abcdef'
 OTHER = 'DYS-fedcba9876543210'
+
+
+@pytest.mark.parametrize('selection', [[], ['--snapshot', 'unused.json'], ['--decisions-csv', 'unused.csv']])
+def test_terminal_launcher_accepts_offline_selection_on_system_bash(selection):
+    root = Path(__file__).resolve().parents[1]
+    env = dict(os.environ, STROKE_KB_PYTHON=sys.executable, STROKE_KB_WRANGLER='/unused')
+    result = subprocess.run(['/bin/bash', str(root/'prepare-dysphagia.command'), *selection, '--help'],
+                            text=True, capture_output=True, env=env)
+    assert result.returncode == 0, result.stderr
+    assert '--snapshot' in result.stdout
 
 
 def decision(stage='full_text', value='include', reviewer='reviewer', record=PAPER):
