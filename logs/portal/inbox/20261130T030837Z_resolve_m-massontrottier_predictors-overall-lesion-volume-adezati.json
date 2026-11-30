@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/predictors/overall_lesion_volume__Adezati2022__R003.md",
+ "citation": "@Adezati2022",
+ "draft_digest": "sha256:1e2183a109d2799249cc42828b3a5fadb843dd437f1e20f5940d01de9565ac74",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "all present, all accurate"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-11-30T03:08:37.603Z",
+ "portal": 1
+}
