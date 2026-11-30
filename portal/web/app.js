@@ -29,6 +29,7 @@ const VOCAB = {
 import { orderScreeningPapers, mergePendingPapers, pendingScreenReceipts } from './paper-intake.js';
 import { applyState } from './apply-state.js';
 import { carryOver, sameBuild } from './review-state.js';
+import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources } from './shared-sample-checks.js';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankPapers, REVIEW_TOPICS } from './review-priority.js';
 import { loadExportText } from './load-export.js';
@@ -406,6 +407,14 @@ function draftsList() {
     h('div', { class: 'queue-controls' }, search, filter, topic ? order : null), results);
 }
 
+// A sample check is shared only within this signed-in reviewer's browser.
+const sampleCacheKey = () => `sample-checks:v1:${String(state.me?.email || '').toLowerCase()}`;
+const sampleContext = d => ({ reviewer: state.me?.email, digest: state.bindings?.[d.path]?.digest,
+  pdfFingerprint: paperPdf(d.citation)?.sha256 });
+function syncSampleChecks(d, r, save) {
+  if (applySharedSampleChecks(d, r, store.get(sampleCacheKey(), { checks: {} }), sampleContext(d))) save();
+}
+
 // ---- one draft beside its PDF ----
 function draftView(path) {
   const d = draftsIndex(state.kb).find((x) => x.path === path);
@@ -418,6 +427,7 @@ function draftView(path) {
   const save = () => store.set(key, r);
   if (setAside) save();
   const pdf = paperPdf(d.citation);
+  syncSampleChecks(d, r, save);
   state.draft = { path, d, r, save, pdf };
   const left = draftLeft(d, r, save, pdf, path);
   const right = h('div', { class: 'right' });
@@ -449,7 +459,7 @@ function draftLeft(d, r, save, pdf, path) {
   }
   left.append(h('div', { class: 'page-head' }, h('h1', { text: entryName(d.findings[0]?.target || d.entry) }), h('span', { class: 'chip', text: d.citation })),
     h('p', { class: 'small muted' }, `${entryName(d.entry)} · ${plural(d.findings.length, 'finding')} · `, h('a', { href: '#/drafts', text: 'all drafts' }), pdf ? '' : ' · no annotated PDF in the portal for this paper: review from the quotes, or ask the maintainer to add it'),
-    h('p', { class: 'small' }, 'Read the finding → check the passages in the paper → choose your decision. ', h('b', { text: 'Unsure is fine.' }), ' Unchecked passages remain open.'),
+    h('p', { class: 'small' }, 'Read the finding → check the passages in the paper → choose your decision. ', h('b', { text: 'Unsure is fine.' }), ' Unchecked passages remain open. Checking a sample passage also checks matching sample details and passages for this paper in this browser. Each finding still needs your own decision.'),
     h('details', {}, h('summary', { text: 'Help with reviewing and corrections' }), h('p', { class: 'small', text: 'Agree when the meaning, population, timing, direction and strength match the source. Disagree with a reason when they do not. Use “Correct the finding” to propose edits. Select words in the PDF to add evidence or mark an uncovered finding. Sending a review and approving a finding are separate steps.' }), h('p', { class: 'small muted', text: `Record: ${path}` })));
   for (const f of d.findings) left.append(findingCard(d, f, r, save, pdf));
   left.append(h('details', { open: r.marks.length ? '' : null }, h('summary', { text: `Evidence missing from this draft (${r.marks.length} marks)` }), marksPanel(r, save)));
@@ -472,6 +482,7 @@ function findingCard(d, f, r, save, pdf) {
   const passages = (f.source_passages || []).map((p, i) => ({ p, i }));
   const mainPassages = passages.filter(({ p }) => ['claim', 'statistics'].includes(p.supports));
   const contextPassages = passages.filter(({ p }) => !['claim', 'statistics'].includes(p.supports));
+  const reusedSamples = contextPassages.filter(({ i }) => fr.sampleCheckSources?.[String(i)]?.mode === 'reused').length;
   const measure = fr.edits.outcome_measurement || f.outcome_measurement || { status: 'needs_source_review', instruments: [] };
   const measurementEdit = (key, value) => {
     const next = { ...measure };
@@ -518,10 +529,10 @@ function findingCard(d, f, r, save, pdf) {
     f.flags?.length ? h('p', { class: 'small muted', text: `Extractor flags: ${f.flags.join('; ')}` }) : null),
     h('h3', { text: '2. Check the source passages' }),
     h('p', { class: 'small muted', text: 'Use “show in paper”, then record whether the passage supports the finding. Leave passages unchecked if you have not inspected them.' }),
-    mainPassages.map(({ p, i }) => passageCard(f, p, i, fr, save, pdf)),
-    contextPassages.length ? h('details', { open: contextPassages.some(({ i }) => fr.passages[String(i)]) ? '' : null },
-      h('summary', { text: `${contextPassages.length} more source passages: methods, participants and limitations` }),
-      contextPassages.map(({ p, i }) => passageCard(f, p, i, fr, save, pdf))) : null,
+    mainPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf)),
+    contextPassages.length ? h('details', { open: contextPassages.some(({ i }) => fr.passages[String(i)] && fr.sampleCheckSources?.[String(i)]?.mode !== 'reused') ? '' : null },
+      h('summary', { text: `${contextPassages.length} more source passages: methods, participants and limitations${reusedSamples ? ` · ${plural(reusedSamples, 'sample check')} reused` : ''}` }),
+      contextPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf))) : null,
     fr.added.map((p, i) => h('div', { class: 'passage', style: 'border-left-color:var(--grape)' }, h('div', { class: 'meta' }, h('span', { class: 'badge badge-kind', text: 'added by you' }), ` page ${p.page} · supports ${p.supports}`, h('button', { class: 'btn', onclick: () => { fr.added.splice(i, 1); save(); render(); }, text: 'remove' })), h('div', { text: `“${p.quote}”` }))),
     h('h3', { text: '3. Record your decision' }),
     h('div', { class: 'fverdict' }, h('span', { class: 'muted', text: 'Does the source support this finding?' }),
@@ -530,7 +541,7 @@ function findingCard(d, f, r, save, pdf) {
   return card;
 }
 
-function passageCard(f, p, i, fr, save, pdf) {
+function passageCard(d, f, p, i, fr, r, save, pdf) {
   const pk = String(i);
   const flag = fr.passages[pk] || '';
   const colours = state.kb.rules?.supportsColors || { claim: '#a8c8ff', sample: '#a8e6a3', statistics: '#ffcc99', method: '#fff4a3', region_definition: '#d9b3e6', imaging_details: '#d9b3e6', limitation: '#ffb3b3', confounders: '#cccccc' };
@@ -538,8 +549,14 @@ function passageCard(f, p, i, fr, save, pdf) {
   return h('div', { class: `passage${problem ? ' flagged' : ''}${flag === 'fine' ? ' ok' : ''}${flag === 'unsure' ? ' unsure' : ''}`, style: `border-left-color:${colours[p.supports] || '#ccc'}` },
     h('div', { class: 'meta' }, h('span', { text: `supports ${esc(p.supports)}` }), p.page ? h('span', { text: `page ${p.page}` }) : null, p.section ? h('span', { text: esc(p.section) }) : null,
       pdf && p.page ? h('button', { class: 'btn', onclick: () => goToPage(Number(p.page), p.quote), text: 'show in paper' }) : null,
-      h('select', { class: flag ? (flag === 'fine' ? 'checked-ok' : flag === 'unsure' ? 'checked-unsure' : 'checked-flag') : 'unchecked', title: 'Leave "not checked" if you did not look at this passage: it stays open for another reviewer', onchange: (e) => { if (e.target.value) fr.passages[pk] = e.target.value; else delete fr.passages[pk]; save(); render(); } },
+      h('select', { class: flag ? (flag === 'fine' ? 'checked-ok' : flag === 'unsure' ? 'checked-unsure' : 'checked-flag') : 'unchecked', title: 'Leave "not checked" if you did not look at this passage: it stays open for another reviewer', onchange: (e) => {
+        const cache = store.get(sampleCacheKey(), { checks: {} });
+        setPassageCheck(d, f, i, r, cache, sampleContext(d), e.target.value);
+        store.set(sampleCacheKey(), cache); save(); render();
+      } },
         [['', 'not checked'], ['fine', 'checked — it is in the paper and supports the field'], ['unsure', 'not sure — someone else should look'], ['not_in_paper', 'not in the paper'], ['wrong_page', 'wrong page'], ['does_not_support', 'does not support the claim'], ['truncated', 'truncated / altered']].map(([v, t]) => h('option', { value: v, selected: flag === v ? '' : null, text: t })))),
+    fr.sampleCheckSources?.[pk]?.mode === 'reused' ? h('p', { class: 'small muted', text: 'Already checked by you for the same sample and passage. Reused here; you can change this check.' })
+      : sampleCheckKey(d, f, p, fr, sampleContext(d)) ? h('p', { class: 'small muted', text: 'This check is shared with matching sample passages for this paper.' }) : null,
     h('div', { text: `“${esc(p.quote)}”` }));
 }
 
@@ -612,6 +629,7 @@ function verdictPanel(d, r, save) {
   const checked = Object.values(r.findings).reduce((n, x) => n + Object.keys(x.passages).length, 0);
   const bar = h('div', { class: 'submitbar' });
   const btn = h('button', { class: 'btn btn-primary', disabled: pending === 0 && edits === 0 && checked === 0 && r.marks.length === 0 ? '' : null, text: 'Send this review', onclick: async () => {
+    syncSampleChecks(d, r, save);
     const missing = d.findings.filter((f) => r.findings[f.id]?.verdict === 'disagree' && !r.findings[f.id]?.concern);
     if (missing.length) { toast(`Say why you disagree on ${missing.map((f) => f.id).join(', ')}`, true); return; }
     if (!r.verdict && pending === total) { toast('Give an overall verdict for the draft', true); return; }
@@ -626,7 +644,7 @@ function verdictPanel(d, r, save) {
     btn.disabled = true; btn.classList.add('working'); btn.textContent = 'Sending…';
     try {
       const records = [];
-      const perFinding = d.findings.filter((f) => r.findings[f.id]?.verdict || Object.keys(r.findings[f.id]?.passages || {}).length).map((f) => ({ id: f.id, verdict: r.findings[f.id].verdict || null, concern: r.findings[f.id].concern || '', supports_approval: r.findings[f.id].verdict === 'agree', passages: r.findings[f.id].passages }));
+      const perFinding = d.findings.filter((f) => r.findings[f.id]?.verdict || Object.keys(r.findings[f.id]?.passages || {}).length).map((f) => ({ id: f.id, verdict: r.findings[f.id].verdict || null, concern: r.findings[f.id].concern || '', supports_approval: r.findings[f.id].verdict === 'agree', passages: r.findings[f.id].passages, passage_check_sources: passageCheckSources(r.findings[f.id]) }));
       for (const f of d.findings) {
         const x = r.findings[f.id]; if (!x) continue;
         if (Object.keys(x.edits).length || x.added.length) records.push({ kind: 'edit', id: d.path, citation: d.citation, finding: f.id, fields: Object.fromEntries(Object.entries(x.edits).map(([k, v]) => [k, { old: f[k], new: v }])), passages_added: x.added });
@@ -1180,6 +1198,7 @@ function render({ preserveScroll = false } = {}) {
   if (head === 'draft' && existing && existing.dataset.path === rest.join('/') && state.draft) {
     const leftEl = existing.querySelector('.left'); const top = leftEl.scrollTop;
     const { d, r, save, pdf, path } = state.draft;
+    syncSampleChecks(d, r, save);
     leftEl.replaceWith(draftLeft(d, r, save, pdf, path));
     existing.querySelector('.left').scrollTop = top;
     return;
