@@ -80,13 +80,9 @@ def history(repo, history_dirs, facts):
 def eligible(record):
     if S.stage_of(record)[0] != 'included':
         return False
-    current = {}
-    for decision in record.get('screening', []):
-        if not decision.get('role') and decision.get('stage') in {'title_abstract', 'full_text'}:
-            current[(decision.get('by', 'legacy'), decision['stage'])] = decision['decision']
-    if any(value == 'exclude' or (stage == 'full_text' and value != 'include')
-           for (_, stage), value in current.items()):
-        return False
+    # Aphasia's applied register is a chronological decision-of-record ledger,
+    # not D1's independent current decisions per reviewer. Reopening a record
+    # supersedes the older decision, including when the operator's alias differs.
     ta = S.last_decision(record, 'title_abstract')
     return (ta is not None and ta.get('decision') == 'include') or (
         ta is None and record.get('skip_title_abstract') and S.arm_of(record) == 'other')

@@ -18,7 +18,9 @@ It never approves findings, changes source PDFs, publishes or pushes research da
 The paper must be registered, have a prepared local main PDF, and be included at
 full text in the **locally applied Aphasia screening register**. Database records
 also require title/abstract inclusion; the established hand-picked-paper exception
-is preserved. Current conflicting full-text decisions are held. Unapplied local
+is preserved. The latest applied decision at each stage is used; superseded
+exclusions or unsure decisions do not override a later reopening and inclusion.
+Current excluded/unsure papers are not queued. Unapplied local
 portal screening records are held until applied. Decisions still only on the
 website must be applied and brought into the primary checkout first; the launcher
 does not fetch, apply, register, download, rename or OCR papers automatically.

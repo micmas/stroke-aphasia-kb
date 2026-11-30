@@ -73,13 +73,27 @@ def test_retired_and_annotated_legacy_work_stays_out(tmp_path):
     assert [r['key'] for r in data['papers']] == ['New2026']
 
 
-def test_ta_only_and_conflicts_are_not_eligible(tmp_path):
+def test_ta_only_and_current_unsure_are_not_eligible(tmp_path):
     _, _, rows = setup(tmp_path)
     row = rows[0]
     assert prep.eligible(row)
     row['screening'].append({'stage': 'full_text', 'decision': 'unsure', 'by': 'other'})
     assert not prep.eligible(row)
     row['screening'] = row['screening'][:1]
+    assert not prep.eligible(row)
+
+
+def test_reopened_screening_uses_latest_applied_decision_not_historical_aliases(tmp_path):
+    _, _, rows = setup(tmp_path)
+    row = rows[0]
+    row['screening'] = [
+        {'stage': 'title_abstract', 'decision': 'exclude', 'by': 'reviewer-name'},
+        {'stage': 'title_abstract', 'decision': 'include', 'by': 'account-alias'},
+        {'stage': 'full_text', 'decision': 'unsure', 'by': 'account-alias'},
+        {'stage': 'full_text', 'decision': 'include', 'by': 'reviewer-name'},
+    ]
+    assert prep.eligible(row)
+    row['screening'].append({'stage': 'full_text', 'decision': 'exclude', 'by': 'reviewer-name'})
     assert not prep.eligible(row)
 
 
