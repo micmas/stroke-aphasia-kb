@@ -279,7 +279,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
     from extraction_chapters import apply_rules, identity as chapter_identity
     clause_prompt = apply_rules(CLAUSE_PROMPT, chapter)
     table_prompt = TABLE_PROMPT
-    if chapter=='dysphagia':
+    if chapter in {'dysphagia','participation'}:
         table_prompt += ('\nHEADER REPRESENTATION: The heading naming the left row-label column (e.g. Components or Characteristics) '
                          'is NOT a row-section parent. Preserve it in notes as printed, not in every row path. '
                          'Only genuine section labels that group subsets of rows become row parents. '
@@ -318,7 +318,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
             try:
                 entry['matrix'] = infer_json(prompt, output / 'tables' / key, model,
                     min(max_tokens, 10000), [Path(table['image']).read_bytes()],
-                    **({'schema':literal_table_schema()} if chapter=='dysphagia' else {}))
+                    **({'schema':literal_table_schema()} if chapter in {'dysphagia','participation'} else {}))
                 canonical(entry['matrix'])
                 entry['status'] = 'requires_source_review'
             except Exception as exc:
@@ -344,8 +344,8 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
             try:
                 data = infer_json(prompt, output / 'clauses' / f'window-{index:02d}', model,
                                   min(max_tokens, 4000),
-                                  **({'schema':classification_schema({key for key,_ in chunk})} if chapter=='dysphagia' else {}))
-                if chapter=='dysphagia':
+                                  **({'schema':classification_schema({key for key,_ in chunk})} if chapter in {'dysphagia','participation'} else {}))
+                if chapter in {'dysphagia','participation'}:
                     data={'items':[{'id':key,'kind':kind} for key,kind in data['items'].items()]}
                 classified, problems = classify_rows(data, {key for key, _ in chunk})
                 labels.update(classified)

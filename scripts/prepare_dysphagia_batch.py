@@ -16,6 +16,10 @@ from source_limits import source_hold
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r'DYS-[a-f0-9]{16}')
+CHAPTER_CONFIG = {
+    'dysphagia': (ID, 'dysphagia-review', 'dysphagia-kb-private'),
+    'participation': (re.compile(r'PLE-[a-f0-9]{16}'), 'practice-review', 'stroke-kb-practice-private'),
+}
 STAGES = {'title_abstract', 'full_text'}
 
 
@@ -27,14 +31,14 @@ def now():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
 
 
-def validate_snapshot(snapshot):
-    if snapshot.get('chapter') != 'dysphagia' or not snapshot.get('captured_at'):
-        raise ValueError('A dated Dysphagia screening snapshot is required')
+def validate_snapshot(snapshot, chapter="dysphagia"):
+    if snapshot.get('chapter') != chapter or not snapshot.get('captured_at'):
+        raise ValueError(f'A dated {chapter.title()} screening snapshot is required')
     if not isinstance(snapshot.get('decisions'), list):
         raise ValueError('Snapshot decisions must be a list')
     seen = set()
     for row in snapshot['decisions']:
-        if not ID.fullmatch(str(row.get('id', ''))) or row.get('stage') not in STAGES:
+        if not CHAPTER_CONFIG[chapter][0].fullmatch(str(row.get('id', ''))) or row.get('stage') not in STAGES:
             raise ValueError('Invalid screening record or stage')
         if row.get('decision') not in {'include', 'exclude', 'pending', 'unsure'} or not isinstance(row.get('reviewer'), str) or not row['reviewer'].strip():
             raise ValueError('Unknown decision or missing reviewer; resolve before preparation')
@@ -57,12 +61,13 @@ def eligible_rows(rows):
             and not any(r['decision'] == 'exclude' for r in rows))
 
 
-def remote_snapshot():
+def remote_snapshot(chapter="dysphagia"):
     """One read-only D1 query, using the collector's existing private credential handling."""
     from collect_open_access import R2
-    config = tomllib.loads((ROOT / 'deployment/dysphagia-review/wrangler.toml').read_text())
+    _, deployment, bucket = CHAPTER_CONFIG[chapter]
+    config = tomllib.loads((ROOT / 'deployment' / deployment / 'wrangler.toml').read_text())
     database = config['d1_databases'][0]['database_id']
-    store = R2('dysphagia-kb-private')
+    store = R2(bucket)
     sql = ("SELECT 'title_abstract' AS stage, record_id, reviewer, value FROM screening_decisions "
            "WHERE record_id IN (SELECT record_id FROM fulltext_decisions) "
            "UNION ALL SELECT 'full_text' AS stage, record_id, reviewer, value FROM fulltext_decisions")
@@ -80,38 +85,38 @@ def remote_snapshot():
         if value.get('id') != row['record_id']:
             raise ValueError('Screening identity mismatch')
         rows.append({**value, 'id': row['record_id'], 'stage': row['stage'], 'reviewer': row['reviewer']})
-    snapshot = {'chapter': 'dysphagia', 'captured_at': now(), 'source': 'Cloudflare D1 current decisions',
+    snapshot = {'chapter': chapter, 'captured_at': now(), 'source': 'Cloudflare D1 current decisions',
                 'database_id': database, 'scope': 'all saved reviewers', 'decisions': rows}
-    validate_snapshot(snapshot)
+    validate_snapshot(snapshot, chapter)
     return snapshot
 
 
-def csv_snapshot(path):
+def csv_snapshot(path, chapter="dysphagia"):
     with path.open(encoding='utf-8-sig', newline='') as handle:
         rows = list(csv.DictReader(handle))
-    snapshot = {'chapter': 'dysphagia', 'captured_at': now(), 'source': str(path.resolve()),
+    snapshot = {'chapter': chapter, 'captured_at': now(), 'source': str(path.resolve()),
                 'source_sha256': digest(path), 'scope': 'reviewers present in exported CSV only', 'decisions': rows}
-    validate_snapshot(snapshot)
+    validate_snapshot(snapshot, chapter)
     return snapshot
 
 
-def validate_selection(manifest, row):
+def validate_selection(manifest, row, chapter="dysphagia"):
     snapshot = manifest.get('screening_snapshot', {})
-    validate_snapshot(snapshot)
+    validate_snapshot(snapshot, chapter)
     if hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode()).hexdigest() != manifest.get('screening_sha256'):
         raise ValueError('Frozen screening snapshot checksum mismatch')
     if not eligible(snapshot, row.get('record_id')):
-        raise ValueError('Dysphagia extraction requires unconflicted full-text inclusion')
+        raise ValueError(f'{chapter.title()} extraction requires unconflicted full-text inclusion')
     if row.get('key') != row.get('record_id', '').replace('-', '_'):
-        raise ValueError('Dysphagia citation key must preserve screening identity')
+        raise ValueError(f'{chapter.title()} citation key must preserve screening identity')
 
 
-def local_sources(pdf_dir, mapping=None):
+def local_sources(pdf_dir, mapping=None, chapter="dysphagia"):
     result = {}
     for sidecar in sorted(pdf_dir.rglob('*.source.json')):
         data = json.loads(sidecar.read_text())
         record_id = data.get('id', '')
-        if not ID.fullmatch(record_id):
+        if not CHAPTER_CONFIG[chapter][0].fullmatch(record_id):
             continue
         pdf = sidecar.with_suffix('').with_suffix('.pdf')
         result.setdefault(record_id, []).append({
@@ -124,8 +129,8 @@ def local_sources(pdf_dir, mapping=None):
         if not isinstance(entries, list):
             raise ValueError('Sources mapping must be a list of {id, pdf, licence_evidence} records')
         for item in entries:
-            if not ID.fullmatch(str(item.get('id', ''))) or not item.get('licence_evidence'):
-                raise ValueError('Explicit source mapping requires a Dysphagia ID and licence metadata (unknown may be explicit)')
+            if not CHAPTER_CONFIG[chapter][0].fullmatch(str(item.get('id', ''))) or not item.get('licence_evidence'):
+                raise ValueError('Explicit source mapping requires a chapter-specific ID and licence metadata (unknown may be explicit)')
             path = Path(item['pdf'])
             if not path.is_absolute():
                 path = mapping.parent / path
@@ -137,10 +142,10 @@ def local_sources(pdf_dir, mapping=None):
     return result
 
 
-def prepare(snapshot, pdf_dir, output, mapping=None, records=None, limit=None, allow_long_papers=False):
+def prepare(snapshot, pdf_dir, output, mapping=None, records=None, limit=None, allow_long_papers=False, chapter="dysphagia"):
     if output.exists():
         raise ValueError('Manifest already exists; choose a new path to preserve the frozen cohort')
-    validate_snapshot(snapshot)
+    validate_snapshot(snapshot, chapter)
     grouped = {}
     for row in snapshot['decisions']:
         grouped.setdefault(row['id'], []).append(row)
@@ -149,7 +154,7 @@ def prepare(snapshot, pdf_dir, output, mapping=None, records=None, limit=None, a
         if set(records) - set(ids):
             raise ValueError('Requested records lack unconflicted full-text inclusion')
         ids = [record_id for record_id in ids if record_id in records]
-    sources = local_sources(pdf_dir, mapping)
+    sources = local_sources(pdf_dir, mapping, chapter)
     papers, pending = [], []
     for record_id in ids:
         options = sources.get(record_id, [])
@@ -180,10 +185,10 @@ def prepare(snapshot, pdf_dir, output, mapping=None, records=None, limit=None, a
             continue
         key = record_id.replace('-', '_')
         papers.append({**source, 'key': key, 'citation': '@' + key, 'record_id': record_id,
-                       'chapter': 'dysphagia', 'pdf': str(pdf.resolve()), 'pdf_sha256': sha,
+                       'chapter': chapter, 'pdf': str(pdf.resolve()), 'pdf_sha256': sha,
                        'processing': 'local_only; source review and publication rights checked separately',
                        **({'allow_long_paper': True} if allow_long_papers else {})})
-    data = {'chapter': 'dysphagia', 'source_scope': 'main_paper_only', 'created_at': now(),
+    data = {'chapter': chapter, 'source_scope': 'main_paper_only', 'created_at': now(),
             'screening_snapshot': snapshot,
             'screening_sha256': hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode()).hexdigest(),
             'selection': 'Full-text includes only; any exclusion or unresolved full-text conflict holds the record. Screening frozen at preparation; prepare a new manifest after decisions change.',
@@ -199,13 +204,13 @@ def prepare(snapshot, pdf_dir, output, mapping=None, records=None, limit=None, a
     return data
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(chapter="dysphagia"):
+    parser = argparse.ArgumentParser(description=f'Freeze full-text-included {chapter.title()} sources. No inference or screening changes.')
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument('--remote', action='store_true', help='Read current decisions from the Dysphagia screening database')
-    source.add_argument('--decisions-csv', type=Path, help='Current Download decisions CSV from the Dysphagia portal; only exported reviewers are checked')
-    source.add_argument('--snapshot', type=Path, help='Previously saved Dysphagia screening snapshot JSON')
-    parser.add_argument('--pdf-dir', type=Path, required=True, help='Incoming Dysphagia folder with PDF .source.json receipts')
+    source.add_argument('--remote', action='store_true', help='Read current decisions from the chapter screening database')
+    source.add_argument('--decisions-csv', type=Path, help='Current Download decisions CSV from the chapter portal; only exported reviewers are checked')
+    source.add_argument('--snapshot', type=Path, help='Previously saved chapter screening snapshot JSON')
+    parser.add_argument('--pdf-dir', type=Path, required=True, help='Incoming chapter folder with PDF .source.json receipts')
     parser.add_argument('--sources', type=Path, help='Explicit ID-to-main-PDF mapping for uploaded or prepared sources')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--records', nargs='+')
@@ -222,9 +227,9 @@ def main():
         os.environ['CLOUDFLARE_ACCOUNT_ID'] = args.account_id
     if args.output.exists():
         parser.error('Manifest already exists; choose a new output path')
-    snapshot = remote_snapshot() if args.remote else csv_snapshot(args.decisions_csv) if args.decisions_csv else json.loads(args.snapshot.read_text())
+    snapshot = remote_snapshot(chapter) if args.remote else csv_snapshot(args.decisions_csv, chapter) if args.decisions_csv else json.loads(args.snapshot.read_text())
     result = prepare(snapshot, args.pdf_dir.resolve(), args.output.resolve(), args.sources,
-                     args.records, args.limit, args.allow_long_papers)
+                     args.records, args.limit, args.allow_long_papers, chapter)
     return 0 if result['papers'] else 1
 
 

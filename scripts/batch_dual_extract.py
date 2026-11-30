@@ -22,9 +22,9 @@ def load_manifest(path):
     for row in rows:
         if row.get('chapter', 'aphasia') != data.get('chapter', 'aphasia'):
             raise ValueError('Manifest contains mixed or missing paper chapters')
-        if data.get('chapter') == 'dysphagia':
+        if data.get('chapter') in {'dysphagia', 'participation'}:
             from prepare_dysphagia_batch import validate_selection
-            validate_selection(data, row)
+            validate_selection(data, row, data['chapter'])
         key = row.get('key', '')
         if not re.fullmatch(r'[A-Za-z0-9_-]+', key) or key in seen:
             raise ValueError('Unsafe or duplicate paper key')
@@ -55,17 +55,17 @@ def _batch(manifest, output, models, budget=20000, execute=False, retry_failed=F
             for name in ['batch_dual_extract.py', 'dual_extract.py', 'extract_analysis_inventory.py',
                          'extract.py', 'ollama_client.py', 'quote_check.py', 'strict_data.py', 'source_inventory_segments.py', 'source_limits.py',
                          'relationship_inventory.py', 'relationship_context.py', 'relationship_prompt.txt', 'relationship_evidence.py', 'annotate_paper.py']}
-    if data.get('chapter')=='dysphagia':
+    if data.get('chapter') in {'dysphagia', 'participation'}:
         code['extraction_chapters.py']=hashlib.sha256((scripts/'extraction_chapters.py').read_bytes()).hexdigest()
         code['prepare_dysphagia_batch.py']=hashlib.sha256((scripts/'prepare_dysphagia_batch.py').read_bytes()).hexdigest()
-        code['dysphagia.md']=hashlib.sha256((scripts.parent/'docs/extraction/dysphagia.md').read_bytes()).hexdigest()
+        code[data['chapter']+'.md']=hashlib.sha256((scripts.parent/'docs/extraction'/f"{data['chapter']}.md").read_bytes()).hexdigest()
     config = {'manifest': data, 'models': models, 'max_output_tokens': budget, 'code': code, 'profile':profile}
     frozen = output / 'batch-config.json'
     if output.exists():
         if not frozen.exists() or json.loads(frozen.read_text()) != config:
             raise ValueError('Existing batch differs or is incomplete; use a new output directory')
     chapter=data.get('chapter','aphasia')
-    if chapter=='dysphagia' and profile!='relationships':raise ValueError('Dysphagia requires the relationships profile')
+    if chapter in {'dysphagia','participation'} and profile!='relationships':raise ValueError(f'{chapter.title()} requires the relationships profile')
     total = len(data['papers'])
     print(f"{'RUN' if execute else 'PREVIEW'}: {total} papers, two independent extractions each", flush=True)
     if not execute:
