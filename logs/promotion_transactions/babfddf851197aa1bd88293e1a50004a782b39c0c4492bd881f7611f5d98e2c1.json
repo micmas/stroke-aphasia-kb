@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/posterior_superior_temporal_lobe_ifg_pars_triangularis__Adezati2022__R001.md",
+  "canonical": "regions/posterior_superior_temporal_lobe_ifg_pars_triangularis.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "b61522c355a737a0fb5cd7e6d6efdbe3ac603acc41a1610049673220418038f9",
+  "before": null,
+  "after": "093bb479d0a24140a4688ec568786fe88addf64133f45bed4bf81acd31391817",
+  "line": "2026-11-30 | APPROVED | @Adezati2022 | posterior_superior_temporal_lobe_ifg_pars_triangularis | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261130T045052Z-03_verdict_chat_adezati2022.json"
+  ],
+  "done": true
+}

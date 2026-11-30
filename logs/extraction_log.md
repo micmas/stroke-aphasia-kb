@@ -823,3 +823,8 @@ add an `EXTRACTED` line for every run.
 2026-11-16 | DEDUPED | — | screening register | 23 preprint/published pairs linked retrospectively at micmas request; source evidence retained per record; no findings or extraction outputs changed
 2026-11-16 | SCREENED | — | full_text:unsure 5 | 5 decisions | by: micmas
 2026-11-26 | PORTAL-APPLIED | — | 1 record(s) | verdict 1 | by: michele
+2026-11-30 | APPROVED | @Adezati2022 | connectome_disruption_metrics | reviewer: human:michele | tier: B | operation: 4410de684429a33c29c55c6c496d76b82d454ef6a80dac73d94111755fac0c52
+2026-11-30 | APPROVED | @Adezati2022 | overall_lesion_volume | reviewer: human:michele | tier: B | operation: 9a6c2fef2830acf4951874a8e431b1dce0ee330ec06c6569575ac74a109d0263
+2026-11-30 | APPROVED | @Adezati2022 | posterior_superior_temporal_lobe_ifg_pars_triangularis | reviewer: human:michele | tier: B | operation: babfddf851197aa1bd88293e1a50004a782b39c0c4492bd881f7611f5d98e2c1
+2026-11-30 | APPROVED | @Adezati2022 | sentence_comprehension_sccan_cluster | reviewer: human:michele | tier: B | operation: 9ef251eb6b24f0ef21eeeee03f838423fcdb0f3a23dbdc1671f61f7aeea01453
+2026-11-30 | PORTAL-APPLIED | — | 11 record(s) | resolve 4, verdict 7 | by: michele

@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/sentence_comprehension_sccan_cluster__Adezati2022__R002.md",
+  "canonical": "regions/sentence_comprehension_sccan_cluster.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "9b194203a97871253bcbef54944a95efcec4a9df18e5eeeed69a6404c600b4af",
+  "before": null,
+  "after": "1f4996f7cd198fe8d82423dc8de060ee13b18ff6ec5810eb4262340a55bd0ced",
+  "line": "2026-11-30 | APPROVED | @Adezati2022 | sentence_comprehension_sccan_cluster | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261130T045052Z-04_verdict_chat_adezati2022.json"
+  ],
+  "done": true
+}

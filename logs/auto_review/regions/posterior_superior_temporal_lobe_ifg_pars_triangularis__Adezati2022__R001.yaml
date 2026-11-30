@@ -1,0 +1,60 @@
+draft_path: drafts/regions/posterior_superior_temporal_lobe_ifg_pars_triangularis__Adezati2022__R001.md
+runs:
+- draft_sha256: b61522c355a737a0fb5cd7e6d6efdbe3ac603acc41a1610049673220418038f9
+  run_id: 1
+  timestamp: '2026-11-30T04:50:54+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: false
+    blocker: true
+    details:
+    - 'f1: confidence=low'
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 7/7 quotes (100%) — exact 7
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: B
+  tier_reasons:
+  - new entry id (not appending to an existing entry)
+  - 'f1: confidence=''low'''
+  - 'f1: has provenance.flags'
+  llm_review:
+    model: human:michele
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: override_approve
+      rationale: Explicit approval requested by the reviewer in chat on 2026-11-30
+        after confirming Adezati2022 was reviewed; the portal bug prevented approval.
+        Existing per-finding agreements and passage checks are retained.
+      per_finding:
+      - id: f1
+        concern: ''
+        supports_approval: true
+    raw_preview: ''
+    error: null
+    votes: null
+    vote_verdicts: null
+    unanimous: null
+    guardrails: []
+    extractor: null
+    independent: null
+    papers_missing: null
+last_run: '2026-11-30T04:50:54+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review
