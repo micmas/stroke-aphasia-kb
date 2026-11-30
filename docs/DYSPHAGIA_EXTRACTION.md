@@ -103,37 +103,58 @@ the whole paper against an independently prepared human extraction before using
 these packets as finalized research data. The Dysphagia rules adapt the Aphasia
 source-first method; they do not establish equivalent extraction accuracy.
 
-## Batch command for the current local checkout
+## Start a batch with one command
 
-With Ollama running and the three pilot models already installed, paste this block
-into your terminal. It freezes current full-text includes and uses their existing
-local PDFs. It does not collect missing PDFs or start automatically from screening.
-The new folder avoids overwriting earlier pilots. Keep this checkout unchanged
-until the run finishes.
+With Ollama running, use:
 
 ```bash
-(
-  set -e
-  cd /Users/uqmmasso/GITHUB/stroke-kb-dysphagia-extraction
-  dys_python=/Users/uqmmasso/GITHUB/stroke-aphasia-kb/.venv/bin/python
-  dys_batch="$HOME/Documents/agent-work/stroke-aphasia-kb/dysphagia-batch-$(date +%Y%m%d-%H%M%S)"
-  mkdir -p "$dys_batch"
-  printf 'Batch folder: %s\n' "$dys_batch"
-  ./prepare-dysphagia.command --output "$dys_batch/manifest.json"
-  "$dys_python" kb.py extract --profile relationships \
-    --manifest "$dys_batch/manifest.json" --output-dir "$dys_batch/extraction" \
-    --models gemma4:31b qwen3.8:27b --run --continue-on-error
-  "$dys_python" kb.py review --run-dir "$dys_batch/extraction" \
-    --output-dir "$dys_batch/review" --model gemma4:26b --run
-)
+./extract-dysphagia.command
 ```
 
-Progress is printed for papers and measurement records. If extraction reports a
-processing failure, the block stops before review; inspect the batch status before
-resuming. A completed review can exit with code 1 because revisions are required
-(see below). Open each paper's `review.html`; nothing is approved or published.
-For another checkout, adjust the checkout and Python paths. Preparation and
-offline alternatives are explained below.
+On the current Mac, the installed shortcut works from any terminal folder:
+
+```bash
+/Users/uqmmasso/GITHUB/extract-dysphagia.command
+```
+
+The launcher finds the project Python environment, checks that the three pilot
+models are installed, selects current full-text-included papers with local PDFs,
+creates a fresh batch folder, runs both extractors, and prepares the source-review
+packets. It prints the three stages, individual-paper progress and the results
+folder. It runs locally and never approves or publishes findings.
+
+**Let an existing extraction finish before starting this command.** The launcher
+refuses to compete with a detected extraction, review or PDF-preparation job.
+Keep the checkout, models and source PDFs unchanged until completion. No need to
+replace a batch already started with the longer commands.
+
+Results are saved under
+`~/Documents/agent-work/stroke-aphasia-kb/dysphagia-batch-<date>-<unique suffix>/`.
+Open each paper's `review/relevant-paper-key/review.html`. “Finished” means packets
+were saved, including packets requiring revisions; it does not mean the scientific
+content has been verified. Actual processing failures are reported separately.
+
+Each invocation starts a **new batch** from current screening decisions; it is
+not an incremental or automatic-resume command. It can include papers processed
+in an earlier batch. It neither collects missing PDFs nor downloads models.
+Missing local PDFs remain pending. Cloudflare sign-in is needed for current
+screening decisions; preparation prints its connection errors before models start.
+If you interrupt or encounter a failure, keep the printed folder and inspect the
+saved status before resuming with the detailed commands below. Do not launch a
+new batch to resume an interrupted one.
+
+Optional controls:
+
+```bash
+./extract-dysphagia.command --check
+./extract-dysphagia.command --limit 3
+```
+
+`--check` checks local model readiness without writing a batch, reading screening
+or running inference. `--limit` caps ready papers. The launcher uses `gemma4:31b`
+and `qwen3.8:27b` for extraction and `gemma4:26b` for separate review. Use the
+individual commands below for offline screening inputs, explicit source mappings
+or other model choices.
 
 ## 1. Freeze eligible papers
 

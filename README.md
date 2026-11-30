@@ -34,7 +34,9 @@ Use **`kb.py`** for routine preparation, extraction, review and inspection. The
 
 For included Dysphagia full texts, use the separate
 [Dysphagia extraction workflow](docs/DYSPHAGIA_EXTRACTION.md), including the
-FEES/VFSS profile and `prepare-dysphagia.command` terminal launcher.
+FEES/VFSS profile. Run `./extract-dysphagia.command` to select included local
+PDFs, extract with two models, and generate provisional source-review packets.
+The launcher manages the folders and stages; an existing batch should finish first.
 
 ## Collect and sync PDFs
 

@@ -24,6 +24,16 @@ Use `COMMAND --help` for its full options. `validate` also exposes the KB query
 options described by its help. Run outputs are separate from `drafts/`: neither
 extraction nor reconciliation approves or publishes findings.
 
+## One-command Dysphagia batch
+
+Run `./extract-dysphagia.command` to prepare current full-text includes, extract
+local PDFs, and generate provisional review packets. It chooses the established
+models and creates a new results folder. Progress and the folder location appear
+in the terminal. `--check` checks readiness without starting models; `--limit 3`
+limits ready papers. This starts a new batch, not an incremental sync or resume.
+See [Dysphagia extraction](DYSPHAGIA_EXTRACTION.md) for setup, limitations and
+advanced commands. Existing extraction/review code remains unchanged.
+
 ## Portal downloads and busy models
 
 ```bash
