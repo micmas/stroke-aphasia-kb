@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/predictors/connectome_disruption_metrics__Adezati2022__R004.md",
+  "canonical": "predictors/connectome_disruption_metrics.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "8779edca48f5b9f8ce153d8e70f528361c64981493f5d77e88d31a6e2b698062",
+  "before": null,
+  "after": "09bf030d9a8c0f195e4b972be06a21a3d835c65c8555d370118481e0dc442796",
+  "line": "2026-11-30 | APPROVED | @Adezati2022 | connectome_disruption_metrics | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261130T045052Z-01_verdict_chat_adezati2022.json"
+  ],
+  "done": true
+}

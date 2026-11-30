@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/predictors/overall_lesion_volume__Adezati2022__R003.md",
+  "canonical": "predictors/overall_lesion_volume.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "e2c353482c4d8b2ab382d5bac1bc9f888ff5fa148bdfd7698d56b3e7b4d59f46",
+  "before": null,
+  "after": "8312207fbf00213fdf6fced48f61838f0fd6f6042f6d7eb8795cad1181296f95",
+  "line": "2026-11-30 | APPROVED | @Adezati2022 | overall_lesion_volume | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261130T045052Z-02_verdict_chat_adezati2022.json"
+  ],
+  "done": true
+}

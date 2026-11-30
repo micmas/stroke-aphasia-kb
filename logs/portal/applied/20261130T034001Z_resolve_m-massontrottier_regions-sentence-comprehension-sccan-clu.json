@@ -16,5 +16,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-11-30T03:40:01.985Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "sentence_comprehension_sccan_cluster__Adezati2022__R002.md: resolved relationship-source-check by michele; draft remains unapproved",
+  "at": "2026-11-30T04:50:55+00:00"
+ }
 }

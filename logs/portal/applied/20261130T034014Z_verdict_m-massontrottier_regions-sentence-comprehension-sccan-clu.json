@@ -28,5 +28,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-11-30T03:40:14.050Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "recorded",
+  "message": "sentence_comprehension_sccan_cluster__Adezati2022__R002.md: agree_defer by michele (1/1 findings agreed)",
+  "at": "2026-11-30T04:50:55+00:00"
+ }
 }

@@ -8,8 +8,8 @@ findings:
     status: behaviour_label_present
     category: behaviour_or_language_construct
     original_target: sentence_comprehension_deficit
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
@@ -21,8 +21,8 @@ findings:
       citation: '@Adezati2022'
       page: 2
       quote: First, sentence comprehension was measured using the Token Test
-    note: 'Methods, page 2: sentences avoid non-canonical structures and complex embeddings. This is not
-      a measure of all syntactic abilities.'
+    note: 'Methods, page 2: sentences avoid non-canonical structures and complex embeddings.
+      This is not a measure of all syntactic abilities.'
   target: sentence_comprehension_deficit
   target_kind: impairment
   claim: lesions in the posterior superior temporal cortex, inferior frontal gyrus
@@ -146,8 +146,12 @@ findings:
     quote: "Note that Lwi et al. \nhad a much larger sample size (N = 168) than the\
       \ present study (N =\n50)."
     supports: limitation
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-11-30'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
@@ -705,21 +709,58 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 4
-  quote: "Multivariate SCCAN LSM also identified a relatively sparse \nsolution (optimal\
-    \ sparseness = 0.173, CV correlation = 0.55, p <\n0.0001) with suprathreshold\
-    \ voxels in posterior superior temporal \ncortex, IFG pars triangularis, and frontal\
-    \ white matter (superior and \nanterior corona radiata)."
-  status: pending
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-11-30T03:40:01.985Z'
+  before_digest: sha256:b68f0d2cc792a6bd9e0361bfd5b327b67bf4b27afce969bdb5cf33dc62645bd2
+  after_digest: sha256:0b876b205379e2324706f4c9b4832f89ae2037bc85759dd3f7d508991b2ed5c6
+  ids:
+  - relationship-source-check
+  record: 20261130T034001Z_resolve_m-massontrottier_regions-sentence-comprehension-sccan-clu.json
+portal_reviews:
+- by: human:michele
+  date: '2026-11-30'
+  verdict: agree_defer
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+  reviewed_digest: sha256:b68f0d2cc792a6bd9e0361bfd5b327b67bf4b27afce969bdb5cf33dc62645bd2
+  record: 20261130T034014Z_verdict_m-massontrottier_regions-sentence-comprehension-sccan-clu.json
+- by: human:michele
+  date: '2026-11-30'
+  verdict: approve
+  rationale: Explicit approval requested by the reviewer in chat on 2026-11-30 after
+    confirming Adezati2022 was reviewed; the portal bug prevented approval. Existing
+    per-finding agreements and passage checks are retained.
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+  reviewed_digest: sha256:b68f0d2cc792a6bd9e0361bfd5b327b67bf4b27afce969bdb5cf33dc62645bd2
+  record: 20261130T045052Z-04_verdict_chat_adezati2022.json
+reviewer: human:michele
+reviewed_on: '2026-11-30'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

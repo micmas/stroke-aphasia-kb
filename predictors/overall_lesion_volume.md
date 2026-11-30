@@ -1,15 +1,15 @@
 ---
-id: posterior_superior_temporal_lobe_ifg_pars_triangularis
-name: posterior superior temporal lobe and IFG pars triangularis cluster
-kind: network
+id: overall_lesion_volume
+name: overall lesion volume
+kind: predictor
 findings:
 - id: f1
   target_audit:
-    status: behaviour_label_present
+    status: construct_separated
     category: behaviour_or_language_construct
-    original_target: sentence_comprehension_deficits
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: token_test_performance
+    reason: Separated the construct from the score/task using the published claim
+      and linked source passages. This is metadata correction, not scientific approval.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
@@ -21,15 +21,15 @@ findings:
       citation: '@Adezati2022'
       page: 2
       quote: First, sentence comprehension was measured using the Token Test
-    note: 'Methods, page 2: sentences avoid non-canonical structures and complex embeddings. This is not
-      a measure of all syntactic abilities.'
-  target: sentence_comprehension_deficits
+    note: 'Methods, page 2: sentences avoid non-canonical structures and complex embeddings.
+      This is not a measure of all syntactic abilities.'
+  target: auditory_sentence_comprehension
   target_kind: impairment
-  claim: Lesions in the posterior superior temporal lobe and inferior frontal gyrus
-    (pars triangularis) were associated with sentence comprehension deficits.
+  claim: Overall lesion volume was a statistically significant predictor of Token
+    Test performance.
   direction: likely
   relationship: correlational
-  method: VLSM
+  method: LSM
   sample:
     n: 50
     population: participants with aphasia secondary to a single left hemisphere stroke
@@ -43,18 +43,16 @@ findings:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
   author_limitations:
-  - small sample size (N=50) compared to some prior studies
+  - not_transcribed
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion overlap with voxels in the posterior
-    superior temporal lobe and inferior frontal gyrus (pars triangularis), identified
-    via mass-univariate and multivariate lesion-symptom mapping. observed in both
-    mass univariate and multivariate (SCCAN) lesion-symptom mapping; analyses were
-    corrected for lesion size using direct total lesion volume control (dTLVC); only
-    voxels lesioned in at least 10% of participants were included. Additional metadata
-    has not been transcribed; review the pending-field flags before approval. PDF
-    image reading (P2-S3-C5, two-model agreement, human verification pending): Almost
-    all of the participants included in the current study
+  notes: 'Exposure measurement: Total volume of the stroke lesion as measured by automated
+    segmentation using the LINDA package in R. measured using multiple regression
+    where overall lesion volume and five graph theory connectivity metrics were entered
+    simultaneously. Additional metadata has not been transcribed; review the pending-field
+    flags before approval. PDF image reading (P2-S3-C5, two-model agreement, human
+    verification pending): Almost all of the participants included in the current
+    study
 
     were previously included in a lesion-symptom mapping study of se-
 
@@ -66,14 +64,8 @@ findings:
     psycholinguistic data from 50 participants with aphasia secondary to
 
     a single left hemisphere stroke were analysed Original text-layer quotation is
-    preserved below. PDF image reading (P4-S4-C5, two-model agreement, human verification
-    pending): . Note that Lwi et al.
-
-    had a much larger sample size (N = 168) than the present study (N =
-
-    50) Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+    preserved below. Reconcile this new analysis with earlier drafts and source-review
+    decisions for the paper; new candidate IDs do not carry earlier decisions forward.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -99,21 +91,16 @@ findings:
     - not_transcribed:sample.phase
     - not_transcribed:strength
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:sentence_comprehension_deficits
+    - proposed_concept:token_test_performance
   citation: '@Adezati2022'
   source_passages:
-  - section: Original source P1-S1-C8
-    page: 1
-    quote: "The key findings were that lesions in the posterior \nsuperior temporal\
-      \ lobe and inferior frontal gyrus (pars triangularis) were associated with sentence\
-      \ compre­\nhension deficits, which was observed in both mass univariate and\
-      \ multivariate lesion-symptom mapping."
-    supports: claim
-  - section: Original source P4-S3-C6
+  - section: Original source P4-S3-C2
     page: 4
-    quote: "The key findings were that \nlesions in the posterior superior temporal\
-      \ lobe and IFG pars triangularis \nwere associated with sentence comprehension\
-      \ deficits, which was \nobserved in both mass univariate and multivariate LSM."
+    quote: 'The connectivity disruption regressions revealed only one statisti­
+
+      cally significant effect: overall lesion volume (p < 0.001 for both ana­
+
+      lyses).'
     supports: claim
   - section: Original source P2-S3-C5
     page: 2
@@ -123,35 +110,35 @@ findings:
       \ Imaging (MRI) and \npsycholinguistic data from 50 participants with aphasia\
       \ secondary to a \nsingle left hemisphere stroke were analysed."
     supports: sample
-  - section: Original source P4-S2-C11
-    page: 4
-    quote: "The mass-univariate VLSM identified \n4142 suprathreshold voxels, primarily\
-      \ in the posterior superior temporal \nlobe (STG, MTG, and Heschl’s gyrus) and\
-      \ a smaller cluster in IFG pars \ntriangularis."
+  - section: Original source P3-S1-C2
+    page: 3
+    quote: "Neuroimaging measures \nAutomated lesion segmentation using the LINDA\
+      \ package in R \n(Pustina et al., 2016) was used to distinguish lesioned and\
+      \ spared brain \ntissue."
     supports: method
-  - section: Original source P4-S1-C14
+  - section: Original source P4-S2-C9
     page: 4
-    quote: "All analyses were also \ncorrected for lesion size using direct total\
-      \ lesion volume control (dTLVC) \n(Mirman et al., 2015)."
-    supports: confounders
-  - section: Original source P4-S1-C13
-    page: 4
-    quote: "The analyses were corrected for suf­\nficient lesion involvement by only\
-      \ including voxels that were lesioned in \nat least 10% of the participants\
-      \ (minimum n = 5)."
+    quote: "Separate \nregressions were run for metrics based on the whole brain network\
+      \ and \nthe language sub-network, with overall lesion volume and the five graph\
+      \ \ntheory connectivity metrics entered simultaneously in each regression. \n\
+      3."
     supports: method
-  - section: Original source P4-S4-C5
-    page: 4
-    quote: "Note that Lwi et al. \nhad a much larger sample size (N = 168) than the\
-      \ present study (N =\n50)."
-    supports: limitation
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-11-30'
+    tier: B
+predictor_type: imaging_metric
+short_definition: Total volume of the stroke lesion as measured by automated segmentation
+  using the LINDA package in R.
+assessment:
+- Token Test
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Adezati2022
-  proposal_id: R001
+  proposal_id: R003
   review_status_sha256: a811e7d28f3da67aec2623d368ac07797e6704395c2892e521b2a60a57b53f62
   review_binding:
     version: candidate-inventory-v1
@@ -252,20 +239,17 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R001
+    id: R003
     exposure:
-      text: lesions in the posterior superior temporal lobe and inferior frontal gyrus
-        (pars triangularis)
+      text: overall lesion volume
     outcome:
-      text: sentence comprehension deficits
-    analysis_label: mass-univariate VLSM
+      text: Token Test performance
+    analysis_label: connectivity disruption regression
     relation: association
     evidence_ids:
-    - P1-S1-C8
-    - P4-S2-C11
-    - P4-S3-C6
+    - P4-S3-C2
     qualifier_ids:
-    - P4-S2-C4
+    - P4-S2-C9
     context_ids: []
     table_ids: []
     approved: false
@@ -528,68 +512,65 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P1-S1-C8
-      - P4-S2-C11
-      - P4-S3-C6
-      source_result: Mass-univariate VLSM identified 4142 suprathreshold voxels primarily
-        in the posterior superior temporal lobe (STG, MTG, Heschl's gyrus) and a smaller
-        cluster in IFG pars triangularis. This association with sentence comprehension
-        deficits was also observed in multivariate SCCAN LSM. Analyses were corrected
-        for lesion size (dTLVC) and multiple comparisons (FWER).
+      - P4-S3-C2
+      source_result: The connectivity disruption regressions revealed that overall
+        lesion volume was a statistically significant predictor of Token Test performance
+        (p < 0.001) for both the whole brain network and language sub-network analyses,
+        while graph theory metrics were not significant.
       result_status: detected
-      patient_measurement: template_lesion_overlap
+      patient_measurement: regional_lesion_load
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the mass-univariate VLSM results
-            described in P4-S2-C11 and summarized in P1-S1-C8 and P4-S3-C6. The exposure
-            (lesions in specific regions) and outcome (sentence comprehension deficits)
-            match the source.
+          reason: The source P4-S3-C2 explicitly states that 'overall lesion volume'
+            was significant in the 'connectivity disruption regressions'. The proposed
+            core correctly identifies this as the specific analysis and outcome.
           source_ids:
-          - P1-S1-C8
-          - P4-S2-C11
-          - P4-S3-C6
+          - P4-S3-C2
+          - P4-S2-C9
         direction:
           answer: fits
-          reason: The source explicitly states that lesions in these regions were
-            'associated with sentence comprehension deficits' (P1-S1-C8, P4-S3-C6).
-            The proposed claim preserves this direction of association (lesion presence
-            -> deficit).
+          reason: The source confirms a statistically significant effect (p < 0.001).
+            The proposed core uses 'likely' direction, which is a conservative representation
+            of a significant association without specifying the sign (which is not
+            explicitly detailed in the provided text snippet, though typically larger
+            volume = worse performance). It does not claim a null or reverse effect.
           source_ids:
-          - P1-S1-C8
-          - P4-S3-C6
+          - P4-S3-C2
         construct:
           answer: fits
-          reason: The exposure is correctly identified as lesions in posterior superior
-            temporal lobe and IFG pars triangularis. The outcome is sentence comprehension
-            deficits measured by the Token Test. The method is VLSM. The patient measurement
-            is template_lesion_overlap (lesion masks overlaid on standard space/voxels),
-            not patient_diffusion (which was used for the separate connectome analysis
-            that found no effect).
+          reason: The exposure is 'overall lesion volume' (measured via LINDA segmentation,
+            P3-S1-C2) and the outcome is 'Token Test performance' (P2-S3-C8). The
+            method is multiple regression (P4-S2-C9). The patient measurement is regional_lesion_load
+            (total volume), not template overlap or diffusion metrics, which aligns
+            with the source description of using total lesion volume as a covariate/predictor.
           source_ids:
-          - P4-S2-C11
-          - P2-S3-C8
           - P3-S1-C2
+          - P2-S3-C8
+          - P4-S2-C9
         qualifications:
           answer: fits
-          reason: 'The proposed draft includes the key qualifications: observation
-            in both mass-univariate and multivariate methods, correction for lesion
-            size (dTLVC), and the 10% lesion frequency threshold. These are all present
-            in the source (P4-S1-C13, P4-S1-C14, P4-S2-C4, P4-S3-C6).'
+          reason: The proposed core includes the qualification that the analysis involved
+            multiple regression with graph theory metrics entered simultaneously.
+            This matches P4-S2-C9 and P4-S3-C2, which describe the model structure.
+            The core does not incorrectly claim the graph metrics were significant.
           source_ids:
-          - P4-S1-C13
-          - P4-S1-C14
-          - P4-S3-C6
+          - P4-S2-C9
+          - P4-S3-C2
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the limitation regarding sample size (N=50) compared
-            to prior work (P4-S4-C5). No other material caveats that would change
-            the interpretation of the VLSM result are omitted. The null result for
-            connectome measures is a separate analysis and not a caveat for the VLSM
-            result itself, though the draft correctly focuses on the VLSM finding.
+          reason: The core correctly identifies the significant finding. It does not
+            omit material caveats that would change the interpretation of the lesion
+            volume effect itself. The fact that graph metrics were null is a separate
+            finding, not a caveat that negates the lesion volume finding. The 'not_transcribed'
+            limitation is acceptable for a qualitative draft.
           source_ids:
-          - P4-S4-C5
-      optional_pending: []
+          - P4-S3-C2
+          - P4-S3-C3
+      optional_pending:
+      - Specific direction of effect (positive/negative correlation) not explicitly
+        stated in P4-S3-C2 snippet, though implied by context of 'deficits'.
+      - Exact p-value or beta coefficient not transcribed.
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
@@ -598,22 +579,22 @@ relationship_review:
       not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
+    - Specific direction of effect (positive/negative correlation) not explicitly
+      stated in P4-S3-C2 snippet, though implied by context of 'deficits'.
+    - Exact p-value or beta coefficient not transcribed.
     normalizations: []
     analysis_identity:
-      id: R001
+      id: R003
       exposure:
-        text: lesions in the posterior superior temporal lobe and inferior frontal
-          gyrus (pars triangularis)
+        text: overall lesion volume
       outcome:
-        text: sentence comprehension deficits
-      analysis_label: mass-univariate VLSM
+        text: Token Test performance
+      analysis_label: connectivity disruption regression
       relation: association
       evidence_ids:
-      - P1-S1-C8
-      - P4-S2-C11
-      - P4-S3-C6
+      - P4-S3-C2
       qualifier_ids:
-      - P4-S2-C4
+      - P4-S2-C9
       context_ids: []
       table_ids: []
       approved: false
@@ -669,51 +650,56 @@ relationship_review:
           psycholinguistic data from 50 participants with aphasia secondary to
 
           a single left hemisphere stroke were analysed'
-      P4-S4-C5:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: c3b862039f6071dd869b806ed04e339c905c23d11d3d903d1cbe6fb4f89a977c
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 2e785d6c405246d8d375799a8ddac1fd9b78c91c788ff1161a73df5f2532e89b
-          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P4-S4-C5
-          page: 4
-          text_layer_sha256: 2e785d6c405246d8d375799a8ddac1fd9b78c91c788ff1161a73df5f2532e89b
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: agreed_model_transcription
-        original_text: "Note that Lwi et al. \nhad a much larger sample size (N =\
-          \ 168) than the present study (N =\n50)."
-        anchor_text: "Note that Lwi et al. \nhad a much larger sample size (N = 168)\
-          \ than the present study (N =\n50)."
-        excluded_fragments: []
-        image_sha256: 5801504b3ce9ade3bd2b97a6080aa9e975126cd2d59792ffdd93b5e91d492c71
-        transcription: '. Note that Lwi et al.
-
-          had a much larger sample size (N = 168) than the present study (N =
-
-          50)'
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 1
-  quote: "The key findings were that lesions in the posterior \nsuperior temporal\
-    \ lobe and inferior frontal gyrus (pars triangularis) were associated with sentence\
-    \ compre­\nhension deficits, which was observed in both mass univariate and multivariate\
-    \ lesion-symptom mapping."
-  status: pending
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-11-30T03:08:37.603Z'
+  before_digest: sha256:1e2183a109d2799249cc42828b3a5fadb843dd437f1e20f5940d01de9565ac74
+  after_digest: sha256:b80dee64233cd49df1b1ee78a7582fe86d181708c8237d0121b60f72dbf8f42c
+  ids:
+  - relationship-source-check
+  record: 20261130T030837Z_resolve_m-massontrottier_predictors-overall-lesion-volume-adezati.json
+portal_reviews:
+- by: human:michele
+  date: '2026-11-30'
+  verdict: agree_defer
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+  reviewed_digest: sha256:1e2183a109d2799249cc42828b3a5fadb843dd437f1e20f5940d01de9565ac74
+  record: 20261130T030900Z_verdict_m-massontrottier_predictors-overall-lesion-volume-adezati.json
+- by: human:michele
+  date: '2026-11-30'
+  verdict: approve
+  rationale: Explicit approval requested by the reviewer in chat on 2026-11-30 after
+    confirming Adezati2022 was reviewed; the portal bug prevented approval. Existing
+    per-finding agreements and passage checks are retained.
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+  reviewed_digest: sha256:1e2183a109d2799249cc42828b3a5fadb843dd437f1e20f5940d01de9565ac74
+  record: 20261130T045052Z-02_verdict_chat_adezati2022.json
+reviewer: human:michele
+reviewed_on: '2026-11-30'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.
