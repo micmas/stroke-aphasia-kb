@@ -65,11 +65,12 @@ def load_evidence(run_dir, row):
         from extraction_chapters import compare_measurement_table
         comparison['table_comparer'] = compare_measurement_table
     evidence = pair_evidence(*raw, units, **comparison)
-    if row.get('chapter')=='dysphagia':
+    if row.get('chapter') in {'dysphagia', 'participation'}:
         from extraction_chapters import annotate, identity
-        if any(m.get('rules_sha256') != identity('dysphagia')['rules_sha256'] for m in metas):
-            raise ValueError('Dysphagia rules changed since extraction; use the matching code or a fresh run')
-        annotate(evidence['passages'])
+        if any(m.get('rules_sha256') != identity(row['chapter'])['rules_sha256'] for m in metas):
+            raise ValueError(f"{row['chapter'].title()} rules changed since extraction; use the matching code or a fresh run")
+        if row['chapter'] == 'dysphagia':
+            annotate(evidence['passages'])
     for table in evidence['tables']:
         table['source_images'] = []
         for arm in raw:

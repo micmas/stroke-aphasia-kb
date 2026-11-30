@@ -4,6 +4,11 @@ Run commands from the repository root using `.venv/bin/python kb.py`.
 Install the environment using the [README](../README.md), and install the local
 models you intend to use in Ollama. See [Models](MODELS.md).
 
+For the routine **new-paper Aphasia batch**, use `./extract-aphasia.command`.
+It manages preparation, extraction and source-review folders while skipping prior
+work. [Selection rules and preview](APHASIA_BATCH.md) explain what counts as new.
+The individual commands below remain available for explicit recovery/re-extraction.
+
 For Dysphagia full-text includes, follow the [Dysphagia workflow](DYSPHAGIA_EXTRACTION.md).
 It uses a separate manifest and FEES/VFSS profile; the Aphasia bibliography and
 draft-mapping steps below do not apply to that chapter.

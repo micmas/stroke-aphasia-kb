@@ -26,7 +26,7 @@ def read(path):
 def load_review(path):
     state = read(path / 'status.json')
     if state.get('chapter', 'aphasia') != 'aphasia':
-        raise ValueError('Dysphagia source packets cannot use the Aphasia draft mapper; retain the packet for chapter-specific mapping')
+        raise ValueError('Non-Aphasia source packets cannot use the Aphasia draft mapper; retain the packet for chapter-specific mapping')
     if state.get('status') not in {'requires_revision', 'requires_source_review'}:
         raise ValueError(f'{path.name}: review is not complete')
     hashes = state.get('output_hashes', {})

@@ -50,11 +50,11 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def run_batch(folder, limit=None, run=run_command):
+def run_batch(folder, limit=None, run=run_command, chapter="dysphagia", preview=False):
     manifest = folder / 'manifest.json'
     print(f'\nBatch folder: {folder}', flush=True)
-    print('\n1/3 — Select full-text-included Dysphagia papers with local PDFs', flush=True)
-    prepare = [ROOT / 'prepare-dysphagia.command', '--output', manifest]
+    print(f'\n1/3 — Select eligible {chapter.title()} papers with local PDFs', flush=True)
+    prepare = [ROOT / f'prepare-{chapter}.command', '--output', manifest]
     if limit is not None:
         prepare += ['--limit', str(limit)]
     rc = run(prepare)
@@ -67,6 +67,9 @@ def run_batch(folder, limit=None, run=run_command):
     if rc:
         raise RuntimeError('Paper preparation reported an error. No extraction started.')
     count = len(cohort['papers'])
+    if preview:
+        print(f'Preview: {count} new papers ready. No models started. This preview does not reserve papers.', flush=True)
+        return 0
     print(f'\n2/3 — Extract {count} papers with two independent local models', flush=True)
     cli = [sys.executable, '-u', ROOT / 'kb.py']
     rc = run(cli + ['extract', '--profile', 'relationships', '--manifest', manifest,
@@ -95,10 +98,12 @@ def run_batch(folder, limit=None, run=run_command):
     return 0
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description='Start a new Dysphagia batch: select included local PDFs, extract, then prepare review packets.')
+def main(argv=None, chapter="dysphagia"):
+    parser = argparse.ArgumentParser(description=f'Start a new {chapter.title()} batch: select eligible local PDFs, extract, then prepare review packets.')
     parser.add_argument('--check', action='store_true', help='Check model readiness only; no screening access, files or inference')
     parser.add_argument('--limit', type=int, help='Optional maximum number of ready papers')
+    if chapter == 'aphasia':
+        parser.add_argument('--preview', action='store_true', help='Write a new-paper selection report only; no inference or sign-in')
     args = parser.parse_args(argv)
     if args.limit is not None and args.limit < 1:
         parser.error('--limit must be positive')
@@ -107,19 +112,20 @@ def main(argv=None):
         common = Path(subprocess.check_output(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=ROOT, text=True).strip())
         if args.check:
             preflight()
-            print('Ready: local Ollama and all three models are available. Screening sign-in is checked when you start.')
+            print('Ready: local Ollama and all three models are available.' + (' Screening sign-in is checked when you start.' if chapter == 'dysphagia' else ' Aphasia uses locally applied screening decisions.'))
             return 0
-        with (common / 'dysphagia-launcher.lock').open('a') as lock:
+        with (common / 'chapter-launcher.lock').open('a') as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
-                raise RuntimeError('A Dysphagia batch launcher is already running.') from None
-            preflight()
+                raise RuntimeError('A chapter batch launcher is already running.') from None
+            if not getattr(args, 'preview', False):
+                preflight()
             base = Path.home() / 'Documents/agent-work/stroke-aphasia-kb'
             base.mkdir(parents=True, exist_ok=True)
-            prefix = 'dysphagia-batch-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S') + '-'
+            prefix = chapter + '-batch-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S') + '-'
             folder = Path(tempfile.mkdtemp(prefix=prefix, dir=base))
-            return run_batch(folder, args.limit)
+            return run_batch(folder, args.limit, chapter=chapter, preview=getattr(args, 'preview', False))
     except KeyboardInterrupt:
         print('\nStopped. Existing work is preserved. Review has not been approved.', flush=True)
         if folder:

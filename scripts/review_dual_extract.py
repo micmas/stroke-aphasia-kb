@@ -195,6 +195,9 @@ def call_stage(prompt, directory, model, host, budget, schema):
 
 def review_one(run_dir, row, output, model, host, budget, tags):
     if read(run_dir/'batch-config.json').get('profile') == 'relationships':
+        if row.get('chapter') == 'participation':
+            from participation_review import review_one as review_participation
+            return review_participation(run_dir, row, output, model, host, budget, tags)
         from relationship_review import review_one as review_relationships
         return review_relationships(run_dir, row, output, model, host, budget, tags)
     arms, units, hashes = load_paper(run_dir, row)
