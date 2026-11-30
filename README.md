@@ -37,6 +37,8 @@ For included Dysphagia full texts, use the separate
 FEES/VFSS profile. Run `./extract-dysphagia.command` to select included local
 PDFs, extract with two models, and generate provisional source-review packets.
 The launcher manages the folders and stages; an existing batch should finish first.
+For a batch extracted separately, run `./review-dysphagia.command` after extraction
+finishes. It finds the latest batch and prepares its provisional review packets.
 
 ## Collect and sync PDFs
 

@@ -156,6 +156,42 @@ and `qwen3.8:27b` for extraction and `gemma4:26b` for separate review. Use the
 individual commands below for offline screening inputs, explicit source mappings
 or other model choices.
 
+## Review an existing extraction with one command
+
+If you started extraction separately, wait until it finishes, then run:
+
+```bash
+./review-dysphagia.command
+```
+
+On the current Mac, the shortcut works from any Terminal folder:
+
+```bash
+/Users/uqmmasso/GITHUB/review-dysphagia.command
+```
+
+It selects the latest timestamped `dysphagia-batch-*` folder in
+`~/Documents/agent-work/stroke-aphasia-kb/`, prints its path, checks that every
+paper has finished extraction, and runs the separate `gemma4:26b` reviewer.
+An incomplete latest batch stops the command; it never silently chooses an older
+completed batch. Another active extraction, review or PDF preparation also blocks
+it. The existing command locks remain in force when review starts.
+
+Results go into that batch's `review/` folder. Open each paper's `review.html`
+for human source review. Repeating the command uses the same output folder;
+the reviewer reuses completed packets only when their saved configuration and
+source checks still match. Failed or interrupted packets remain preserved and
+require recovery using the detailed workflow; this shortcut does not overwrite
+them or automatically retry them. Nothing is approved or published.
+
+Use `./review-dysphagia.command --check` to preview the selection and check
+extraction readiness without starting models or changing files. This does not
+check model availability. To choose an older or nonstandard batch folder, use
+`./review-dysphagia.command --batch /path/to/batch`.
+
+The all-in-one `extract-dysphagia.command` already runs review after successful
+extraction, so it does not need an additional review command.
+
 ## 1. Freeze eligible papers
 
 Save decisions in the [Dysphagia review portal](https://review.dysphagia-kb.app/).
