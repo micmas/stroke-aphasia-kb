@@ -186,6 +186,24 @@ KINDS = frozenset({'current_result', 'methods', 'population_or_timing',
                   'author_interpretation', 'prior_study', 'table_or_figure', 'other', 'uncertain'})
 
 
+def strict_object(properties):
+    return {'type':'object','properties':properties,'required':list(properties),'additionalProperties':False}
+
+
+def literal_table_schema():
+    strings={'type':'array','items':{'type':'string'}}
+    return strict_object({'table_label':{'type':'string'},
+        'columns':{'type':'array','minItems':1,'items':strict_object({'path':strings})},
+        'rows':{'type':'array','minItems':1,'items':strict_object({'path':strings,'cells':strings})},
+        'notes':strings,'unresolved':strings})
+
+
+def classification_schema(ids):
+    # A keyed object binds every source ID exactly once; strict_data also rejects
+    # duplicate JSON keys. Classification never rewrites the original passage.
+    return strict_object({'items':strict_object({key:{'type':'string','enum':sorted(KINDS)} for key in sorted(ids)})})
+
+
 def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2))
 
@@ -211,7 +229,7 @@ def classify_rows(data, expected):
     return seen, issues
 
 
-def infer_json(prompt, directory, model, budget, images=None):
+def infer_json(prompt, directory, model, budget, images=None, schema=None):
     directory.mkdir(parents=True, exist_ok=False)
     (directory / 'prompt.txt').write_text(prompt)
     started = time.monotonic()
@@ -219,8 +237,11 @@ def infer_json(prompt, directory, model, budget, images=None):
             'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(),
             'image_sha256': [hashlib.sha256(image).hexdigest() for image in images or []],
             'temperature': 0, 'seed': 7, 'think': False, 'max_output_tokens': budget}
+    if schema is not None:
+        write_json(directory / 'schema.json',schema)
+        meta['schema_sha256']=hashlib.sha256((directory / 'schema.json').read_bytes()).hexdigest()
     try:
-        response = chat(prompt, model=model, fmt='json', max_tokens=budget,
+        response = chat(prompt, model=model, fmt=schema if schema is not None else 'json', max_tokens=budget,
                         temperature=0, seed=7, think=False, timeout=600,
                         **({'images': images, 'num_ctx': 24576} if images else {}))
         (directory / 'raw.json').write_text(response['text'])
@@ -228,6 +249,9 @@ def infer_json(prompt, directory, model, budget, images=None):
         if response.get('truncated_input') or response.get('truncated_output'):
             raise ValueError('Truncated inference; original output preserved for recovery')
         result = load_json(response['text'])
+        if schema is not None:
+            import jsonschema
+            jsonschema.validate(result,schema)
         meta['status'] = 'requires_source_review'
         return result
     except Exception as exc:
@@ -254,6 +278,10 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
     from extract import _extract_pdf_text
     from extraction_chapters import apply_rules, identity as chapter_identity
     clause_prompt = apply_rules(CLAUSE_PROMPT, chapter)
+    if chapter=='dysphagia':
+        clause_prompt=clause_prompt.replace(
+            '{"items":[{"id":"exact supplied ID","kind":"current_result|methods|population_or_timing|author_interpretation|prior_study|table_or_figure|other|uncertain"}]}',
+            '{"items":{"exact supplied ID":"one enumerated classification"}}')
     from extract_analysis_inventory import source_units
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
@@ -282,7 +310,8 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
                       '\nPDF TEXT:\n' + table['text'])
             try:
                 entry['matrix'] = infer_json(prompt, output / 'tables' / key, model,
-                    min(max_tokens, 10000), [Path(table['image']).read_bytes()])
+                    min(max_tokens, 10000), [Path(table['image']).read_bytes()],
+                    **({'schema':literal_table_schema()} if chapter=='dysphagia' else {}))
                 canonical(entry['matrix'])
                 entry['status'] = 'requires_source_review'
             except Exception as exc:
@@ -307,7 +336,10 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
                 '\n\n'.join(f'[{key}; PDF page {value["page"]}]\n{value["text"]}' for key, value in chunk))
             try:
                 data = infer_json(prompt, output / 'clauses' / f'window-{index:02d}', model,
-                                  min(max_tokens, 4000))
+                                  min(max_tokens, 4000),
+                                  **({'schema':classification_schema({key for key,_ in chunk})} if chapter=='dysphagia' else {}))
+                if chapter=='dysphagia':
+                    data={'items':[{'id':key,'kind':kind} for key,kind in data['items'].items()]}
                 classified, problems = classify_rows(data, {key for key, _ in chunk})
                 labels.update(classified)
                 issues.extend(f'window {index}: {problem}' for problem in problems)

@@ -208,6 +208,20 @@ def test_cues_preserve_originals_and_do_not_assert_findings():
     assert chapters.apply_rules('clinical neuroimaging literature knowledge base') == 'clinical neuroimaging literature knowledge base'
 
 
+def test_literal_table_and_complete_classification_shapes_are_enforced():
+    import relationship_evidence as evidence
+    table={'table_label':'Table 1','columns':[{'path':['Group']}],
+           'rows':[{'path':['Measure'],'cells':['1.123']}],'notes':[],'unresolved':[]}
+    jsonschema.validate(table,evidence.literal_table_schema())
+    table['columns']=[['Group']]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(table,evidence.literal_table_schema())
+    schema=evidence.classification_schema({'P1','P2'})
+    jsonschema.validate({'items':{'P1':'methods','P2':'uncertain'}},schema)
+    for items in [{'P1':'methods'},{'P1':'methods','P2':'methods','invented':'methods'}]:
+        with pytest.raises(jsonschema.ValidationError):jsonschema.validate({'items':items},schema)
+
+
 def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeypatch):
     import relationship_evidence as evidence
     import review_dual_extract as reviewer
@@ -221,7 +235,7 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
         prompts.append(prompt)
         assert 'white-out' in prompt and 'FOIS' in prompt
         assert 'post-stroke dysphagia literature knowledge base' in prompt
-        return {'items': [{'id': sid, 'kind': 'current_result'} for sid in re.findall(r'\[([^;\n]+); PDF page', prompt)]}
+        return {'items': {sid:'current_result' for sid in re.findall(r'\[([^;\n]+); PDF page', prompt)}}
     monkeypatch.setattr(evidence, 'infer_json', infer)
     monkeypatch.setattr(evidence, 'prepare_table_sources', lambda *a: [])
     monkeypatch.setattr(evidence, 'model_identity', lambda model: {'name': model, 'digest': 'digest-' + model})
