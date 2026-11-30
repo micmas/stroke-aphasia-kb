@@ -202,7 +202,7 @@ function home() {
       h('p', { class: 'small muted', text: `KB ${m.kbCommit || '?'} · built ${m.built || '?'}. Approval permissions follow the project’s governance policy.` })),
     (m.maintainers || []).includes(String(state.me.email || '').toLowerCase()) ? h('details', { class: 'editorial-details' }, h('summary', { text: 'Maintainer tools: apply reviews and manage access' }), applyPanel(), requestsPanel()) : null,
     h('div', { class: 'tiles' },
-      h('a', { class: 'tile tile-link', href: '#/drafts' }, h('div', { class: 'value', text: String(drafts.length) }), h('div', { class: 'label', text: 'drafts to review' }), h('div', { class: 'detail', text: `${drafts.reduce((n, d) => n + d.findings.length, 0)} findings` })),
+      h('a', { class: 'tile tile-link', href: '#/drafts' }, h('div', { class: 'value', text: String(DYSPHAGIA?(state.reviewAids?.papers.length||0):drafts.length) }), h('div', { class: 'label', text: 'drafts to review' }), h('div', { class: 'detail', text: DYSPHAGIA?'unapproved review aids':`${drafts.reduce((n, d) => n + d.findings.length, 0)} findings` })),
       h('a', { class: 'tile tile-link', href: '#/screen/ta' }, h('div', { class: 'value', text: String(ta.length) }), h('div', { class: 'label', text: 'titles/abstracts to screen' })),
       h('a', { class: 'tile tile-link', href: '#/screen/ft' }, h('div', { class: 'value', text: String(ft.length) }), h('div', { class: 'label', text: 'full texts to assess' }), h('div', { class: 'detail', text: [missing.length ? `${missing.length} without a PDF yet` : '', pendingTa ? `${pendingTa} included by you at T/A, waiting to be applied` : ''].filter(Boolean).join(' · ') })),
       h('a', { class: 'tile tile-link', href: '#/pdfs' }, h('div', { class: 'value', text: String(m.counts?.private ?? 0) }), h('div', { class: 'label', text: 'annotated PDFs here (private)' }), h('div', { class: 'detail', text: `${m.counts?.public ?? 0} more are public (Creative Commons)${missing.length ? ` · ${missing.length} still needed` : ''}${state.uploads.length ? ` · ${plural(state.uploads.length, 'upload')} waiting` : ''}` })),
@@ -334,7 +334,7 @@ function reviewPaperTitles() {
 }
 
 function draftsList() {
-  if(DYSPHAGIA)return frag(h('div',{class:'page-head'},h('h1',{text:'Drafts to review'})),h('p',{class:'notice',text:'No Dysphagia extraction drafts yet. Included papers must complete full-text assessment before preparation and extraction.'}));
+  if(DYSPHAGIA)return frag(h('div',{class:'page-head'},h('h1',{text:'Drafts to review'})),h('p',{class:'notice',text:'Saved review aids are unapproved. Check completeness against the original Results, tables and figures. Unresolved source checks remain visible in each audit.'}),h('p',{class:'small muted',text:`${state.reviewAids?.papers.length||0} papers · synced ${state.reviewAids?.updated_at||'not yet'}`}),h('table',{class:'queue draft-queue'},h('thead',{},h('tr',{},...['Paper','Status','Review'].map(text=>h('th',{text})))),h('tbody',{},...(state.reviewAids?.papers||[]).map(p=>h('tr',{},h('td',{text:p.title}),h('td',{text:'Unapproved · source checks unresolved'}),h('td',{},h('a',{href:p.review,text:'Open review aid'}),' · ',h('a',{href:p.audit,text:'Audit'})))))));
   const drafts = draftsIndex(state.kb);
   const prefs = state.queue || (state.queue = { query: '', filter: 'all', page: 0, paper: '', order: 'priority', topic: '' });
   if (!prefs.topic) {
@@ -1277,11 +1277,13 @@ async function init() {
     const fresh = { cache: 'no-store' };
     if(DYSPHAGIA){
       state.me=await api('me');state.manifest=await fetch('manifest.json',fresh).then(r=>r.json());state.kb={findings:[],entries:{},citations:{}};
+      state.reviewAids=await api('review-aids');
       state.screening=await dysphagia.load();state.screeningIndex=state.screening.candidates;
       const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
-      window.addEventListener('hashchange',render);render();return;
+      window.addEventListener('hashchange',render);render();
+      setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){state.reviewAids=next;render();}}catch{}},30000);return;
     }
     const [me, manifest, kbText, bindings] = await Promise.all([api('me'), fetch('manifest.json', fresh).then((r) => r.json()),
       loadExportText('export/stroke-aphasia-kb-drafts.json', fresh),

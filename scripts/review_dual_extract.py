@@ -6,6 +6,8 @@ The extraction batch must be stopped before --run (shared batch lock).
 from __future__ import annotations
 from paper_paths import resolve_paper
 import argparse
+import subprocess
+import sys
 import fcntl
 import hashlib
 import json
@@ -304,6 +306,13 @@ def batch(run_dir, output, model, execute=False, budget=20000, limit=None, host=
         revision = sum(r['status'] == 'requires_revision' for r in outcomes)
         print(f'Review pass ended: {len(outcomes)-failed} saved review aids; {revision} have unresolved source checks; {failed} failed. Nothing approved or published.', flush=True)
         print(f'Open each saved review.html and audit.json in {output}. Completeness is checked against original Results, tables and figures, not proposal counts.', flush=True)
+        manifest = output.parent/'manifest.json'
+        if output.name == 'review' and manifest.is_file() and read(manifest).get('chapter') == 'dysphagia':
+            sync = subprocess.run([sys.executable, str(Path(__file__).with_name('sync_review_aids.py')), str(output.parent), '--upload'])
+            if sync.returncode:
+                print('Review aids remain saved locally. Online sync failed; rerun scripts/sync_review_aids.py with this batch and --upload. Nothing approved.', flush=True)
+            else:
+                print('Review aids synced privately: https://review.dysphagia-kb.app/#/drafts. Nothing approved.', flush=True)
         return int(any(r['status'] not in {'requires_visual_review', 'requires_source_review'} for r in outcomes))
 
 

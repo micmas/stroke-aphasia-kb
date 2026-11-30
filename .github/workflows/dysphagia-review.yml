@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - 'deployment/dysphagia-review/**'
-      - 'portal/lib/open-access.js'
+      - 'portal/lib/**'
       - 'portal/web/**'
       - 'explorer/styles.css'
       - 'explorer/load-export.js'

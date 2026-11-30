@@ -18,3 +18,28 @@ preview before switching hosts.
 
 Original exports remain unchanged in OneDrive. No extracted findings or included
 papers are created by deploying this review workspace.
+
+## Local review aids → private online drafts
+
+Completed Dysphagia `kb.py review` batches automatically call
+`scripts/sync_review_aids.py` after saving their review aids. For an earlier batch,
+or to retry a failed upload:
+
+```
+.venv/bin/python scripts/sync_review_aids.py /absolute/path/to/dysphagia-batch --upload
+```
+
+Use a signed-in Wrangler installation (`--wrangler /path/to/wrangler` if needed).
+Without `--upload`, this validates and measures the package without writing online.
+The command verifies original PDF hashes, packages referenced PDFs/table images,
+compresses HTML/JSON losslessly, verifies uploaded bytes, then updates the private
+review index. A failed upload leaves the previous index in place. Source review,
+approval, and publication remain separate: these files are **review aids**, not
+approved findings. The private Drafts tab links to each report and its audit.
+
+Coverage reads live aggregate decisions from D1 and the synced review index from
+R2. It refreshes every 30 seconds while open. It never returns reviewer identities,
+notes, titles, or source content. Conflicting decisions count as unresolved;
+full-text totals require current title/abstract inclusion. Unreported totals remain
+blank. Local work becomes visible only after a successful sync; a saved file alone
+cannot update a remote website.
