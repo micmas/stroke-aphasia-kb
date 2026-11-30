@@ -72,7 +72,7 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
   const live=node('div', {class:'coverage-live', 'aria-live':'polite'},paragraph('Loading current screening and extraction progress…'));
   const tilesNode=page.querySelector('.tiles');
   // Keep the shared coverage section order and replace its summary when live data arrives.
-  tilesNode.after(live);
+  tilesNode.replaceWith(live);
   const diagramWrap=page.querySelector('.prisma-wrap');
   let timer;
   async function refresh(){
@@ -92,8 +92,8 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
         'Reports assessed for eligibility':ft.screened,excluded_ft:ft.exclude,
         'Papers included':ft.include,
       }}));
-      if(tilesNode)tilesNode.hidden=true;
-    }catch{live.replaceChildren(paragraph('Current screening and extraction progress could not be loaded. Search-import counts below remain available; missing totals do not mean zero.'));if(tilesNode)tilesNode.hidden=false;}
+
+    }catch{live.replaceChildren(summaryTiles(tiles),paragraph('Current screening and extraction progress could not be loaded. Search-import counts below remain available; missing totals do not mean zero.'));}
   }
   setTimeout(()=>{refresh();timer=setInterval(refresh,30000);},0);
   return page;
