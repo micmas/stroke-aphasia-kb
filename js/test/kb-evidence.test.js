@@ -207,32 +207,62 @@ test('evaluateLesion assembles the three sections from a damage table', () => {
   assert.equal(result.lesionSize.volumeMl, 30);
   assert.equal(result.lesionSize.regions, new Set(result.rows.map((r) => r.region)).size);
   assert.equal(evaluateLesion(kb, { damage }).lesionSize, null);
-  if (!kb.findings.length) {
-    assert.deepEqual(result.location.summaries, []);
-    assert.deepEqual(result.measures, []);
-    return;
-  }
-  assert.ok(result.location.summaries.length > 0);
+  // Approved findings need not match this example map (or describe symptom
+  // targets). Compare with the Python matches, not the size of the whole KB.
+  const expectedTargets = [...new Set(fixture.locationFindings
+    .filter((r) => isSymptomTarget(kb, r.predicts, r.predicts_kind))
+    .map((r) => r.predicts))].sort();
+  assert.deepEqual(result.location.summaries.map((s) => s.target).sort(), expectedTargets);
   for (const s of result.location.summaries) assert.ok(isSymptomTarget(kb, s.target, s.kind), s.target);
   assert.ok(result.location.summaries.every((s, i, all) => i === 0 || Math.abs(all[i - 1].score) >= Math.abs(s.score)));
-  assert.ok(result.location.regions.length > 0);
-  assert.ok(result.location.regions[0].outcomes.length > 0);
-  assert.ok(result.whiteMatter.tracts.length > 0);
-  assert.ok(result.whiteMatter.tracts.some((t) => t.shared.length > 0), 'a tract shares a symptom target with the direct-damage evidence');
-  // Therapy rows exist only while the approved export holds therapy entries; during a
-  // re-review of the therapies bucket (rereview.py) it holds none, and the section is empty.
-  const hasTherapies = Object.values(kb.entries || {}).some((e) => e.kind === 'therapy' || e.bucket === 'therapies');
-  if (hasTherapies) {
-    assert.ok(result.therapy.length > 0 && result.therapy[0].lesion_names.length > 0);
-    assert.equal(result.therapy[0].stageMismatch, null);
-    const chronic = evaluateLesion(kb, { damage, stage: 'acute' });
-    assert.ok(chronic.therapy.some((t) => t.stageMismatch));
-  } else {
-    assert.deepEqual(result.therapy, []);
-  }
+  assert.equal(result.location.regions.length > 0, expectedTargets.length > 0);
+  for (const region of result.location.regions) assert.ok(region.outcomes.length > 0);
+  const expectedTractTargets = [...new Set(parity.disconnectome.arcuate_cut.findings
+    .filter((r) => {
+      const f = kb.findings.find((item) => item.source_id === r.source_id && item.id === r.finding_id);
+      return isSymptomTarget(kb, r.predicts, f?.source_kind === 'impairment' ? 'impairment' : f?.target_kind);
+    })
+    .map((r) => r.predicts))].sort();
+  assert.equal(result.whiteMatter.tracts.length > 0, expectedTractTargets.length > 0);
+  assert.deepEqual(result.therapy.map((t) => t.therapy_id).sort(),
+    interpretTherapies(kb, result.impairments, { maxResults: result.settings.topN })
+      .map((t) => t.therapy_id).sort());
   const empty = evaluateLesion(kb, { damage: regionDamage(unitDamage({}, kb.mapping), kb.mapping) });
   assert.deepEqual(empty.location.summaries, []);
   assert.deepEqual(empty.therapy, []);
+});
+
+test('evaluateLesion links matching location, tract, measure and therapy evidence', () => {
+  // Fixed synthetic evidence exercises populated sections even when the current
+  // approved literature is empty or has no match for the atlas parity examples.
+  const finding = (source_id, source_kind) => ({
+    id: 'f1', source_id, source_kind, target: 'test_symptom', target_kind: 'impairment',
+    direction: 'likely', citation: '@Test', confidence: 'high', stages: ['chronic'],
+  });
+  const sample = {
+    mapping: {},
+    rules: { directionSign: { likely: 1 }, therapyEvidenceStages: { test_therapy: ['chronic'] } },
+    entries: { test_therapy: { id: 'test_therapy', bucket: 'therapies', targets_impairments: ['test_symptom'] } },
+    findings: [finding('test_cortex', 'region'), finding('test_tract', 'region'),
+      finding('lesion_volume', 'predictor'), finding('test_therapy', 'therapy')],
+  };
+  const damage = [{ region: 'test_cortex', region_pct: 60, lesion_pct: 20, measured: true }];
+  const disconnection = [{ region: 'test_tract', region_pct: 80, lesion_pct: 0, measured: true }];
+  const result = evaluateLesion(sample, { damage, disconnection, lesionVolumeMl: 30, stage: 'acute' });
+  assert.deepEqual(result.location.summaries.map((s) => s.target), ['test_symptom']);
+  assert.equal(result.location.regions[0].region, 'test_cortex');
+  assert.ok(result.location.regions[0].outcomes.length > 0);
+  assert.equal(result.whiteMatter.tracts[0].region, 'test_tract');
+  assert.deepEqual(result.whiteMatter.tracts[0].shared.map((s) => s.target), ['test_symptom']);
+  assert.equal(result.measures[0].value, 30);
+  assert.equal(result.therapy[0].therapy_id, 'test_therapy');
+  assert.deepEqual(result.therapy[0].lesion_names, ['Test symptom']);
+  assert.ok(result.therapy[0].stageMismatch);
+  assert.equal(evaluateLesion(sample, { damage, stage: 'chronic' }).therapy[0].stageMismatch, null);
+  // Findings remain in the KB, but an unrelated map must yield no location or therapy match.
+  const unrelated = evaluateLesion(sample, { damage: [{ ...damage[0], region: 'other_cortex' }] });
+  assert.deepEqual(unrelated.location.summaries, []);
+  assert.deepEqual(unrelated.therapy, []);
 });
 
 test('reportSettings applies overrides to the exported defaults', () => {
