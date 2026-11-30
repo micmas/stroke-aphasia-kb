@@ -97,6 +97,19 @@ Only saved title/abstract or full-text includes qualify, with no current screeni
 exclusion. Unsaved browser choices and Practice evidence-note verdicts do not count.
 You can sync while collection continues, and rerun as you keep more papers.
 
+Sync is incremental by default. It checks the collection index and saved decision
+metadata, then processes only new/changed selections, newly available PDF copies,
+failed downloads and missing or changed local files. Unchanged handled records
+are counted in one summary rather than replayed as a download queue. The first
+run with this version recognises existing receipts and working PDFs as a baseline.
+It does not treat every historical include as a new download.
+
+Existing working PDFs are recognised by screening ID, recorded filename or
+registered citation key, even when OCR, preparation or a different edition makes
+their bytes differ from the collected copy. They are recorded as
+`working_source_present`; another OA edition is not downloaded. This recognises
+the local source's identity, not byte equivalence or completed extraction.
+
 The destination defaults to the working repository's resolved `papers/` directory:
 
 ```text
@@ -127,14 +140,23 @@ local paths, sync outcomes and current eligibility. Preview without downloading:
 ```
 
 Sync verifies downloaded checksums and rechecks screening before writing. Identical
-incoming copies are skipped. For Aphasia, matching working files and retained
-`_originals` are reused without alteration. Different working versions and modified
-incoming files are preserved and reported; nothing replaces an active source PDF.
+incoming copies, existing working files and matching retained `_originals` are
+reused without alteration. Different working versions and modified incoming files
+are preserved; nothing replaces an active source PDF. The local ledger remembers
+the handled selection and file size/modification time. Edited files are checked
+again; extraction is never restarted by sync.
 Previously downloaded local files are not automatically deleted when screening
 changes. The manifest updates their eligibility; Cloudflare removal is separate.
 
+Use `./sync-pdfs.command --recheck` for a complete eligibility/source recheck or
+`./sync-pdfs.command --recheck --dry-run` to preview it. This still preserves
+working sources and does not force replacement downloads. All saved decisions are
+checked for exclusions on every invocation; newly available copies can be synced
+without requiring another Include click. Existing extra incoming copies are not
+automatically deleted.
+
 `--destination /path/to/incoming` overrides the incoming root. `--limit 5` limits a
-preview/test to five selected records per collection. Only one local sync can write
+preview/test to five new/changed/pending records per collection. Only one local sync can write
 a given incoming root at a time.
 
 ## 3. Prepare and extract separately
