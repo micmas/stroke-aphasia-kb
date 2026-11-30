@@ -6,9 +6,11 @@ disagreements. It adds swallowing-specific interpretation rules and structured
 measurement fields to the independent review stage. Aphasia keeps its existing
 profile and commands.
 
-**Status:** implemented and tested with synthetic sources and simulated model
-responses. Clinical extraction accuracy has not yet been evaluated on a human-
-checked FEES/VFSS sample. Start with a small pilot. This version ends at source
+**Status:** tested with synthetic sources, simulated responses and a two-paper
+local-model pilot (one FEES paper and one VFSS paper, 30 November 2026). Source
+spot checks found incomplete protocol fields and incorrect links between methods
+and outcomes. Accuracy has not been validated; bulk extraction is premature.
+Continue with small, source-checked pilots. This version ends at source
 review; the Aphasia `source-check`/`convert` mapper deliberately refuses Dysphagia
 packets. Chapter-specific mapping and publication are a separate next step.
 
@@ -29,6 +31,21 @@ the particular analysis. Empty fields mean “not located”; they do not mean t
 detail was absent. Table-only values, figures and dynamic timing remain available
 in the original source evidence and require visual verification. No missing
 threshold, protocol, IDDSI conversion or score meaning is supplied from memory.
+
+The first real-paper pilot exposed malformed table headings and missing passage
+classifications. Dysphagia now uses constrained response schemas for literal
+tables and a required classification for every supplied passage ID. A targeted
+local-model retest recovered all 27 cells of the affected FEES table with literal
+agreement between both models and classified all 35 passages in the affected
+window. The original pilot outputs remain unchanged; this was not a complete
+rerun of both papers with the fix.
+
+Remaining pilot findings include sparse threshold/aggregation/bolus fields,
+incorrect linkage of FEES to oral-intake follow-up, duplicate or composite
+proposals, and unresolved table header/row context. Literal agreement or a source
+text match does not resolve these issues. Before expanding, improve per-outcome
+protocol linkage and check whole-paper result coverage against an independently
+prepared human reference. Keep the original sources and unresolved evidence.
 
 ## 1. Freeze eligible papers
 
@@ -58,6 +75,9 @@ The launcher reuses the collector's Python, account and Wrangler settings from
 `scripts/open_access_env.sh`. If sign-in has expired, use the same Wrangler
 installation to sign in again, for example `portal/node_modules/.bin/wrangler login`.
 No credentials belong in the manifest or repository.
+
+The launcher also supports `--snapshot /absolute/path/screening-snapshot.json`
+for a previously frozen screening snapshot, without a new Cloudflare read.
 
 Alternatively, choose **My reviews → Download decisions CSV** in the portal:
 
