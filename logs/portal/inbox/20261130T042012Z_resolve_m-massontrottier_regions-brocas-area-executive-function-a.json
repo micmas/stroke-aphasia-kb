@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/regions/brocas_area_executive_function__Akkad2023__R006.md",
+ "citation": "@Akkad2023",
+ "draft_digest": "sha256:517ca340779b241f8399f707490759cf6f628bd216bf25b11ec3fb497534d949",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "checked"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-11-30T04:20:12.228Z",
+ "portal": 1
+}
