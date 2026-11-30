@@ -1282,7 +1282,8 @@ async function init() {
       const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
-      window.addEventListener('hashchange',render);render();return;
+      window.addEventListener('hashchange',render);render();
+      setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){state.reviewAids=next;render();}}catch{}},30000);return;
     }
     const [me, manifest, kbText, bindings] = await Promise.all([api('me'), fetch('manifest.json', fresh).then((r) => r.json()),
       loadExportText('export/stroke-aphasia-kb-drafts.json', fresh),

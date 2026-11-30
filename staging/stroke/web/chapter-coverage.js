@@ -55,13 +55,14 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
   for (const file of files) fileList.append(node('li', {}, node('code', {text:file.file}), ` · ${number(file.records)} records`));
   audit.append(fileList);
   searchSection.append(audit);
+  const exclusionSummary=node('div',{},paragraph('Exclusion reasons will appear when current screening results load.'));
   const page = coveragePage({meta, tiles, diagram,
     flowIntro:[
       node('p', {class:'small muted', text:'Database records, duplicates removed and the initial pool for title/abstract screening are populated. The screening pool is the number remaining after deduplication, not completed reviews. Saved screening counts are refreshed below. Unreported retrieval, approval and publication totals remain blank. Blank boxes do not mean zero.'}),
       paragraph('Select “Records from databases” to see the export details below.'),
     ],
-    exclusions:[paragraph('Exclusion reasons will appear when screening results are ready to report.')],
-    reviewers:[paragraph('Reviewer attribution will accompany published screening decisions.')],
+    exclusions:[exclusionSummary],
+    reviewers:[paragraph('Progress is aggregated across saved reviewer decisions. Disagreements remain unresolved; individual review records are available in the protected workspace.')],
     gaps:[paragraph(gapText)],
     searches:[searchSection],
     candidates:[paragraph(`Titles, abstracts and individual decisions are available in the separate ${collectionName} review workspace. This page combines search provenance with current aggregate progress.`),
@@ -85,6 +86,7 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
         {value:number(ft.include),label:'included at full text',detail:`${number(ft.screened)} assessed · ${number(ft.exclude)} excluded · ${number(ft.unsure)} unsure / conflicting`},
         {value:data.review_aids===null?null:number(data.review_aids),label:'saved review aids',detail:'Unapproved · source checks required'},
       ]),paragraph(`Checked ${new Date(data.updated_at).toLocaleString()}. Refreshes every 30 seconds while this page is open. Conflicting reviewer decisions remain unresolved; full-text totals require current title/abstract inclusion.`));
+      exclusionSummary.replaceChildren(...['title_abstract','full_text'].map(stage=>paragraph(`${stage==='title_abstract'?'Title/abstract':'Full text'}: ${Object.entries(data[stage].reasons).map(([reason,count])=>`${reason.replaceAll('_',' ')} (${number(count)})`).join('; ')||'No saved exclusions'}`)));
       diagramWrap.replaceChildren(prismaDiagram(index,{identificationOnly:true,initialScreeningRecords:manifest.unique_records,reportedCounts:{
         'Records screened (title/abstract)':ta.screened,excluded_ta:ta.exclude,
         'Reports assessed for eligibility':ft.screened,excluded_ft:ft.exclude,

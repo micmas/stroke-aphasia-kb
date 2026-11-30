@@ -17,10 +17,10 @@ export function renderChapterExtra(chapter,views={}){
  const heading=chapterHeading({title:titles[route]||'What can research tell us about swallowing after stroke?',eyebrow:'STROKE KB / DYSPHAGIA',overview:!route});main.append(heading);
  if(!route){
  heading.append(el('p','Explore brain injury, swallowing difficulties, treatment and recovery. This chapter has the same sections as Aphasia; evidence will be added as screening, extraction and review progress.','lead'));
- const counts=el('div','','project-counts');for(const text of ['0 included papers published','0 extracted findings','0 extraction drafts'])counts.append(el('p',text));main.append(counts);
+ const counts=el('div','','project-counts');for(const text of ['No approved Dysphagia evidence published','Current screening and review progress is available on Coverage'])counts.append(el('p',text));main.append(counts);
  main.append(section('A chapter ready to grow','Searches have been run across eight databases. Their exported references are available for title-and-abstract screening. They have not been promoted into the knowledge base.'));
  const nav=el('div','','section-links');nav.append(link('Start title & abstract screening','/dysphagia/screening/'),link('Read the search strategy','/dysphagia/search/'));main.append(nav);
- const grid=el('div','','chapter-grid');for(const [title,text] of [['Brain regions & swallowing','No region–swallowing findings have been extracted.'],['Therapies & recovery predictors','No treatment-response or predictor findings have been extracted.']])grid.append(section(title,text));main.append(grid);
+ const grid=el('div','','chapter-grid');for(const [title,text] of [['Brain regions & swallowing','No region–swallowing findings have been approved for publication.'],['Therapies & recovery predictors','No treatment-response or predictor findings have been approved for publication.']])grid.append(section(title,text));main.append(grid);
  }else if(route==='coverage'){
  main.replaceChildren(renderDysphagiaCoverage(window.DYSPHAGIA_IMPORT,views.prismaDiagram));
  }else if(route==='searches'){
@@ -28,7 +28,7 @@ export function renderChapterExtra(chapter,views={}){
  }else if(route==='involve'){
  main.append(section('Help build the Dysphagia chapter','Contribute to eligibility screening, source checking, adapting extraction to swallowing research, or reviewing findings. Review responsibility stays with a named person.'));main.append(link('Open the screening workspace','/dysphagia/screening/'));
  }else if(route==='review'){
- main.append(section('Dysphagia review workspace','Screen search records now. Extraction drafts, source PDFs and full-text review will become available as the chapter progresses.'));
+ main.append(section('Dysphagia review workspace','Screen search records now. Open the protected workspace for source PDFs, full-text screening and synced review aids.'));
  const nav=el('div','','section-links');for(const [text,url]of [['Title & abstract screening','/dysphagia/screening/'],['Full-text screening','#/fulltext'],['Drafts','#/drafts'],['PDFs','#/pdfs']])nav.append(link(text,url));main.append(nav);
  }else {const [title,text]=messages[route]||['Nothing here yet','Choose a section from the chapter navigation.'];main.append(section(title,text));}
  document.getElementById('footerVersion').textContent='Dysphagia · no extracted evidence published';window.scrollTo(0,0);
