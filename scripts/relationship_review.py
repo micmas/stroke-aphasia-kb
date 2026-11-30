@@ -60,7 +60,11 @@ def load_evidence(run_dir, row):
         raise ValueError('Source text does not reproduce from frozen PDF')
     chapters={m.get('chapter','aphasia') for m in metas}
     if len(chapters)!=1 or next(iter(chapters))!=row.get('chapter','aphasia'):raise ValueError('Extraction/review chapter mismatch')
-    evidence = pair_evidence(*raw, units)
+    comparison = {}
+    if row.get('chapter') == 'dysphagia':
+        from extraction_chapters import compare_measurement_table
+        comparison['table_comparer'] = compare_measurement_table
+    evidence = pair_evidence(*raw, units, **comparison)
     if row.get('chapter')=='dysphagia':
         from extraction_chapters import annotate, identity
         if any(m.get('rules_sha256') != identity('dysphagia')['rules_sha256'] for m in metas):
@@ -255,7 +259,7 @@ DISPOSITIONS = ['represented', 'restatement', 'methods_only', 'descriptive_sampl
                 'prior_study', 'author_interpretation', 'table_or_figure', 'not_a_relationship', 'unresolved']
 
 
-def proposal_schema(target_ids, supplied_ids, table_ids=(), chapter='aphasia'):
+def proposal_schema(target_ids, supplied_ids, table_ids=(), chapter='aphasia', include_measurements=True):
     unit = copy.deepcopy(UNIT_SCHEMA)
     for field in ['evidence_ids', 'qualifier_ids', 'context_ids']:
         unit['properties'][field]['items'] = enum(sorted(target_ids if field=='evidence_ids' else supplied_ids))
@@ -266,7 +270,7 @@ def proposal_schema(target_ids, supplied_ids, table_ids=(), chapter='aphasia'):
     for field in ['exposure', 'outcome']:
         unit['properties'][field]['properties']['source_id'].update(enum(['']+sorted(supplied_ids)))
     definitions = {}
-    if chapter=='dysphagia':
+    if chapter=='dysphagia' and include_measurements:
         from extraction_chapters import measurement_schema
         unit['properties']['swallowing_measurement']=measurement_schema(supplied_ids)
         definitions = unit['properties']['swallowing_measurement'].pop('$defs')
@@ -531,6 +535,23 @@ def render_sheet(output, evidence, frame, units, audit, pdf):
                 parts.append('<dt>'+esc(field.replace('_', ' '))+'</dt><dd>'+esc(text or 'Not located — check the paper')+
                              (' · <a href="#'+esc(sid)+'">'+esc(sid)+'</a>' if sid in sources else '')+'</dd>')
             parts.append('</dl>')
+            parts.append('<h3>Predictor or grouping measurement — separate from outcome</h3><dl>')
+            for field, label in unit.get('exposure_measurement', {}).items():
+                text, sid = label.get('text', ''), label.get('source_id', '')
+                parts.append('<dt>'+esc(field.replace('_', ' '))+'</dt><dd>'+esc(text or 'Not located — check the paper')+
+                             (' · <a href="#'+esc(sid)+'">'+esc(sid)+'</a>' if sid in sources else '')+'</dd>')
+            parts.append('</dl><details><summary>Missing fields, held values and source candidates</summary><pre>'+
+                         esc(json.dumps({'coverage': unit.get('measurement_coverage', {}),
+                                         'held_values': unit.get('measurement_holds', [])}, indent=2))+'</pre></details>')
+            parts.append('<details><summary>Linked measurement evidence and unresolved source candidates</summary><ul>')
+            for key, values in unit.get('measurement_evidence', {}).items():
+                candidates = unit.get('measurement_coverage', {}).get(key, {}).get('candidate_source_ids', [])
+                linked = [v['source_id'] for v in values]
+                if linked or candidates:
+                    parts.append('<li>'+esc(key.replace('_', ' '))+': '+
+                                 ('selected ' + ', '.join('<a href="#'+esc(s)+'">'+esc(s)+'</a>' for s in linked) if linked else 'not located')+
+                                 ('; unconfirmed candidates ' + ', '.join('<a href="#'+esc(s)+'">'+esc(s)+'</a>' for s in candidates) if candidates else '')+'</li>')
+            parts.append('</ul><p>Selected passages are source evidence, not parsed or approved clinical values. Shared-passage links and focused rechecks are recorded in the full record.</p></details>')
         parts.append('<details><summary>Full provisional record and source-match hints</summary><pre>'+esc(json.dumps(unit, indent=2))+'</pre></details>')
         for key in sorted(unit_ids(unit)):
             if key in sources:
@@ -568,6 +589,8 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                'model': model, 'model_digest': reviewer_digest,
                'host': normalize_host(host), 'max_output_tokens': budget}
     if chapter=='dysphagia':binding.update(identity(chapter));binding['chapter_code_sha256']=digest(Path(__file__).with_name('extraction_chapters.py'))
+    if chapter == 'dysphagia':
+        binding['scope_code_sha256'] = digest(Path(__file__).with_name('dysphagia_scope.py'))
     if output.exists():
         state = read(output / 'status.json') if (output / 'status.json').exists() else {}
         if state.get('binding') == binding and state.get('status') in {'requires_source_review', 'requires_revision'} and state.get('output_hashes'):
@@ -658,10 +681,11 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                 context_rows.append(r); context_size += len(r['source']['text'])
             context_ids = {r['evidence_id'] for r in context_rows}
             supplied_ids = target_ids | context_ids | nearby_ids
-            prompt = apply_rules(PROPOSAL_PROMPT, chapter) + ('\nFor swallowing_measurement, copy literal labels from supplied sources. Empty text and source_id mean not located. Attach protocol and metric details for THIS outcome only; never fill from external rules.\n' if chapter=='dysphagia' else '') + '\nTABLE INDEX:\n' + json.dumps(table_index)
+            prompt = apply_rules(PROPOSAL_PROMPT, chapter) + ('''\nIdentify current-study findings only. Protocol descriptions, eligibility cutoffs and instrument definitions are context, not findings; give them methods_only dispositions. Leave measurement extraction to the separate whole-paper pass. Separate independently reported outcomes (for example PAS versus residue versus secretions); do not make one combined outcome merely because they share a sentence. A composite score explicitly analysed as a total remains one outcome. Preserve nulls. Do not emit empty exposure/outcome placeholders or turn Discussion mechanisms into tested effects.\n''' if chapter=='dysphagia' else '') + '\nTABLE INDEX:\n' + json.dumps(table_index)
             prompt += '\nCONTEXT:\n' + source_text(context_rows) + '\nNEARBY CONTEXT:\n' + source_text([r for r in rows if r['evidence_id'] in nearby_ids-target_ids-context_ids])
             prompt += '\nTARGET IDS: ' + ', '.join(sorted(target_ids)) + '\nTARGET:\n' + source_text(window)
-            data = call(prompt, proposal_schema(target_ids, supplied_ids, tables,chapter), output / f'window-{number:02d}', model, host, min(budget, 10000 if chapter=='dysphagia' else 6000))
+            data = call(prompt, proposal_schema(target_ids, supplied_ids, tables,chapter,
+                        include_measurements=chapter!='dysphagia'), output / f'window-{number:02d}', model, host, min(budget, 10000 if chapter=='dysphagia' else 6000))
             covered, disposed = set(), set()
             for unit in data['units']:
                 if not any(data['accounting'].get(sid) == 'represented' for sid in unit['evidence_ids']):
@@ -677,8 +701,6 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                         unit['label_match_candidates'][field] = sorted(k for k in supplied_ids if value in normalized(sources[k]['source']['text']))
                 flags, linked = gate_unit(unit, {k: sources[k] for k in supplied_ids}, target_ids, tables)
                 if chapter == 'dysphagia':
-                    flags.extend(measurement_issues(unit.get('swallowing_measurement'),
-                                                    {k: sources[k] for k in supplied_ids}))
                     flags.append('Swallowing protocol, score meaning and analysis scope require human source review')
                 unit.update(id=f'U{len(units)+1:03d}', flags=flags, linked_tables=linked, approved=False,
                             status='requires_source_review' if not flags else 'requires_resolution')
@@ -707,11 +729,22 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                 issues.append('Unaccounted source passage ' + sid)
             if len(data['units']) == 24:
                 issues.append(f'Window {number} reached the unit cap; completeness requires inspection')
+        measurement_audit = []
+        if chapter == 'dysphagia':
+            from extraction_chapters import resolve_measurements
+            from dysphagia_scope import validate_links
+            resolve_measurements(units, rows, output, model, host, budget, call)
+            measurement_audit = validate_links(units, sources)
+            write(output / 'measurement-audit.json', measurement_audit)
         for unit in units:
             label = normalized(unit['exposure']['text']); outcome = normalized(unit['outcome']['text'])
             unit['conditional_or_conflicting_unit_ids'] = [other['id'] for other in units if other is not unit and label and
                 normalized(other['exposure']['text']) == label and normalized(other['outcome']['text']) == outcome and
                 (other['result_status'], other['effect_unit']) != (unit['result_status'], unit['effect_unit'])]
+            if chapter == 'dysphagia':
+                unit['possible_duplicate_unit_ids'] = [other['id'] for other in units if other is not unit and label and
+                    normalized(other['exposure']['text']) == label and normalized(other['outcome']['text']) == outcome and
+                    (other['result_status'], other['effect_unit']) == (unit['result_status'], unit['effect_unit'])]
             unit.pop('digest', None)
             unit['digest'] = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()
         attached = {key for unit in units for key in unit['evidence_ids'] + unit['qualifier_ids']}
@@ -741,6 +774,8 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                  'source_anomalies': evidence['source_anomalies'],
                  'visual_review_required': evidence['visual_review_required'],
                  'approval': 'Not performed. Structural checks and model selections do not establish semantic correctness.'}
+        if chapter == 'dysphagia':
+            audit['swallowing_measurement_audit'] = measurement_audit
         write(output / 'study-frame.json', frame)
         write(output / 'proposals.json', {'approved': False, 'units': units, 'dispositions': dispositions,
                                         'suppressed_units': suppressed})
@@ -748,7 +783,8 @@ def review_one(run_dir, row, output, model, host, budget, tags):
         render_sheet(output, evidence, frame, units, audit, row['pdf'])
         if load_evidence(run_dir, row)[2] != hashes or model_identity(model, identities(host)) != reviewer_digest:
             raise ValueError('Source files or reviewer weights changed during review')
-        state['status'] = 'requires_revision' if issues or nulls or audit['unclassified_extraction_ids'] else 'requires_source_review'
+        state['status'] = 'requires_revision' if (issues or nulls or audit['unclassified_extraction_ids'] or
+                            any(item['held_values'] for item in measurement_audit)) else 'requires_source_review'
         state['output_hashes'] = {str(p.relative_to(output)): digest(p) for p in output.rglob('*') if p.is_file() and p.name != 'status.json'}
         return state['status']
     except BaseException as exc:

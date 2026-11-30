@@ -1,16 +1,18 @@
 # Dysphagia: from full-text inclusion to source review
 
-The `dysphagia-v1` profile adapts the existing two-model, source-first extractor.
+The `dysphagia-v2` profile adapts the existing two-model, source-first extractor.
 It preserves original passages, PDF page references, literal table readings and
 disagreements. It adds swallowing-specific interpretation rules and structured
 measurement fields to the independent review stage. Aphasia keeps its existing
 profile and commands.
 
-**Status:** tested with synthetic sources, simulated responses and a two-paper
-local-model pilot (one FEES paper and one VFSS paper, 30 November 2026). Source
-spot checks found incomplete protocol fields and incorrect links between methods
-and outcomes. Accuracy has not been validated; bulk extraction is premature.
-Continue with small, source-checked pilots. This version ends at source
+**Status:** ready to generate **provisional source-review packets in batches**,
+not final clinical extractions. A fresh two-paper local-model pilot (one FEES paper
+and one VFSS paper, 30 November 2026) completed both independent extraction passes
+and separate model review without processing failures. Both review packets still
+require revisions: source coverage, combined/repeated proposals and measurement
+links need human checking. Accuracy and whole-paper recall have not been validated.
+This version ends at source
 review; the Aphasia `source-check`/`convert` mapper deliberately refuses Dysphagia
 packets. Chapter-specific mapping and publication are a separate next step.
 
@@ -32,20 +34,105 @@ detail was absent. Table-only values, figures and dynamic timing remain availabl
 in the original source evidence and require visual verification. No missing
 threshold, protocol, IDDSI conversion or score meaning is supplied from memory.
 
-The first real-paper pilot exposed malformed table headings and missing passage
-classifications. Dysphagia now uses constrained response schemas for literal
-tables and a required classification for every supplied passage ID. A targeted
-local-model retest recovered all 27 cells of the affected FEES table with literal
-agreement between both models and classified all 35 passages in the affected
-window. The original pilot outputs remain unchanged; this was not a complete
-rerun of both papers with the fix.
+The reviewer first identifies relationships, then runs a separate measurement
+pass for each relationship, searching candidates across the main-paper passage bank.
+`swallowing_measurement` describes
+the outcome; `exposure_measurement` describes the predictor or grouping variable.
+An instrumental predictor's score and cutoff must not become the method or
+definition of an oral-intake follow-up endpoint. The review page shows both roles.
 
-Remaining pilot findings include sparse threshold/aggregation/bolus fields,
-incorrect linkage of FEES to oral-intake follow-up, duplicate or composite
-proposals, and unresolved table header/row context. Literal agreement or a source
-text match does not resolve these issues. Before expanding, improve per-outcome
-protocol linkage and check whole-paper result coverage against an independently
-prepared human reference. Keep the original sources and unresolved evidence.
+The measurement model selects source IDs; the script copies the original passages
+without rewriting them. These are **source-evidence fields, not parsed numerical
+or clinical values**. `measurement_evidence` retains every selected passage when
+there is more than one; the ordinary field contains the first passage. The review
+page links to the additional evidence and unconfirmed candidates.
+
+A bounded focused recheck looks for missing protocol details. If a passage already
+selected for a role explicitly contains another field cue, that source may also be
+linked to that field. `measurement_link_basis` distinguishes the initial selection,
+focused recheck and shared-passage link; none establishes clinical validity.
+Scope checks hold another scale's aggregation rule, another analysis's cutoff,
+water-screening volumes and contrast-mixing quantities from silently becoming an
+outcome's measurement definition. A final deterministic check also holds swallowing
+scales assigned to general clinical variables, composite outcomes with only a
+partial scale definition, and baseline timing assigned to follow-up endpoints.
+Rejected selections remain in the audit. These conservative checks can leave
+valid information unresolved; absence of a flag does not establish a correct link.
+
+`measurement_holds`, `measurement_coverage` and `measurement-audit.json` retain
+unresolved links and missing fields. `measurement-sources.json` indexes the original
+passages, field cues and provisional procedure context. Candidates and procedure
+context are search aids, not confirmed analysis links. A field marked
+`source_matched_requires_review` has a source match, not human approval.
+
+Each measurement call accepts at most 65,000 characters of candidate source
+context, including labels. Larger contexts stop with an explicit error instead
+of silently dropping sentences; they need a separate source-review plan. All
+original passages remain available, including passages outside a field's candidate
+list. Raw model attempts and the short-ID-to-original-ID mapping are preserved.
+
+Table comparison preserves original transcriptions and header paths. For Dysphagia
+only, a terminal count-unit annotation such as `[Cases (%)]` can be joined to its
+label for comparison; the adjustment is recorded. Genuine spanning headers and
+different cells remain disagreements. Possible duplicate relationship labels are
+cross-linked, not silently merged or counted as independent findings.
+
+The fresh pilot used `gemma4:31b` and `qwen3.8:27b` as independent extractors and
+`gemma4:26b` as the separate reviewer. All 168 FEES and 187 VFSS passages were
+classified in both passes. All 260 table cells, including empty cells, had literal
+agreement after the narrowly scoped count-unit header adjustment. This is a
+transcription check, not validation of 260 scientific findings.
+
+The final scope check was applied to the saved fresh model selections in a separate
+output folder; it did not rerun inference. Original attempts, transcriptions and
+pre-check outputs were preserved. All retained measurement quotations match their
+declared source passages and all review-page source anchors resolve. The FEES
+packet contains 30 proposals and 8 coverage issues; the VFSS packet contains 31
+proposals and 26 coverage issues, plus one unattached null/qualifier passage.
+The scope audit holds 199 and 532 field/source selections respectively, largely
+swallowing details incorrectly assigned to clinical/demographic variables. These
+are not counts of unique errors or an accuracy estimate. Both packets remain
+`requires_revision`. Ninety-five targeted software tests pass.
+
+The pilot recovers FEES bolus evidence and PAS/residue aggregation, separates
+oral-feeding follow-up evidence, and retains VFSS timing without importing bedside
+water-test or contrast-recipe volumes. Missing details, repeated/composite
+proposals and incomplete result coverage remain explicit review work. Compare
+the whole paper against an independently prepared human extraction before using
+these packets as finalized research data. The Dysphagia rules adapt the Aphasia
+source-first method; they do not establish equivalent extraction accuracy.
+
+## Batch command for the current local checkout
+
+With Ollama running and the three pilot models already installed, paste this block
+into your terminal. It freezes current full-text includes and uses their existing
+local PDFs. It does not collect missing PDFs or start automatically from screening.
+The new folder avoids overwriting earlier pilots. Keep this checkout unchanged
+until the run finishes.
+
+```bash
+(
+  set -e
+  cd /Users/uqmmasso/GITHUB/stroke-kb-dysphagia-extraction
+  dys_python=/Users/uqmmasso/GITHUB/stroke-aphasia-kb/.venv/bin/python
+  dys_batch="$HOME/Documents/agent-work/stroke-aphasia-kb/dysphagia-batch-$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$dys_batch"
+  printf 'Batch folder: %s\n' "$dys_batch"
+  ./prepare-dysphagia.command --output "$dys_batch/manifest.json"
+  "$dys_python" kb.py extract --profile relationships \
+    --manifest "$dys_batch/manifest.json" --output-dir "$dys_batch/extraction" \
+    --models gemma4:31b qwen3.8:27b --run --continue-on-error
+  "$dys_python" kb.py review --run-dir "$dys_batch/extraction" \
+    --output-dir "$dys_batch/review" --model gemma4:26b --run
+)
+```
+
+Progress is printed for papers and measurement records. If extraction reports a
+processing failure, the block stops before review; inspect the batch status before
+resuming. A completed review can exit with code 1 because revisions are required
+(see below). Open each paper's `review.html`; nothing is approved or published.
+For another checkout, adjust the checkout and Python paths. Preparation and
+offline alternatives are explained below.
 
 ## 1. Freeze eligible papers
 
@@ -160,6 +247,14 @@ differ from both extractors. Add `--run` after previewing. Open each paper's
 `swallowing_measurement` fields; `evidence.json`, original model outputs and
 `audit.json` preserve source evidence and unresolved issues. Measurement links
 open the relevant original passage in the review page.
+
+Read the final summary's **failed** count separately from its unresolved-source
+count. A review exit code of 1 can mean that review pages were saved successfully
+but require revisions; it does not by itself mean inference failed. Check
+`batch-status.json` and each paper's `status.json`. Completed unchanged papers can
+be reused. An interrupted/failed review stays preserved; use a fresh review output
+folder (optionally `--papers PAPER_KEY`) for its next attempt. Do not overwrite a
+review folder or edit a frozen run to make it appear complete.
 
 For the initial pilot, choose at least a FEES paper and a VFSS paper, ideally
 including multiple bolus conditions or follow-up assessments. Compare with a

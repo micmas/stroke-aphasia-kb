@@ -1,4 +1,4 @@
-# Dysphagia extraction profile — v1
+# Dysphagia extraction profile — v2
 
 This profile is a research extraction aid for adult post-stroke dysphagia. It does
 not interpret an individual's swallow study or make clinical recommendations.
@@ -43,6 +43,13 @@ instrumental swallowing finding. Preserve score polarity only when source-define
 For each outcome, preserve method, construct, scale/version, metric, source-defined
 threshold, polarity, unit of analysis (patient, swallow, bolus or examination),
 aggregation (worst, mean, first, frequency), denominator and repeat-measure handling.
+Resolve these after identifying relationships, using the complete main-paper source
+bank. Keep outcome measurements separate from predictor/grouping measurements.
+For example, a baseline instrumental score used to stratify oral-feeding recovery
+does not make the instrumental examination the oral-feeding endpoint method.
+Preserve each role's scale, cutoff and timing. Unmatched quotations must be held,
+with the original model response retained; missing fields need visible source
+candidates rather than an assertion that the paper did not report them.
 Record bolus volume, texture/viscosity, reported IDDSI level, delivery, trial count,
 posture/maneuver, cueing, fatigue, medication/tube/tracheostomy context when relevant.
 IDDSI describes food/drink characteristics, not dysphagia severity. Do not convert

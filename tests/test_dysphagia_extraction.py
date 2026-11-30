@@ -246,11 +246,20 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
     frozen_pdf = pdf.read_bytes()
     def fake_call(prompt, schema, directory, *args):
         directory.mkdir(parents=True)
-        assert 'white-out' in prompt
+        assert 'white-out' in prompt or 'Select SOURCE PASSAGE IDs' in prompt
         assert 'neuroimaging clinical KB' not in prompt
         if 'slots' in schema['properties']:
             return {'slots': {slot: [] for slot in review.FRAME_SLOTS}, 'outcome_type': 'status_at_assessment',
                     'imaging_vs_outcome': 'not_stated', 'validation_type': 'not_stated'}
+        if 'swallowing_measurement' in schema['properties']:
+            sid = schema['properties']['swallowing_measurement']['properties']['assessment_method']['items']['enum'][0]
+            result = {role: {f: [] for f in chapters.FIELDS} for role in schema['properties']}
+            for field in ('assessment_method', 'scale_version', 'bolus_volume'):
+                result['swallowing_measurement'][field] = [sid]
+            jsonschema.validate(result, schema)
+            return result
+        if 'accounting' not in schema['properties']:
+            return {field: [] for field in schema['properties']}
         ids = list(schema['properties']['accounting']['properties'])
         sid = ids[-1]
         measurement = empty_measurement()
@@ -260,7 +269,7 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
                     exposure={'text': 'FEES', 'source_id': sid}, outcome={'text': 'PAS', 'source_id': sid},
                     relation='descriptive', effect_unit='descriptive', result_status='no_test_reported',
                     outcome_type='status_at_assessment', direction='not_stated', direction_source_id='',
-                    origin='current_study', swallowing_measurement=measurement)
+                    origin='current_study')
         result = {'units': [unit], 'accounting': {key: 'represented' if key == sid else 'unresolved' for key in ids}}
         jsonschema.validate(result, schema)
         return result
@@ -271,7 +280,7 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
     state = json.loads((out/'status.json').read_text())
     assert state['chapter'] == 'dysphagia' and state['approved'] is False
     proposals = json.loads((out/'proposals.json').read_text())
-    assert proposals['units'][0]['swallowing_measurement']['bolus_volume']['text'] == '5 mL'
+    assert '5 mL' in proposals['units'][0]['swallowing_measurement']['bolus_volume']['text']
     assert not any('not literal' in flag for flag in proposals['units'][0]['flags'])
     assert 'Swallowing assessment and outcome' in (out/'review.html').read_text()
     assert 'Not located' in (out/'review.html').read_text()
@@ -284,3 +293,86 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
     monkeypatch.setattr(chapters, 'rules', lambda chapter: 'changed rules')
     with pytest.raises(ValueError, match='rules changed'):
         review.load_evidence(run, row)
+
+
+def test_measurement_scope_does_not_transfer_scale_rules_or_recipe_quantities():
+    assert chapters.scope_issue('aggregation', 'The highest PAS and PR scores were used.', 'MSS scores')
+    assert chapters.scope_issue('aggregation', 'The highest PAS and PR scores were used.', 'PAS scores') is None
+    assert chapters.scope_issue('bolus_volume', '166 mL was combined with thickener.', 'VFSS')
+    assert chapters.scope_issue('bolus_volume', '5 mL was administered by syringe.', 'VFSS') is None
+    assert chapters.scope_issue('bolus_volume', 'Score 5: unable to swallow 30 mL water.', 'VFSS')
+    assert chapters.scope_issue('bolus_volume', 'The patient drank 1 mL of water.', 'Pharyngeal total score', 'bedside_screen')
+    assert chapters.scope_issue('bolus_volume', 'The patient drank 1 mL of water.', 'Water swallowing screening', 'bedside_screen') is None
+    assert chapters.procedure_cue('Diagnosed using an improved water swallowing\nscreening test.') == 'bedside_screen'
+    assert chapters.procedure_cue('Video fluoroscopic swallowing study (VFSS) was performed.') == 'instrumental'
+
+
+def test_whole_paper_measurements_separate_endpoint_from_instrumental_predictor(tmp_path):
+    rows = [{'evidence_id': 'P1', 'source': {'page': 1, 'text': 'FEES measured PAS with 5 mL thin liquid.'}},
+            {'evidence_id': 'P9', 'source': {'page': 9, 'text': 'Oral feeding was FOIS ≥4 at telephone follow-up.'}}]
+    unit = {'id': 'U1', 'exposure': {'text': 'PAS', 'source_id': 'P1'},
+            'outcome': {'text': 'Oral feeding', 'source_id': 'P9'}, 'evidence_ids': ['P9'],
+            'result_status': 'reported_detected', 'flags': []}
+    def call(prompt, schema, *args):
+        if 'swallowing_measurement' not in schema['properties']:
+            return {field: [] for field in schema['properties']}
+        assert 'original=P9; PDF page 9' in prompt and 'original=P1; PDF page 1' in prompt
+        args[0].mkdir(parents=True)
+        data = {role: {f: [] for f in chapters.FIELDS} for role in schema['properties']}
+        data['swallowing_measurement']['assessment_method'] = ['S002']
+        data['swallowing_measurement']['threshold'] = ['S002']
+        data['exposure_measurement']['assessment_method'] = ['S001']
+        jsonschema.validate(data, schema)
+        bad = copy.deepcopy(data)
+        bad['swallowing_measurement']['threshold'] = ['S001']
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(bad, schema)  # A real source ID is not necessarily a threshold candidate.
+        bad = copy.deepcopy(data)
+        bad['swallowing_measurement']['assessment_method'] = ['S001']
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(bad, schema)
+        return data
+    audit = chapters.resolve_measurements([unit], rows, tmp_path, 'fake', 'localhost', 20000, call)
+    assert unit['swallowing_measurement']['assessment_method']['text'] == rows[1]['source']['text']
+    assert unit['exposure_measurement']['assessment_method']['text'] == rows[0]['source']['text']
+    assert unit['swallowing_measurement']['threshold']['text'] == rows[1]['source']['text']
+    assert len(unit['measurement_holds']) == 0
+    assert unit['swallowing_measurement']['assessment_timing']['source_id'] == 'P9'
+    assert unit['measurement_link_basis']['swallowing_measurement.assessment_timing'] == 'same_selected_passage_has_field_cue'
+    assert 'P1' in unit['measurement_coverage']['swallowing_measurement.bolus_volume']['candidate_source_ids']
+    assert audit[0]['unit_id'] == 'U1'
+
+
+def test_measurement_context_limit_never_silently_truncates(tmp_path):
+    rows = [{'evidence_id': 'P1', 'source': {'page': 1, 'text': 'FEES ' + 'x' * 65001}}]
+    unit = {'id': 'U1', 'exposure': {'text': 'FEES', 'source_id': 'P1'},
+            'outcome': {'text': 'PAS', 'source_id': 'P1'}, 'evidence_ids': ['P1'],
+            'result_status': 'reported_detected', 'flags': []}
+    with pytest.raises(ValueError, match='context exceeds'):
+        chapters.resolve_measurements([unit], rows, tmp_path, 'fake', 'localhost', 20000,
+                                      lambda *a: pytest.fail('Overlong input reached model'))
+
+
+def test_count_unit_wrapping_preserves_original_headers_and_real_disagreements():
+    first = {'columns': [{'path': ['Pharyngeal stage [Cases (%)]']}],
+             'rows': [{'path': ['Group A'], 'cells': ['10 (50)']}], 'notes': [], 'unresolved': []}
+    second = copy.deepcopy(first)
+    second['columns'][0]['path'] = ['Pharyngeal stage', '[Cases (%)]']
+    before = copy.deepcopy(second)
+    packet = chapters.compare_measurement_table(first, second, 'T', 'Caption', 1)
+    assert second == before
+    assert packet['facts'][0]['status'] == 'literal_agreement'
+    assert packet['facts'][0]['source_B']['column_path'] == ['Pharyngeal stage', '[Cases (%)]']
+    assert packet['header_representation_adjustments'][0]['arm'] == 'B'
+    second['rows'][0]['cells'][0] = '11 (55)'
+    packet = chapters.compare_measurement_table(first, second, 'T', 'Caption', 1)
+    assert packet['facts'][0]['status'] == 'disagreement'
+    second['columns'][0]['path'] = ['Oropharyngeal stage', '[Cases (%)]']
+    packet = chapters.compare_measurement_table(first, second, 'T', 'Caption', 1)
+    assert all(f['status'] != 'literal_agreement' for f in packet['facts'])
+    # A genuine multilevel header is not flattened just because its words join.
+    first['columns'][0]['path'] = ['Treatment', 'Follow-up']
+    second['columns'][0]['path'] = ['Treatment Follow-up']
+    packet = chapters.compare_measurement_table(first, second, 'T', 'Caption', 1)
+    assert not packet.get('header_representation_adjustments')
+    assert all(f['status'] != 'literal_agreement' for f in packet['facts'])

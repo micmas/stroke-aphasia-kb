@@ -278,7 +278,14 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
     from extract import _extract_pdf_text
     from extraction_chapters import apply_rules, identity as chapter_identity
     clause_prompt = apply_rules(CLAUSE_PROMPT, chapter)
+    table_prompt = TABLE_PROMPT
     if chapter=='dysphagia':
+        table_prompt += ('\nHEADER REPRESENTATION: The heading naming the left row-label column (e.g. Components or Characteristics) '
+                         'is NOT a row-section parent. Preserve it in notes as printed, not in every row path. '
+                         'Only genuine section labels that group subsets of rows become row parents. '
+                         'A header wrapped onto several lines within ONE column is ONE path element: join its lines with spaces, '
+                         'including its parenthesized units. Use separate path levels only for a visually spanning header '
+                         'over multiple data columns. Preserve actual spanning levels, group sample sizes and statistical labels.\n')
         clause_prompt=clause_prompt.replace(
             '{"items":[{"id":"exact supplied ID","kind":"current_result|methods|population_or_timing|author_interpretation|prior_study|table_or_figure|other|uncertain"}]}',
             '{"items":{"exact supplied ID":"one enumerated classification"}}')
@@ -305,7 +312,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
             print(f'Table {index}/{len(source_tables)}: {table["table_id"]}, PDF page {table["pdf_page"]}', flush=True)
             key = f'{table["table_id"]}-page-{table["pdf_page"]}-{index}'
             entry = {'id': key, 'source': table, 'approved': False}
-            prompt = (TABLE_PROMPT + f'\nTARGET: {table["table_id"]}; PDF page {table["pdf_page"]}. '
+            prompt = (table_prompt + f'\nTARGET: {table["table_id"]}; PDF page {table["pdf_page"]}. '
                       'This may be a continued table page; preserve only this page.'
                       '\nPDF TEXT:\n' + table['text'])
             try:
@@ -355,7 +362,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
                             'All model labels and search tags are hints, not approved claims. '
                             'No passage is discarded because of its classification.'}
         write_json(output / 'raw.json', result)
-        identity = {'clause_prompt': clause_prompt, 'table_prompt': TABLE_PROMPT,
+        identity = {'clause_prompt': clause_prompt, 'table_prompt': table_prompt,
                     'source_hash': hashlib.sha256((output / 'source-units.json').read_bytes()).hexdigest()}
         meta['prompt_sha256'] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         meta.update(status='requires_review', issues=issues, passage_count=len(originals), table_count=len(tables))
@@ -368,7 +375,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasi
         write_json(output / 'meta.json', meta)
 
 
-def pair_evidence(first, second, units):
+def pair_evidence(first, second, units, table_comparer=None):
     """Reconcile locations and literal tables, never scientific claims by majority vote."""
     if first.get('schema_version') != 'source-evidence-v1' or second.get('schema_version') != 'source-evidence-v1':
         raise ValueError('Evidence schema mismatch')
@@ -410,7 +417,7 @@ def pair_evidence(first, second, units):
                 raise ValueError('Missing independent table transcription')
             if a['source']['image_sha256'] != b['source']['image_sha256']:
                 raise ValueError('Independent table source images differ')
-            table = table_packet(a['matrix'], b['matrix'], key, a['source']['caption'], a['source']['pdf_page'])
+            table = (table_comparer or table_packet)(a['matrix'], b['matrix'], key, a['source']['caption'], a['source']['pdf_page'])
             table['source_image_sha256'] = a['source']['image_sha256']
             notes = ' '.join(table.get('notes_A', []) + table.get('notes_B', []))
             if re.search(r'\bbold|italic|colour|color|underlin', notes, re.I):
