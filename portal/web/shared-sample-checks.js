@@ -15,7 +15,7 @@ export function sampleCheckKey(draft, finding, passage, review, context) {
       || !text(passage.quote) || !(Number(passage.page) > 0)
       || !finding.sample || Array.isArray(finding.sample) || typeof finding.sample !== 'object'
       || !Object.values(finding.sample).some(v => v !== null && v !== '' && v !== undefined)
-      || Object.keys(review?.edits || {}).length || review?.added?.length) return null;
+      || Object.keys(review?.edits || {}).length || Object.keys(review?.passageEdits || {}).length || review?.added?.length) return null;
   const pdf = /^[a-f0-9]{16,64}$/i.test(context.pdfFingerprint || '') ? context.pdfFingerprint.toLowerCase() : null;
   return stable({ version: 1, reviewer: reviewer(context), citation: draft.citation,
     // Without a known PDF version, sharing is restricted to this exact draft.

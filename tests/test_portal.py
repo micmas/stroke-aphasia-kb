@@ -262,6 +262,38 @@ class Import(unittest.TestCase):
         fm, _ = PI.parse_markdown(self.draft)
         self.assertEqual(RB.open_obligations(fm), ['m1'])
 
+    def test_passage_correction_retains_original_and_rejects_stale_text(self):
+        import copy
+        PI = self.PI
+        fm, _ = PI.parse_markdown(self.draft)
+        old = copy.deepcopy(fm['findings'][0]['source_passages'][0])
+        new = {**old, 'quote': 'Corrected quotation from the PDF.', 'page': 2}
+        rec = {'id': str(self.draft.relative_to(self.tmp)), 'finding': 'f1',
+               '_record': 'correction.json', 'passages_edited': [{'index': 0, 'old': old, 'new': new}]}
+        PI.apply_edit(rec, 'michele', True, {})
+        saved, _ = PI.parse_markdown(self.draft)
+        self.assertEqual(saved['findings'][0]['source_passages'][0], new)
+        self.assertEqual(saved['findings'][0]['edits'][0]['passages'][0]['old'], old)
+        self.assertIsNot(saved['findings'][0]['source_passages'][0],
+                         saved['findings'][0]['edits'][0]['passages'][0]['new'])
+        before = self.draft.read_bytes()
+        PI.apply_edit(rec, 'michele', True, {})  # idempotent import
+        self.assertEqual(self.draft.read_bytes(), before)
+        stale = PI.apply_edit({**rec, '_record': 'different.json'}, 'michele', True, {})
+        self.assertEqual(stale.status, 'stale')
+        self.assertEqual(self.draft.read_bytes(), before)
+
+    def test_passage_correction_cannot_change_support_or_remove_evidence(self):
+        PI = self.PI
+        fm, _ = PI.parse_markdown(self.draft)
+        old = fm['findings'][0]['source_passages'][0]
+        before = self.draft.read_bytes()
+        for invalid in ({'quote': ''}, {'page': 0}, {'page': True}, {'supports': 'sample'}):
+            msg = PI.apply_edit({'id': str(self.draft.relative_to(self.tmp)), 'finding': 'f1',
+                'passages_edited': [{'index': 0, 'old': old, 'new': {**old, **invalid}}]}, 'michele', True, {})
+            self.assertEqual(msg.status, 'blocked')
+            self.assertEqual(self.draft.read_bytes(), before)
+
     def test_shared_sample_provenance_is_saved_without_approving_the_finding(self):
         import review_binding as RB
         fm, _ = self.PI.parse_markdown(self.draft)
