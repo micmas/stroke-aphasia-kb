@@ -25,3 +25,10 @@ def test_dependencies_preserve_bytes_and_reports_remain_unapproved(tmp_path):
 def test_changed_source_fails_before_upload(tmp_path):
     batch,pdf=fixture(tmp_path);pdf.write_bytes(b'changed')
     with pytest.raises(ValueError,match='Source PDF changed'):prepare(batch)
+
+def test_fragment_report_gets_navigation(tmp_path):
+    batch,_=fixture(tmp_path);p=next((batch/'review').glob('*/review.html'))
+    p.write_text('<!doctype html><title>Review</title><h1>Source review</h1>')
+    objects,_=prepare(batch)
+    report=next(v[0].decode() for k,v in objects.items() if k.endswith('review.html'))
+    assert 'Back to draft review' in report and 'Open source-check audit' in report

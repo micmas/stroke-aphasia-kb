@@ -31,7 +31,10 @@ def prepare(batch):
             return match.group(1)+html.escape(name+('#'+url.fragment if url.fragment else ''),quote=True)+match.group(3)
         report=re.sub(r'((?:src|href)=["\x27])([^"\x27]+)(["\x27])',replace,report)
         banner='<nav><a href="/#/drafts">Back to draft review</a> · <a href="https://aphasia-kb.app/">Aphasia KB</a> · <a href="https://webapps.neurodesk.org/calmar/">CALMaR</a><p>Saved review aid — unapproved. Unresolved source checks must be reviewed against the original Results, tables and figures. Opening this page does not approve or publish findings.</p><a href="audit.json">Open source-check audit</a></nav>'
-        report=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+banner,report,count=1)
+        if re.search(r'<body[^>]*>',report):
+            report=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+banner,report,count=1)
+        else:
+            report=report.replace('<h1',banner+'<h1',1)
         objects[prefix+'review.html']=(report.encode(),'text/html; charset=utf-8',True)
         for name in ('audit.json','evidence.json','study-frame.json','proposals.json','status.json','worklist.json','measurement-audit.json','measurement-sources.json'):
             p=directory/name
