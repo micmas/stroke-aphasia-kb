@@ -828,3 +828,4 @@ add an `EXTRACTED` line for every run.
 2026-11-30 | APPROVED | @Adezati2022 | posterior_superior_temporal_lobe_ifg_pars_triangularis | reviewer: human:michele | tier: B | operation: babfddf851197aa1bd88293e1a50004a782b39c0c4492bd881f7611f5d98e2c1
 2026-11-30 | APPROVED | @Adezati2022 | sentence_comprehension_sccan_cluster | reviewer: human:michele | tier: B | operation: 9ef251eb6b24f0ef21eeeee03f838423fcdb0f3a23dbdc1671f61f7aeea01453
 2026-11-30 | PORTAL-APPLIED | — | 11 record(s) | resolve 4, verdict 7 | by: michele
+2026-11-30 | PORTAL-APPLIED | — | 3 record(s) | resolve 2, verdict 1 | by: michele

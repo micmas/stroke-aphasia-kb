@@ -19,15 +19,15 @@ findings:
       or a paper-wide test list.
   target: non_linguistic_executive_function
   target_kind: impairment
-  claim: Lesion load in Broca's area correlated negatively with non-linguistic scores
-    that loaded on the executive functions PCA factor.
+  claim: Lesion load in Broca's area correlated negatively with non-linguistic scores that loaded on the
+    executive functions PCA factor.
   direction: likely
   relationship: correlational
   method: LSM
   sample:
     n: 36
-    population: English speakers with chronic aphasia following a single left-hemisphere
-      stroke and long-term speech production deficits (anomia)
+    population: English speakers with chronic aphasia following a single left-hemisphere stroke and long-term
+      speech production deficits (anomia)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke; concurrent imaging and assessment
   statistics:
@@ -41,28 +41,25 @@ findings:
   - Small sample size
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion load calculated as the sum of lesioned
-    voxels falling within BA44 and BA45. The relationship was significant for non-linguistic
-    scores but not for linguistic scores; Non-linguistic scores were those that loaded
-    on the executive functions PCA factor. Additional metadata has not been transcribed;
-    review the pending-field flags before approval. PDF image reading (P2-S4-C13,
+  notes: 'Exposure measurement: Patient lesion load calculated as the sum of lesioned voxels falling within
+    BA44 and BA45. The relationship was significant for non-linguistic scores but not for linguistic scores;
+    Non-linguistic scores were those that loaded on the executive functions PCA factor. Additional metadata
+    has not been transcribed; review the pending-field flags before approval. PDF image reading (P2-S4-C13,
     two-model agreement, human verification pending): Participants
 
 
-    Thirty-six English speakers with chronic aphasia following a single left-hemisphere
-    stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1
-    for demographic and clinical data) Original text-layer quotation is preserved
-    below. PDF image reading (P2-S5-C2, two-model agreement, human verification pending):
-    . All were at
+    Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
+    in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data) Original
+    text-layer quotation is preserved below. PDF image reading (P2-S5-C2, two-model agreement, human verification
+    pending): . All were at
 
     least 12 months post-stroke and at the time of scanning and assessment,
 
     had normal hearing, normal or corrected-to-normal visual acuity and no
 
-    previous history of significant neurological or psychiatric disease Original text-layer
-    quotation is preserved below. Reconcile this new analysis with earlier drafts
-    and source-review decisions for the paper; new candidate IDs do not carry earlier
-    decisions forward.'
+    previous history of significant neurological or psychiatric disease Original text-layer quotation
+    is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for
+    the paper; new candidate IDs do not carry earlier decisions forward.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -93,52 +90,48 @@ findings:
   source_passages:
   - section: Original source P5-S3-C6
     page: 5
-    quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
-      \ (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025),\
-      \ but this rela­\ntionship was only significant for the non-linguistic score.\
-      \ \n3.2.2."
+    quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic (r = -0.32, p =\n\
+      0.056) and non-linguistic scores (r = -0.37, p = 0.025), but this rela­\ntionship was only significant\
+      \ for the non-linguistic score. \n3.2.2."
     supports: claim
   - section: Original source P5-S3-C4
     page: 5
-    quote: "To do \nthis, we calculated lesion load in BA44 and BA45 (Broca’s area)\
-      \ for each \nparticipant and ran a Pearson’s correlation against the verbal\
-      \ (linguistic) \nand perceptual (non-linguistic) scores that loaded on this\
-      \ executive \nfunctions PCA factor (see Table 2 for a breakdown on the individual\
-      \ \nexecutive function scores that loaded on this PCA factor)."
+    quote: "To do \nthis, we calculated lesion load in BA44 and BA45 (Broca’s area) for each \nparticipant\
+      \ and ran a Pearson’s correlation against the verbal (linguistic) \nand perceptual (non-linguistic)\
+      \ scores that loaded on this executive \nfunctions PCA factor (see Table 2 for a breakdown on the\
+      \ individual \nexecutive function scores that loaded on this PCA factor)."
     supports: method
   - section: Original source P5-S3-C5
     page: 5
-    quote: "Lesion load \nwas calculated as the sum of lesioned voxels that fell within\
-      \ BA44/45 \n(see section 2.3.1 for how lesioned voxels were estimated)."
+    quote: "Lesion load \nwas calculated as the sum of lesioned voxels that fell within BA44/45 \n(see\
+      \ section 2.3.1 for how lesioned voxels were estimated)."
     supports: method
   - section: Original source P2-S4-C13
     page: 2
-    quote: "Participants \nThirty-six English speakers with chronic aphasia following\
-      \ a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for\
-      \ a lesion \noverlap map, Table 1 for demographic and clinical data)."
+    quote: "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere\
+      \ stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic\
+      \ and clinical data)."
     supports: sample
   - section: Original source P2-S5-C2
     page: 2
-    quote: "All were at \nleast 12 months post-stroke and at the time of scanning\
-      \ and assessment, \nhad normal hearing, normal or corrected-to-normal visual\
-      \ acuity and no \nprevious history of significant neurological or psychiatric\
-      \ disease."
+    quote: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad\
+      \ normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant\
+      \ neurological or psychiatric disease."
     supports: sample
   - section: Original source P3-S1-C8
     page: 3
-    quote: "The non-language cognitive assessments included the Cattel Culture \n\
-      Fair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure\
-      \ Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence\
-      \ Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and\
-      \ card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
-      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt\
-      \ and Benedict, 2001) and the Children’s \nSustained Attention to Response Task\
-      \ (cSART) (Robertson et al., 1997). \n2.2.2."
+    quote: "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell,\
+      \ 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span tasks\
+      \ from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
+      \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
+      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict, 2001)\
+      \ and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). \n\
+      2.2.2."
     supports: method
   - section: Original source P7-S4-C2
     page: 7
-    quote: "It is important to note that our \nfindings are limited by a small sample\
-      \ size and should be interpreted \nwith caution."
+    quote: "It is important to note that our \nfindings are limited by a small sample size and should\
+      \ be interpreted \nwith caution."
     supports: limitation
 schema_version: '2.8'
 status: draft
@@ -326,8 +319,7 @@ relationship_review:
       held_frame_selections:
       - slot: validation
         source_id: P4-S1-C12
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       empty_frame_slots_require_confirmation:
       - validation
       - personal_factors
@@ -344,8 +336,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness.
-          Figures are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
+          are not automatically interpreted.
         caption_candidate_units:
         - P2-S4
         - P2-S5
@@ -360,8 +352,7 @@ relationship_review:
         - P6-S2
         - P6-S3
         - P7-S1
-      approval: Not performed. Structural checks and model selections do not establish
-        semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -626,17 +617,16 @@ relationship_review:
     - P7-S2-C9
     - P7-S3-C8
     - P7-S3-C9
-    pending_policy: Every result passage without direct candidate evidence remains
-      pending, including model-labelled background and restatements; those labels
-      never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains pending, including
+      model-labelled background and restatements; those labels never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-1
     - TABLE-2-page-4-2
     - TABLE-3-page-6-3
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions
-      are model suggestions. No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
+      No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -687,15 +677,13 @@ relationship_review:
     held_selections:
     - slot: validation
       source_id: P4-S1-C12
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
-    policy: All slots and enums remain unverified. Held selections are not evidence
-      of absence. Original response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a design
+    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
+      response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete
-      PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -726,54 +714,50 @@ relationship_review:
     core_review:
       own_result_source_ids:
       - P5-S3-C6
-      source_result: Lesion load in Broca's area (BA44/45) correlated negatively with
-        non-linguistic scores (r = -0.37, p = 0.025), a relationship that was significant,
-        whereas the correlation with linguistic scores was not significant (r = -0.32,
-        p = 0.056). This was a post-hoc ROI analysis.
+      source_result: Lesion load in Broca's area (BA44/45) correlated negatively with non-linguistic scores
+        (r = -0.37, p = 0.025), a relationship that was significant, whereas the correlation with linguistic
+        scores was not significant (r = -0.32, p = 0.056). This was a post-hoc ROI analysis.
       result_status: detected
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The draft correctly identifies the analysis as a post-hoc ROI correlation
-            between lesion load in Broca's area and non-linguistic executive function
-            scores, matching the source description in P5-S3-C3 and P5-S3-C4.
+          reason: The draft correctly identifies the analysis as a post-hoc ROI correlation between lesion
+            load in Broca's area and non-linguistic executive function scores, matching the source description
+            in P5-S3-C3 and P5-S3-C4.
           source_ids:
           - P5-S3-C3
           - P5-S3-C4
           - P5-S3-C6
         direction:
           answer: fits
-          reason: The source states a negative correlation (r = -0.37) for non-linguistic
-            scores, which is significant. The draft's claim of a negative correlation
-            aligns with this. The distinction between significant non-linguistic and
-            non-significant linguistic results is preserved.
+          reason: The source states a negative correlation (r = -0.37) for non-linguistic scores, which
+            is significant. The draft's claim of a negative correlation aligns with this. The distinction
+            between significant non-linguistic and non-significant linguistic results is preserved.
           source_ids:
           - P5-S3-C6
         construct:
           answer: fits
-          reason: The exposure is correctly defined as lesion load in BA44/45 (Broca's
-            area), calculated as the sum of lesioned voxels. The outcome is the non-linguistic
-            scores loading on the executive functions PCA factor. The method is a
-            Pearson's correlation (LSM/ROI analysis).
+          reason: The exposure is correctly defined as lesion load in BA44/45 (Broca's area), calculated
+            as the sum of lesioned voxels. The outcome is the non-linguistic scores loading on the executive
+            functions PCA factor. The method is a Pearson's correlation (LSM/ROI analysis).
           source_ids:
           - P5-S3-C4
           - P5-S3-C5
           - P5-S1-C12
         qualifications:
           answer: fits
-          reason: The draft includes the qualification that the relationship was significant
-            for non-linguistic but not linguistic scores, and that it was a post-hoc
-            analysis. These are material qualifiers present in the source.
+          reason: The draft includes the qualification that the relationship was significant for non-linguistic
+            but not linguistic scores, and that it was a post-hoc analysis. These are material qualifiers
+            present in the source.
           source_ids:
           - P5-S3-C3
           - P5-S3-C6
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the small sample size limitation. No other material
-            caveats specific to this post-hoc analysis appear to be missing from the
-            provided source window that would change the interpretation of the correlation
-            itself.
+          reason: The draft includes the small sample size limitation. No other material caveats specific
+            to this post-hoc analysis appear to be missing from the provided source window that would
+            change the interpretation of the correlation itself.
           source_ids:
           - P7-S4-C2
       optional_pending: []
@@ -781,8 +765,7 @@ relationship_review:
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata
-      not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations: []
@@ -831,22 +814,19 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "Participants \nThirty-six English speakers with chronic aphasia\
-          \ following a single \nleft-hemisphere stroke participated in the study\
-          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
-          \ data)."
-        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia\
-          \ following a single \nleft-hemisphere stroke participated in the study\
-          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
-          \ data)."
+        original_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
+          \ Table 1 for demographic and clinical data)."
+        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
+          \ Table 1 for demographic and clinical data)."
         excluded_fragments: []
         image_sha256: 389fece24d2b6ee70faf586994c29fcb753c6b172965700250110e1e574166a6
         transcription: 'Participants
 
 
-          Thirty-six English speakers with chronic aphasia following a single left-hemisphere
-          stroke participated in the study (see Fig. 1 for a lesion overlap map, Table
-          1 for demographic and clinical data)'
+          Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
+          in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)'
       P2-S5-C2:
         binding:
           version: prose-images-v14
@@ -862,14 +842,12 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "All were at \nleast 12 months post-stroke and at the time\
-          \ of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
-          \ visual acuity and no \nprevious history of significant neurological or\
-          \ psychiatric disease."
-        anchor_text: "All were at \nleast 12 months post-stroke and at the time of\
-          \ scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
-          \ visual acuity and no \nprevious history of significant neurological or\
-          \ psychiatric disease."
+        original_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
+          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
+          \ of significant neurological or psychiatric disease."
+        anchor_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
+          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
+          \ of significant neurological or psychiatric disease."
         excluded_fragments: []
         image_sha256: f86a78ad69cd11503fd200e3e8728974421f5c68a4897a3646b295bf9cf59d94
         transcription: '. All were at
@@ -886,17 +864,48 @@ relationship_review:
 reviewer_marks:
 - id: relationship-source-check
   page: 5
-  quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
-    \ (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025), but\
-    \ this rela­\ntionship was only significant for the non-linguistic score. \n3.2.2."
-  status: pending
+  quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic (r = -0.32, p =\n0.056)\
+    \ and non-linguistic scores (r = -0.37, p = 0.025), but this rela­\ntionship was only significant\
+    \ for the non-linguistic score. \n3.2.2."
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
+    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
+    verified.'
+  result: verified
+  resolved_by: human:michele
+  resolved_on: '2026-11-30'
+  resolution_record: 20261130T040428Z_resolve_m-massontrottier_regions-brocas-area-akkad2023-r005.json
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-11-30T04:04:28.738Z'
+  before_digest: sha256:42a89a27eef4bb0886a1b54beaf128060299bd9b4790d217513533876c42bcaa
+  after_digest: sha256:161b5fe3ec87ef435ecc175ab1c534aabaa151414b9c70233acc1e40c7e52759
+  ids:
+  - relationship-source-check
+  record: 20261130T040428Z_resolve_m-massontrottier_regions-brocas-area-akkad2023-r005.json
+portal_reviews:
+- by: human:michele
+  date: '2026-11-30'
+  verdict: agree_defer
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+  reviewed_digest: sha256:42a89a27eef4bb0886a1b54beaf128060299bd9b4790d217513533876c42bcaa
+  record: 20261130T040501Z_verdict_m-massontrottier_regions-brocas-area-akkad2023-r005.json
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.
