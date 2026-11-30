@@ -1,3 +1,4 @@
+import {reviewAids} from '../../portal/lib/review-aids.js';
 import {uploads} from './uploads.js';
 import {verifyAccessJwt} from '../../staging/dysphagia/functions/_middleware.js';
 import {onRequest as decisions} from '../../staging/dysphagia/functions/api/decisions.js';
@@ -33,6 +34,7 @@ export default {
    const identity=await verifyAccessJwt(token,env);
    reviewer={email:String(identity.email).toLowerCase(),name:identity.name||null};
   }catch{return new Response('Sign in through Cloudflare Access to open Dysphagia review.',{status:401});}
+  if(url.pathname==='/api/review-aids'||url.pathname.startsWith('/review-aids/'))return reviewAids(request,env.PRIVATE);
   if(url.pathname==='/api/me')return Response.json(reviewer);
   if(url.pathname==='/api/upload')return uploads(request,env,reviewer);
   if(url.pathname==='/api/full-text')return decisions({request,env,data:{reviewer}},'full_text');

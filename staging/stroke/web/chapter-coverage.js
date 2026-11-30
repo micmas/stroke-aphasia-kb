@@ -1,5 +1,5 @@
 // The import manifest describes the original search batch, not live review decisions.
-import {element as node, coveragePage} from './chapter-presentation.js';
+import {element as node, coveragePage, summaryTiles} from './chapter-presentation.js';
 const number = value => Number(value).toLocaleString();
 const paragraph = text => node('p', {text});
 const link = (text, href) => node('a', {text, href});
@@ -55,16 +55,44 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
   for (const file of files) fileList.append(node('li', {}, node('code', {text:file.file}), ` · ${number(file.records)} records`));
   audit.append(fileList);
   searchSection.append(audit);
-  return coveragePage({meta, tiles, diagram,
+  const page = coveragePage({meta, tiles, diagram,
     flowIntro:[
-      node('p', {class:'small muted', text:'Database records, duplicates removed and the initial pool for title/abstract screening are populated. The screening pool is the number remaining after deduplication, not completed reviews. Later counts are left blank until screening, inclusion and extraction results are ready to report. Blank boxes do not mean zero.'}),
+      node('p', {class:'small muted', text:'Database records, duplicates removed and the initial pool for title/abstract screening are populated. The screening pool is the number remaining after deduplication, not completed reviews. Saved screening counts are refreshed below. Unreported retrieval, approval and publication totals remain blank. Blank boxes do not mean zero.'}),
       paragraph('Select “Records from databases” to see the export details below.'),
     ],
     exclusions:[paragraph('Exclusion reasons will appear when screening results are ready to report.')],
     reviewers:[paragraph('Reviewer attribution will accompany published screening decisions.')],
     gaps:[paragraph(gapText)],
     searches:[searchSection],
-    candidates:[paragraph(`Titles, abstracts and your current decisions are available in the separate ${collectionName} review workspace. This public page reports the original search batch.`),
+    candidates:[paragraph(`Titles, abstracts and individual decisions are available in the separate ${collectionName} review workspace. This page combines search provenance with current aggregate progress.`),
       link('Open title & abstract screening', reviewHref)],
   });
+  const chapter=collectionName==='Dysphagia'?'dysphagia':'practice';
+  const live=node('div', {class:'coverage-live', 'aria-live':'polite'},paragraph('Loading current screening and extraction progress…'));
+  const tilesNode=page.querySelector('.tiles');
+  // Keep the shared coverage section order and replace its summary when live data arrives.
+  tilesNode.after(live);
+  const diagramWrap=page.querySelector('.prisma-wrap');
+  let timer;
+  async function refresh(){
+    if(!live.isConnected){clearInterval(timer);return;}
+    try{
+      const response=await fetch(`/api/coverage/${chapter}`,{cache:'no-store'});if(!response.ok)throw new Error();
+      const data=await response.json(),ta=data.title_abstract,ft=data.full_text;
+      live.replaceChildren(summaryTiles([
+        {value:number(manifest.raw_records),label:'database records',detail:'Before deduplication'},
+        {value:number(ta.screened),label:'screened',detail:`Title/abstract · ${number(ta.include)} kept · ${number(ta.exclude)} excluded · ${number(ta.unsure)} unsure / conflicting`},
+        {value:number(ft.include),label:'included at full text',detail:`${number(ft.screened)} assessed · ${number(ft.exclude)} excluded · ${number(ft.unsure)} unsure / conflicting`},
+        {value:data.review_aids===null?null:number(data.review_aids),label:'saved review aids',detail:'Unapproved · source checks required'},
+      ]),paragraph(`Checked ${new Date(data.updated_at).toLocaleString()}. Refreshes every 30 seconds while this page is open. Conflicting reviewer decisions remain unresolved; full-text totals require current title/abstract inclusion.`));
+      diagramWrap.replaceChildren(prismaDiagram(index,{identificationOnly:true,initialScreeningRecords:manifest.unique_records,reportedCounts:{
+        'Records screened (title/abstract)':ta.screened,excluded_ta:ta.exclude,
+        'Reports assessed for eligibility':ft.screened,excluded_ft:ft.exclude,
+        'Papers included':ft.include,
+      }}));
+      if(tilesNode)tilesNode.hidden=true;
+    }catch{live.replaceChildren(paragraph('Current screening and extraction progress could not be loaded. Search-import counts below remain available; missing totals do not mean zero.'));if(tilesNode)tilesNode.hidden=false;}
+  }
+  setTimeout(()=>{refresh();timer=setInterval(refresh,30000);},0);
+  return page;
 }

@@ -1,6 +1,9 @@
 name = "stroke-kb"
+main = "worker.js"
 compatibility_date = "2025-10-01"
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/api/coverage/*"]
 directory = "dist"
 not_found_handling = "404-page"
 [[routes]]
@@ -9,3 +12,18 @@ custom_domain = true
 [[routes]]
 pattern = "dysphagia-kb.app"
 custom_domain = true
+
+[[d1_databases]]
+binding = "DYSPHAGIA_DB"
+database_name = "dysphagia-screening-staging"
+database_id = "2a696351-21cc-4563-81ae-a64ba3d50702"
+[[d1_databases]]
+binding = "PRACTICE_DB"
+database_name = "stroke-kb-practice-screening"
+database_id = "a359851c-8448-4514-97eb-3e36f26ddec8"
+[[r2_buckets]]
+binding = "DYSPHAGIA_FILES"
+bucket_name = "dysphagia-kb-private"
+[[r2_buckets]]
+binding = "PRACTICE_FILES"
+bucket_name = "stroke-kb-practice-private"

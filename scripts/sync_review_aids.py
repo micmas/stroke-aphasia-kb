@@ -1,0 +1,63 @@
+"""Upload completed local Dysphagia review aids privately; never approve findings."""
+import argparse, datetime, gzip, hashlib, html, json, mimetypes, os, re
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from collect_open_access import R2
+
+def prepare(batch):
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+',batch.name): raise ValueError('Invalid batch name')
+    manifest=json.loads((batch/'manifest.json').read_text())
+    if manifest.get('chapter')!='dysphagia': raise ValueError('Expected a Dysphagia batch')
+    status=json.loads((batch/'review/batch-status.json').read_text())
+    papers={p['key']:p for p in manifest['papers']}
+    objects={}; entries=[]
+    for item in status['papers']:
+        key=item['paper']; paper=papers[key]; directory=batch/'review'/key
+        if item['status'] not in ('requires_revision','completed','complete','ready_for_review','requires_source_review','requires_visual_review'): continue
+        report=(directory/'review.html').read_text()
+        audit=json.loads((directory/'audit.json').read_text())
+        if not re.fullmatch(r'DYS_[a-f0-9]{16}',key): raise ValueError('Invalid paper key')
+        if hashlib.sha256(Path(paper['pdf']).read_bytes()).hexdigest()!=paper['pdf_sha256']: raise ValueError('Source PDF changed: '+key)
+        prefix=f'review-aids/{batch.name}/{key}/'
+        # Resolve only actual files referenced by this report; sources stay private.
+        def replace(match):
+            original=html.unescape(match.group(2)); url=urlsplit(original)
+            if url.scheme!='file': return match.group(0)
+            path=Path(unquote(url.path)).resolve()
+            allowed=path==Path(paper['pdf']).resolve() or path.is_relative_to(batch.resolve())
+            if not allowed or not path.is_file(): raise ValueError(f'Unavailable review dependency: {path}')
+            data=path.read_bytes(); name='assets/'+hashlib.sha256(data).hexdigest()+path.suffix.lower()
+            objects[prefix+name]=(data,mimetypes.guess_type(path.name)[0] or 'application/octet-stream',False)
+            return match.group(1)+html.escape(name+('#'+url.fragment if url.fragment else ''),quote=True)+match.group(3)
+        report=re.sub(r'((?:src|href)=["\x27])([^"\x27]+)(["\x27])',replace,report)
+        banner='<nav><a href="/#/drafts">Back to draft review</a> · <a href="https://aphasia-kb.app/">Aphasia KB</a> · <a href="https://webapps.neurodesk.org/calmar/">CALMaR</a><p>Saved review aid — unapproved. Unresolved source checks must be reviewed against the original Results, tables and figures. Opening this page does not approve or publish findings.</p><a href="audit.json">Open source-check audit</a></nav>'
+        report=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+banner,report,count=1)
+        objects[prefix+'review.html']=(report.encode(),'text/html; charset=utf-8',True)
+        for name in ('audit.json','evidence.json','study-frame.json','proposals.json','status.json','worklist.json','measurement-audit.json','measurement-sources.json'):
+            p=directory/name
+            if p.exists(): objects[prefix+name]=(p.read_bytes(),'application/json',True)
+        entries.append({'id':paper['record_id'],'title':paper.get('title') or key,'batch':batch.name,'status':'requires_source_review','approved':False,'review':'/'+prefix+'review.html','audit':'/'+prefix+'audit.json','source_sha256':paper['pdf_sha256']})
+    if not entries: raise ValueError('No completed review aids found')
+    return objects,entries
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('batch',type=Path);ap.add_argument('--upload',action='store_true');ap.add_argument('--wrangler');args=ap.parse_args()
+    root=Path(__file__).resolve().parents[1]
+    os.environ.setdefault('CLOUDFLARE_ACCOUNT_ID',json.loads((root/'deployment/open-access.json').read_text())['account_id'])
+    wrangler=args.wrangler or str(root/'portal/node_modules/.bin/wrangler')
+    if Path(wrangler).exists(): os.environ['STROKE_KB_WRANGLER']=wrangler
+    objects,entries=prepare(args.batch.resolve()); raw=stored=0
+    r2=R2('dysphagia-kb-private') if args.upload else None
+    for key,(data,kind,compress) in objects.items():
+        payload=gzip.compress(data,mtime=0) if compress else data; raw+=len(data);stored+=len(payload)
+        if r2:
+            remote=key+('.gz' if compress else '')
+            r2.call('PUT',remote,payload,content_type='application/gzip' if compress else kind)
+            check=r2.call('GET',remote)
+            if check!=payload:raise RuntimeError('Upload verification failed: '+key)
+    if r2:
+        index=r2.get('review-aids/index.json',{'papers':[]})
+        merged={p['id']:p for p in index['papers']};merged.update({p['id']:p for p in entries})
+        r2.put('review-aids/index.json',{'updated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'papers':list(merged.values()),'approved':False})
+    print(json.dumps({'uploaded':args.upload,'papers':len(entries),'objects':len(objects),'original_bytes':raw,'stored_bytes':stored}))
+if __name__=='__main__': main()

@@ -1,0 +1,27 @@
+import hashlib,json,sys
+from pathlib import Path
+import pytest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from sync_review_aids import prepare
+
+def fixture(tmp_path):
+    batch=tmp_path/'dysphagia-batch-test'; key='DYS_0123456789abcdef'
+    folder=batch/'review'/key;folder.mkdir(parents=True)
+    pdf=batch/'source.pdf';pdf.write_bytes(b'%PDF-original')
+    (batch/'manifest.json').write_text(json.dumps({'chapter':'dysphagia','papers':[{'key':key,'record_id':key.replace('_','-'),'title':'Test','pdf':str(pdf),'pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}]}))
+    (folder.parent/'batch-status.json').write_text(json.dumps({'papers':[{'paper':key,'status':'requires_revision'}]}))
+    (folder/'audit.json').write_text('{"coverage_issues":["unresolved"]}')
+    (folder/'review.html').write_text(f'<html><body><a href="{pdf.as_uri()}#page=2">Original PDF</a><p>Exact α quotation</p></body></html>')
+    return batch,pdf
+
+def test_dependencies_preserve_bytes_and_reports_remain_unapproved(tmp_path):
+    batch,pdf=fixture(tmp_path);objects,entries=prepare(batch)
+    report=next(v[0].decode() for k,v in objects.items() if k.endswith('review.html'))
+    assert 'file://' not in report and '#page=2' in report and 'Exact α quotation' in report
+    assert any(data==pdf.read_bytes() for data,_,_ in objects.values())
+    assert entries[0]['approved'] is False
+    assert next(data for k,(data,_,_) in objects.items() if k.endswith('audit.json'))==b'{"coverage_issues":["unresolved"]}'
+
+def test_changed_source_fails_before_upload(tmp_path):
+    batch,pdf=fixture(tmp_path);pdf.write_bytes(b'changed')
+    with pytest.raises(ValueError,match='Source PDF changed'):prepare(batch)
