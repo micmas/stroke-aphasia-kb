@@ -1,0 +1,44 @@
+{
+ "kind": "edit",
+ "id": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+ "citation": "@Akkad2023",
+ "finding": "f1",
+ "fields": {},
+ "passages_added": [],
+ "passages_edited": [
+  {
+   "index": 2,
+   "old": {
+    "page": 2,
+    "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+    "section": "Original source P2-S4-C13",
+    "supports": "sample"
+   },
+   "new": {
+    "page": 2,
+    "quote": "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+    "section": "Original source P2-S4-C13",
+    "supports": "sample"
+   }
+  },
+  {
+   "index": 4,
+   "old": {
+    "page": 2,
+    "quote": "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test \nH.",
+    "section": "Original source P2-S5-C3",
+    "supports": "sample"
+   },
+   "new": {
+    "page": 2,
+    "quote": "In­clusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test (Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
+    "section": "Original source P2-S5-C3",
+    "supports": "sample"
+   }
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T05:06:34.379Z",
+ "portal": 1
+}

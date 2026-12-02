@@ -1,0 +1,175 @@
+{
+ "kind": "verdict",
+ "id": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+ "citation": "@Akkad2023",
+ "verdict": "approve",
+ "rationale": "",
+ "per_finding": [
+  {
+   "id": "f1",
+   "verdict": "agree",
+   "concern": "",
+   "supports_approval": true,
+   "passages": {
+    "0": "fine",
+    "1": "fine",
+    "2": "fine",
+    "3": "fine",
+    "4": "fine",
+    "5": "fine",
+    "6": "fine",
+    "7": "fine",
+    "8": "fine",
+    "9": "fine"
+   },
+   "passage_check_sources": {
+    "0": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:05:54.518Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "0",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "1": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:03.668Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "1",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "2": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T03:46:40.015Z",
+     "source": {
+      "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+      "finding": "f1",
+      "passage": "1",
+      "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be"
+     },
+     "pdf_fingerprint": "39f5b077194c3427",
+     "correction": {
+      "quote": "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+      "page": 2
+     }
+    },
+    "3": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T03:46:40.015Z",
+     "source": {
+      "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+      "finding": "f1",
+      "passage": "2",
+      "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "4": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T03:37:10.886Z",
+     "source": {
+      "draft": "drafts/regions/brocas_area_executive_function__Akkad2023__R006.md",
+      "finding": "f1",
+      "passage": "5",
+      "draft_digest": "sha256:949d24c26de4f17be18a69d1c6a19becb4f1cc207f87691cc81e273dc81820b2"
+     },
+     "pdf_fingerprint": "39f5b077194c3427",
+     "correction": {
+      "quote": "In­clusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test (Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
+      "page": 2
+     }
+    },
+    "5": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T03:46:40.015Z",
+     "source": {
+      "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+      "finding": "f1",
+      "passage": "4",
+      "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "6": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T03:46:40.015Z",
+     "source": {
+      "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+      "finding": "f1",
+      "passage": "5",
+      "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "7": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:02:20.981Z",
+     "source": {
+      "draft": "drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md",
+      "finding": "f1",
+      "passage": "7",
+      "draft_digest": "sha256:d4d45b1990b6120b6ef7ad578a311e65686a931fb725846fb173fd353d1cd7c5"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "8": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T03:46:40.015Z",
+     "source": {
+      "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+      "finding": "f1",
+      "passage": "7",
+      "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "9": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:16.583Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "9",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    }
+   }
+  }
+ ],
+ "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32",
+ "finding_ids": [
+  "f1"
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T05:06:34.379Z",
+ "portal": 1
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+ "citation": "@Akkad2023",
+ "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "checked"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T05:06:34.379Z",
+ "portal": 1
+}
