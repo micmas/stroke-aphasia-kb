@@ -66,3 +66,16 @@ def test_sample_only_placeholders_and_multiple_comparisons_are_held():
     assert not result['units'] and len(held)==2
     assert result['accounting']=={'P1':'unresolved','P2':'unresolved'}
     assert {h['id'] for u in held for h in u['quality_holds']} == {'candidate_structure','comparison_separation'}
+
+
+def test_background_does_not_become_a_result_when_reviewer_changes_its_origin():
+    unit={'origin':'current_study','evidence_ids':['P1'], 'outcome':{'text':'dysphagia'},
+          'clinical_statement':{'text':'Stimulation has been applied experimentally in the treatment of dysphagia.'}}
+    sources={'P1':{'classifications':{'A':'methods','B':'author_interpretation'}}}
+    data={'units':[unit],'accounting':{'P1':'represented'}}
+    result,held=screen_candidates(data,sources)
+    assert not result['units'] and held[0]['quality_holds'][0]['id']=='result_attribution'
+    sources['P1']['classifications']['A']='current_result'
+    assert screen_candidates(data,sources)[0]['units']==[unit]
+    sources['P1']['classifications']['A']='uncertain'
+    assert screen_candidates(data,sources)[0]['units']==[unit]

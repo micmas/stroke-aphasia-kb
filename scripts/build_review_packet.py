@@ -7,6 +7,7 @@ def packet(paper, directory, prefix):
     proposals=json.loads((directory/'proposals.json').read_text())
     audit=json.loads((directory/'audit.json').read_text())
     passages={p['evidence_id']:p['source'] for p in evidence['passages']}
+    source_records={p['evidence_id']:p for p in evidence['passages']}
     citation='@'+paper['key']; findings=[]; bindings={}
     def selected(ids,supports):
         return [{'quote':passages[i]['text'],'page':passages[i]['page'],'supports':supports,'source_id':i} for i in dict.fromkeys(ids) if i in passages]
@@ -33,12 +34,12 @@ def packet(paper, directory, prefix):
            'claim':unit['clinical_statement']['text'] if valid_statement(unit,passages) else '',
            'clinical_statement_status':'unverified' if valid_statement(unit,passages) else 'not_written',
            'clinical_statement_sources':unit.get('clinical_statement',{}),
-           'clinical_holds':[x for x in issues(unit,passages) if x['id'] in BLOCKING_CODES],
+           'clinical_holds':[x for x in issues(unit,source_records) if x['id'] in BLOCKING_CODES],
            'relationship':unit.get('relation',''),'direction':unit.get('direction',''),'strength':'',
            'source_passages':source,'outcome_measurement':{'status':'needs_source_review','instruments':[]},
            'measurement_details':details,'proposal_origin':unit.get('origin','unverified'),'proposal_result':unit.get('result_status','unverified'),
            'audit_url':'/'+prefix+'audit.json','original_record_url':'/'+prefix+'proposals.json'}
-        flags=issues(unit,passages)+[{'id':'interpretation','note':'Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies.'},
+        flags=issues(unit,source_records)+[{'id':'interpretation','note':'Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies.'},
                {'id':'measurement','note':'Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields.'},
                {'id':'completeness','note':'Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness.'}]
         if unit.get('flags'):flags.append({'id':'extraction_checks','note':'Resolve the extraction-specific concerns shown in the detailed source-check record.','details':unit['flags']})

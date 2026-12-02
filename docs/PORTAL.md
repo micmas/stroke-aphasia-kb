@@ -608,3 +608,11 @@ installation, run `wrangler d1 execute dysphagia-screening-staging --remote --fi
 staging/dysphagia/schema.sql --config deployment/dysphagia-review/wrangler.toml`
 using an authorised setup session before deploying the Worker.
 The shared frontend fixes mouse-click Include advancement in Aphasia as well.
+
+The candidate audit also identifies missing endpoints, separately described
+comparisons combined into one record, and result-attribution disagreements where
+both independent extraction passes classified the evidence as context rather than
+a current result. These are correction holds, not evidence exclusions; the original
+passages and model attempts remain available. Resolve them in a corrected candidate
+version, then review that version. A source-note checkbox alone does not split a
+combined result or turn background prose into a study finding.

@@ -4,7 +4,7 @@ import copy
 
 VERSION = 'dysphagia-clinical-result-v1'
 STATEMENT_FIELDS = ('result_ids', 'population_ids', 'comparison_ids', 'timing_ids', 'qualification_ids')
-BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation'}
+BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution'}
 
 
 def statement_schema(ids):
@@ -69,6 +69,11 @@ def issues(unit, sources):
         add('secondary_result', 'This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence.')
     elif unit.get('origin') != 'current_study':
         add('unclear_result_origin', 'Establish whether this is the current study result, a review synthesis, or a cited-study result.')
+    evidence = [sources.get(sid, {}) for sid in unit.get('evidence_ids', [])]
+    nonresults = {'methods', 'population_or_timing', 'author_interpretation', 'prior_study', 'other'}
+    if (evidence and all(row.get('classifications') for row in evidence)
+            and all(set(row['classifications'].values()) <= nonresults for row in evidence)):
+        add('result_attribution', 'Both extractors classified the supporting passages as context, interpretation or cited evidence rather than a current result. Reconcile this source-attribution disagreement before treating the candidate as a clinical finding. The passage is preserved; these classifications may themselves need correction.')
     outcome = unit.get('outcome', {}).get('text', '').lower()
     exposure = unit.get('exposure', {}).get('text', '').lower()
     if not outcome.strip() or outcome == 'outcome requires source review':
@@ -97,7 +102,7 @@ def issues(unit, sources):
     return found
 
 
-def screen_candidates(data):
+def screen_candidates(data, sources=None):
     """Retain cited-study guesses in audit, never as current-study candidates.
 
     A shared passage can support both a retained and a withheld unit. Its accounting
@@ -106,7 +111,7 @@ def screen_candidates(data):
     result = copy.deepcopy(data)
     held, retained = [], []
     for u in result['units']:
-        holds = [x for x in issues(u, {}) if x['id'] in BLOCKING_CODES]
+        holds = [x for x in issues(u, sources or {}) if x['id'] in BLOCKING_CODES]
         if holds:
             u['quality_holds'] = holds
             held.append(u)
@@ -131,6 +136,7 @@ def audit_batch(batch):
         directory = path.parent
         evidence = json.loads((directory/'evidence.json').read_text())
         sources = {p['evidence_id']: p['source'] for p in evidence['passages']}
+        source_records = {p['evidence_id']: p for p in evidence['passages']}
         state = json.loads((directory/'status.json').read_text())
         changed = [name for name in ('proposals.json', 'evidence.json')
                    if state.get('output_hashes', {}).get(name) != hashlib.sha256((directory/name).read_bytes()).hexdigest()]
@@ -139,7 +145,7 @@ def audit_batch(batch):
                 'candidate': f"{unit.get('exposure', {}).get('text', '')} → {unit.get('outcome', {}).get('text', '')}",
                 'origin': unit.get('origin'), 'relation': unit.get('relation'),
                 'source_pages': sorted({sources[sid]['page'] for sid in unit.get('evidence_ids', []) if sid in sources}),
-                'issues': issues(unit, sources), 'changed_review_outputs': changed,
+                'issues': issues(unit, source_records), 'changed_review_outputs': changed,
                 'original_status': unit.get('status'), 'approved': False})
     counts = Counter(issue['id'] for r in records for issue in r['issues'])
     return {'version': VERSION, 'scope': 'Structural and source-link audit of saved proposals; not a full clinical source review or approval.',
