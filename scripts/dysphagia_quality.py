@@ -4,7 +4,7 @@ import copy
 
 VERSION = 'dysphagia-clinical-result-v1'
 STATEMENT_FIELDS = ('result_ids', 'population_ids', 'comparison_ids', 'timing_ids', 'qualification_ids')
-BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution'}
+BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution', 'statement_scope'}
 
 
 def statement_schema(ids):
@@ -75,6 +75,7 @@ def issues(unit, sources):
             and all(set(row['classifications'].values()) <= nonresults for row in evidence)):
         add('result_attribution', 'Both extractors classified the supporting passages as context, interpretation or cited evidence rather than a current result. Reconcile this source-attribution disagreement before treating the candidate as a clinical finding. The passage is preserved; these classifications may themselves need correction.')
     outcome = unit.get('outcome', {}).get('text', '').lower()
+    statement = (unit.get('clinical_statement') or {}).get('text', '').lower()
     exposure = unit.get('exposure', {}).get('text', '').lower()
     if not outcome.strip() or outcome == 'outcome requires source review':
         add('candidate_structure', 'This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings.')
@@ -84,7 +85,7 @@ def issues(unit, sources):
                 r'\bpas\b|\bap scores?\b|penetration|aspiration',
                 r'residue|clearance', r'\bfois\b|oral intake|tube depend',
                 r'self.rat|quality of life|\beat.?10\b']
-    scores = [r'\bpas\b', r'\bpr\b', r'\bmss\b', r'\bwst\b', r'\bvfss\s+scores?\b']
+    scores = [r'\bpas\b', r'\bpr\b', r'\bmss\b|murray secretion', r'\bwst\b', r'\bvfss\s+scores?\b']
     components = [r'lip closure', r'tongue control', r'oral residue', r'initiation of (?:the )?pharyngeal swallow',
                   r'laryngeal elevation', r'tongue base retraction', r'oral (?:phase|transit) time', r'pharyngeal (?:phase|transit) time']
     if (sum(bool(re.search(pattern, outcome)) for pattern in families) > 1
@@ -93,6 +94,11 @@ def issues(unit, sources):
             or re.search(r'\b(?:vfss\s*(?:and|/|,)\s*wst|wst\s*(?:and|/|,)\s*vfss)\b', outcome)
             or ('swallowing function' in outcome and 'feeding and daily function' in outcome)):
         add('outcome_separation', 'Several swallowing outcome domains appear in this label. Split separately analysed results, or verify that the paper explicitly analysed a named composite. Shared wording or examination does not make them one endpoint.')
+    if (sum(bool(re.search(pattern, statement)) and not re.search(pattern, exposure) for pattern in scores) > 1
+            or len(re.findall(r'\b(?:versus|vs)\b', statement)) > 1
+            or (re.search(r'\b(?:whereas|while|as well as)\b', statement)
+                and len(re.findall(r'\b(?:compared to|compared with|between)\b', statement)) > 1)):
+        add('statement_scope', 'The result sentence appears to combine separately analysed outcomes or comparisons. Correct it to the single source-supported result represented by this candidate, preserving other results separately.')
     if re.search(r'random sequence generation|allocation concealment|selective reporting|blinding of outcome assessment', outcome):
         add('methodological_endpoint', 'This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding.')
     if unit.get('table_ids') or unit.get('linked_tables'):

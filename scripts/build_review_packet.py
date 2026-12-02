@@ -45,7 +45,7 @@ def packet(paper, directory, prefix):
         if unit.get('flags'):flags.append({'id':'extraction_checks','note':'Resolve the extraction-specific concerns shown in the detailed source-check record.','details':unit['flags']})
         digest=hashlib.sha256(json.dumps({'finding':f,'unit':unit,'audit':audit,'pdf':paper['pdf_sha256']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         bindings[path]={'digest':digest,'findings':[uid],'obligations':[x['id'] for x in flags],'reviewer_marks':flags,'approval_requires_passages':True,'passage_counts':{uid:len(source)},
-                        'clinical_claim_requirements':{uid:{'claim':f['claim'],'label':f['proposal_label'],'origin':f['proposal_origin'], 'holds':f['clinical_holds']}},'quality_version':VERSION}
+                        'clinical_claim_requirements':{uid:{'claim':f['claim'],'label':f['proposal_label'],'origin':f['proposal_origin'], 'exposure':exposure,'target':outcome, 'holds':f['clinical_holds']}},'quality_version':VERSION}
         findings.append(f)
     pdf='/'+prefix+'assets/'+paper['pdf_sha256']+'.pdf'
     return {'schema':'shared-review-v1','chapter':'dysphagia','paper':{'citation':citation,'title':paper['title'],'id':paper['record_id'],'pdf':pdf,'sha256':paper['pdf_sha256']},'findings':findings,'bindings':bindings}

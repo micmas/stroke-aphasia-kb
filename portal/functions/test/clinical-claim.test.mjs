@@ -47,3 +47,15 @@ test('sample placeholders and separate comparisons cannot be approved by fluent 
     assert.ok(validateReview(r,candidate,bound(),true));
   }
 });
+
+test('claim edits cannot hide bundled outcomes behind one endpoint label',()=>{
+  const r=review();r.findings.U001.edits.claim='PR scores, PAS scores and Murray secretion scores were higher in this group.';
+  assert.match(validateReview(r,f,bound(),true),/combines outcomes/);
+});
+
+test('a reviewer can repair sentence scope when the underlying candidate is one result',()=>{
+  const candidate={...f,claim:'PR scores, PAS scores and MSS scores were higher in this group.',clinical_holds:[{id:'statement_scope',note:'Repair the sentence'}]},r=review(),b=bound();
+  assert.match(validateReview(r,candidate,b,true),/combines outcomes/);
+  r.findings.U001.edits.claim='Participants had lower residue scores after treatment; no comparison group was available.';
+  assert.equal(validateReview(r,candidate,b,true),null);
+});

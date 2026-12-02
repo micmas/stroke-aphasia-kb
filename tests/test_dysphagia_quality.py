@@ -79,3 +79,14 @@ def test_background_does_not_become_a_result_when_reviewer_changes_its_origin():
     assert screen_candidates(data,sources)[0]['units']==[unit]
     sources['P1']['classifications']['A']='uncertain'
     assert screen_candidates(data,sources)[0]['units']==[unit]
+
+
+def test_statement_cannot_hide_extra_outcomes_behind_a_single_label():
+    u={'origin':'current_study','exposure':{'text':'infratentorial stroke'},'outcome':{'text':'PR scores'},
+       'evidence_ids':['P1'],'clinical_statement':{'text':'PR scores, PAS scores and Murray secretion scores were higher in this group.'}}
+    assert 'statement_scope' in {x['id'] for x in issues(u,{})}
+    u['exposure']['text']='PAS scores';u['outcome']['text']='PR score'
+    u['clinical_statement']['text']='Higher PAS scores were associated with higher PR scores in patients with stroke.'
+    assert 'outcome_separation' not in {x['id'] for x in issues(u,{})}
+    u['clinical_statement']['text']='Residue was higher in lobar stroke compared to deep stroke, whereas no difference was observed between brainstem and cerebellar stroke.'
+    assert 'statement_scope' in {x['id'] for x in issues(u,{})}
