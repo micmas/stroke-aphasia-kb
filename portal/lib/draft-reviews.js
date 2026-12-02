@@ -1,4 +1,5 @@
 // Private reviewer assessments. Original proposals are immutable; nothing is published here.
+import { claimRequirements, clinicalClaimProblems } from '../web/clinical-claim.js';
 const plain=x=>Boolean(x&&typeof x==='object'&&!Array.isArray(x));
 const text=(x,max=12000)=>typeof x==='string'&&x.length<=max;
 export function validateReview(review, finding, binding, approver){
@@ -22,6 +23,9 @@ export function validateReview(review, finding, binding, approver){
  if(!plain(review.resolutions||{})||Object.entries(review.resolutions||{}).some(([id,x])=>!binding.obligations.includes(id)||!plain(x)||(x.confirmed!==undefined&&typeof x.confirmed!=='boolean')||!text(x.note||'')))return 'Invalid source-check resolution.';
  if(review.verdict==='approve'){
   if(!approver)return 'Only a registered approver can approve.';
+  const requirement=claimRequirements(finding);
+  const problems=clinicalClaimProblems(requirement?{clinical_claim_requirements:{[finding.id]:requirement}}:binding,review);
+  if(problems.length)return problems.join(' ');
   if(r.verdict!=='agree'||review.marks.length||count===0||finding.source_passages.some((_,i)=>r.passages?.[i]!=='fine'))return 'Check every source passage and agree with the finding before approval. Resolve missing evidence first.';
   if(binding.obligations.some(id=>!review.resolutions?.[id]?.confirmed||!review.resolutions[id].note?.trim()))return 'Explain and confirm every unresolved source check before approval.';
  }

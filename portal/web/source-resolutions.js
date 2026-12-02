@@ -6,5 +6,7 @@ export function selectedResolutions(bound, review) {
 export function approvalReadiness(bound, review, authorised) {
   const resolved = new Set(authorised ? selectedResolutions(bound, review).map(x => x.id) : []);
   const remaining = (bound?.obligations || []).filter(id => !resolved.has(id));
-  return { remaining, blocked: remaining.length > 0 || Boolean(review.marks?.length) || Boolean(bound?.approval_requires_passages && (!authorised || Object.entries(bound.passage_counts||{}).some(([id,n])=>n===0 || Array.from({length:n},(_,i)=>review.findings?.[id]?.passages?.[i]).some(x=>x!=='fine')))) };
+  const clinicalProblems = clinicalClaimProblems(bound, review);
+  return { remaining, clinicalProblems, blocked: clinicalProblems.length > 0 || remaining.length > 0 || Boolean(review.marks?.length) || Boolean(bound?.approval_requires_passages && (!authorised || Object.entries(bound.passage_counts||{}).some(([id,n])=>n===0 || Array.from({length:n},(_,i)=>review.findings?.[id]?.passages?.[i]).some(x=>x!=='fine')))) };
 }
+import { clinicalClaimProblems } from './clinical-claim.js';
