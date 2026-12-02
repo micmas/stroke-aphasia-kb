@@ -47,3 +47,11 @@ test('pending drafts precede submitted drafts before pagination and advancement 
   assert.equal(nextPaperDraft(list,list[2],d=>['a','b'].includes(d.path)),null);
   assert.deepEqual(list.map(d=>d.path),['a','b','c','d']);
 });
+
+test('approval requests stay distinct from ordinary submitted assessments',()=>{
+ const d={path:'drafts/test',findings:[{id:'f1'}]}, b={digest:'v1'};
+ const receipt={id:d.path,draft_digest:'v1',verdict:'approve',per_finding:[{id:'f1',verdict:'agree'}]};
+ assert.equal(reviewProgress(d,b,[receipt]).approvalRequested,true);
+ assert.equal(reviewProgress(d,b,[{...receipt,verdict:'agree_defer'}]).approvalRequested,false);
+ assert.equal(reviewProgress(d,b,[{...receipt,draft_digest:'old'}]).approvalRequested,false);
+});

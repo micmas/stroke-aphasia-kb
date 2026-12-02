@@ -1,6 +1,7 @@
+import { savePassageCorrection } from '../../web/passage-edits.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources } from '../../web/shared-sample-checks.js';
+import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources, restorePassageChecks } from '../../web/shared-sample-checks.js';
 import { freshReview, carryOver } from '../../web/review-state.js';
 
 const context = { reviewer: 'reviewer@example.org', digest: 'sha256:one', pdfFingerprint: 'a'.repeat(16) };
@@ -51,11 +52,13 @@ for (const [name, alter] of [
   ['different page', f => { f.source_passages[0].page = 3; }],
   ['non-sample passage', f => { f.source_passages[0].supports = 'method'; }],
   ['missing sample', f => { delete f.sample; }],
-]) test(name + ' needs its own check', () => {
+]) test(name + ' keeps source verification separate from applicability', () => {
   const { d, r, cache } = setup();
   alter(d.findings[1]);
   applySharedSampleChecks(d, r, cache, context);
-  assert.equal(r.findings.f2.passages['0'], undefined);
+  const sameText = !['different quotation','different page'].includes(name);
+  assert.equal(r.findings.f2.passages['0'], sameText ? 'fine' : undefined);
+  if(sameText) { assert.equal(r.findings.f2.sampleCheckSources[0].mode,'source_only'); assert.equal(r.findings.f2.verdict,''); }
 });
 
 test('different paper, reviewer or PDF version cannot inherit a check', () => {
@@ -96,14 +99,16 @@ test('explicit concerns and cleared checks are preserved; revocation removes reu
   assert.equal(r.findings.f4.passages['0'], undefined);
 });
 
-test('changed scope, local edits and changed PDF remove previously inherited checks', () => {
+test('changed scope retains source-only verification; changed PDF removes checks', () => {
   const { d, r, cache } = setup();
   applySharedSampleChecks(d, r, cache, context);
   d.findings[1].sample.n = 22;
   r.findings.f3.edits.claim = 'A different subgroup';
   applySharedSampleChecks(d, r, cache, context);
-  assert.equal(r.findings.f2.passages['0'], undefined);
-  assert.equal(r.findings.f3.passages['0'], undefined);
+  assert.equal(r.findings.f2.passages['0'], 'fine');
+  assert.equal(r.findings.f3.passages['0'], 'fine');
+  assert.equal(r.findings.f2.sampleCheckSources[0].mode, 'source_only');
+  assert.equal(r.findings.f3.sampleCheckSources[0].mode, 'source_only');
   applySharedSampleChecks(d, r, cache, { ...context, pdfFingerprint: 'b'.repeat(16) });
   assert.equal(r.findings.f1.passages['0'], undefined);
   assert.deepEqual(passageCheckSources(r.findings.f1), {});
@@ -125,4 +130,62 @@ test('identity is stable across object key order and quote line wrapping, not in
   f.source_passages[0].quote = f.source_passages[0].quote.replace('people with', 'people\nwith');
   assert.equal(sampleCheckKey(d, f, f.source_passages[0], {}, context),
     sampleCheckKey(d, d.findings[0], d.findings[0].source_passages[0], {}, context));
+});
+
+test('a corrected passage is checked and carries its exact text to another draft', () => {
+  const { d,r,cache } = setup();
+  savePassageCorrection(d.findings[0],0,r.findings.f1,'Twenty-five participants.',3);
+  setPassageCheck(d,d.findings[0],0,r,cache,context,'fine');
+  const other=draft('drafts/other.md'), review=freshReview(context.digest);
+  applySharedSampleChecks(other,review,cache,context);
+  assert.deepEqual(review.findings.f1.passageEdits[0],{quote:'Twenty-five participants.',page:3});
+  assert.equal(review.findings.f1.passages[0],'fine');
+  assert.equal(review.findings.f1.verdict,'');
+  setPassageCheck(other,other.findings[0],0,review,cache,context,'unsure');
+  applySharedSampleChecks(d,r,cache,context);
+  assert.equal(r.findings.f1.passages[0],undefined);
+});
+test('non-sample checks distinguish identical claims from source-only verification', () => {
+  const d=draft(),r=freshReview(context.digest),cache={};
+  d.findings.forEach(f=>{f.claim='Naming association';f.target='naming';});
+  setPassageCheck(d,d.findings[0],1,r,cache,context,'fine');
+  d.findings[2].claim='Different conclusion';
+  applySharedSampleChecks(d,r,cache,context);
+  assert.equal(r.findings.f2.passages[1],'fine');
+  assert.equal(r.findings.f3.passages[1],'fine');
+  assert.equal(r.findings.f3.sampleCheckSources[1].mode,'source_only');
+  assert.equal(r.findings.f3.verdict,'');
+});
+test('a conflicting local correction is never replaced by a shared correction', () => {
+  const {d,r,cache}=setup();
+  savePassageCorrection(d.findings[0],0,r.findings.f1,'Shared correction',2);
+  setPassageCheck(d,d.findings[0],0,r,cache,context,'fine');
+  const other=draft('other'), review=freshReview(context.digest);
+  review.findings.f1={...r.findings.f1,passageEdits:{0:{quote:'Local correction',page:2}},sampleCheckSources:{}};
+  applySharedSampleChecks(other,review,cache,context);
+  assert.equal(review.findings.f1.passageEdits[0].quote,'Local correction');
+});
+test('submitted corrections restore only for the same reviewer and exact source version',()=>{
+ const d=draft(),f=d.findings[0],cache={};
+ const base={id:d.path,reviewer:context.reviewer,submitted:'2026-12-02T01:00:00Z'};
+ const records=[{...base,kind:'edit',finding:f.id,passages_edited:[{index:0,old:f.source_passages[0],new:{quote:'Corrected text',page:2}}]},
+ {...base,kind:'verdict',draft_digest:context.digest,per_finding:[{id:f.id,passages:{}}]}];
+ restorePassageChecks([d],{[d.path]:{digest:context.digest}},records,cache,()=>context);
+ const r=freshReview(context.digest);applySharedSampleChecks(d,r,cache,context);
+ assert.equal(r.findings.f1.passageEdits[0].quote,'Corrected text');
+ const stale={};restorePassageChecks([d],{[d.path]:{digest:'new'}},records,stale,()=>context);assert.deepEqual(stale,{});
+ setPassageCheck(d,f,0,r,cache,context,'unsure');
+ restorePassageChecks([d],{[d.path]:{digest:context.digest}},records,cache,()=>context);
+ assert.equal(Object.keys(cache.checks).length,0);
+});
+
+test('a saved concern in this draft wins over another drafts positive source check',()=>{
+ const d=draft(),other=draft('other'),f=d.findings[0],cache={};
+ const records=[{kind:'verdict',id:d.path,reviewer:context.reviewer,submitted:'2026-12-02T01:00:00Z',draft_digest:context.digest,per_finding:[{id:f.id,passages:{0:'not_in_paper'}}]}];
+ const r=freshReview(context.digest);setPassageCheck(other,other.findings[0],0,r,cache,context,'fine');
+ restorePassageChecks([d],{[d.path]:{digest:context.digest}},records,cache,()=>context);
+ const reopened=freshReview(context.digest);applySharedSampleChecks(d,reopened,cache,context);
+ assert.equal(reopened.findings.f1.passages[0],'not_in_paper');
+ setPassageCheck(d,f,0,reopened,cache,context,'fine');applySharedSampleChecks(d,reopened,cache,context);
+ assert.equal(reopened.findings.f1.passages[0],'fine');
 });

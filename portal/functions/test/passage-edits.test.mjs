@@ -9,12 +9,12 @@ const finding = () => ({ id: 'f1', sample: { n: 36 }, source_passages: [
   { quote: 'Journal header 3 (Swinburn et al., 2004);', page: 3, supports: 'sample', section: 'Original source P3' }] });
 const review = () => ({ edits: {}, added: [], passages: { 0: 'fine', 1: 'truncated' }, sampleCheckSources: { 0: { mode: 'reused' } } });
 
-test('quote correction preserves page fragments and original evidence, clearing only its old check', () => {
+test('quote correction preserves page fragments and original evidence, checking the corrected passage', () => {
   const f = finding(), fr = review();
   savePassageCorrection(f, 0, fr, 'Inclusion criteria.', 2);
   assert.equal(correctedPassage(f, 0, fr).quote, 'Inclusion criteria.');
   assert.equal(f.source_passages[0].quote, 'In clusion criteria. H.');
-  assert.equal(fr.passages[0], undefined);
+  assert.equal(fr.passages[0], 'fine');
   assert.equal(fr.passages[1], 'truncated');
   assert.equal(fr.sampleCheckSources[0], undefined);
   assert.equal(hasFindingEdits(fr), true);
@@ -24,13 +24,13 @@ test('quote correction preserves page fragments and original evidence, clearing 
   assert.equal(payload[0].index, 0);
 });
 
-test('undo removes the correction without reinstating an old check', () => {
+test('explicitly saving the original text confirms it and removes the correction', () => {
   const f = finding(), fr = review();
   savePassageCorrection(f, 0, fr, 'Inclusion criteria.', 2);
   savePassageCorrection(f, 0, fr, f.source_passages[0].quote, 2);
   assert.equal(hasFindingEdits(fr), false);
   assert.deepEqual(passageEditsPayload(f, fr), []);
-  assert.equal(fr.passages[0], undefined);
+  assert.equal(fr.passages[0], 'fine');
 });
 
 test('invalid corrections do not modify the review', () => {
@@ -41,11 +41,11 @@ test('invalid corrections do not modify the review', () => {
   }
 });
 
-test('pending quote corrections cannot inherit a sample check for original text', () => {
+test('corrections retain original identity for sharing the corrected text', () => {
   const f = finding(), fr = review();
   savePassageCorrection(f, 0, fr, 'Inclusion criteria.', 2);
-  assert.equal(sampleCheckKey({ citation: '@Paper', path: 'drafts/a.md' }, f, f.source_passages[0], fr,
-    { reviewer: 'a@example.org', digest: 'one', pdfFingerprint: 'a'.repeat(16) }), null);
+  assert.ok(sampleCheckKey({ citation: '@Paper', path: 'drafts/a.md' }, f, f.source_passages[0], fr,
+    { reviewer: 'a@example.org', digest: 'one', pdfFingerprint: 'a'.repeat(16) }));
 });
 
 test('all source checks need explicit confirmation, notes and an authorised reviewer', () => {

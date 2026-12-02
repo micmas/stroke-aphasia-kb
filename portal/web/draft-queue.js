@@ -33,7 +33,7 @@ export function reviewProgress(draft, binding, receipts = []) {
     for (const f of r.per_finding || []) if (ids.has(f.id) && ['agree', 'disagree', 'unsure'].includes(f.verdict)) { decided.add(f.id); useful = true; }
     if (useful) by.add(r.by || r.reviewer_name || r.reviewer || 'a reviewer');
   }
-  return { complete: ids.size > 0 && decided.size === ids.size, decided: decided.size, total: ids.size, by: [...by] };
+  return { approvalRequested: rows.some(r => r.verdict === 'approve'), complete: ids.size > 0 && decided.size === ids.size, decided: decided.size, total: ids.size, by: [...by] };
 }
 
 export function pendingFirst(drafts, complete) {
