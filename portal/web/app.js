@@ -31,7 +31,7 @@ import { applyState } from './apply-state.js';
 import { carryOver, sameBuild } from './review-state.js';
 import { hasFindingEdits, correctedPassage, savePassageCorrection, passageEditsPayload } from './passage-edits.js';
 import { selectedResolutions, approvalReadiness } from './source-resolutions.js';
-import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources } from './shared-sample-checks.js';
+import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, restorePassageChecks, passageCheckSources } from './shared-sample-checks.js';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankChapterPapers, chapterTopics } from './review-priority.js';
 import { loadChapterDrafts } from './chapter-drafts.js';
@@ -213,7 +213,7 @@ function home() {
       h('p', { class: 'small muted', text: `KB ${m.kbCommit || '?'} · built ${m.built || '?'}. Approval permissions follow the project’s governance policy.` })),
     (m.maintainers || []).includes(String(state.me.email || '').toLowerCase()) ? h('details', { class: 'editorial-details' }, h('summary', { text: 'Maintainer tools: apply reviews and manage access' }), applyPanel(), requestsPanel()) : null,
     h('div', { class: 'tiles' },
-      h('a', { class: 'tile tile-link', href: '#/drafts' }, h('div', { class: 'value', text: String(drafts.length) }), h('div', { class: 'label', text: 'drafts to review' }), h('div', { class: 'detail', text: `${drafts.reduce((n, d) => n + d.findings.length, 0)} findings` })),
+      h('a', { class: 'tile tile-link', href: '#/drafts' }, h('div', { class: 'value', text: String(drafts.filter(d => !draftProgress(d).complete).length) }), h('div', { class: 'label', text: 'drafts to review' }), h('div', { class: 'detail', text: `${drafts.filter(d => draftProgress(d).complete).length} submitted · ${drafts.length} total drafts` })),
       h('a', { class: 'tile tile-link', href: '#/screen/ta' }, h('div', { class: 'value', text: String(ta.length) }), h('div', { class: 'label', text: 'titles/abstracts to screen' })),
       h('a', { class: 'tile tile-link', href: '#/screen/ft' }, h('div', { class: 'value', text: String(ft.length) }), h('div', { class: 'label', text: 'full texts to assess' }), h('div', { class: 'detail', text: [missing.length ? `${missing.length} without a PDF yet` : '', pendingTa ? `${pendingTa} included by you at T/A, waiting to be applied` : ''].filter(Boolean).join(' · ') })),
       h('a', { class: 'tile tile-link', href: '#/pdfs' }, h('div', { class: 'value', text: String(m.counts?.private ?? 0) }), h('div', { class: 'label', text: 'annotated PDFs here (private)' }), h('div', { class: 'detail', text: `${m.counts?.public ?? 0} more are public (Creative Commons)${missing.length ? ` · ${missing.length} still needed` : ''}${state.uploads.length ? ` · ${plural(state.uploads.length, 'upload')} waiting` : ''}` })),
@@ -388,7 +388,7 @@ function draftsList() {
         h('tr', { class: progress.complete ? 'review-sent' : null },
         h('td', {}, h('a', { href: draftHref(d.path), text: entryName(f.target) }), h('div', { class: 'small muted', text: entryName(d.entry) }), h('div', { class: 'small', text: String(f.claim || '').slice(0, 180) + (String(f.claim || '').length > 180 ? '…' : '') })),
         h('td', { class: 'small', text: measurementLabel(f) }),
-        h('td', { class: 'small', text: progress.complete ? `Review submitted by ${progress.by.join(', ')} · not necessarily approved` : progress.decided ? `Partly reviewed · ${progress.decided} of ${progress.total} findings decided` : needsTarget ? 'Awaiting review · clarify outcome' : 'Awaiting review' }),
+        h('td', { class: 'small', text: progress.complete ? `${progress.approvalRequested ? 'Approval requested — awaiting application' : 'Assessment submitted'} · ${progress.by.join(', ')}` : progress.decided ? `Partly reviewed · ${progress.decided} of ${progress.total} findings decided` : needsTarget ? 'Awaiting review · clarify outcome' : 'Awaiting review' }),
         h('td', {}, h('a', { class: 'btn', href: draftHref(d.path), text: progress.complete ? 'Review again' : 'Review' })))];
     }) : papers.slice(selected.page * 10, (selected.page + 1) * 10).map(p => {
       const sent = p.drafts.filter(d => draftProgress(d).complete).length;
@@ -403,7 +403,7 @@ function draftsList() {
     results.replaceChildren(
       prefs.paper ? h('div', {}, h('button', { class: 'btn', text: prefs.topic === 'all' ? '← All papers' : '← Topic papers', onclick: () => openPaper('') }), h('h2', { text: prefs.paper.replace(/^@/, '') }), h('p', { class: 'small', text: state.kb.citations?.[prefs.paper] || '' })) : h('span'),
       h('p', { class: 'small muted', role: 'status', text: `${selected.total} matching ${prefs.paper ? 'drafts' : 'papers'}${prefs.paper ? '' : ` · ${matching.length} drafts`} · page ${selected.page + 1} of ${selected.pages}` }),
-      prefs.paper ? h('p', { class: 'small', text: `${matching.filter(d => !draftProgress(d).complete).length} still need review · ${matching.filter(d => draftProgress(d).complete).length} submitted. Submitted reviews are not approvals.` }) : h('span'),
+      prefs.paper ? h('p', { class: 'small', text: `${matching.filter(d => !draftProgress(d).complete).length} awaiting a submitted assessment · ${matching.filter(d => draftProgress(d).complete).length} assessments sent. Approval requests take effect after source checks, application and a site rebuild.` }) : h('span'),
       state.mine.review_receipts_incomplete ? h('p', { class: 'small muted', text: 'Some pending review receipts could not be loaded. Their drafts remain visible for review; refresh to check again.' }) : h('span'),
       prefs.filter === 'high' ? h('p', { class: 'notice', text: 'Extractor confidence does not establish eligibility for approval.' }) : h('span'),
       selected.total ? h('div', { class: 'queue-scroll' }, h('table', { class: 'queue draft-queue' }, h('thead', {}, h('tr', {}, headers.map(text => h('th', { text })))), h('tbody', {}, rows))) : h('p', { text: 'No matching drafts. Try a broader search or another filter.' }),
@@ -472,7 +472,7 @@ function draftLeft(d, r, save, pdf, path) {
   }
   left.append(h('div', { class: 'page-head' }, h('h1', { text: entryName(d.findings[0]?.target || d.entry) }), h('span', { class: 'chip', text: d.citation })),
     h('p', { class: 'small muted' }, `${entryName(d.entry)} · ${plural(d.findings.length, 'finding')} · `, h('a', { href: '#/drafts', text: 'all drafts' }), pdf ? '' : ' · no annotated PDF in the portal for this paper: review from the quotes, or ask the maintainer to add it'),
-    h('p', { class: 'small' }, 'Read the finding → check the passages in the paper → choose your decision. ', h('b', { text: 'Unsure is fine.' }), ' Unchecked passages remain open. Checking a sample passage also checks matching sample details and passages for this paper in this browser. Each finding still needs your own decision.'),
+    h('p', { class: 'small' }, 'Read the finding → check the passages in the paper → choose your decision. ', h('b', { text: 'Unsure is fine.' }), ' Unchecked passages remain open. Checks and saved passage corrections carry across matching passages with the same evidence context in this paper, in this browser. Each finding still needs your own decision.'),
     h('details', {}, h('summary', { text: 'Help with reviewing and corrections' }), h('p', { class: 'small', text: 'Agree when the meaning, population, timing, direction and strength match the source. Disagree with a reason when they do not. Use “Correct the finding” to propose edits. Select words in the PDF to add evidence or mark an uncovered finding. Sending a review and approving a finding are separate steps.' }), h('p', { class: 'small muted', text: `Record: ${path}` })));
   const siblings=draftsIndex(state.kb).filter(x=>x.citation===d.citation),position=siblings.findIndex(x=>x.path===path);
   left.prepend(h('div',{class:'queue-controls'},
@@ -580,8 +580,8 @@ function passageCard(d, f, original, i, fr, r, save, pdf) {
         store.set(sampleCacheKey(), cache); save(); render();
       } },
         [['', 'not checked'], ['fine', 'checked — it is in the paper and supports the field'], ['unsure', 'not sure — someone else should look'], ['not_in_paper', 'not in the paper'], ['wrong_page', 'wrong page'], ['does_not_support', 'does not support the claim'], ['truncated', 'truncated / altered']].map(([v, t]) => h('option', { value: v, selected: flag === v ? '' : null, text: t })))),
-    fr.sampleCheckSources?.[pk]?.mode === 'reused' ? h('p', { class: 'small muted', text: 'Already checked by you for the same sample and passage. Reused here; you can change this check.' })
-      : sampleCheckKey(d, f, p, fr, sampleContext(d)) ? h('p', { class: 'small muted', text: 'This check is shared with matching sample passages for this paper.' }) : null,
+    fr.sampleCheckSources?.[pk]?.mode === 'reused' ? h('p', { class: 'small muted', text: 'Already checked by you for the same passage and evidence context. Reused here; you can change this check.' })
+      : sampleCheckKey(d, f, p, fr, sampleContext(d)) ? h('p', { class: 'small muted', text: 'This check is shared with matching passages with the same evidence context in this paper.' }) : null,
     h('div', { text: `“${esc(p.quote)}”` }), passageEditor(d, f, original, i, fr, r, save));
 }
 
@@ -594,17 +594,17 @@ function passageEditor(d, f, original, i, fr, r, save) {
       // Validate before revoking the old check or changing the local review.
       if (!text.trim() || !Number.isSafeInteger(number) || number < 1) throw new Error('Enter a nonempty quote and a positive whole PDF page number.');
       const cache = store.get(sampleCacheKey(), { checks: {} });
-      setPassageCheck(d, f, i, r, cache, sampleContext(d), '');
-      store.set(sampleCacheKey(), cache);
-      savePassageCorrection(f, i, fr, text, number); save(); render({ preserveScroll: true });
+      savePassageCorrection(f, i, fr, text, number);
+      setPassageCheck(d, f, i, r, cache, sampleContext(d), 'fine');
+      store.set(sampleCacheKey(), cache); save(); render({ preserveScroll: true });
     } catch (e) { toast(e.message, true); }
   };
   return h('details', { open: changed ? '' : null }, h('summary', { text: changed ? 'Edit quoted passage · correction saved' : 'Edit quoted passage' }),
-    h('p', { class: 'small muted', text: 'Correct spacing, broken words or page headers against the PDF. For sentences crossing pages, correct each page’s fragment separately. Save the correction, then send your review. The original is retained in the edit history.' }),
+    h('p', { class: 'small muted', text: 'Correct spacing, broken words or page headers against the PDF. For sentences crossing pages, correct each page’s fragment separately. Saving confirms that you checked this corrected passage against the PDF. Then send your review. The original is retained in the edit history.' }),
     h('label', {}, 'Quoted passage', quote), h('label', {}, 'PDF page number', page),
     h('div', { class: 'row' }, h('button', { class: 'btn', text: 'Save correction', onclick: () => commit(quote.value, Number(page.value)) }),
-      changed ? h('button', { class: 'btn', text: 'Undo correction', onclick: () => { delete fr.passageEdits[String(i)]; delete fr.passages[String(i)]; save(); render({ preserveScroll: true }); } }) : null),
-    changed ? h('p', { class: 'small', text: 'Correction saved in this browser. Recheck the corrected passage, then Send this review.' }) : null,
+      changed ? h('button', { class: 'btn', text: 'Undo correction', onclick: () => { const cache = store.get(sampleCacheKey(), { checks: {} }); setPassageCheck(d, f, i, r, cache, sampleContext(d), ''); store.set(sampleCacheKey(), cache); delete fr.passageEdits[String(i)]; save(); render({ preserveScroll: true }); } }) : null),
+    changed ? h('p', { class: 'small', text: 'Correction saved and passage checked. Matching passages in this paper reuse the correction and check. Send this review to submit it.' }) : null,
     changed ? h('details', {}, h('summary', { text: `Original text · page ${original.page}` }), h('p', { text: original.quote })) : null);
 }
 
@@ -721,7 +721,7 @@ function verdictPanel(d, r, save) {
         const previous = sent[d.path]?.draft_digest === bound.digest ? sent[d.path].per_finding || [] : [];
         const combined = new Map(previous.map(x => [x.id, x]));
         for (const x of perFinding) if (x.verdict) combined.set(x.id, x);
-        sent[d.path] = { id: d.path, draft_digest: bound.digest, per_finding: [...combined.values()], by: state.me.name || state.me.email };
+        sent[d.path] = { id: d.path, draft_digest: bound.digest, verdict: r.verdict, per_finding: [...combined.values()], by: state.me.name || state.me.email };
         store.set('draft:sent', sent);
       }
       store.del(`review:${d.path}`);
@@ -1294,7 +1294,7 @@ function render({ preserveScroll = false } = {}) {
 }
 
 function refreshChapterReceipts(){
- state.mine.review_receipts=Object.entries(state.chapterReviews||{}).map(([id,r])=>({id,draft_digest:r.digest,by:state.me.email,per_finding:Object.entries(r.review.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))}));
+ state.mine.review_receipts=Object.entries(state.chapterReviews||{}).map(([id,r])=>({id,draft_digest:r.digest,by:state.me.email,verdict:r.review.verdict,per_finding:Object.entries(r.review.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))}));
 }
 async function refreshChapterDrafts(index){
  state.reviewAids=index||await api('review-aids');
@@ -1335,6 +1335,9 @@ async function init() {
     for(const [id,paper] of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
     store.set('screen:sent', pendingScreenReceipts(store.get('screen:sent', {}), state.screeningIndex));
     state.mine = await api('reviews').catch(() => ({ inbox: [], applied: [] }));
+    const restoredChecks = store.get(sampleCacheKey(), { checks: {} });
+    restorePassageChecks(draftsIndex(state.kb), state.bindings, state.mine.passage_reviews || [], restoredChecks, sampleContext);
+    store.set(sampleCacheKey(), restoredChecks);
     try { const u = await api('upload'); state.uploads = u.uploads || []; state.uploadsOk = true; if (state.screening) state.screening.candidates = mergePendingPapers(state.screening.candidates, state.uploads, state.screeningIndex); } catch { state.uploads = []; state.uploadsOk = false; }
     document.getElementById('who').textContent = me.email;
     document.getElementById('footerVersion').textContent = `KB ${manifest.kbCommit || '?'} · ${kb.findings?.length ?? 0} findings in the drafts export · portal built ${manifest.built || '?'}`;

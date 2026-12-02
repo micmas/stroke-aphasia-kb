@@ -35,13 +35,13 @@ function check(body) {
   return { kind, id, body };
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, data }) {
   try {
     const records = await listRecords(env);
     // Pending verdicts are not in the built draft bindings yet. Read their exact
     // paths/digests: filename slugs are truncated and can collide across drafts.
-    const names = records.inbox.filter(name => name.includes('_verdict_'));
-    const receipts = []; let incomplete = false;
+    const names = records.inbox.filter(name => name.includes('_verdict_') || name.includes('_edit_'));
+    const receipts = [], passageReviews = []; let incomplete = false;
     for (let i = 0; i < names.length; i += 6) {
       await Promise.all(names.slice(i, i + 6).map(async name => {
         try {
@@ -49,12 +49,13 @@ export async function onRequestGet({ env }) {
           if (!res.ok) throw new Error('receipt unavailable');
           const file = await res.json();
           const r = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g, '')), c => c.charCodeAt(0))));
-          if (r.kind === 'verdict') receipts.push({ id: r.id, draft_digest: r.draft_digest, reviewer_name: r.reviewer_name || r.reviewer,
+          if (data?.reviewer?.email && r.reviewer === data.reviewer.email) passageReviews.push(r);
+          if (r.kind === 'verdict') receipts.push({ verdict: r.verdict, id: r.id, draft_digest: r.draft_digest, reviewer_name: r.reviewer_name || r.reviewer,
             per_finding: (r.per_finding || []).map(f => ({ id: f.id, verdict: f.verdict })) });
         } catch { incomplete = true; }
       }));
     }
-    return Response.json({ ...records, review_receipts: receipts, review_receipts_incomplete: incomplete });
+    return Response.json({ ...records, review_receipts: receipts, passage_reviews: passageReviews, review_receipts_incomplete: incomplete });
   } catch (e) {
     return Response.json({ error: e.message }, { status: e.status || 502 });
   }

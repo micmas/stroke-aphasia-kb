@@ -11,9 +11,9 @@ export function savePassageCorrection(finding, index, fr, quote, page) {
   fr.passageEdits ||= {};
   if (quote === original.quote && page === original.page) delete fr.passageEdits[String(index)];
   else fr.passageEdits[String(index)] = { quote, page };
-  delete fr.passages[String(index)];
+  (fr.passages ||= {})[String(index)] = 'fine';
   if (fr.sampleCheckSources) delete fr.sampleCheckSources[String(index)];
-  (fr.sampleCheckOverrides ||= {})[String(index)] = true;
+  (fr.sampleCheckOverrides ||= {})[String(index)] = false;
 }
 
 export function passageEditsPayload(finding, fr) {
