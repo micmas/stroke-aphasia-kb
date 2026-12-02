@@ -667,6 +667,7 @@ function sourceFlagsPanel(d, r, save, pdf) {
   }
   if (!open.size) return panel;
   panel.append(h('p', { class: 'small', text: !authorised ? 'Only a registered approver can resolve these flags. You can still send your findings, passage checks and comments using “kept for more review”.'
+    : DYSPHAGIA ? 'Save the checks you have completed. Approval also requires a source-supported finding and resolution of any candidate holds shown above. You can use “kept for more review” to save unfinished work.'
     : 'Confirm every open check and explain what you verified. You can then select approved below and send the resolutions with your review. Previously sent checks may be included again; the importer verifies the unchanged source and your earlier resolutions.' }));
   if (controls) {
     const button = h('button', { class: 'btn', text: 'Send source checks only', onclick: async () => {
