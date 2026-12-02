@@ -28,7 +28,7 @@ extraction nor reconciliation approves or publishes findings.
 
 Run `./review-dysphagia.command` to review the latest existing Dysphagia batch
 after extraction finishes. It chooses `gemma4:26b` and saves packets in the batch's
-`review/` folder. `--check` previews selection and extraction readiness without
+versioned `review-quality-<version>/` folder (or reuses `review/` when its code matches). `--check` previews selection and extraction readiness without
 inference; `--batch PATH` selects a particular batch. It does not re-extract papers,
 approve findings, or publish results. Completed packets are reused only when the
 reviewer's source and configuration checks match; incomplete attempts are preserved.

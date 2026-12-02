@@ -1,5 +1,8 @@
 """Review the latest Dysphagia extraction batch without re-extracting papers."""
 import argparse
+import hashlib
+from datetime import datetime
+import uuid
 import re
 import sys
 from pathlib import Path
@@ -51,7 +54,34 @@ def ready_papers(folder):
     return keys
 
 
-def review_batch(folder, check=False, run=run_command):
+def review_output(folder, fresh=False):
+    # Version the result-review code, not the frozen literal extraction evidence.
+    names = ('relationship_review.py', 'relationship_evidence.py', 'ollama_client.py',
+             'strict_data.py', 'extraction_chapters.py', 'dysphagia_scope.py',
+             'dysphagia_quality.py', 'review_dual_extract.py')
+    hashes = {name: hashlib.sha256((ROOT / 'scripts' / name).read_bytes()).hexdigest()
+              for name in names}
+    signature = hashlib.sha256((MODEL + str(sorted(hashes.items()))).encode()).hexdigest()[:12]
+    output = folder / ('review-quality-' + signature)
+    legacy = folder / 'review'
+    states = list(legacy.glob('*/status.json'))
+    if states and not fresh:
+        def same_code(path):
+            binding = read(path).get('binding', {})
+            return (binding.get('quality_code_sha256') == hashes['dysphagia_quality.py']
+                    and binding.get('scope_code_sha256') == hashes['dysphagia_scope.py']
+                    and binding.get('chapter_code_sha256') == hashes['extraction_chapters.py']
+                    and all(binding.get('code', {}).get(name) == hashes[name]
+                            for name in ('relationship_review.py', 'relationship_evidence.py',
+                                         'ollama_client.py', 'strict_data.py')))
+        if all(same_code(path) for path in states):
+            output = legacy
+    if fresh:
+        output = folder / (output.name + '-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6])
+    return output
+
+
+def review_batch(folder, check=False, run=run_command, fresh=False):
     folder = folder.expanduser().resolve()
     print(f'\nDysphagia batch: {folder}', flush=True)
     sys.path.insert(0, str(ROOT))
@@ -59,7 +89,7 @@ def review_batch(folder, check=False, run=run_command):
     if active_jobs():
         raise ValueError('Extraction, review or PDF preparation is still running. Let it finish, then run this shortcut again.')
     keys = ready_papers(folder)
-    output = folder / 'review'
+    output = review_output(folder, fresh=fresh)
     print(f'{len(keys)} extracted papers · reviewer {MODEL}', flush=True)
     print(f'Review folder: {output}', flush=True)
     if check:
@@ -72,7 +102,7 @@ def review_batch(folder, check=False, run=run_command):
               '--model', MODEL, '--run'])
     if (rc not in (0, 1) or not status.is_file()
             or status.stat().st_mtime_ns == previous_status_time):
-        raise RuntimeError('Review stopped. Existing work is preserved; check the messages above.')
+        raise RuntimeError('Review stopped. Existing work is preserved. If an incomplete attempt occupies this review folder, run review-dysphagia.command --fresh to create a separate attempt.')
     result = read(status)
     rows = result.get('papers', [])
     if (result.get('skipped') or len(rows) != len(keys)
@@ -90,10 +120,11 @@ def review_batch(folder, check=False, run=run_command):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--batch', type=Path, help='Choose a particular batch folder instead of the latest')
+    parser.add_argument('--fresh', action='store_true', help='Create a separate review attempt, preserving previous outputs and decisions')
     parser.add_argument('--check', action='store_true', help='Show the selected batch and check extraction readiness; no inference or file changes')
     args = parser.parse_args(argv)
     try:
-        return review_batch(args.batch or latest_batch(BASE), check=args.check)
+        return review_batch(args.batch or latest_batch(BASE), check=args.check, fresh=args.fresh)
     except KeyboardInterrupt:
         print('\nStopped. Existing work is preserved. Nothing approved or published.', file=sys.stderr)
         return 130

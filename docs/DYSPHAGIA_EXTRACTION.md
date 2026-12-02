@@ -1,6 +1,6 @@
 # Dysphagia: from full-text inclusion to source review
 
-The `dysphagia-v2` profile adapts the existing two-model, source-first extractor.
+The `dysphagia-v2` literal-extraction profile adapts the existing two-model, source-first extractor.
 It preserves original passages, PDF page references, literal table readings and
 disagreements. It adds swallowing-specific interpretation rules and structured
 measurement fields to the independent review stage. Aphasia keeps its existing
@@ -327,3 +327,20 @@ Neither model pass, review nor a full-text Include decision approves extracted
 findings. This implementation does not send findings to the review website or
 publish them. The next implementation stage is a chapter-specific, source-checked
 mapping into Dysphagia KB entries that retains these measurement distinctions.
+
+## Result-quality review update
+
+A candidate label such as “rTMS → swallowing reaction time” is not a clinical
+finding. The [result-review rules](extraction/dysphagia-results.md) now request a
+source-linked sentence and keep different outcomes and cited-study results apart.
+Detected mixed outcomes, methodological endpoints and prior-study results are held
+in the audit rather than emitted as normal clinical candidates. Neither a fluent
+sentence nor passing these checks establishes correctness.
+
+The same `review-dysphagia.command` reviews saved extraction evidence with these
+rules. When the old result-review code differs, it chooses a separate
+`review-quality-<version>` folder automatically. It reuses completed packets only
+when their provenance checks match. Your old `review/` folder and portal decisions
+remain intact. `--check` shows the destination without running models; `--fresh`
+starts a separate attempt after an interrupted or failed review. Review can take
+hours for a whole batch. It never approves or uploads results automatically.

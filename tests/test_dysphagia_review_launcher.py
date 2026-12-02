@@ -73,9 +73,9 @@ def test_review_uses_saved_extraction_and_default_reviewer_with_spaces(tmp_path)
     calls = []
     def run(args):
         calls.append(list(map(str, args)))
-        write(folder / 'review/batch-status.json', {'papers': [
+        write(launcher.review_output(folder) / 'batch-status.json', {'papers': [
             {'paper': 'DYS_test', 'status': 'requires_revision'}], 'skipped': []})
-        html = folder / 'review/DYS_test/review.html'
+        html = launcher.review_output(folder) / 'DYS_test/review.html'
         html.parent.mkdir(exist_ok=True)
         html.write_text('Human review needed')
         return 1
@@ -94,7 +94,7 @@ def test_review_uses_saved_extraction_and_default_reviewer_with_spaces(tmp_path)
 def test_failure_is_not_reported_as_completed(tmp_path, status):
     make_batch(tmp_path)
     def run(_):
-        write(tmp_path / 'review/batch-status.json', {'papers': [
+        write(launcher.review_output(tmp_path) / 'batch-status.json', {'papers': [
             {'paper': 'DYS_test', 'status': status}], 'skipped': []})
         return 1
     with pytest.raises(RuntimeError, match='failed or are missing'):
@@ -103,7 +103,20 @@ def test_failure_is_not_reported_as_completed(tmp_path, status):
 
 def test_old_success_report_cannot_hide_a_new_startup_failure(tmp_path):
     make_batch(tmp_path)
-    write(tmp_path / 'review/batch-status.json', {'papers': [
+    write(launcher.review_output(tmp_path) / 'batch-status.json', {'papers': [
         {'paper': 'DYS_test', 'status': 'requires_source_review'}], 'skipped': []})
     with pytest.raises(RuntimeError, match='Review stopped'):
         launcher.review_batch(tmp_path, run=lambda _: 1)
+
+
+def test_changed_review_version_preserves_old_outputs(tmp_path):
+    make_batch(tmp_path)
+    old = tmp_path / 'review/DYS_test/status.json'
+    write(old, {'binding': {'code': {}}, 'status': 'requires_revision'})
+    before = old.read_bytes()
+    output = launcher.review_output(tmp_path)
+    assert output.name.startswith('review-quality-')
+    assert output == launcher.review_output(tmp_path)
+    assert not output.exists() and old.read_bytes() == before
+    assert launcher.review_output(tmp_path, fresh=True) != output
+    assert launcher.review_output(tmp_path, fresh=True) != launcher.review_output(tmp_path, fresh=True)
