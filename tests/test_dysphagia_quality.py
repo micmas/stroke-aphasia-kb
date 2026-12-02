@@ -90,3 +90,8 @@ def test_statement_cannot_hide_extra_outcomes_behind_a_single_label():
     assert 'outcome_separation' not in {x['id'] for x in issues(u,{})}
     u['clinical_statement']['text']='Residue was higher in lobar stroke compared to deep stroke, whereas no difference was observed between brainstem and cerebellar stroke.'
     assert 'statement_scope' in {x['id'] for x in issues(u,{})}
+
+
+def test_age_group_description_is_context_but_age_predictor_is_retained():
+    assert 'study_characteristics' in {x['id'] for x in issues({'outcome':{'text':'mean age (±SD)'}},{})}
+    assert 'study_characteristics' not in {x['id'] for x in issues({'exposure':{'text':'age'},'outcome':{'text':'dysphagia'}},{})}

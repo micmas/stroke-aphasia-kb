@@ -4,7 +4,7 @@ import copy
 
 VERSION = 'dysphagia-clinical-result-v1'
 STATEMENT_FIELDS = ('result_ids', 'population_ids', 'comparison_ids', 'timing_ids', 'qualification_ids')
-BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution', 'statement_scope'}
+BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution', 'statement_scope', 'study_characteristics'}
 
 
 def statement_schema(ids):
@@ -81,6 +81,8 @@ def issues(unit, sources):
         add('candidate_structure', 'This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings.')
     if len(re.findall(r'\b(?:versus|vs)\b', exposure)) > 1:
         add('comparison_separation', 'This candidate combines separately described comparisons. Split the comparisons and link each result to its own groups, estimate and uncertainty before approval.')
+    if re.search(r'^(?:(?:mean|median|average)\s+)?age(?:\s|$)|sex distribution|percentage of males|proportion of males', outcome):
+        add('study_characteristics', 'This endpoint describes sample characteristics. Retain it as study context; an age or sex predictor of a swallowing outcome is a different clinical result.')
     families = [r'reaction time|transit time|kinematic|hyoid',
                 r'\bpas\b|\bap scores?\b|penetration|aspiration',
                 r'residue|clearance', r'\bfois\b|oral intake|tube depend',
