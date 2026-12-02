@@ -186,6 +186,24 @@ KINDS = frozenset({'current_result', 'methods', 'population_or_timing',
                   'author_interpretation', 'prior_study', 'table_or_figure', 'other', 'uncertain'})
 
 
+def strict_object(properties):
+    return {'type':'object','properties':properties,'required':list(properties),'additionalProperties':False}
+
+
+def literal_table_schema():
+    strings={'type':'array','items':{'type':'string'}}
+    return strict_object({'table_label':{'type':'string'},
+        'columns':{'type':'array','minItems':1,'items':strict_object({'path':strings})},
+        'rows':{'type':'array','minItems':1,'items':strict_object({'path':strings,'cells':strings})},
+        'notes':strings,'unresolved':strings})
+
+
+def classification_schema(ids):
+    # A keyed object binds every source ID exactly once; strict_data also rejects
+    # duplicate JSON keys. Classification never rewrites the original passage.
+    return strict_object({'items':strict_object({key:{'type':'string','enum':sorted(KINDS)} for key in sorted(ids)})})
+
+
 def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2))
 
@@ -211,7 +229,7 @@ def classify_rows(data, expected):
     return seen, issues
 
 
-def infer_json(prompt, directory, model, budget, images=None):
+def infer_json(prompt, directory, model, budget, images=None, schema=None):
     directory.mkdir(parents=True, exist_ok=False)
     (directory / 'prompt.txt').write_text(prompt)
     started = time.monotonic()
@@ -219,8 +237,11 @@ def infer_json(prompt, directory, model, budget, images=None):
             'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(),
             'image_sha256': [hashlib.sha256(image).hexdigest() for image in images or []],
             'temperature': 0, 'seed': 7, 'think': False, 'max_output_tokens': budget}
+    if schema is not None:
+        write_json(directory / 'schema.json',schema)
+        meta['schema_sha256']=hashlib.sha256((directory / 'schema.json').read_bytes()).hexdigest()
     try:
-        response = chat(prompt, model=model, fmt='json', max_tokens=budget,
+        response = chat(prompt, model=model, fmt=schema if schema is not None else 'json', max_tokens=budget,
                         temperature=0, seed=7, think=False, timeout=600,
                         **({'images': images, 'num_ctx': 24576} if images else {}))
         (directory / 'raw.json').write_text(response['text'])
@@ -228,6 +249,9 @@ def infer_json(prompt, directory, model, budget, images=None):
         if response.get('truncated_input') or response.get('truncated_output'):
             raise ValueError('Truncated inference; original output preserved for recovery')
         result = load_json(response['text'])
+        if schema is not None:
+            import jsonschema
+            jsonschema.validate(result,schema)
         meta['status'] = 'requires_source_review'
         return result
     except Exception as exc:
@@ -249,9 +273,22 @@ def model_identity(model):
         return {'name': model, 'digest_status': 'unavailable'}
 
 
-def run_evidence(pdf, citation, output, model, max_tokens=20000):
+def run_evidence(pdf, citation, output, model, max_tokens=20000, chapter='aphasia'):
     """Independent extraction from original sources; no previous model answers are inputs."""
     from extract import _extract_pdf_text
+    from extraction_chapters import apply_rules, identity as chapter_identity
+    clause_prompt = apply_rules(CLAUSE_PROMPT, chapter)
+    table_prompt = TABLE_PROMPT
+    if chapter=='dysphagia':
+        table_prompt += ('\nHEADER REPRESENTATION: The heading naming the left row-label column (e.g. Components or Characteristics) '
+                         'is NOT a row-section parent. Preserve it in notes as printed, not in every row path. '
+                         'Only genuine section labels that group subsets of rows become row parents. '
+                         'A header wrapped onto several lines within ONE column is ONE path element: join its lines with spaces, '
+                         'including its parenthesized units. Use separate path levels only for a visually spanning header '
+                         'over multiple data columns. Preserve actual spanning levels, group sample sizes and statistical labels.\n')
+        clause_prompt=clause_prompt.replace(
+            '{"items":[{"id":"exact supplied ID","kind":"current_result|methods|population_or_timing|author_interpretation|prior_study|table_or_figure|other|uncertain"}]}',
+            '{"items":{"exact supplied ID":"one enumerated classification"}}')
     from extract_analysis_inventory import source_units
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
@@ -260,6 +297,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
             'extraction_method': 'relationships-literal-v2', 'source_scope': 'main_paper_only',
             'pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(), 'pdf': str(pdf.resolve()),
             'max_output_tokens': max_tokens, 'temperature': 0, 'seed': 7, 'think': False}
+    if chapter!='aphasia':meta.update(chapter_identity(chapter))
     issues = []
     try:
         full_units = source_units(_extract_pdf_text(pdf)[0])
@@ -274,12 +312,13 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
             print(f'Table {index}/{len(source_tables)}: {table["table_id"]}, PDF page {table["pdf_page"]}', flush=True)
             key = f'{table["table_id"]}-page-{table["pdf_page"]}-{index}'
             entry = {'id': key, 'source': table, 'approved': False}
-            prompt = (TABLE_PROMPT + f'\nTARGET: {table["table_id"]}; PDF page {table["pdf_page"]}. '
+            prompt = (table_prompt + f'\nTARGET: {table["table_id"]}; PDF page {table["pdf_page"]}. '
                       'This may be a continued table page; preserve only this page.'
                       '\nPDF TEXT:\n' + table['text'])
             try:
                 entry['matrix'] = infer_json(prompt, output / 'tables' / key, model,
-                    min(max_tokens, 10000), [Path(table['image']).read_bytes()])
+                    min(max_tokens, 10000), [Path(table['image']).read_bytes()],
+                    **({'schema':literal_table_schema()} if chapter=='dysphagia' else {}))
                 canonical(entry['matrix'])
                 entry['status'] = 'requires_source_review'
             except Exception as exc:
@@ -300,11 +339,14 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
         labels = {}
         for index, chunk in enumerate(chunks, 1):
             print(f'Passages {index}/{len(chunks)} ({model})', flush=True)
-            prompt = CLAUSE_PROMPT.replace('{{CITATION}}', citation).replace('{{SOURCE}}',
+            prompt = clause_prompt.replace('{{CITATION}}', citation).replace('{{SOURCE}}',
                 '\n\n'.join(f'[{key}; PDF page {value["page"]}]\n{value["text"]}' for key, value in chunk))
             try:
                 data = infer_json(prompt, output / 'clauses' / f'window-{index:02d}', model,
-                                  min(max_tokens, 4000))
+                                  min(max_tokens, 4000),
+                                  **({'schema':classification_schema({key for key,_ in chunk})} if chapter=='dysphagia' else {}))
+                if chapter=='dysphagia':
+                    data={'items':[{'id':key,'kind':kind} for key,kind in data['items'].items()]}
                 classified, problems = classify_rows(data, {key for key, _ in chunk})
                 labels.update(classified)
                 issues.extend(f'window {index}: {problem}' for problem in problems)
@@ -320,7 +362,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
                             'All model labels and search tags are hints, not approved claims. '
                             'No passage is discarded because of its classification.'}
         write_json(output / 'raw.json', result)
-        identity = {'clause_prompt': CLAUSE_PROMPT, 'table_prompt': TABLE_PROMPT,
+        identity = {'clause_prompt': clause_prompt, 'table_prompt': table_prompt,
                     'source_hash': hashlib.sha256((output / 'source-units.json').read_bytes()).hexdigest()}
         meta['prompt_sha256'] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         meta.update(status='requires_review', issues=issues, passage_count=len(originals), table_count=len(tables))
@@ -333,7 +375,7 @@ def run_evidence(pdf, citation, output, model, max_tokens=20000):
         write_json(output / 'meta.json', meta)
 
 
-def pair_evidence(first, second, units):
+def pair_evidence(first, second, units, table_comparer=None):
     """Reconcile locations and literal tables, never scientific claims by majority vote."""
     if first.get('schema_version') != 'source-evidence-v1' or second.get('schema_version') != 'source-evidence-v1':
         raise ValueError('Evidence schema mismatch')
@@ -375,7 +417,7 @@ def pair_evidence(first, second, units):
                 raise ValueError('Missing independent table transcription')
             if a['source']['image_sha256'] != b['source']['image_sha256']:
                 raise ValueError('Independent table source images differ')
-            table = table_packet(a['matrix'], b['matrix'], key, a['source']['caption'], a['source']['pdf_page'])
+            table = (table_comparer or table_packet)(a['matrix'], b['matrix'], key, a['source']['caption'], a['source']['pdf_page'])
             table['source_image_sha256'] = a['source']['image_sha256']
             notes = ' '.join(table.get('notes_A', []) + table.get('notes_B', []))
             if re.search(r'\bbold|italic|colour|color|underlin', notes, re.I):

@@ -801,7 +801,10 @@ def main(argv=None):
     if a.recover_from and a.output_dir.resolve()==a.recover_from.resolve():p.error('Recovery requires a new output directory')
     for source in (a.run_dir,a.review_dir):
         if a.output_dir.resolve().is_relative_to(source.resolve()):p.error('Output must be separate from extraction and review inputs')
-    rows=read(a.run_dir/'batch-config.json')['manifest']['papers']
+    manifest=read(a.run_dir/'batch-config.json')['manifest']
+    if manifest.get('chapter', 'aphasia') != 'aphasia' or any(r.get('chapter', 'aphasia') != 'aphasia' for r in manifest['papers']):
+        p.error('Dysphagia uses kb.py review for source packets. The Aphasia draft mapper does not support swallowing measures yet.')
+    rows=manifest['papers']
     if a.papers:
         missing=set(a.papers)-{r['key'] for r in rows}
         if missing:p.error('Unknown papers: '+', '.join(sorted(missing)))

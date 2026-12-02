@@ -10,6 +10,7 @@ For setup and the complete procedure, follow [HOWTO](HOWTO.md).
 | `sync --intake` | Download, prepare PDFs and publish metadata together | Writes source files and metadata; no models |
 | `status --jobs` | Show active KB model processes | Read-only |
 | `prepare` | Select registered papers and freeze their source manifest; hold PDFs over 50 pages | Writes manifest; no inference |
+| `prepare-dysphagia` | Freeze full-text-included Dysphagia sources and screening provenance | Writes manifest; no inference; [workflow](DYSPHAGIA_EXTRACTION.md) |
 | `extract` | Two independent local extractions | Preview by default; `--run` starts inference |
 | `review` | Generate an incomplete source-review aid; human verification required | Preview by default; `--run` starts inference |
 | `source-check` | Check and recover reviewed candidates against the main PDF | Preview by default; `--run` starts mapper and checker; `--convert` writes held drafts |
@@ -22,6 +23,24 @@ For setup and the complete procedure, follow [HOWTO](HOWTO.md).
 Use `COMMAND --help` for its full options. `validate` also exposes the KB query
 options described by its help. Run outputs are separate from `drafts/`: neither
 extraction nor reconciliation approves or publishes findings.
+
+## One-command Dysphagia batch
+
+Run `./review-dysphagia.command` to review the latest existing Dysphagia batch
+after extraction finishes. It chooses `gemma4:26b` and saves packets in the batch's
+versioned `review-quality-<version>/` folder (or reuses `review/` when its code
+matches). `--check` previews selection and extraction readiness without inference;
+`--batch PATH` selects a particular batch, and `--fresh` creates a separate attempt. It does not re-extract papers,
+approve findings, or publish results. Completed packets are reused only when the
+reviewer's source and configuration checks match; incomplete attempts are preserved.
+
+Run `./extract-dysphagia.command` to prepare current full-text includes, extract
+local PDFs, and generate provisional review packets. It chooses the established
+models and creates a new results folder. Progress and the folder location appear
+in the terminal. `--check` checks readiness without starting models; `--limit 3`
+limits ready papers. This starts a new batch, not an incremental sync or resume.
+See [Dysphagia extraction](DYSPHAGIA_EXTRACTION.md) for setup, limitations and
+advanced commands. Existing extraction/review code remains unchanged.
 
 ## Portal downloads and busy models
 
