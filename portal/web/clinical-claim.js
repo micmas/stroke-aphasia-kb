@@ -3,6 +3,8 @@ export function claimRequirements(finding) {
   if (finding.source_kind !== 'proposal') return null;
   const holds = [...(finding.clinical_holds || [])];
   const target = String(finding.target || '').toLowerCase();
+  if (!target.trim() || target === 'outcome requires source review') holds.push({id:'candidate_structure',note:'Identify an actual clinical endpoint. Sample counts and study descriptions are context, not findings.'});
+  if ((String(finding.source_id || '').match(/\b(?:versus|vs)\b/gi) || []).length > 1) holds.push({id:'comparison_separation',note:'Split the separately analysed comparisons and source-check each result before approval.'});
   const groups = [
     [/reaction time|transit time|kinematic|hyoid/, /\bpas\b|\bap scores?\b|penetration|aspiration/, /residue|clearance/, /\bfois\b|oral intake|tube depend/, /self.rat|quality of life|\beat.?10\b/],
     [/\bpas\b/, /\bpr\b/, /\bmss\b/, /\bwst\b/, /\bvfss\s+scores?\b/],

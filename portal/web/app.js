@@ -523,6 +523,7 @@ function findingCard(d, f, r, save, pdf) {
     f.source_kind === 'proposal' ? h('p', { class:'small muted', text:`Candidate relationship: ${f.proposal_label || `${f.source_id} → ${f.target}`}` }) : null,
     h('p', { class: 'claim', text: claimCur || 'No result statement has been written yet.' }),
     holdNotes.map(note => h('p', {class:'notice', text:note})),
+    f.clinical_statement_sources?.missing_details?.length ? h('p', {class:'small muted',text:'Details not located in the proposed statement: ' + f.clinical_statement_sources.missing_details.map(x=>x.replaceAll('_',' ')).join(', ') + '. Check the source; an empty field does not establish that the paper omitted it.'}) : null,
     needsStatement ? h('p', { class:'notice', text:'Use the source to state who was studied, one measured outcome, what changed or did not, the actual comparison and assessment timing. Retain missing details and study limitations. Checking quotations alone does not create a finding.' }) : null,
     f.proposal_origin?h('p',{class:'small muted',text:`Unverified proposal · ${f.proposal_origin.replaceAll('_',' ')} · ${(f.proposal_result||'').replaceAll('_',' ')}`}):null,
     f.measurement_details?.length?h('details',{},h('summary',{text:'Swallowing and predictor measurement details — check against the paper'}),

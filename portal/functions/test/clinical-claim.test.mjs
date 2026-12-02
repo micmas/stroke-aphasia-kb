@@ -40,3 +40,10 @@ test('a fluent rewrite cannot hide multiple outcomes or a methodological endpoin
 test('an examination modality does not become a second endpoint',()=>{
   assert.deepEqual(claimRequirements({...f,target:'PAS score on VFSS'}).holds,[]);
 });
+
+test('sample placeholders and separate comparisons cannot be approved by fluent edits',()=>{
+  for (const candidate of [{...f,target:'Outcome requires source review'}, {...f,source_id:'infratentorial vs supratentorial, PAS > 5 vs <= 5'}]) {
+    const r=review();r.findings.U001.edits.claim='Ninety four patients were included in the final analysis.';
+    assert.ok(validateReview(r,candidate,bound(),true));
+  }
+});
