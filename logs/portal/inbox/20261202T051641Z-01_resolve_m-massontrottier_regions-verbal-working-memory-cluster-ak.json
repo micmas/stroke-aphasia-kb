@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+ "citation": "@Akkad2023",
+ "draft_digest": "sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "checked"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T05:16:41.550Z",
+ "portal": 1
+}

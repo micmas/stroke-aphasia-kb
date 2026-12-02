@@ -1,0 +1,189 @@
+{
+ "kind": "verdict",
+ "id": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+ "citation": "@Akkad2023",
+ "verdict": "approve",
+ "rationale": "",
+ "per_finding": [
+  {
+   "id": "f1",
+   "verdict": "agree",
+   "concern": "",
+   "supports_approval": true,
+   "passages": {
+    "0": "fine",
+    "1": "fine",
+    "2": "fine",
+    "3": "fine",
+    "4": "fine",
+    "5": "fine",
+    "6": "fine",
+    "7": "fine",
+    "8": "fine",
+    "9": "fine",
+    "10": "fine"
+   },
+   "passage_check_sources": {
+    "0": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:15:52.451Z",
+     "source": {
+      "draft": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+      "finding": "f1",
+      "passage": "0",
+      "draft_digest": "sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "1": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:16:00.911Z",
+     "source": {
+      "draft": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+      "finding": "f1",
+      "passage": "1",
+      "draft_digest": "sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "2": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:16:16.278Z",
+     "source": {
+      "draft": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+      "finding": "f1",
+      "passage": "2",
+      "draft_digest": "sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "3": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:34.379Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "2",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427",
+     "correction": {
+      "quote": "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+      "page": 2
+     }
+    },
+    "4": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:34.379Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "3",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "5": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:34.379Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "5",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "6": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:16:31.209Z",
+     "source": {
+      "draft": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+      "finding": "f1",
+      "passage": "6",
+      "draft_digest": "sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "7": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:34.379Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "7",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "8": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:34.379Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "9",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "9": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:06:34.379Z",
+     "source": {
+      "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+      "finding": "f1",
+      "passage": "8",
+      "draft_digest": "sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32"
+     },
+     "pdf_fingerprint": "39f5b077194c3427"
+    },
+    "10": {
+     "kind": "shared_source_passage_check",
+     "mode": "source_only",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-02T05:05:07.788Z",
+     "source": {
+      "draft": "drafts/regions/lifc_executive_cluster__Akkad2023__R007.md",
+      "finding": "f1",
+      "passage": "5",
+      "draft_digest": "sha256:48f2a2b573ed57fe599c1bb51d2fae2e8c5daf26321dc116acb9463941b4cc08"
+     },
+     "pdf_fingerprint": "39f5b077194c3427",
+     "correction": {
+      "quote": "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). ",
+      "page": 3
+     }
+    }
+   }
+  }
+ ],
+ "draft_digest": "sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64",
+ "finding_ids": [
+  "f1"
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T05:16:41.550Z",
+ "portal": 1
+}
