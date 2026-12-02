@@ -1,0 +1,58 @@
+import sys
+from pathlib import Path
+import jsonschema
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+from dysphagia_quality import issues, valid_statement, statement_schema, screen_candidates
+
+
+def test_review_table_rows_are_secondary_and_bundled_outcomes_are_flagged():
+    unit = {'origin': 'prior_study', 'relation': 'intervention_contrast',
+            'exposure': {'text': 'Real rTMS'}, 'outcome': {'text': 'swallow reaction time, AP scores and residue'},
+            'table_ids': ['T1'], 'evidence_ids': ['P4']}
+    codes = {x['id'] for x in issues(unit, {'P4': {'text': 'Multiple studies in table'}})}
+    assert {'secondary_result','outcome_separation','clinical_statement','treatment_comparison','table_result_scope'} <= codes
+    original={'units':[unit], 'accounting':{'P4':'represented'}}
+    result, held=screen_candidates(original)
+    assert result['units']==[] and result['accounting']['P4']=='prior_study'
+    assert held[0]['origin']==unit['origin'] and original['accounting']['P4']=='represented'
+    assert held[0]['quality_holds'] and 'quality_holds' not in unit
+
+
+def test_current_synthesis_is_not_discarded_when_it_shares_a_passage():
+    prior={'origin':'prior_study','evidence_ids':['P1']}
+    synthesis={'origin':'current_study','evidence_ids':['P1']}
+    result,held=screen_candidates({'units':[prior,synthesis],'accounting':{'P1':'represented'}})
+    assert result['units']==[synthesis] and held[0]['origin']==prior['origin']
+    assert result['accounting']['P1']=='represented'
+
+
+def test_statement_needs_linked_result_and_valid_sources_not_just_fluent_text():
+    statement={'text':'Participants had lower residue scores after treatment; there was no control group.',
+               'result_ids':['P1'],'population_ids':[],'comparison_ids':['P2'],'timing_ids':[],
+               'qualification_ids':['P2'],'missing_details':['magnitude']}
+    jsonschema.validate(statement,statement_schema({'P1','P2'}))
+    unit={'clinical_statement':statement,'evidence_ids':['P1']}
+    assert valid_statement(unit,{'P1':{},'P2':{}})
+    assert not valid_statement(unit,{'P1':{}})
+    unit['evidence_ids']=['P3']
+    assert not valid_statement(unit,{'P1':{},'P2':{}})
+    statement['text']='Real rTMS → lower residue score in participants'
+    assert not valid_statement(unit,{'P1':{},'P2':{}})
+
+
+def test_one_airway_construct_is_not_split_because_of_the_word_and():
+    unit={'origin':'current_study','outcome':{'text':'penetration and aspiration score'}}
+    assert 'outcome_separation' not in {x['id'] for x in issues(unit,{})}
+
+
+def test_separate_scales_and_physiology_components_are_not_a_single_result():
+    for label in ('PAS scores, PR scores, and MSS scores', 'laryngeal elevation and tongue base retraction', 'VFSS and WST'):
+        assert 'outcome_separation' in {x['id'] for x in issues({'outcome':{'text':label}}, {})}
+    assert 'methodological_endpoint' in {x['id'] for x in issues({'outcome':{'text':'allocation concealment and selective reporting'}}, {})}
+    unit={'origin':'current_study','outcome':{'text':'PAS scores, PR scores, and MSS scores'},'evidence_ids':['P1']}
+    result,held=screen_candidates({'units':[unit],'accounting':{'P1':'represented'}})
+    assert result['units']==[] and held and result['accounting']['P1']=='unresolved'
+
+
+def test_modality_is_not_mistaken_for_a_second_outcome():
+    assert 'outcome_separation' not in {x['id'] for x in issues({'outcome': {'text': 'PAS score on VFSS'}}, {})}

@@ -270,6 +270,10 @@ def proposal_schema(target_ids, supplied_ids, table_ids=(), chapter='aphasia', i
     for field in ['exposure', 'outcome']:
         unit['properties'][field]['properties']['source_id'].update(enum(['']+sorted(supplied_ids)))
     definitions = {}
+    if chapter == 'dysphagia':
+        from dysphagia_quality import statement_schema
+        unit['properties']['clinical_statement'] = statement_schema(supplied_ids)
+        unit['required'].append('clinical_statement')
     if chapter=='dysphagia' and include_measurements:
         from extraction_chapters import measurement_schema
         unit['properties']['swallowing_measurement']=measurement_schema(supplied_ids)
@@ -522,6 +526,11 @@ def render_sheet(output, evidence, frame, units, audit, pdf):
     ordered = sorted(units, key=lambda u: (not bool(set(u['flags']) - citation_flags), u['id']))
     for unit in ordered:
         parts.append('<article><h2>'+esc(unit['id'])+': '+esc(unit['exposure']['text'])+' → '+esc(unit['outcome']['text'])+'</h2>')
+        if 'clinical_statement' in unit:
+            statement = unit['clinical_statement']
+            parts.append('<h3>Provisional result statement — not verified</h3><p>'+esc(statement.get('text') or 'No usable result statement. This remains a candidate requiring source resolution.')+'</p>')
+            parts.append('<p>Material details not located: '+esc(', '.join(statement.get('missing_details', [])) or 'None selected by the model; verify against the source')+'</p>')
+            parts.append('<details><summary>Statement source links</summary><pre>'+esc(json.dumps(statement, indent=2))+'</pre></details>')
         content_flags = [flag for flag in unit['flags'] if flag not in citation_flags]
         links = [flag for flag in unit['flags'] if flag in citation_flags]
         parts.append('<p class="flag">Interpretation / source checks: '+esc(', '.join(content_flags) or 'Not checked; independent source review required')+'</p>')
@@ -591,6 +600,7 @@ def review_one(run_dir, row, output, model, host, budget, tags):
     if chapter=='dysphagia':binding.update(identity(chapter));binding['chapter_code_sha256']=digest(Path(__file__).with_name('extraction_chapters.py'))
     if chapter == 'dysphagia':
         binding['scope_code_sha256'] = digest(Path(__file__).with_name('dysphagia_scope.py'))
+        binding['quality_code_sha256'] = digest(Path(__file__).with_name('dysphagia_quality.py'))
     if output.exists():
         state = read(output / 'status.json') if (output / 'status.json').exists() else {}
         if state.get('binding') == binding and state.get('status') in {'requires_source_review', 'requires_revision'} and state.get('output_hashes'):
@@ -682,10 +692,18 @@ def review_one(run_dir, row, output, model, host, budget, tags):
             context_ids = {r['evidence_id'] for r in context_rows}
             supplied_ids = target_ids | context_ids | nearby_ids
             prompt = apply_rules(PROPOSAL_PROMPT, chapter) + ('''\nIdentify current-study findings only. Protocol descriptions, eligibility cutoffs and instrument definitions are context, not findings; give them methods_only dispositions. Leave measurement extraction to the separate whole-paper pass. Separate independently reported outcomes (for example PAS versus residue versus secretions); do not make one combined outcome merely because they share a sentence. A composite score explicitly analysed as a total remains one outcome. Preserve nulls. Do not emit empty exposure/outcome placeholders or turn Discussion mechanisms into tested effects.\n''' if chapter=='dysphagia' else '') + '\nTABLE INDEX:\n' + json.dumps(table_index)
+            if chapter == 'dysphagia':
+                from dysphagia_quality import STATEMENT_PROMPT, screen_candidates, issues as clinical_issues, statement_sources
+                prompt = prompt.replace('Return JSON selection records, NO summaries, quotes or numeric values.',
+                                        'Return JSON selection records with a source-bound provisional clinical_statement.')
+                prompt += '\n' + STATEMENT_PROMPT
             prompt += '\nCONTEXT:\n' + source_text(context_rows) + '\nNEARBY CONTEXT:\n' + source_text([r for r in rows if r['evidence_id'] in nearby_ids-target_ids-context_ids])
             prompt += '\nTARGET IDS: ' + ', '.join(sorted(target_ids)) + '\nTARGET:\n' + source_text(window)
             data = call(prompt, proposal_schema(target_ids, supplied_ids, tables,chapter,
                         include_measurements=chapter!='dysphagia'), output / f'window-{number:02d}', model, host, min(budget, 10000 if chapter=='dysphagia' else 6000))
+            if chapter == 'dysphagia':
+                data, secondary = screen_candidates(data)
+                suppressed.extend({'window':number, 'reason':'Clinical candidate held for attribution, outcome separation or context classification; inspect quality_holds', 'unit':u} for u in secondary)
             covered, disposed = set(), set()
             for unit in data['units']:
                 if not any(data['accounting'].get(sid) == 'represented' for sid in unit['evidence_ids']):
@@ -701,6 +719,8 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                         unit['label_match_candidates'][field] = sorted(k for k in supplied_ids if value in normalized(sources[k]['source']['text']))
                 flags, linked = gate_unit(unit, {k: sources[k] for k in supplied_ids}, target_ids, tables)
                 if chapter == 'dysphagia':
+                    flags.extend(x['id'] + ': ' + x['note'] for x in clinical_issues(unit, {k:sources[k] for k in supplied_ids}))
+                    unit['context_ids'] += [sid for sid in statement_sources(unit) if sid in supplied_ids and sid not in unit_ids(unit)]
                     flags.append('Swallowing protocol, score meaning and analysis scope require human source review')
                 unit.update(id=f'U{len(units)+1:03d}', flags=flags, linked_tables=linked, approved=False,
                             status='requires_source_review' if not flags else 'requires_resolution')

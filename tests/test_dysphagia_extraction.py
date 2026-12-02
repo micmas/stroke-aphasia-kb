@@ -269,7 +269,8 @@ def test_dual_extraction_to_swallowing_review_with_fake_models(tmp_path, monkeyp
                     exposure={'text': 'FEES', 'source_id': sid}, outcome={'text': 'PAS', 'source_id': sid},
                     relation='descriptive', effect_unit='descriptive', result_status='no_test_reported',
                     outcome_type='status_at_assessment', direction='not_stated', direction_source_id='',
-                    origin='current_study')
+                    origin='current_study', clinical_statement={'text':'', 'result_ids':[], 'population_ids':[], 'comparison_ids':[], 'timing_ids':[], 'qualification_ids':[], 'missing_details':['comparison']})
+        assert 'No arrows, endpoint lists or treatment advice' in prompt
         result = {'units': [unit], 'accounting': {key: 'represented' if key == sid else 'unresolved' for key in ids}}
         jsonschema.validate(result, schema)
         return result
