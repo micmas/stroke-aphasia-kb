@@ -27,6 +27,7 @@ export function sampleCheckKey(draft, finding, passage, review, context) {
       statistics_n: finding.statistics?.n ?? null, statistics_n_analysed: finding.statistics?.n_analysed ?? null } });
 }
 
+const concernKey = (draft, context, finding, index) => stable([draft.path, context.digest, finding.id, String(index)]);
 function forgetCheck(cache, key) {
   delete cache.checks[key];
   const alias = cache.aliases?.[key];
@@ -86,6 +87,11 @@ export function applySharedSampleChecks(draft, review, cache, context) {
     fr.passages ||= {};
     for (const [index, passage] of (finding.source_passages || []).entries()) {
       const pk = String(index);
+      const concern = cache.concerns?.[concernKey(draft,context,finding,index)];
+      if (concern && fr.sampleCheckSources?.[pk]?.mode !== 'direct' && (!fr.passages[pk] || fr.passages[pk] === 'fine')) {
+        fr.passages[pk] = concern; (fr.sampleCheckOverrides ||= {})[pk] = true;
+        if(fr.sampleCheckSources) delete fr.sampleCheckSources[pk]; changed = true;
+      }
       const scopedKey = sampleCheckKey(draft, finding, passage, fr, context);
       const identity = passageIdentity(draft,passage,context);
       const key = scopedKey || identity;
@@ -139,6 +145,9 @@ export function restorePassageChecks(drafts, bindings, records, cache, contextFo
       }
       for (const index of new Set([...Object.keys(submitted.passages || {}), ...Object.keys(fr.passageEdits || {})])) {
         const value = submitted.passages?.[index];
+        const ck = concernKey(d,context,f,index);
+        if(value && value !== 'fine') (cache.concerns ||= {})[ck] = value;
+        else if(cache.concerns) delete cache.concerns[ck];
         if ((value && value !== 'fine') || (!value && !fr.passageEdits?.[index]) || !f.source_passages?.[Number(index)]) continue;
         const key = sampleCheckKey(d,f,f.source_passages[Number(index)],fr,context);
         // A newer browser decision or revocation must not be overwritten by old receipts.

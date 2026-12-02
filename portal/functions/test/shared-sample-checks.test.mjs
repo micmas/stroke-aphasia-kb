@@ -178,3 +178,14 @@ test('submitted corrections restore only for the same reviewer and exact source 
  restorePassageChecks([d],{[d.path]:{digest:context.digest}},records,cache,()=>context);
  assert.equal(Object.keys(cache.checks).length,0);
 });
+
+test('a saved concern in this draft wins over another drafts positive source check',()=>{
+ const d=draft(),other=draft('other'),f=d.findings[0],cache={};
+ const records=[{kind:'verdict',id:d.path,reviewer:context.reviewer,submitted:'2026-12-02T01:00:00Z',draft_digest:context.digest,per_finding:[{id:f.id,passages:{0:'not_in_paper'}}]}];
+ const r=freshReview(context.digest);setPassageCheck(other,other.findings[0],0,r,cache,context,'fine');
+ restorePassageChecks([d],{[d.path]:{digest:context.digest}},records,cache,()=>context);
+ const reopened=freshReview(context.digest);applySharedSampleChecks(d,reopened,cache,context);
+ assert.equal(reopened.findings.f1.passages[0],'not_in_paper');
+ setPassageCheck(d,f,0,reopened,cache,context,'fine');applySharedSampleChecks(d,reopened,cache,context);
+ assert.equal(reopened.findings.f1.passages[0],'fine');
+});
