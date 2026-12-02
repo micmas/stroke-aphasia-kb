@@ -10,6 +10,7 @@ directory = "dist"
 binding = "ASSETS"
 run_worker_first = true
 [vars]
+REVIEW_APPROVERS = "m.massontrottier@uq.edu.au"
 GITHUB_BRANCH = "main"
 SCREENING_CHAPTER = "dysphagia"
 ACCESS_TEAM_DOMAIN = "sparkling-bird-a757"
