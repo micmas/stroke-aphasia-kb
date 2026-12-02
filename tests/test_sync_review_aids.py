@@ -12,6 +12,8 @@ def fixture(tmp_path):
     (folder.parent/'batch-status.json').write_text(json.dumps({'papers':[{'paper':key,'status':'requires_revision'}]}))
     (folder/'audit.json').write_text('{"coverage_issues":["unresolved"]}')
     (folder/'review.html').write_text(f'<html><body><a href="{pdf.as_uri()}#page=2">Original PDF</a><p>Exact α quotation</p></body></html>')
+    (folder/'evidence.json').write_text('{"passages":[]}')
+    (folder/'proposals.json').write_text('{"units":[]}')
     return batch,pdf
 
 def test_dependencies_preserve_bytes_and_reports_remain_unapproved(tmp_path):

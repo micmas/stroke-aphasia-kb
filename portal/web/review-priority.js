@@ -75,3 +75,21 @@ export function rankPapers(drafts, titles = {}, order = 'priority', topic = 'all
   }).filter(p => topic === 'all' || p.topics.includes(topic))
     .sort((a, b) => (order === 'az' ? 0 : a.priority.tier - b.priority.tier) || String(a.citation).localeCompare(String(b.citation)));
 }
+
+export const DYSPHAGIA_TOPICS = [
+ {id:'swallowing',label:'Swallowing assessment',description:'FEES, VFSS, swallowing safety, residue and oral intake.'},
+ {id:'recovery',label:'Recovery and prediction',description:'Recovery over time, lesion location and predictors of swallowing outcomes.'},
+ {id:'treatment',label:'Treatment and rehabilitation',description:'Swallowing therapies, stimulation and treatment response.'},
+ {id:'synthesis',label:'Reviews and evidence synthesis',description:'Review-level evidence, kept distinct from original study results.'},
+];
+const dysPatterns={swallowing:/fees|vfss|videofluoro|assessment|swallow|dysphagi/,recovery:/recover|predict|risk|lesion|infarct|prognos/,treatment:/therap|treatment|rehabilit|stimulation|intervention/,synthesis:/review|meta.analysis|synthesis/};
+export function chapterTopics(chapter){return chapter==='dysphagia'?DYSPHAGIA_TOPICS:REVIEW_TOPICS;}
+export function rankChapterPapers(drafts,titles={},order='priority',topic='all',chapter='aphasia'){
+ if(chapter!=='dysphagia')return rankPapers(drafts,titles,order,topic);
+ return rankPapers(drafts,titles,'az','all').map(p=>{
+  const title=words(titles[p.citation]);const content=title+' '+words(p.drafts.flatMap(d=>d.findings.map(f=>f.claim)).join(' '));
+  const topics=Object.entries(dysPatterns).filter(([id,pattern])=>pattern.test(id==='synthesis'?title:content)).map(([id])=>id);
+  const central=topic!=='all'&&dysPatterns[topic]?.test(title);
+  return {...p,topics,priority:{tier:central?1:2,label:topic==='all'?'All topics':central?'Closest match':'Relevant findings',reason:'Title and proposal relevance only; population and evidence still require source review'}};
+ }).filter(p=>topic==='all'||p.topics.includes(topic)).sort((a,b)=>(order==='az'?0:a.priority.tier-b.priority.tier)||a.citation.localeCompare(b.citation));
+}

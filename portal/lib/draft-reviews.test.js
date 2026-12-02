@@ -1,0 +1,32 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {readFileSync} from 'node:fs';import {gzipSync} from 'node:zlib';
+import {validateReview,draftReviews} from './draft-reviews.js';
+const path='dysphagia/DYS_0123456789abcdef/U001';
+const finding={id:'U001',source_path:path,source_passages:[{page:1,quote:'Original'}]};
+const binding={digest:'a'.repeat(64),findings:['U001'],obligations:['completeness']};
+const fresh=()=>({digest:binding.digest,verdict:'agree_defer',rationale:'Needs checking',marks:[],resolutions:{},findings:{U001:{verdict:'unsure',concern:'',edits:{claim:'Correction'},passages:{0:'unsure'},added:[]}}});
+test('source checks cannot be bypassed by a client approval',()=>{
+ const r=fresh();r.verdict='approve';assert.match(validateReview(r,finding,binding,false),/approver/);
+ assert.ok(validateReview(r,finding,binding,true));r.findings.U001.verdict='agree';r.findings.U001.passages[0]='fine';assert.ok(validateReview(r,finding,binding,true));
+ r.resolutions.completeness={confirmed:true,note:'Checked Results, tables and figures, pages 1–9.'};assert.equal(validateReview(r,finding,binding,true),null);
+ r.marks.push({quote:'Omitted result',page:1,note:'Add'});assert.ok(validateReview(r,finding,binding,true));
+});
+test('save, reload, reviewer isolation, stale versions and atomic audit history',async()=>{
+ const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../../deployment/dysphagia-review/draft-reviews.sql',import.meta.url),'utf8'));
+ const wrap=(query,args=[])=>({bind(...values){return wrap(query,values);},async all(){return{results:sql.prepare(query).all(...args)};},run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}});
+ const db={prepare:q=>wrap(q),async batch(statements){sql.exec('BEGIN');try{const result=statements.map(s=>s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ const packet={findings:[finding],bindings:{[path]:binding}};
+ const bucket={async get(key){if(key==='review-aids/index.json')return{json:async()=>({papers:[{id:'DYS-0123456789abcdef',packet:'/review-aids/batch/DYS_0123456789abcdef/reviewer.json'}]})};return{body:new Response(gzipSync(JSON.stringify(packet))).body};}};
+ const env={PRIVATE:bucket,SCREENING:db,REVIEW_APPROVERS:'owner@example.org'};
+ const request=(review,revision=0,origin='https://review.test')=>new Request('https://review.test/api/draft-reviews',{method:'POST',headers:{Origin:origin},body:JSON.stringify({path,revision,review})});
+ const user={email:'owner@example.org'};
+ assert.equal((await draftReviews(request(fresh(),0,'https://evil.test'),env,user)).status,403);
+ const saved=await draftReviews(request(fresh()),env,user);assert.equal(saved.status,200);assert.equal((await saved.json()).published,false);
+ assert.equal((await draftReviews(request(fresh()),env,user)).status,409);
+ const changed=fresh();changed.digest='b'.repeat(64);assert.equal((await draftReviews(request(changed,1),env,user)).status,409);
+ const get=()=>new Request('https://review.test/api/draft-reviews');
+ const restored=await (await draftReviews(get(),env,user)).json();assert.equal(restored.reviews[path].review.findings.U001.edits.claim,'Correction');
+ assert.deepEqual((await (await draftReviews(get(),env,{email:'second@example.org'})).json()).reviews,{});
+ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM draft_review_events').get().n,1);
+ assert.equal((await draftReviews(request(fresh(),1),env,user)).status,200);assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM draft_review_events').get().n,2);
+ sql.close();
+});

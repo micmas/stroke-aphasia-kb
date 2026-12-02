@@ -3,6 +3,7 @@ import argparse, datetime, gzip, hashlib, html, json, mimetypes, os, re, subproc
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from collect_open_access import R2
+from build_review_packet import packet
 
 def prepare(batch):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+',batch.name): raise ValueError('Invalid batch name')
@@ -39,7 +40,8 @@ def prepare(batch):
         for name in ('audit.json','evidence.json','study-frame.json','proposals.json','status.json','worklist.json','measurement-audit.json','measurement-sources.json'):
             p=directory/name
             if p.exists(): objects[prefix+name]=(p.read_bytes(),'application/json',True)
-        entries.append({'id':paper['record_id'],'title':paper.get('title') or key,'batch':batch.name,'status':'requires_source_review','approved':False,'review':'/'+prefix+'review.html','audit':'/'+prefix+'audit.json','source_sha256':paper['pdf_sha256']})
+        objects[prefix+'reviewer.json']=(json.dumps(packet(paper,directory,prefix),ensure_ascii=False).encode(),'application/json',True)
+        entries.append({'packet':'/'+prefix+'reviewer.json','id':paper['record_id'],'title':paper.get('title') or key,'batch':batch.name,'status':'requires_source_review','approved':False,'review':'/'+prefix+'review.html','audit':'/'+prefix+'audit.json','source_sha256':paper['pdf_sha256']})
     if not entries: raise ValueError('No completed review aids found')
     return objects,entries
 

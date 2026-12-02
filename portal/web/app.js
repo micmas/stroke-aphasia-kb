@@ -33,12 +33,15 @@ import { hasFindingEdits, correctedPassage, savePassageCorrection, passageEditsP
 import { selectedResolutions, approvalReadiness } from './source-resolutions.js';
 import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources } from './shared-sample-checks.js';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
-import { rankPapers, REVIEW_TOPICS } from './review-priority.js';
+import { rankChapterPapers, chapterTopics } from './review-priority.js';
+import { loadChapterDrafts } from './chapter-drafts.js';
 import { loadExportText } from './load-export.js';
 import { openAccessNote } from './open-access.js';
 import {createDysphagiaReview} from './dysphagia-review.js';
 import {instrumentalLabels} from './dysphagia-priority.js';
 const DYSPHAGIA=document.documentElement.dataset.chapter==='dysphagia';
+const REVIEW_TOPICS=chapterTopics(DYSPHAGIA?'dysphagia':'aphasia');
+const rankPapers=(drafts,titles,order,topic)=>rankChapterPapers(drafts,titles,order,topic,DYSPHAGIA?'dysphagia':'aphasia');
 const dysphagia=DYSPHAGIA?createDysphagiaReview(api):null;
 
 const oaPdfs=new Map();
@@ -86,7 +89,15 @@ async function api(path, init) {
 /** Send records to the repository in one request = one commit, however many there are. */
 async function sendAll(records) {
   if (!records.length) return { files: [] };
-  if(DYSPHAGIA){const out=await dysphagia.send(records);state.oaWarning=out.oaWarning||'';for(const r of records)if(r.decision==='exclude')oaPdfs.delete(r.id);return out;}
+  if(DYSPHAGIA){
+    if(records.every(r=>r.kind==='screen')){const out=await dysphagia.send(records);state.oaWarning=out.oaWarning||'';for(const r of records)if(r.decision==='exclude')oaPdfs.delete(r.id);return out;}
+    const draft=state.draft;if(!draft||records.some(r=>r.id!==draft.path))throw new Error('Open the current finding before saving.');
+    const previous=state.chapterReviews[draft.path];
+    const sourceOnly=records.every(r=>r.kind==='resolve');
+    const review=sourceOnly?{...(previous?.digest===draft.r.digest?previous.review:{digest:draft.r.digest,verdict:'',rationale:'',findings:{},marks:[]}),resolutions:draft.r.resolutions}:draft.r;
+    const out=await api('draft-reviews',{method:'POST',body:JSON.stringify({path:draft.path,revision:previous?.revision||0,review})});
+    state.chapterReviews[draft.path]=out;refreshChapterReceipts();return out;
+  }
   const out = await api('reviews', { method: 'POST', body: JSON.stringify({ records }) });
   state.oaWarning=out.oaWarning||'';
   for(const r of records)if(r.kind==='screen'&&r.decision==='exclude')oaPdfs.delete(r.id);
@@ -202,7 +213,7 @@ function home() {
       h('p', { class: 'small muted', text: `KB ${m.kbCommit || '?'} · built ${m.built || '?'}. Approval permissions follow the project’s governance policy.` })),
     (m.maintainers || []).includes(String(state.me.email || '').toLowerCase()) ? h('details', { class: 'editorial-details' }, h('summary', { text: 'Maintainer tools: apply reviews and manage access' }), applyPanel(), requestsPanel()) : null,
     h('div', { class: 'tiles' },
-      h('a', { class: 'tile tile-link', href: '#/drafts' }, h('div', { class: 'value', text: String(DYSPHAGIA?(state.reviewAids?.papers.length||0):drafts.length) }), h('div', { class: 'label', text: 'drafts to review' }), h('div', { class: 'detail', text: DYSPHAGIA?'unapproved review aids':`${drafts.reduce((n, d) => n + d.findings.length, 0)} findings` })),
+      h('a', { class: 'tile tile-link', href: '#/drafts' }, h('div', { class: 'value', text: String(drafts.length) }), h('div', { class: 'label', text: 'drafts to review' }), h('div', { class: 'detail', text: `${drafts.reduce((n, d) => n + d.findings.length, 0)} findings` })),
       h('a', { class: 'tile tile-link', href: '#/screen/ta' }, h('div', { class: 'value', text: String(ta.length) }), h('div', { class: 'label', text: 'titles/abstracts to screen' })),
       h('a', { class: 'tile tile-link', href: '#/screen/ft' }, h('div', { class: 'value', text: String(ft.length) }), h('div', { class: 'label', text: 'full texts to assess' }), h('div', { class: 'detail', text: [missing.length ? `${missing.length} without a PDF yet` : '', pendingTa ? `${pendingTa} included by you at T/A, waiting to be applied` : ''].filter(Boolean).join(' · ') })),
       h('a', { class: 'tile tile-link', href: '#/pdfs' }, h('div', { class: 'value', text: String(m.counts?.private ?? 0) }), h('div', { class: 'label', text: 'annotated PDFs here (private)' }), h('div', { class: 'detail', text: `${m.counts?.public ?? 0} more are public (Creative Commons)${missing.length ? ` · ${missing.length} still needed` : ''}${state.uploads.length ? ` · ${plural(state.uploads.length, 'upload')} waiting` : ''}` })),
@@ -329,12 +340,11 @@ function requestsPanel() {
 }
 
 function reviewPaperTitles() {
-  return Object.fromEntries([...(state.kb.screening?.candidates || []), ...state.screeningIndex]
-    .filter(p => p.key && p.title).map(p => [p.key, p.title]));
+  return {...state.kb.citations,...Object.fromEntries([...(state.kb.screening?.candidates || []), ...state.screeningIndex]
+    .filter(p => p.key && p.title).map(p => [p.key, p.title]))};
 }
 
 function draftsList() {
-  if(DYSPHAGIA)return frag(h('div',{class:'page-head'},h('h1',{text:'Drafts to review'})),h('p',{class:'notice',text:'Saved review aids are unapproved. Check completeness against the original Results, tables and figures. Unresolved source checks remain visible in each audit.'}),h('p',{class:'small muted',text:`${state.reviewAids?.papers.length||0} papers · synced ${state.reviewAids?.updated_at||'not yet'}`}),h('table',{class:'queue draft-queue'},h('thead',{},h('tr',{},...['Paper','Status','Review'].map(text=>h('th',{text})))),h('tbody',{},...(state.reviewAids?.papers||[]).map(p=>h('tr',{},h('td',{text:p.title}),h('td',{text:'Unapproved · source checks unresolved'}),h('td',{},h('a',{href:p.review,text:'Open review aid'}),' · ',h('a',{href:p.audit,text:'Audit'})))))));
   const drafts = draftsIndex(state.kb);
   const prefs = state.queue || (state.queue = { query: '', filter: 'all', page: 0, paper: '', order: 'priority', topic: '' });
   if (!prefs.topic) {
@@ -347,7 +357,7 @@ function draftsList() {
         return h('button', { class: 'review-topic', onclick: () => choose(topic.id) },
           h('strong', { text: topic.label }), h('span', { text: topic.description }), h('span', { class: 'small muted', text: `${count} papers` }));
       })),
-      h('p', { class: 'small muted', text: 'Topics can overlap. Within each topic, papers closest to it and with stroke populations appear first. This is relevance, not evidence quality or approval readiness.' }),
+      h('p', { class: 'small muted', text: DYSPHAGIA ? 'Topics can overlap. Papers are ordered by title and proposal relevance. Population, evidence quality and approval readiness still need source review.' : 'Topics can overlap. Within each topic, papers closest to it and with stroke populations appear first. This is relevance, not evidence quality or approval readiness.' }),
       h('button', { class: 'btn', text: `Browse all ${papers.length} papers`, onclick: () => choose('all') }));
   }
   const topic = REVIEW_TOPICS.find(t => t.id === prefs.topic);
@@ -386,7 +396,7 @@ function draftsList() {
         h('td', {}, h('button', { class: 'btn', text: p.citation.replace(/^@/, ''), onclick: () => openPaper(p.citation) }), h('div', { class: 'small', text: state.kb.citations?.[p.citation] || p.citation })),
         h('td', {}, h('strong', { text: p.priority.label }), h('div', { class: 'small muted', text: p.priority.reason })),
         h('td', { class: 'small', text: `${p.matching.length} matching drafts${sent ? ` · ${sent} with a review sent` : ''}` }),
-        h('td', { class: 'small' }, paperPdf(p.citation) ? h('a', { href: paperPdf(p.citation).annotated, target: '_blank', rel: 'noopener', text: 'Annotated PDF' }) : 'Annotated PDF not yet available'),
+        h('td', { class: 'small' }, paperPdf(p.citation) ? h('a', { href: paperPdf(p.citation).annotated, target: '_blank', rel: 'noopener', text: paperPdf(p.citation).original?'Original PDF':'Annotated PDF' }) : 'Source PDF not yet available'),
         h('td', {}, h('button', { class: 'btn', text: 'Review paper', 'aria-label': `Review ${p.citation.replace(/^@/, '')}`, onclick: () => openPaper(p.citation) })));
     });
     const headers = prefs.paper ? ['Behaviour / finding', 'Measurement', 'Review status', ''] : ['Paper', 'Suggested priority', 'Drafts', 'Source', ''];
@@ -405,7 +415,7 @@ function draftsList() {
   return frag(h('button', { class: 'btn', text: '← Change topic', onclick: () => { state.queue = null; render(); } }),
     h('div', { class: 'page-head' }, h('h1', { text: topic?.label || 'All papers' })),
     h('p', { text: topic?.description || 'Browse every paper, including those whose topic is unclear.' }),
-    h('p', { class: 'small muted', text: topic ? 'Closest topic matches with stroke populations come first. Reasons are shown beside each paper; ties are alphabetical. Relevance is not evidence quality or approval readiness.' : 'All papers are alphabetical. Choose a topic to see a suggested relevance order.' }),
+    h('p', { class: 'small muted', text: topic ? (DYSPHAGIA ? 'Closest title matches come first. Reasons are shown beside each paper. Population and evidence still need source review.' : 'Closest topic matches with stroke populations come first. Reasons are shown beside each paper; ties are alphabetical. Relevance is not evidence quality or approval readiness.') : 'All papers are alphabetical. Choose a topic to see a suggested relevance order.' }),
     h('div', { class: 'queue-controls' }, search, filter, topic ? order : null), results);
 }
 
@@ -425,7 +435,8 @@ function draftView(path) {
   const bound = state.bindings?.[path];
   // Decisions saved in this browser belong to the version of the draft they were made on: a
   // changed draft starts afresh, the earlier state kept as `previous` for reference (review-state.js).
-  const { review: r, setAside } = carryOver(store.get(key, null), bound?.digest);
+  const remote=state.chapterReviews?.[path];
+  const { review: r, setAside } = carryOver(store.get(key, null) || remote?.review, bound?.digest);
   const save = () => store.set(key, r);
   if (setAside) save();
   const pdf = paperPdf(d.citation);
@@ -463,6 +474,11 @@ function draftLeft(d, r, save, pdf, path) {
     h('p', { class: 'small muted' }, `${entryName(d.entry)} · ${plural(d.findings.length, 'finding')} · `, h('a', { href: '#/drafts', text: 'all drafts' }), pdf ? '' : ' · no annotated PDF in the portal for this paper: review from the quotes, or ask the maintainer to add it'),
     h('p', { class: 'small' }, 'Read the finding → check the passages in the paper → choose your decision. ', h('b', { text: 'Unsure is fine.' }), ' Unchecked passages remain open. Checking a sample passage also checks matching sample details and passages for this paper in this browser. Each finding still needs your own decision.'),
     h('details', {}, h('summary', { text: 'Help with reviewing and corrections' }), h('p', { class: 'small', text: 'Agree when the meaning, population, timing, direction and strength match the source. Disagree with a reason when they do not. Use “Correct the finding” to propose edits. Select words in the PDF to add evidence or mark an uncovered finding. Sending a review and approving a finding are separate steps.' }), h('p', { class: 'small muted', text: `Record: ${path}` })));
+  const siblings=draftsIndex(state.kb).filter(x=>x.citation===d.citation),position=siblings.findIndex(x=>x.path===path);
+  left.prepend(h('div',{class:'queue-controls'},
+    position>0?h('a',{class:'btn',href:draftHref(siblings[position-1].path),text:'← Previous finding'}):null,
+    h('span',{class:'small muted',text:`Finding ${position+1} of ${siblings.length}`}),
+    position+1<siblings.length?h('a',{class:'btn',href:draftHref(siblings[position+1].path),text:'Next finding →'}):null));
   for (const f of d.findings) left.append(findingCard(d, f, r, save, pdf));
   left.append(h('details', { open: r.marks.length ? '' : null }, h('summary', { text: `Evidence missing from this draft (${r.marks.length} marks)` }), marksPanel(r, save)));
   left.append(sourceFlagsPanel(d, r, save, pdf));
@@ -499,6 +515,12 @@ function findingCard(d, f, r, save, pdf) {
   const card = h('article', { class: 'finding', id: `f-${f.id}` },
     h('h3', { text: '1. Read the proposed finding' }),
     h('p', { class: 'claim', text: claimCur }),
+    f.proposal_origin?h('p',{class:'small muted',text:`Unverified proposal · ${f.proposal_origin.replaceAll('_',' ')} · ${(f.proposal_result||'').replaceAll('_',' ')}`}):null,
+    f.measurement_details?.length?h('details',{},h('summary',{text:'Swallowing and predictor measurement details — check against the paper'}),
+      f.measurement_details.map(m=>h('div',{class:'passage'},h('strong',{text:m.label}),h('p',{text:m.quote}),m.page&&pdf?h('button',{class:'btn',text:`Show page ${m.page}`,onclick:()=>goToPage(m.page,m.quote)}):null))):null,
+    f.audit_url?h('details',{},h('summary',{text:'Detailed source-check record'}),h('p',{class:'small',text:'The original extraction record and paper-level audit are preserved. These proposals do not establish completeness or approval.'}),
+      ...(state.bindings[d.path]?.reviewer_marks||[]).filter(m=>m.details).map(m=>h('ul',{},m.details.map(text=>h('li',{text})))),
+      h('a',{href:f.audit_url,target:'_blank',rel:'noopener',text:'Open complete audit'}),' · ',h('a',{href:f.original_record_url,target:'_blank',rel:'noopener',text:'Original proposals'})):null,
     h('dl', { class: 'outcome-summary' },
       h('dt', { text: f.target_audit?.category === 'non_behaviour_or_methodological' ? 'Recorded endpoint' : 'Behaviour / outcome' }), h('dd', { text: entryName(fr.edits.target ?? f.target) }),
       h('dt', { text: 'Measured using' }), h('dd', { text: measurementLabel({ outcome_measurement: measure }) }),
@@ -622,7 +644,7 @@ function sourceFlagsPanel(d, r, save, pdf) {
     const x = r.resolutions[m.id] || {};
     const update = (key, value) => { r.resolutions[m.id] = { ...r.resolutions[m.id], [key]: value }; save(); refreshApproval(d, r, save); };
     panel.append(h('div', { class: 'passage' },
-      h('b', { text: `${pending ? 'Open' : 'Resolved'} · ${m.id}` }),
+      h('b', { text: `${pending ? (state.chapterReviews?.[d.path]?.review.resolutions?.[m.id]?.confirmed ? 'Saved check — available to revise' : 'Open') : 'Resolved'} · ${m.id}` }),
       h('p', { text: m.note || 'Check the marked passage and resolve the concern it raises.' }),
       m.quote ? h('details', {}, h('summary', { text: `Marked passage${m.page ? ` · page ${m.page}` : ''}` }), h('p', { text: m.quote }),
         pdf && m.page ? h('button', { class: 'btn', text: 'Show in paper', onclick: () => goToPage(Number(m.page), m.quote) }) : null) : null,
@@ -644,7 +666,7 @@ function sourceFlagsPanel(d, r, save, pdf) {
       button.disabled = true;
       try {
         await sendAll([{ kind: 'resolve', id: d.path, citation: d.citation, draft_digest: bound.digest, finding_ids: bound.findings, resolutions: rows }]);
-        r.resolutions_sent = true; save(); render(); toast('Resolutions sent for application. This draft is still unapproved.');
+        r.resolutions_sent = true; save(); render(); toast(DYSPHAGIA?'Source checks saved online. This draft is still unapproved.':'Resolutions sent for application. This draft is still unapproved.');
       } catch (e) { button.disabled = false; toast(`Not sent: ${e.message}`, true); }
     } });
     panel.append(button);
@@ -654,7 +676,7 @@ function sourceFlagsPanel(d, r, save, pdf) {
 
 function verdictPanel(d, r, save) {
   const approvalBlocked = approvalReadiness(state.bindings?.[d.path], r, isApprover()).blocked;
-  const approvalReason = 'Confirm each open source check and add a note about what you verified to enable approval. New evidence marks must be resolved first. You can send an unfinished assessment using “kept for more review”.';
+  const approvalReason = 'Check every source passage, then confirm each open source check and add a note about what you verified to enable approval. New evidence marks must be resolved first. You can send an unfinished assessment using “kept for more review”.';
   // A saved approval selection must not remain selected after it becomes unavailable.
   // Keep all finding decisions, passage checks, edits and comments intact.
   if (approvalBlocked && r.verdict === 'approve') { r.verdict = ''; save(); }
@@ -691,7 +713,7 @@ function verdictPanel(d, r, save) {
       // the verdict last: it is about the draft with this send's own edits and marks in it, and it
       // names the version reviewed (the import treats a verdict on a since-changed draft as an opinion)
       if (perFinding.length || r.verdict) records.push({ kind: 'verdict', id: d.path, citation: d.citation, verdict: r.verdict || null, rationale: r.rationale || '', per_finding: perFinding, draft_digest: bound.digest, finding_ids: bound.findings });
-      btn.textContent = `Sending ${plural(records.length, 'record')} in one commit…`;
+      btn.textContent = 'Saving your review…';
       await sendAll(records);
       const receipt = records.find(x => x.kind === 'verdict');
       if (receipt) {
@@ -720,7 +742,7 @@ function verdictPanel(d, r, save) {
     h('p', { id: 'approval-unavailable-reason', class: 'small', hidden: !approvalBlocked, text: approvalReason }),
     h('p', { class: 'small muted', text: '“Kept for more review” submits your assessment and leaves this draft unapproved. It does not refer to other drafts in the queue.' }),
     h('textarea', { rows: 2, placeholder: 'rationale, 1–3 sentences', onchange: (e) => { r.rationale = e.target.value.trim(); save(); } }, esc(r.rationale)),
-    h('p', { class: 'small muted', text: 'Only someone marked approver in the Reviewer team (portal/reviewers.yaml) approves; if that is not you, your verdict is recorded as an opinion the maintainer reads before promoting.' })), bar);
+    h('p', { class: 'small muted', text: DYSPHAGIA ? 'Only a registered approver can approve. Saving an assessment does not publish this finding; publication is a separate step.' : 'Only someone marked approver in the Reviewer team (portal/reviewers.yaml) approves; if that is not you, your verdict is recorded as an opinion the maintainer reads before promoting.' })), bar);
 }
 
 // ---- screening ----
@@ -1092,7 +1114,7 @@ function pdfsView() {
 }
 
 function mine() {
-  if(DYSPHAGIA){const rows=dysphagia.reviews();return frag(h('div',{class:'page-head'},h('h1',{text:'Reviews you have sent'})),h('p',{class:'small',text:'Your saved Dysphagia decisions. Title/abstract and full-text assessments are recorded separately.'}),h('button',{class:'btn',text:'Download decisions CSV',onclick:()=>{const data=[['id','stage','decision','reason','notes','reviewer','date'],...rows.map(r=>[r.id,r.stage,r.decision,r.reason,r.notes,r.reviewer,r.date])];const csv=data.map(row=>row.map(value=>'"'+String(value||'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=h('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),download:'dysphagia-review-decisions.csv'});link.click();URL.revokeObjectURL(link.href);}}),rows.length?h('table',{class:'queue'},h('thead',{},h('tr',{},...['Paper','Stage','Decision','Reason / notes','Saved'].map(text=>h('th',{text})))),h('tbody',{},...rows.map(r=>h('tr',{},h('td',{text:state.screeningIndex.find(c=>c.id===r.id)?.title||r.id}),h('td',{text:r.stage==='full_text'?'Full text':'Title/abstract'}),h('td',{text:r.decision}),h('td',{text:[r.reason,r.notes].filter(Boolean).join(' · ')}),h('td',{text:r.date}))))):h('p',{class:'notice',text:'Nothing sent yet.'}));}
+  if(DYSPHAGIA){const rows=dysphagia.reviews();return frag(h('div',{class:'page-head'},h('h1',{text:'Reviews you have sent'})),h('h2',{text:'Finding reviews'}),h('table',{class:'queue'},h('thead',{},h('tr',{},...['Finding','Your assessment','Saved'].map(text=>h('th',{text})))),h('tbody',{},...Object.entries(state.chapterReviews||{}).map(([path,saved])=>h('tr',{},h('td',{},h('a',{href:draftHref(path),text:state.kb.findings.find(f=>f.source_path===path)?.claim||path})),h('td',{text:saved.review.verdict==='approve'?'Approved by you · not published':saved.review.verdict==='reject'?'Rejected by you': 'Kept for more review'}),h('td',{text:new Date(saved.updated_at).toLocaleString()}))))),h('h2',{text:'Screening decisions'}),h('p',{class:'small',text:'Your saved Dysphagia decisions. Title/abstract and full-text assessments are recorded separately.'}),h('button',{class:'btn',text:'Download decisions CSV',onclick:()=>{const data=[['id','stage','decision','reason','notes','reviewer','date'],...rows.map(r=>[r.id,r.stage,r.decision,r.reason,r.notes,r.reviewer,r.date])];const csv=data.map(row=>row.map(value=>'"'+String(value||'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=h('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),download:'dysphagia-review-decisions.csv'});link.click();URL.revokeObjectURL(link.href);}}),rows.length?h('table',{class:'queue'},h('thead',{},h('tr',{},...['Paper','Stage','Decision','Reason / notes','Saved'].map(text=>h('th',{text})))),h('tbody',{},...rows.map(r=>h('tr',{},h('td',{text:state.screeningIndex.find(c=>c.id===r.id)?.title||r.id}),h('td',{text:r.stage==='full_text'?'Full text':'Title/abstract'}),h('td',{text:r.decision}),h('td',{text:[r.reason,r.notes].filter(Boolean).join(' · ')}),h('td',{text:r.date}))))):h('p',{class:'notice',text:'Nothing sent yet.'}));}
 
   const names = myRecords().sort().reverse();
   const row = (n, applied) => { const [stamp, kind, , ...rest] = n.replace(/\.json$/, '').split('_'); return h('tr', {}, h('td', { text: `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)} ${stamp.slice(9, 11)}:${stamp.slice(11, 13)}` }), h('td', { text: kind }), h('td', { text: rest.join('_') }), h('td', {}, h('span', { class: `badge ${applied ? 'badge-human' : 'badge-legacy'}`, text: applied ? 'applied' : 'waiting for the maintainer' }))); };
@@ -1271,19 +1293,28 @@ function render({ preserveScroll = false } = {}) {
   else if (head !== 'draft') window.scrollTo(0, 0);
 }
 
+function refreshChapterReceipts(){
+ state.mine.review_receipts=Object.entries(state.chapterReviews||{}).map(([id,r])=>({id,draft_digest:r.digest,by:state.me.email,per_finding:Object.entries(r.review.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))}));
+}
+async function refreshChapterDrafts(index){
+ state.reviewAids=index||await api('review-aids');
+ const loaded=await loadChapterDrafts(state.reviewAids);
+ state.kb=loaded.kb;state.bindings=loaded.bindings;state.manifest.papers=loaded.papers;
+ const saved=await api('draft-reviews');state.chapterReviews=saved.reviews;state.manifest.approvers=saved.approvers;refreshChapterReceipts();
+}
 async function init() {
   const main = document.getElementById('main');
   try {
     const fresh = { cache: 'no-store' };
     if(DYSPHAGIA){
       state.me=await api('me');state.manifest=await fetch('manifest.json',fresh).then(r=>r.json());state.kb={findings:[],entries:{},citations:{}};
-      state.reviewAids=await api('review-aids');
+      await refreshChapterDrafts();
       state.screening=await dysphagia.load();state.screeningIndex=state.screening.candidates;
       const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
       window.addEventListener('hashchange',render);render();
-      setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){state.reviewAids=next;render();}}catch{}},30000);return;
+      setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){await refreshChapterDrafts(next);render();}}catch{}},30000);return;
     }
     const [me, manifest, kbText, bindings] = await Promise.all([api('me'), fetch('manifest.json', fresh).then((r) => r.json()),
       loadExportText('export/stroke-aphasia-kb-drafts.json', fresh),
