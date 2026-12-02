@@ -1,0 +1,34 @@
+{
+ "kind": "verdict",
+ "id": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+ "citation": "@Akkad2023",
+ "verdict": "approve",
+ "rationale": "",
+ "per_finding": [
+  {
+   "id": "f1",
+   "verdict": "agree",
+   "concern": "",
+   "supports_approval": true,
+   "passages": {
+    "0": "fine",
+    "1": "fine",
+    "2": "fine",
+    "3": "fine",
+    "4": "fine",
+    "5": "fine",
+    "6": "fine",
+    "7": "fine"
+   },
+   "passage_check_sources": {}
+  }
+ ],
+ "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be",
+ "finding_ids": [
+  "f1"
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T03:46:40.015Z",
+ "portal": 1
+}

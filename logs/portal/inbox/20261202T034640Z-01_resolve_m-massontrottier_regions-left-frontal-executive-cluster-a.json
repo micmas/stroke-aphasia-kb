@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+ "citation": "@Akkad2023",
+ "draft_digest": "sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "checked"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T03:46:40.015Z",
+ "portal": 1
+}
