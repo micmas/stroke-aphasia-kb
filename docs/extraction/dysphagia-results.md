@@ -18,3 +18,11 @@ from vague labels such as "AP scores" or "self-rated" without its definition.
 
 
 These are result-review rules. The original literal-extraction profile stays frozen, so saved source evidence can be reviewed again without rerunning PDF extraction. Use a new review output directory; never overwrite a completed review. The review binding includes the result-quality code hash.
+
+Sample-only placeholders and separately analysed comparisons are also held for
+correction. When both original extraction passes classify all result evidence as
+context, interpretation or cited material, the review cannot silently relabel it
+as a current result. That disagreement is retained for source resolution. The
+classifications may themselves be wrong; this hold preserves the evidence rather
+than excluding it. These rules are conservative triage, not validated accuracy or
+recall estimates.

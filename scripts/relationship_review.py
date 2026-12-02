@@ -702,7 +702,7 @@ def review_one(run_dir, row, output, model, host, budget, tags):
             data = call(prompt, proposal_schema(target_ids, supplied_ids, tables,chapter,
                         include_measurements=chapter!='dysphagia'), output / f'window-{number:02d}', model, host, min(budget, 10000 if chapter=='dysphagia' else 6000))
             if chapter == 'dysphagia':
-                data, secondary = screen_candidates(data)
+                data, secondary = screen_candidates(data, {k:sources[k] for k in supplied_ids})
                 suppressed.extend({'window':number, 'reason':'Clinical candidate held for attribution, outcome separation or context classification; inspect quality_holds', 'unit':u} for u in secondary)
             covered, disposed = set(), set()
             for unit in data['units']:
