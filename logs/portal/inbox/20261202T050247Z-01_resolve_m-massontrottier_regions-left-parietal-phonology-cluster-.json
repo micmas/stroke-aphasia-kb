@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md",
+ "citation": "@Akkad2023",
+ "draft_digest": "sha256:d4d45b1990b6120b6ef7ad578a311e65686a931fb725846fb173fd353d1cd7c5",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "verified"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T05:02:47.236Z",
+ "portal": 1
+}
