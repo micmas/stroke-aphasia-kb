@@ -12,7 +12,7 @@ test('all coverage sections follow the Aphasia order and preserve interactive ch
  dom(t);const candidates=new Node('form'),panel=new Node('details');candidates.onchange=()=>42;
  const page=coveragePage({meta:'Test collection',tiles:[],diagram:new Node('svg'),afterDiagram:panel,candidates:[candidates]});
  assert.deepEqual(all(page).filter(n=>['h1','h2'].includes(n.tag)).map(n=>n.textContent),[
- 'Coverage','Flow of papers (PRISMA 2020)','Why candidates were excluded','Who decided','Coverage of the evidence gaps','Database searches','Candidates']);
+ 'Coverage','Live review progress','Flow of papers (PRISMA 2020)','Why candidates were excluded','Who decided','Coverage of the evidence gaps','Database searches','Candidates']);
  assert.ok(all(page).includes(candidates));assert.ok(all(page).includes(panel));assert.equal(candidates.onchange(),42);
  assert.equal(all(page).filter(n=>n.attrs?.id==='database-searches').length,1);
 });

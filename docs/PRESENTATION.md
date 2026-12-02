@@ -45,3 +45,25 @@ markup into shared components, and check the resulting pages in the browser.
 After a complete public build, `python3 scripts/build_stroke_staging.py --public
 --presentation-only` updates shared UI assets without regenerating or replacing
 clinical evidence exports. A normal public build still refreshes both data and UI.
+
+## Live coverage progress
+
+Every chapter uses `explorer/review-progress.js` through the shared coverage renderer.
+The graph refreshes aggregate saved-review counts every 30 seconds and on demand,
+without replacing the page or resetting its filters. Browser edits count only after
+saving. Counts distinguish work in progress, submitted assessments, approval requests
+and conflicting assessments; they do not turn submissions into approved evidence.
+Unknown draft or approved-evidence totals are labelled unreported.
+
+For Aphasia, a successful save writes a private progress event after its GitHub
+record is committed. A successful portal deployment refreshes a private baseline
+from the current draft bindings, inbox and applied records. Applied or stale-version
+events cannot resurrect pending work. The public endpoint returns counts only,
+never reviewer identities, notes, source quotations or draft identifiers. Dysphagia
+reads current saved assessments and the current review packets directly.
+
+Aphasia approval requests are applied by the maintainer's Apply action or the
+scheduled apply job (every six hours). Version, permission, finding and source checks
+still gate promotion. Successful promotion triggers site builds. Approved-evidence
+graphs reflect those builds, while the live review graph shows work before publication.
+Dysphagia's saved approval assessments currently require a separate publication step.

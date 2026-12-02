@@ -632,6 +632,10 @@ def _cli(argv=None) -> int:
             print("  no project name: pass --project or set pagesProject in portal/portal.config.json")
             return 1
         rc = deploy(project, args.branch)
+        if rc == 0:
+            from build_review_progress import build as build_progress
+            baseline = build_progress(DIST)
+            rc = subprocess.run(["npx", "wrangler", "r2", "object", "put", "stroke-aphasia-kb-pdfs/coverage/baseline.json", "--file", str(baseline), "--remote"], cwd=PORTAL).returncode
         if incomplete:
             print("  ⚠ deployed, but the sync was incomplete (see above): exit 1")
         return rc or (1 if incomplete else 0)

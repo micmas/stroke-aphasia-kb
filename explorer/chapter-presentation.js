@@ -1,3 +1,4 @@
+import {liveReviewProgress} from './review-progress.js';
 // Shared public presentation. Chapters supply content; structure belongs here.
 export function element(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -27,14 +28,14 @@ export function chapterHeading({title, eyebrow, overview = false}) {
     ? element('header', {class:'editorial-hero'}, element('p', {class:'eyebrow', text:eyebrow}), element('h1', {text:title}))
     : pageHeading(title);
 }
-export function coveragePage({meta, tiles = [], notice, flowIntro = [], diagram,
+export function coveragePage({chapter='aphasia', meta, tiles = [], notice, flowIntro = [], diagram,
   afterDiagram, exclusions = [], reviewers = [], gaps = [], searches = [], candidates = []}) {
   const page = document.createDocumentFragment();
   page.append(pageHeading('Coverage', meta));
   if (notice) { page.append(notice); return page; }
   const append = (...nodes) => { for (const n of nodes.flat(Infinity)) if (n != null) page.append(n); };
   append(element('p', {class:'lead', text:'Follow the papers from search results to screening decisions and findings in the knowledge base.'}),
-    summaryTiles(tiles), element('h2', {text:'Flow of papers (PRISMA 2020)'}), flowIntro,
+    summaryTiles(tiles), liveReviewProgress(chapter), element('h2', {text:'Flow of papers (PRISMA 2020)'}), flowIntro,
     element('div', {class:'prisma-wrap'}, diagram), afterDiagram,
     element('div', {class:'grid-2'},
       element('section', {}, element('h2', {text:'Why candidates were excluded'}), exclusions),
