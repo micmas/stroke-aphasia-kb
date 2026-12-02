@@ -1,6 +1,6 @@
 # Dysphagia: from full-text inclusion to source review
 
-The `dysphagia-v2` profile adapts the existing two-model, source-first extractor.
+The `dysphagia-v2` literal-extraction profile adapts the existing two-model, source-first extractor.
 It preserves original passages, PDF page references, literal table readings and
 disagreements. It adds swallowing-specific interpretation rules and structured
 measurement fields to the independent review stage. Aphasia keeps its existing
@@ -156,6 +156,42 @@ and `qwen3.8:27b` for extraction and `gemma4:26b` for separate review. Use the
 individual commands below for offline screening inputs, explicit source mappings
 or other model choices.
 
+## Review an existing extraction with one command
+
+If you started extraction separately, wait until it finishes, then run:
+
+```bash
+./review-dysphagia.command
+```
+
+On the current Mac, the shortcut works from any Terminal folder:
+
+```bash
+/Users/uqmmasso/GITHUB/review-dysphagia.command
+```
+
+It selects the latest timestamped `dysphagia-batch-*` folder in
+`~/Documents/agent-work/stroke-aphasia-kb/`, prints its path, checks that every
+paper has finished extraction, and runs the separate `gemma4:26b` reviewer.
+An incomplete latest batch stops the command; it never silently chooses an older
+completed batch. Another active extraction, review or PDF preparation also blocks
+it. The existing command locks remain in force when review starts.
+
+Results go into that batch's `review/` folder. Open each paper's `review.html`
+for human source review. Repeating the command uses the same output folder;
+the reviewer reuses completed packets only when their saved configuration and
+source checks still match. Failed or interrupted packets remain preserved and
+require recovery using the detailed workflow; this shortcut does not overwrite
+them or automatically retry them. Nothing is approved or published.
+
+Use `./review-dysphagia.command --check` to preview the selection and check
+extraction readiness without starting models or changing files. This does not
+check model availability. To choose an older or nonstandard batch folder, use
+`./review-dysphagia.command --batch /path/to/batch`.
+
+The all-in-one `extract-dysphagia.command` already runs review after successful
+extraction, so it does not need an additional review command.
+
 ## 1. Freeze eligible papers
 
 Save decisions in the [Dysphagia review portal](https://review.dysphagia-kb.app/).
@@ -291,3 +327,20 @@ Neither model pass, review nor a full-text Include decision approves extracted
 findings. This implementation does not send findings to the review website or
 publish them. The next implementation stage is a chapter-specific, source-checked
 mapping into Dysphagia KB entries that retains these measurement distinctions.
+
+## Result-quality review update
+
+A candidate label such as “rTMS → swallowing reaction time” is not a clinical
+finding. The [result-review rules](extraction/dysphagia-results.md) now request a
+source-linked sentence and keep different outcomes and cited-study results apart.
+Detected mixed outcomes, methodological endpoints and prior-study results are held
+in the audit rather than emitted as normal clinical candidates. Neither a fluent
+sentence nor passing these checks establishes correctness.
+
+The same `review-dysphagia.command` reviews saved extraction evidence with these
+rules. When the old result-review code differs, it chooses a separate
+`review-quality-<version>` folder automatically. It reuses completed packets only
+when their provenance checks match. Your old `review/` folder and portal decisions
+remain intact. `--check` shows the destination without running models; `--fresh`
+starts a separate attempt after an interrupted or failed review. Review can take
+hours for a whole batch. It never approves or uploads results automatically.
