@@ -11,6 +11,8 @@ def test_adapter_retains_quotes_flags_and_unapproved_state(tmp_path):
     result=packet(paper,tmp_path,'review-aids/batch/'+paper['key']+'/')
     f=result['findings'][0]; b=result['bindings'][f['source_path']]
     assert f['source_status']=='in_review' and f['source_passages'][0]['quote']=='Literal source α'
+    assert f['claim']=='' and f['proposal_label']=='Lesion location → PAS'
+    assert 'clinical_statement' in b['obligations']
     assert f['outcome_measurement']['status']=='needs_source_review'
     assert f['measurement_details'][0]['page']==3
     assert b['approval_requires_passages'] and 'completeness' in b['obligations']

@@ -31,6 +31,7 @@ import { applyState } from './apply-state.js';
 import { carryOver, sameBuild } from './review-state.js';
 import { hasFindingEdits, correctedPassage, savePassageCorrection, passageEditsPayload } from './passage-edits.js';
 import { selectedResolutions, approvalReadiness } from './source-resolutions.js';
+import { claimRequirements, clinicalClaimProblems } from './clinical-claim.js';
 import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, passageCheckSources } from './shared-sample-checks.js';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankChapterPapers, chapterTopics } from './review-priority.js';
@@ -203,7 +204,7 @@ function home() {
   return frag(
     h('div', { class: 'page-head' }, h('h1', { text: 'Welcome back' })),
     h('p', { class: 'lead', text: DYSPHAGIA?'Start with title/abstract screening. FEES and VFSS papers are prioritised. Saved includes move to full-text review.':'Start with one finding. You can send a partial review and return later.' }),
-    DYSPHAGIA?h('p',{class:'notice',text:'Dysphagia extraction has not started. Drafts and annotated findings will appear here when they are ready for review.'}):h('section', { class: 'review-start' }, h('h2', { text: 'Review a finding in three steps' }),
+    DYSPHAGIA?h('p',{class:'notice',text:'Dysphagia candidates are review aids. Check the original source and the stated result before approval; candidate labels alone are not findings.'}):h('section', { class: 'review-start' }, h('h2', { text: 'Review a finding in three steps' }),
       h('ol', {}, h('li', { text: 'Read the finding, behaviour and measurement.' }), h('li', { text: 'Open its highlighted passages and check them against the paper.' }), h('li', { text: 'Choose agree, disagree or unsure, then send your review.' })),
       h('a', { class: 'btn btn-primary', href: '#/drafts', text: 'Choose what to review' }),
       h('p', { class: 'small muted', text: 'Unsure is useful. You do not need to resolve the whole paper to contribute.' })),
@@ -496,7 +497,12 @@ function findingCard(d, f, r, save, pdf) {
       : h('input', { id: `${f.id}-${k}`, type: 'text', class: changed ? 'changed' : '', value: esc(cur), style: 'flex:1;min-width:12em', onchange: (e) => onchange(e.target.value.trim()) });
     return h('div', { class: 'field' }, h('label', { for: `${f.id}-${k}`, text: label }), ctrl, changed ? h('span', { class: 'small muted', text: `was: ${esc(f[k])}` }) : null);
   };
-  const claimCur = fr.edits.claim !== undefined ? fr.edits.claim : f.claim;
+  const claimCur = fr.edits.claim !== undefined ? fr.edits.claim :
+    (f.source_kind === 'proposal' && /→|->/.test(f.claim || '') ? '' : f.claim);
+  const needsStatement = f.source_kind === 'proposal' && !claimCur?.trim();
+  const requirement = claimRequirements(f);
+  const holdNotes = requirement && (requirement.origin === 'prior_study' || requirement.holds.length)
+    ? clinicalClaimProblems({clinical_claim_requirements:{[f.id]:requirement}}, r) : [];
   const passages = (f.source_passages || []).map((p, i) => ({ p, i }));
   const mainPassages = passages.filter(({ p }) => ['claim', 'statistics'].includes(p.supports));
   const contextPassages = passages.filter(({ p }) => !['claim', 'statistics'].includes(p.supports));
@@ -513,8 +519,11 @@ function findingCard(d, f, r, save, pdf) {
     save(); render();
   };
   const card = h('article', { class: 'finding', id: `f-${f.id}` },
-    h('h3', { text: '1. Read the proposed finding' }),
-    h('p', { class: 'claim', text: claimCur }),
+    h('h3', { text: needsStatement ? '1. Turn this candidate into a finding' : '1. Read the proposed finding' }),
+    f.source_kind === 'proposal' ? h('p', { class:'small muted', text:`Candidate relationship: ${f.proposal_label || `${f.source_id} → ${f.target}`}` }) : null,
+    h('p', { class: 'claim', text: claimCur || 'No result statement has been written yet.' }),
+    holdNotes.map(note => h('p', {class:'notice', text:note})),
+    needsStatement ? h('p', { class:'notice', text:'Use the source to state who was studied, one measured outcome, what changed or did not, the actual comparison and assessment timing. Retain missing details and study limitations. Checking quotations alone does not create a finding.' }) : null,
     f.proposal_origin?h('p',{class:'small muted',text:`Unverified proposal · ${f.proposal_origin.replaceAll('_',' ')} · ${(f.proposal_result||'').replaceAll('_',' ')}`}):null,
     f.measurement_details?.length?h('details',{},h('summary',{text:'Swallowing and predictor measurement details — check against the paper'}),
       f.measurement_details.map(m=>h('div',{class:'passage'},h('strong',{text:m.label}),h('p',{text:m.quote}),m.page&&pdf?h('button',{class:'btn',text:`Show page ${m.page}`,onclick:()=>goToPage(m.page,m.quote)}):null))):null,
@@ -532,7 +541,7 @@ function findingCard(d, f, r, save, pdf) {
       pdf && measure.definition_source.page ? h('button', { class: 'btn', text: 'Show measurement in paper', onclick: () => goToPage(Number(measure.definition_source.page), measure.definition_source.quote) }) : null) : null,
     f.target_audit?.status === 'needs_source_review' ? h('p', { class: 'notice', text: 'Clarify the outcome definition before approval. This audit could not establish a specific behavioural target from the recorded label.' }) : null,
     f.sample ? h('p', { class: 'small', text: `Participants: ${[f.sample.n ? `n = ${f.sample.n}` : '', f.sample.population, f.sample.time_post_onset, f.sample.phase].filter(v => v && !['not_reported', 'not_transcribed'].includes(String(v))).join(' · ')}` }) : null,
-    h('details', { class: 'finding-edit', open: Object.keys(fr.edits).length ? '' : null }, h('summary', { text: 'Edit claim or measurement' }),
+    h('details', { class: 'finding-edit', open: needsStatement || Object.keys(fr.edits).length ? '' : null }, h('summary', { text: 'Edit claim or measurement' }),
       h('label', {}, 'Finding', h('textarea', { rows: 3, class: fr.edits.claim !== undefined ? 'changed' : '', onchange: (e) => { const v = e.target.value.trim(); if (v === String(f.claim || '').trim()) delete fr.edits.claim; else fr.edits.claim = v; save(); render(); } }, esc(claimCur))),
       field('target', 'Behaviour / outcome ID'), field('target_kind', 'Outcome category'),
       h('label', {}, 'Assessment or task (one per line)', h('textarea', { rows: 2, onchange: e => measurementEdit('instruments', e.target.value) }, (measure.instruments || []).map(x => x.name).join('\n'))),
@@ -618,7 +627,7 @@ function refreshApproval(d, r, save) {
     if (!ready.blocked) { label.removeAttribute('title'); label.removeAttribute('aria-describedby'); radio.removeAttribute('aria-describedby'); }
   }
   const reason = document.getElementById('approval-unavailable-reason');
-  if (reason) reason.hidden = !ready.blocked;
+  if (reason) { reason.hidden = !ready.blocked; if (ready.clinicalProblems?.length) reason.textContent = ready.clinicalProblems.join(' '); else reason.textContent = 'Check every source passage and resolve each open source check. New evidence marks must be resolved first.'; }
   if (ready.blocked && r.verdict === 'approve') { r.verdict = ''; if (radio) radio.checked = false; save(); }
 }
 
@@ -675,8 +684,9 @@ function sourceFlagsPanel(d, r, save, pdf) {
 }
 
 function verdictPanel(d, r, save) {
-  const approvalBlocked = approvalReadiness(state.bindings?.[d.path], r, isApprover()).blocked;
-  const approvalReason = 'Check every source passage, then confirm each open source check and add a note about what you verified to enable approval. New evidence marks must be resolved first. You can send an unfinished assessment using “kept for more review”.';
+  const readiness = approvalReadiness(state.bindings?.[d.path], r, isApprover());
+  const approvalBlocked = readiness.blocked;
+  const approvalReason = readiness.clinicalProblems?.length ? readiness.clinicalProblems.join(' ') : 'Check every source passage, then confirm each open source check and add a note about what you verified to enable approval. New evidence marks must be resolved first. You can send an unfinished assessment using “kept for more review”.';
   // A saved approval selection must not remain selected after it becomes unavailable.
   // Keep all finding decisions, passage checks, edits and comments intact.
   if (approvalBlocked && r.verdict === 'approve') { r.verdict = ''; save(); }

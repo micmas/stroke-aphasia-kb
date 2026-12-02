@@ -568,8 +568,36 @@ bucket remain separate. It never loads the Aphasia findings export.
   `uploads/` in `dysphagia-kb-private`; this page does not add new candidate records.
   The open-access local sync remains separate from reviewer-upload handling.
 - **My reviews:** shows your saved decisions at both stages and exports them as CSV.
-- **Drafts:** intentionally empty until Dysphagia extraction is prepared. Full-text
-  inclusion alone does not create or approve findings.
+- **Drafts:** completed extraction packets enter the shared source reviewer.
+  A candidate's exposure/outcome label is not a result statement. The reviewer
+  shows it separately and requires a source-supported claim before approval.
+  Full-text inclusion alone does not create or approve findings.
+
+For each result, verify the population, one measured outcome, actual comparison,
+direction or null result, assessment timing and material qualifications. Record
+magnitude and uncertainty where reported; explicitly preserve missing information.
+Separate PAS, residue, secretions, oral intake and physiological timing unless the
+paper explicitly analyses a composite. Separate bolus conditions and analyses.
+An uncontrolled before/after change is not a sham-controlled effect. A review's
+synthesis and its cited primary studies are different evidence and cannot be
+counted independently as replications.
+
+Label-only claims cannot be approved by checking passages and resolving notes.
+The browser and server both enforce this, including older uploaded packets.
+Cited-study results, bundled outcomes and methodological endpoints remain held
+for corrected extraction; an edited sentence alone cannot clear those structural
+problems. “Kept for more review” and “rejected” remain available. Saved reviews,
+source versions and original proposals are preserved.
+
+The repeatable audit is read-only and starts no models:
+
+```bash
+python scripts/dysphagia_quality.py /path/to/dysphagia-batch --out /path/outside/repository/audit.json
+```
+
+This checks candidate structure and source links; it does not establish clinical
+correctness or complete paper coverage. New model-generated result sentences also
+remain unapproved until checked against their cited Methods and Results.
 
 The old production title/abstract browser backup is copied once into the new
 reviewer's local state, preserving notes and reasons; the original backup remains.
