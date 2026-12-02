@@ -20,7 +20,7 @@ def test_review_table_rows_are_secondary_and_bundled_outcomes_are_flagged():
 
 def test_current_synthesis_is_not_discarded_when_it_shares_a_passage():
     prior={'origin':'prior_study','evidence_ids':['P1']}
-    synthesis={'origin':'current_study','evidence_ids':['P1']}
+    synthesis={'origin':'current_study','evidence_ids':['P1'],'outcome':{'text':'pooled dysphagia severity'}}
     result,held=screen_candidates({'units':[prior,synthesis],'accounting':{'P1':'represented'}})
     assert result['units']==[synthesis] and held[0]['origin']==prior['origin']
     assert result['accounting']['P1']=='represented'
@@ -56,3 +56,13 @@ def test_separate_scales_and_physiology_components_are_not_a_single_result():
 
 def test_modality_is_not_mistaken_for_a_second_outcome():
     assert 'outcome_separation' not in {x['id'] for x in issues({'outcome': {'text': 'PAS score on VFSS'}}, {})}
+
+
+def test_sample_only_placeholders_and_multiple_comparisons_are_held():
+    units=[{'origin':'current_study','evidence_ids':['P1'],'outcome':{'text':''}},
+           {'origin':'current_study','evidence_ids':['P2'],'outcome':{'text':'time to oral feeding'},
+            'exposure':{'text':'infratentorial versus supratentorial, PAS > 5 versus <= 5'}}]
+    result,held=screen_candidates({'units':units,'accounting':{'P1':'represented','P2':'represented'}})
+    assert not result['units'] and len(held)==2
+    assert result['accounting']=={'P1':'unresolved','P2':'unresolved'}
+    assert {h['id'] for u in held for h in u['quality_holds']} == {'candidate_structure','comparison_separation'}

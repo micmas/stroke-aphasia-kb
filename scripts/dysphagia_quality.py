@@ -4,7 +4,7 @@ import copy
 
 VERSION = 'dysphagia-clinical-result-v1'
 STATEMENT_FIELDS = ('result_ids', 'population_ids', 'comparison_ids', 'timing_ids', 'qualification_ids')
-BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint'}
+BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation'}
 
 
 def statement_schema(ids):
@@ -34,6 +34,7 @@ Separate timing, airway invasion, residue, oral intake and patient-reported outc
 only an explicitly analysed composite total remains one outcome. Different bolus
 conditions, groups, adjustments and assessment times require distinct results where
 separately analysed. Do not infer PAS or any scale version from 'AP scores'.
+Sample counts, demographics, eligibility criteria and protocol descriptions are context, not standalone clinical findings. Do not emit empty endpoint placeholders. Split independently analysed comparisons as well as outcomes; one endpoint tested against several separate predictors is several results, not a combined finding. Expand opaque scale abbreviations only when the source defines them; otherwise mark measurement_definition as missing.
 Do not create units from cited-study rows in a review or a primary paper's background.
 Account for them as prior_study and retain their sources. A review's own synthesis
 is distinct from its cited studies and must be explicitly identified as synthesis.
@@ -69,6 +70,11 @@ def issues(unit, sources):
     elif unit.get('origin') != 'current_study':
         add('unclear_result_origin', 'Establish whether this is the current study result, a review synthesis, or a cited-study result.')
     outcome = unit.get('outcome', {}).get('text', '').lower()
+    exposure = unit.get('exposure', {}).get('text', '').lower()
+    if not outcome.strip() or outcome == 'outcome requires source review':
+        add('candidate_structure', 'This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings.')
+    if len(re.findall(r'\b(?:versus|vs)\b', exposure)) > 1:
+        add('comparison_separation', 'This candidate combines separately described comparisons. Split the comparisons and link each result to its own groups, estimate and uncertainty before approval.')
     families = [r'reaction time|transit time|kinematic|hyoid',
                 r'\bpas\b|\bap scores?\b|penetration|aspiration',
                 r'residue|clearance', r'\bfois\b|oral intake|tube depend',
