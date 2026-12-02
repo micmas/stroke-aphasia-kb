@@ -31,7 +31,7 @@ import { applyState } from './apply-state.js';
 import { carryOver, sameBuild } from './review-state.js';
 import { hasFindingEdits, correctedPassage, savePassageCorrection, passageEditsPayload } from './passage-edits.js';
 import { selectedResolutions, approvalReadiness } from './source-resolutions.js';
-import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, restorePassageChecks, passageCheckSources } from './shared-sample-checks.js';
+import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, restorePassageChecks, passageCheckSources } from './shared-sample-checks.js?v=source-verification-2';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankChapterPapers, chapterTopics } from './review-priority.js';
 import { loadChapterDrafts } from './chapter-drafts.js';
