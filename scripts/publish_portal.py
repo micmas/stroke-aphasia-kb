@@ -587,6 +587,13 @@ def deploy(project: str, branch: str) -> int:
     return subprocess.call(cmd, cwd=str(PORTAL))
 
 
+def refresh_progress() -> int:
+    from build_review_progress import build as build_progress
+    baseline = build_progress(DIST)
+    bucket = config()["pdfsBucket"]
+    return subprocess.run(["npx", "wrangler", "r2", "object", "put", f"{bucket}/coverage/baseline.json", "--file", str(baseline), "--remote"], cwd=PORTAL).returncode
+
+
 def _cli(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--sync", action="store_true", help="send changed annotated PDFs and the abstracts file to the R2 bucket and write portal/papers.json (maintainer's machine)")
@@ -633,9 +640,7 @@ def _cli(argv=None) -> int:
             return 1
         rc = deploy(project, args.branch)
         if rc == 0:
-            from build_review_progress import build as build_progress
-            baseline = build_progress(DIST)
-            rc = subprocess.run(["npx", "wrangler", "r2", "object", "put", "stroke-aphasia-kb-pdfs/coverage/baseline.json", "--file", str(baseline), "--remote"], cwd=PORTAL).returncode
+            rc = refresh_progress()
         if incomplete:
             print("  ⚠ deployed, but the sync was incomplete (see above): exit 1")
         return rc or (1 if incomplete else 0)

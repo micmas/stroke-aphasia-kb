@@ -330,11 +330,13 @@ class Revocation(unittest.TestCase):
         self.assertEqual(first["papers"]["@X"]["sha256"], out["papers"]["@X"]["sha256"]); self.assert_consistent(out)
 
     def test_sync_with_deploy_reports_an_incomplete_sync(self):
-        saved = {k: getattr(self.PP, k) for k in ("sync_pdfs", "build", "deploy", "config")}
+        saved = {k: getattr(self.PP, k) for k in ("sync_pdfs", "build", "deploy", "config", "refresh_progress")}
         try:
             self.PP.config = lambda: {"pdfsBucket": "b", "pagesProject": "p"}
             self.PP.build = lambda *a, **k: {"config": {"pagesProject": "p"}, "papers": {}}
             self.PP.deploy = lambda *a, **k: 0
+            refreshes = []
+            self.PP.refresh_progress = lambda: refreshes.append(True) or 0
             self.PP.sync_pdfs = lambda *a, **k: {"sync_failed": [], "pending_deletions": ["cc/X_annotated.pdf"]}
             self.assertEqual(self.PP._cli(["--sync", "--deploy"]), 1)
             self.assertEqual(self.PP._cli(["--sync"]), 1)
@@ -342,6 +344,10 @@ class Revocation(unittest.TestCase):
             self.assertEqual(self.PP._cli(["--sync", "--deploy"]), 0)
             self.PP.deploy = lambda *a, **k: 3
             self.assertEqual(self.PP._cli(["--sync", "--deploy"]), 3)
+            self.assertEqual(len(refreshes), 2)  # Only successful deployments refresh the baseline.
+            self.PP.deploy = lambda *a, **k: 0
+            self.PP.refresh_progress = lambda: 4
+            self.assertEqual(self.PP._cli(["--sync", "--deploy"]), 4)
         finally:
             for k, v in saved.items():
                 setattr(self.PP, k, v)
