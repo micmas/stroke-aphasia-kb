@@ -177,12 +177,12 @@ An incomplete latest batch stops the command; it never silently chooses an older
 completed batch. Another active extraction, review or PDF preparation also blocks
 it. The existing command locks remain in force when review starts.
 
-Results go into that batch's `review/` folder. Open each paper's `review.html`
-for human source review. Repeating the command uses the same output folder;
-the reviewer reuses completed packets only when their saved configuration and
-source checks still match. Failed or interrupted packets remain preserved and
-require recovery using the detailed workflow; this shortcut does not overwrite
-them or automatically retry them. Nothing is approved or published.
+Results go into a versioned `review-quality-<version>/` folder when the review
+rules differ from the earlier run. A matching `review/` folder can be reused.
+Open each paper's `review.html` for human source review. Repeating the command
+reuses completed packets only when their saved configuration and source checks
+still match. Failed or interrupted packets remain preserved; add `--fresh` to
+create a separate attempt. Nothing is approved or published.
 
 Use `./review-dysphagia.command --check` to preview the selection and check
 extraction readiness without starting models or changing files. This does not
