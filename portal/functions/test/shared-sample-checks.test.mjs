@@ -52,11 +52,13 @@ for (const [name, alter] of [
   ['different page', f => { f.source_passages[0].page = 3; }],
   ['non-sample passage', f => { f.source_passages[0].supports = 'method'; }],
   ['missing sample', f => { delete f.sample; }],
-]) test(name + ' needs its own check', () => {
+]) test(name + ' keeps source verification separate from applicability', () => {
   const { d, r, cache } = setup();
   alter(d.findings[1]);
   applySharedSampleChecks(d, r, cache, context);
-  assert.equal(r.findings.f2.passages['0'], undefined);
+  const sameText = !['different quotation','different page'].includes(name);
+  assert.equal(r.findings.f2.passages['0'], sameText ? 'fine' : undefined);
+  if(sameText) { assert.equal(r.findings.f2.sampleCheckSources[0].mode,'source_only'); assert.equal(r.findings.f2.verdict,''); }
 });
 
 test('different paper, reviewer or PDF version cannot inherit a check', () => {
@@ -97,14 +99,16 @@ test('explicit concerns and cleared checks are preserved; revocation removes reu
   assert.equal(r.findings.f4.passages['0'], undefined);
 });
 
-test('changed scope, local edits and changed PDF remove previously inherited checks', () => {
+test('changed scope retains source-only verification; changed PDF removes checks', () => {
   const { d, r, cache } = setup();
   applySharedSampleChecks(d, r, cache, context);
   d.findings[1].sample.n = 22;
   r.findings.f3.edits.claim = 'A different subgroup';
   applySharedSampleChecks(d, r, cache, context);
-  assert.equal(r.findings.f2.passages['0'], undefined);
-  assert.equal(r.findings.f3.passages['0'], undefined);
+  assert.equal(r.findings.f2.passages['0'], 'fine');
+  assert.equal(r.findings.f3.passages['0'], 'fine');
+  assert.equal(r.findings.f2.sampleCheckSources[0].mode, 'source_only');
+  assert.equal(r.findings.f3.sampleCheckSources[0].mode, 'source_only');
   applySharedSampleChecks(d, r, cache, { ...context, pdfFingerprint: 'b'.repeat(16) });
   assert.equal(r.findings.f1.passages['0'], undefined);
   assert.deepEqual(passageCheckSources(r.findings.f1), {});
@@ -141,14 +145,16 @@ test('a corrected passage is checked and carries its exact text to another draft
   applySharedSampleChecks(d,r,cache,context);
   assert.equal(r.findings.f1.passages[0],undefined);
 });
-test('non-sample checks share only an identical claim and evidence context', () => {
+test('non-sample checks distinguish identical claims from source-only verification', () => {
   const d=draft(),r=freshReview(context.digest),cache={};
   d.findings.forEach(f=>{f.claim='Naming association';f.target='naming';});
   setPassageCheck(d,d.findings[0],1,r,cache,context,'fine');
   d.findings[2].claim='Different conclusion';
   applySharedSampleChecks(d,r,cache,context);
   assert.equal(r.findings.f2.passages[1],'fine');
-  assert.equal(r.findings.f3.passages[1],undefined);
+  assert.equal(r.findings.f3.passages[1],'fine');
+  assert.equal(r.findings.f3.sampleCheckSources[1].mode,'source_only');
+  assert.equal(r.findings.f3.verdict,'');
 });
 test('a conflicting local correction is never replaced by a shared correction', () => {
   const {d,r,cache}=setup();

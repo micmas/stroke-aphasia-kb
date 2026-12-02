@@ -33,13 +33,27 @@ function forgetCheck(cache, key) {
   if (alias) { delete cache.checks[alias]; delete cache.aliases[alias]; delete cache.aliases[key]; }
 }
 
+function passageIdentity(draft, passage, context) {
+  if (!reviewer(context) || !context.digest || !draft.citation || !text(passage?.quote) || !(Number(passage.page)>0)) return null;
+  const pdf = /^[a-f0-9]{16,64}$/i.test(context.pdfFingerprint || '') ? context.pdfFingerprint.toLowerCase() : null;
+  return stable({ reviewer:reviewer(context), citation:draft.citation, source:pdf || {path:draft.path,digest:context.digest}, passage:{page:Number(passage.page),quote:text(passage.quote)} });
+}
+function identityFromKey(key) {
+  try { const x=JSON.parse(key); return stable({reviewer:x.reviewer,citation:x.citation,source:x.source,passage:{page:x.passage.page,quote:x.passage.quote}}); } catch { return null; }
+}
+
 export function setPassageCheck(draft, finding, index, review, cache, context, value, now = new Date().toISOString()) {
   const fr = review.findings[finding.id] ||= freshFinding();
   fr.passages ||= {};
   const pk = String(index);
   const old = fr.sampleCheckSources?.[pk];
-  const key = sampleCheckKey(draft, finding, finding.source_passages?.[index], fr, context);
+  const identity = passageIdentity(draft, finding.source_passages?.[index], context);
+  const key = sampleCheckKey(draft, finding, finding.source_passages?.[index], fr, context) || identity;
   cache.checks ||= {};
+  // Text/page verification belongs to the passage, not model-written population summaries.
+  for (const cached of Object.keys(cache.checks)) if (identity && identityFromKey(cached) === identity) {
+    forgetCheck(cache,cached); if(value !== 'fine') (cache.restored ||= {})[cached]=now;
+  }
   if (old && (!key || old.key !== key || value !== 'fine')) forgetCheck(cache, old.key);
   if (value !== 'fine' && key) { forgetCheck(cache, key); (cache.restored ||= {})[key] = now; }
   if (fr.sampleCheckSources) delete fr.sampleCheckSources[pk];
@@ -72,9 +86,12 @@ export function applySharedSampleChecks(draft, review, cache, context) {
     fr.passages ||= {};
     for (const [index, passage] of (finding.source_passages || []).entries()) {
       const pk = String(index);
-      const key = sampleCheckKey(draft, finding, passage, fr, context);
+      const scopedKey = sampleCheckKey(draft, finding, passage, fr, context);
+      const identity = passageIdentity(draft,passage,context);
+      const key = scopedKey || identity;
       const prior = fr.sampleCheckSources?.[pk];
-      const candidate = key && cache.checks?.[key];
+      const exact = scopedKey && cache.checks?.[scopedKey];
+      const candidate = exact || (identity && Object.entries(cache.checks || {}).find(([k]) => identityFromKey(k) === identity)?.[1]);
       // Never replace a conflicting local correction or explicit concern.
       const local = fr.passageEdits?.[pk];
       const shared = candidate && (!local || stable(local) === stable(candidate.correction) || prior?.correction && stable(local) === stable(prior.correction)) ? candidate : null;
@@ -88,7 +105,7 @@ export function applySharedSampleChecks(draft, review, cache, context) {
         if (shared.correction) (fr.passageEdits ||= {})[pk] = { ...shared.correction };
         else if (prior?.correction && stable(local) === stable(prior.correction)) delete fr.passageEdits[pk];
         fr.passages[pk] = 'fine';
-        (fr.sampleCheckSources ||= {})[pk] = { key, mode: 'reused', ...shared };
+        (fr.sampleCheckSources ||= {})[pk] = { key, mode: exact ? 'reused' : 'source_only', ...shared };
         changed = true;
       }
     }
@@ -99,7 +116,7 @@ export function applySharedSampleChecks(draft, review, cache, context) {
 export function passageCheckSources(findingReview) {
   return Object.fromEntries(Object.entries(findingReview.sampleCheckSources || {})
     .filter(([pk]) => findingReview.passages?.[pk] === 'fine')
-    .map(([pk, { key: _key, ...source }]) => [pk, { kind: 'shared_sample_check', ...source }]));
+    .map(([pk, { key: _key, ...source }]) => [pk, { kind: source.mode === 'source_only' ? 'shared_source_passage_check' : 'shared_sample_check', ...source }]));
 }
 
 /** Restore this reviewer's exact-version submitted checks, including same-send corrections. */

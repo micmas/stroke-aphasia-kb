@@ -500,7 +500,7 @@ function findingCard(d, f, r, save, pdf) {
   const passages = (f.source_passages || []).map((p, i) => ({ p, i }));
   const mainPassages = passages.filter(({ p }) => ['claim', 'statistics'].includes(p.supports));
   const contextPassages = passages.filter(({ p }) => !['claim', 'statistics'].includes(p.supports));
-  const reusedSamples = contextPassages.filter(({ i }) => fr.sampleCheckSources?.[String(i)]?.mode === 'reused').length;
+  const reusedSamples = contextPassages.filter(({ i }) => fr.sampleCheckSources?.[String(i)]?.mode !== 'direct' && Boolean(fr.sampleCheckSources?.[String(i)])).length;
   const measure = fr.edits.outcome_measurement || f.outcome_measurement || { status: 'needs_source_review', instruments: [] };
   const measurementEdit = (key, value) => {
     const next = { ...measure };
@@ -552,7 +552,7 @@ function findingCard(d, f, r, save, pdf) {
       h('p', { class: 'small', text: `Still to resolve: ${(f.source_check.remaining || []).join(' ')}` })) : null,
     f.flags?.length ? h('p', { class: 'small muted', text: `Extractor flags: ${f.flags.join('; ')}` }) : null),
     h('h3', { text: '2. Check the source passages' }),
-    h('p', { class: 'small muted', text: 'Use “show in paper”, then record whether the passage supports the finding. Leave passages unchecked if you have not inspected them.' }),
+    h('p', { class: 'small muted', text: 'Use “show in paper” to verify the quotation and page. Matching passages can reuse that source check; assess whether they support this finding in your decision below.' }),
     mainPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf)),
     contextPassages.length ? h('details', { open: contextPassages.some(({ i }) => fr.passageEdits?.[String(i)] || (fr.passages[String(i)] && fr.sampleCheckSources?.[String(i)]?.mode !== 'reused')) ? '' : null },
       h('summary', { text: `${contextPassages.length} more source passages: methods, participants and limitations${reusedSamples ? ` · ${plural(reusedSamples, 'passage check')} reused` : ''}` }),
@@ -579,8 +579,8 @@ function passageCard(d, f, original, i, fr, r, save, pdf) {
         setPassageCheck(d, f, i, r, cache, sampleContext(d), e.target.value);
         store.set(sampleCacheKey(), cache); save(); render();
       } },
-        [['', 'not checked'], ['fine', 'checked — it is in the paper and supports the field'], ['unsure', 'not sure — someone else should look'], ['not_in_paper', 'not in the paper'], ['wrong_page', 'wrong page'], ['does_not_support', 'does not support the claim'], ['truncated', 'truncated / altered']].map(([v, t]) => h('option', { value: v, selected: flag === v ? '' : null, text: t })))),
-    fr.sampleCheckSources?.[pk]?.mode === 'reused' ? h('p', { class: 'small muted', text: 'Already checked by you for the same passage and evidence context. Reused here; you can change this check.' })
+        [['', 'not checked'], ['fine', 'checked — text and page match the paper'], ['unsure', 'not sure — someone else should look'], ['not_in_paper', 'not in the paper'], ['wrong_page', 'wrong page'], ['does_not_support', 'does not support the claim'], ['truncated', 'truncated / altered']].map(([v, t]) => h('option', { value: v, selected: flag === v ? '' : null, text: t })))),
+    fr.sampleCheckSources?.[pk]?.mode === 'source_only' ? h('p', { class: 'small muted', text: 'Source text and page already checked by you in this paper. The finding or participant description differs; assess its applicability below.' }) : fr.sampleCheckSources?.[pk]?.mode === 'reused' ? h('p', { class: 'small muted', text: 'Already checked by you for the same passage and evidence context. Reused here; you can change this check.' })
       : sampleCheckKey(d, f, p, fr, sampleContext(d)) ? h('p', { class: 'small muted', text: 'This check is shared with matching passages with the same evidence context in this paper.' }) : null,
     h('div', { text: `“${esc(p.quote)}”` }), passageEditor(d, f, original, i, fr, r, save));
 }
