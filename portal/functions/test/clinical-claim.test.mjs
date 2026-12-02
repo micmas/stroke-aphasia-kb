@@ -59,3 +59,8 @@ test('a reviewer can repair sentence scope when the underlying candidate is one 
   r.findings.U001.edits.claim='Participants had lower residue scores after treatment; no comparison group was available.';
   assert.equal(validateReview(r,candidate,b,true),null);
 });
+
+test('sample age is context but age predicting dysphagia remains reviewable',()=>{
+  assert.ok(claimRequirements({...f,target:'mean age (±SD)'}).holds.length);
+  assert.deepEqual(claimRequirements({...f,source_id:'age',target:'dysphagia'}).holds,[]);
+});

@@ -7,6 +7,7 @@ export function claimRequirements(finding) {
   const exposure = String(finding.source_id || '').toLowerCase();
   if (!target.trim() || target === 'outcome requires source review') holds.push({id:'candidate_structure',note:'Identify an actual clinical endpoint. Sample counts and study descriptions are context, not findings.'});
   if ((exposure.match(/\b(?:versus|vs)\b/g) || []).length > 1) holds.push({id:'comparison_separation',note:'Split the separately analysed comparisons and source-check each result before approval.'});
+  if (/^(?:(?:mean|median|average)\s+)?age(?:\s|$)|sex distribution|percentage of males|proportion of males/.test(target)) holds.push({id:'study_characteristics',note:'This endpoint describes sample characteristics. Retain it as context; age or sex as a predictor of a swallowing outcome is a different result.'});
   const groups = [
     [/reaction time|transit time|kinematic|hyoid/, /\bpas\b|\bap scores?\b|penetration|aspiration/, /residue|clearance/, /\bfois\b|oral intake|tube depend/, /self.rat|quality of life|\beat.?10\b/],
     [/\bpas\b/, /\bpr\b/, /\bmss\b|murray secretion/, /\bwst\b/, /\bvfss\s+scores?\b/],
