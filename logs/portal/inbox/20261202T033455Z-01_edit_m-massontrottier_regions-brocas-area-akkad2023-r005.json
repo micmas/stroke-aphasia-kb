@@ -1,0 +1,44 @@
+{
+ "kind": "edit",
+ "id": "drafts/regions/brocas_area__Akkad2023__R005.md",
+ "citation": "@Akkad2023",
+ "finding": "f1",
+ "fields": {},
+ "passages_added": [],
+ "passages_edited": [
+  {
+   "index": 0,
+   "old": {
+    "page": 5,
+    "quote": "Lesion load \nin Broca’s area correlated negatively with both linguistic (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025), but this rela­\ntionship was only significant for the non-linguistic score. \n3.2.2.",
+    "section": "Original source P5-S3-C6",
+    "supports": "claim"
+   },
+   "new": {
+    "page": 5,
+    "quote": "Lesion load \nin Broca’s area correlated negatively with both linguistic (r = -0.32, p = 0.056) and non-linguistic scores (r = -0.37, p = 0.025), but this rela­tionship was only significant for the non-linguistic score. ",
+    "section": "Original source P5-S3-C6",
+    "supports": "claim"
+   }
+  },
+  {
+   "index": 3,
+   "old": {
+    "page": 2,
+    "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+    "section": "Original source P2-S4-C13",
+    "supports": "sample"
+   },
+   "new": {
+    "page": 2,
+    "quote": "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+    "section": "Original source P2-S4-C13",
+    "supports": "sample"
+   }
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T03:34:55.356Z",
+ "portal": 1
+}
