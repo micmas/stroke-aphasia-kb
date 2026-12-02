@@ -7,6 +7,7 @@
 //
 // A record is data for scripts/portal_import.py, which applies it on the maintainer's machine:
 // nothing here edits a draft, the register or a canonical entry directly.
+import { saveProgress } from '../../lib/review-progress.js';
 import { gh, listRecords, putRecords } from '../../lib/github.js';
 import { syncOaDecisions } from '../../lib/open-access.js';
 
@@ -71,11 +72,13 @@ export async function onRequestPost({ request, env, data }) {
   const bad = checked.find((c) => typeof c === 'string');
   if (bad) return Response.json({ error: bad }, { status: bad === 'record too large' ? 413 : 400 });
   try {
-    const { files, commit } = await putRecords(env, data.reviewer, checked);
+    const { files, commit, records: savedRecords } = await putRecords(env, data.reviewer, checked);
+    let coverageWarning;
+    try { await saveProgress(env.PDFS,savedRecords || []); } catch { coverageWarning='Review saved. Live coverage will reconcile at the next build.'; }
     let oaWarning;
     try { await syncOaDecisions(env.PDFS,data.reviewer.email,checked.filter(c=>c.kind==='screen').map(c=>c.body)); }
     catch { oaWarning='Decisions saved. PDF collection will reconcile them on its next run.'; }
-    return Response.json({ ok: true, file: files[0], files, commit, ...(oaWarning?{oaWarning}:{}) });
+    return Response.json({ ok: true, file: files[0], files, commit, ...(oaWarning?{oaWarning}:{}), ...(coverageWarning?{coverageWarning}:{}) });
   } catch (e) {
     return Response.json({ error: e.message }, { status: e.status || 502 });
   }

@@ -65,3 +65,8 @@ jobs:
         run: |
           project=$(python3 -c "import json; print(json.load(open('portal.config.json'))['pagesProject'])")
           npx wrangler pages deploy dist --project-name "$project" --branch main --commit-dirty=true
+
+      - name: Refresh private coverage baseline after successful deployment
+        run: |
+          python3 scripts/build_review_progress.py
+          portal/node_modules/.bin/wrangler r2 object put stroke-aphasia-kb-pdfs/coverage/baseline.json --file portal/review-progress.json --remote

@@ -56,7 +56,7 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
   audit.append(fileList);
   searchSection.append(audit);
   const exclusionSummary=node('div',{},paragraph('Exclusion reasons will appear when current screening results load.'));
-  const page = coveragePage({meta, tiles, diagram,
+  const page = coveragePage({chapter:collectionName==='Dysphagia'?'dysphagia':'practice',meta, tiles, diagram,
     flowIntro:[
       node('p', {class:'small muted', text:'Database records, duplicates removed and the initial pool for title/abstract screening are populated. The screening pool is the number remaining after deduplication, not completed reviews. Saved screening counts are refreshed below. Unreported retrieval, approval and publication totals remain blank. Blank boxes do not mean zero.'}),
       paragraph('Select “Records from databases” to see the export details below.'),

@@ -100,7 +100,7 @@ async function sendAll(records) {
     state.chapterReviews[draft.path]=out;refreshChapterReceipts();return out;
   }
   const out = await api('reviews', { method: 'POST', body: JSON.stringify({ records }) });
-  state.oaWarning=out.oaWarning||'';
+  state.oaWarning=out.oaWarning||out.coverageWarning||'';
   for(const r of records)if(r.kind==='screen'&&r.decision==='exclude')oaPdfs.delete(r.id);
   for (const f of out.files || [out.file]) state.mine.inbox.push(f.split('/').pop());
   return out;
