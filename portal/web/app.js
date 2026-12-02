@@ -203,7 +203,7 @@ function home() {
   return frag(
     h('div', { class: 'page-head' }, h('h1', { text: 'Welcome back' })),
     h('p', { class: 'lead', text: DYSPHAGIA?'Start with title/abstract screening. FEES and VFSS papers are prioritised. Saved includes move to full-text review.':'Start with one finding. You can send a partial review and return later.' }),
-    DYSPHAGIA?h('p',{class:'notice',text:'Dysphagia extraction has not started. Drafts and annotated findings will appear here when they are ready for review.'}):h('section', { class: 'review-start' }, h('h2', { text: 'Review a finding in three steps' }),
+    DYSPHAGIA&&!drafts.length?h('p',{class:'notice',text:'No Dysphagia review packets are currently available. Drafts and annotated findings will appear here when they are ready for review.'}):h('section', { class: 'review-start' }, h('h2', { text: 'Review a finding in three steps' }),
       h('ol', {}, h('li', { text: 'Read the finding, behaviour and measurement.' }), h('li', { text: 'Open its highlighted passages and check them against the paper.' }), h('li', { text: 'Choose agree, disagree or unsure, then send your review.' })),
       h('a', { class: 'btn btn-primary', href: '#/drafts', text: 'Choose what to review' }),
       h('p', { class: 'small muted', text: 'Unsure is useful. You do not need to resolve the whole paper to contribute.' })),
@@ -555,7 +555,7 @@ function findingCard(d, f, r, save, pdf) {
     h('p', { class: 'small muted', text: 'Use “show in paper”, then record whether the passage supports the finding. Leave passages unchecked if you have not inspected them.' }),
     mainPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf)),
     contextPassages.length ? h('details', { open: contextPassages.some(({ i }) => fr.passageEdits?.[String(i)] || (fr.passages[String(i)] && fr.sampleCheckSources?.[String(i)]?.mode !== 'reused')) ? '' : null },
-      h('summary', { text: `${contextPassages.length} more source passages: methods, participants and limitations${reusedSamples ? ` · ${plural(reusedSamples, 'sample check')} reused` : ''}` }),
+      h('summary', { text: `${contextPassages.length} more source passages: methods, participants and limitations${reusedSamples ? ` · ${plural(reusedSamples, 'passage check')} reused` : ''}` }),
       contextPassages.map(({ p, i }) => passageCard(d, f, p, i, fr, r, save, pdf))) : null,
     fr.added.map((p, i) => h('div', { class: 'passage', style: 'border-left-color:var(--grape)' }, h('div', { class: 'meta' }, h('span', { class: 'badge badge-kind', text: 'added by you' }), ` page ${p.page} · supports ${p.supports}`, h('button', { class: 'btn', onclick: () => { fr.added.splice(i, 1); save(); render(); }, text: 'remove' })), h('div', { text: `“${p.quote}”` }))),
     h('h3', { text: '3. Record your decision' }),

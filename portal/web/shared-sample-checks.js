@@ -120,8 +120,9 @@ export function restorePassageChecks(drafts, bindings, records, cache, contextFo
         if (original && stable(original) === stable(p.old) && text(p.new?.quote) && Number(p.new.page) > 0)
           (fr.passageEdits ||= {})[String(p.index)] = { quote:p.new.quote, page:p.new.page };
       }
-      for (const [index,value] of Object.entries(submitted.passages || {})) {
-        if (value !== 'fine' || !f.source_passages?.[Number(index)]) continue;
+      for (const index of new Set([...Object.keys(submitted.passages || {}), ...Object.keys(fr.passageEdits || {})])) {
+        const value = submitted.passages?.[index];
+        if ((value && value !== 'fine') || (!value && !fr.passageEdits?.[index]) || !f.source_passages?.[Number(index)]) continue;
         const key = sampleCheckKey(d,f,f.source_passages[Number(index)],fr,context);
         // A newer browser decision or revocation must not be overwritten by old receipts.
         if (!key || cache.checks?.[key]?.checked_at >= record.submitted || cache.restored?.[key] >= record.submitted) continue;

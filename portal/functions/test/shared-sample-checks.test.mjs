@@ -163,7 +163,7 @@ test('submitted corrections restore only for the same reviewer and exact source 
  const d=draft(),f=d.findings[0],cache={};
  const base={id:d.path,reviewer:context.reviewer,submitted:'2026-12-02T01:00:00Z'};
  const records=[{...base,kind:'edit',finding:f.id,passages_edited:[{index:0,old:f.source_passages[0],new:{quote:'Corrected text',page:2}}]},
- {...base,kind:'verdict',draft_digest:context.digest,per_finding:[{id:f.id,passages:{0:'fine'}}]}];
+ {...base,kind:'verdict',draft_digest:context.digest,per_finding:[{id:f.id,passages:{}}]}];
  restorePassageChecks([d],{[d.path]:{digest:context.digest}},records,cache,()=>context);
  const r=freshReview(context.digest);applySharedSampleChecks(d,r,cache,context);
  assert.equal(r.findings.f1.passageEdits[0].quote,'Corrected text');
