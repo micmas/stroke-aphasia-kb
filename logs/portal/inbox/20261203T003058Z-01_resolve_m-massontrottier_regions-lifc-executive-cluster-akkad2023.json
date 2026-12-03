@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/regions/lifc_executive_cluster__Akkad2023__R007.md",
+ "citation": "@Akkad2023",
+ "draft_digest": "sha256:48f2a2b573ed57fe599c1bb51d2fae2e8c5daf26321dc116acb9463941b4cc08",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "verified"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-03T00:30:58.179Z",
+ "portal": 1
+}
