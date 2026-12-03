@@ -1,0 +1,38 @@
+{
+ "kind": "verdict",
+ "id": "drafts/regions/brocas_area_executive_function__Akkad2023__R006.md",
+ "citation": "@Akkad2023",
+ "verdict": "approve",
+ "rationale": "",
+ "per_finding": [
+  {
+   "id": "f1",
+   "verdict": "agree",
+   "concern": "",
+   "supports_approval": true,
+   "passages": {
+    "0": "fine",
+    "1": "fine",
+    "2": "fine",
+    "3": "fine",
+    "4": "fine",
+    "5": "fine",
+    "7": "not_in_paper"
+   },
+   "passage_check_sources": {}
+  }
+ ],
+ "draft_digest": "sha256:949d24c26de4f17be18a69d1c6a19becb4f1cc207f87691cc81e273dc81820b2",
+ "finding_ids": [
+  "f1"
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-02T03:37:10.886Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "brocas_area_executive_function__Akkad2023__R006.md: approve by michele (1/1 findings agreed) — auto_approve via promote.py",
+  "at": "2026-12-03T07:30:05+00:00"
+ }
+}

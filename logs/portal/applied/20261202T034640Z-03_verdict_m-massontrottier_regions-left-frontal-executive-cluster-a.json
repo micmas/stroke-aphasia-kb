@@ -30,5 +30,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-12-02T03:46:40.015Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "stale",
+  "message": "left_frontal_executive_cluster__Akkad2023__R004.md: approve by michele (1/1 findings agreed) — recorded as an opinion, not applied: the draft was changed in this run by another record than the reviewer's own send; review the current draft again",
+  "at": "2026-12-03T07:30:05+00:00"
+ }
 }

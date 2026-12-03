@@ -1,38 +1,35 @@
 ---
-id: lifc_executive_cluster
-name: left inferior frontal cortex cluster
+id: brocas_area
+name: Broca's area cluster
 kind: network
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: executive_functions
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: non_linguistic_executive_function
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: needs_source_review
     instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
-  target: executive_functions
+    note: Outcome instrument/task is not yet verified for this finding. Do not infer
+      it from the predictor or a paper-wide test list.
+  target: non_linguistic_executive_function
   target_kind: impairment
-  claim: Performance on a latent executive functions factor (derived via PCA from
-    non-verbal cognitive processes like problem solving and concept formation) was
-    uniquely related to a cluster of voxels in the left frontal lobe, including the
-    left dorsolateral prefrontal cortex and left inferior frontal gyrus.
+  claim: Lesion load in Broca's area correlated negatively with non-linguistic scores
+    that loaded on the executive functions PCA factor.
   direction: likely
   relationship: correlational
-  method: VBCM
+  method: LSM
   sample:
     n: 36
     population: English speakers with chronic aphasia following a single left-hemisphere
       stroke and long-term speech production deficits (anomia)
     phase: not_reported
-    time_post_onset: at least 12 months post-stroke; concurrent association between
-      imaging and assessment
+    time_post_onset: at least 12 months post-stroke; concurrent imaging and assessment
   statistics:
     threshold: not_transcribed
   confounders_controlled: []
@@ -42,18 +39,12 @@ findings:
     description: Not transcribed; see source passages and claim.
   author_limitations:
   - Small sample size
-  - Structural MRI scans were not optimised for the detection of white matter fibre
-    bundles
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion overlap with a voxel-based correlational
-    morphology (VBCM) cluster in the left frontal lobe, specifically the left dorsolateral
-    prefrontal cortex and left inferior frontal gyrus (pars orbitalis and pars triangularis).
-    The executive functions factor was one of four orthogonal components extracted
-    via PCA with varimax rotation; The association remained significant when controlling
-    for age and time post-stroke; When controlling for lesion volume, the significance
-    of the executive functions measure was reduced, reaching only voxel-level p <
-    0.05 and FWEc cluster-level p < 0.05. Additional metadata has not been transcribed;
+  notes: 'Exposure measurement: Patient lesion load calculated as the sum of lesioned
+    voxels falling within BA44 and BA45. The relationship was significant for non-linguistic
+    scores but not for linguistic scores; Non-linguistic scores were those that loaded
+    on the executive functions PCA factor. Additional metadata has not been transcribed;
     review the pending-field flags before approval. PDF image reading (P2-S4-C13,
     two-model agreement, human verification pending): Participants
 
@@ -97,32 +88,33 @@ findings:
     - not_transcribed:sample.phase
     - not_transcribed:strength
     - prior_paper_decisions_reconciliation_pending
+    - proposed_concept:non_linguistic_executive_function
   citation: '@Akkad2023'
   source_passages:
-  - section: Original source P5-S3-C2
+  - page: 5
+    quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
+      \ (r = -0.32, p = 0.056) and non-linguistic scores (r = -0.37, p = 0.025), but\
+      \ this rela­tionship was only significant for the non-linguistic score. "
+    section: Original source P5-S3-C6
+    supports: claim
+  - section: Original source P5-S3-C4
     page: 5
-    quote: "Performance on the executive functions factor was uniquely related \n\
-      to a cluster of voxels in the left frontal lobe, with peak voxels in the left\
-      \ \ndorsolateral prefrontal cortex and the left inferior frontal gyrus (LIFG,\
-      \ \npars orbitalis and pars triangularis)."
-    supports: claim
-  - section: Original source P6-S1-C4
-    page: 6
-    quote: "However, \nincluding lesion volume in the model reduced the significance\
-      \ of the \nexecutive functions measure, which only reached suprathreshold at\
-      \ \nvoxel-level p < 0.05 and FWEc cluster-level p < 0.05, but did not alter\
-      \ \nthe pattern of results in the remaining 3 PCA factors."
-    supports: claim
-  - section: Original source P6-S1-C2
-    page: 6
-    quote: "Including age and time post-stroke in the VBCM model with the PCA \nfactor\
-      \ scores did not alter the pattern of results obtained."
-    supports: confounders
-  - section: Original source P2-S4-C13
-    page: 2
-    quote: "Participants \nThirty-six English speakers with chronic aphasia following\
-      \ a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for\
-      \ a lesion \noverlap map, Table 1 for demographic and clinical data)."
+    quote: "To do \nthis, we calculated lesion load in BA44 and BA45 (Broca’s area)\
+      \ for each \nparticipant and ran a Pearson’s correlation against the verbal\
+      \ (linguistic) \nand perceptual (non-linguistic) scores that loaded on this\
+      \ executive \nfunctions PCA factor (see Table 2 for a breakdown on the individual\
+      \ \nexecutive function scores that loaded on this PCA factor)."
+    supports: method
+  - section: Original source P5-S3-C5
+    page: 5
+    quote: "Lesion load \nwas calculated as the sum of lesioned voxels that fell within\
+      \ BA44/45 \n(see section 2.3.1 for how lesioned voxels were estimated)."
+    supports: method
+  - page: 2
+    quote: "Thirty-six English speakers with chronic aphasia following a single \n\
+      left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \n\
+      overlap map, Table 1 for demographic and clinical data)."
+    section: Original source P2-S4-C13
     supports: sample
   - section: Original source P2-S5-C2
     page: 2
@@ -142,25 +134,61 @@ findings:
       \ and Benedict, 2001) and the Children’s \nSustained Attention to Response Task\
       \ (cSART) (Robertson et al., 1997). \n2.2.2."
     supports: method
-  - section: Original source P4-S1-C11
-    page: 4
-    quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy\
-      \ lesion images as \ndescribed above and correlated these with PCA factor scores\
-      \ using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005),\
-      \ a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
-    supports: method
   - section: Original source P7-S4-C2
     page: 7
     quote: "It is important to note that our \nfindings are limited by a small sample\
       \ size and should be interpreted \nwith caution."
     supports: limitation
+  edits:
+  - by: human:michele
+    date: '2026-12-02'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261202T033455Z-01_edit_m-massontrottier_regions-brocas-area-akkad2023-r005.json
+    passages:
+    - index: 0
+      old:
+        page: 5
+        quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
+          \ (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025),\
+          \ but this rela­\ntionship was only significant for the non-linguistic score.\
+          \ \n3.2.2."
+        section: Original source P5-S3-C6
+        supports: claim
+      new:
+        page: 5
+        quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
+          \ (r = -0.32, p = 0.056) and non-linguistic scores (r = -0.37, p = 0.025),\
+          \ but this rela­tionship was only significant for the non-linguistic score. "
+        section: Original source P5-S3-C6
+        supports: claim
+    - index: 3
+      old:
+        page: 2
+        quote: "Participants \nThirty-six English speakers with chronic aphasia following\
+          \ a single \nleft-hemisphere stroke participated in the study (see Fig.\
+          \ 1 for a lesion \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+      new:
+        page: 2
+        quote: "Thirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion\
+          \ \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-03'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Akkad2023
-  proposal_id: R007
+  proposal_id: R005
   review_status_sha256: c4a369558853c060aa4c2265d603cef97efe695659c60a271361fed977cacee2
   review_binding:
     version: candidate-inventory-v1
@@ -277,18 +305,19 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R007
+    id: R005
     exposure:
-      text: executive functions measure
+      text: lesion load in Broca’s area (BA44/45)
     outcome:
-      text: tissue damage in the left inferior frontal cortex (LIFC)
-    analysis_label: VBCM with lesion volume correction
-    relation: sensitivity
+      text: non-linguistic scores (executive functions PCA factor)
+    analysis_label: post-hoc ROI analysis
+    relation: association
     evidence_ids:
-    - P6-S1-C4
+    - P5-S3-C6
     qualifier_ids:
-    - P5-S1-C5
-    - P5-S1-C6
+    - P5-S3-C3
+    - P5-S3-C4
+    - P5-S3-C5
     context_ids: []
     table_ids: []
     approved: false
@@ -738,62 +767,57 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S1-C4
-      source_result: The executive functions factor was uniquely related to a cluster
-        of voxels in the left frontal lobe (including LIFC). While controlling for
-        age and time post-stroke did not alter the pattern, including lesion volume
-        in the model reduced the significance of the executive functions measure,
-        which then only reached suprathreshold at voxel-level p < 0.05 and FWEc cluster-level
-        p < 0.05.
-      result_status: lost_after_adjustment
+      - P5-S3-C6
+      source_result: Lesion load in Broca's area (BA44/45) correlated negatively with
+        non-linguistic scores (r = -0.37, p = 0.025), a relationship that was significant,
+        whereas the correlation with linguistic scores was not significant (r = -0.32,
+        p = 0.056). This was a post-hoc ROI analysis.
+      result_status: detected
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the VBCM analysis of the executive
-            functions PCA factor, specifically the version adjusted for lesion volume
-            as described in P6-S1-C4.
+          reason: The draft correctly identifies the analysis as a post-hoc ROI correlation
+            between lesion load in Broca's area and non-linguistic executive function
+            scores, matching the source description in P5-S3-C3 and P5-S3-C4.
           source_ids:
-          - P6-S1-C4
-          - P5-S1-C5
+          - P5-S3-C3
+          - P5-S3-C4
+          - P5-S3-C6
         direction:
           answer: fits
-          reason: The source states that including lesion volume 'reduced the significance'
-            of the executive functions measure, resulting in it reaching only a relaxed
-            threshold (voxel p<0.05). This aligns with the 'lost_after_adjustment'
-            status, indicating the association was detected but its statistical strength
-            was attenuated by the covariate.
+          reason: The source states a negative correlation (r = -0.37) for non-linguistic
+            scores, which is significant. The draft's claim of a negative correlation
+            aligns with this. The distinction between significant non-linguistic and
+            non-significant linguistic results is preserved.
           source_ids:
-          - P6-S1-C4
+          - P5-S3-C6
         construct:
           answer: fits
-          reason: The exposure is the executive functions factor (derived from PCA),
-            and the outcome is tissue damage in the left inferior frontal cortex (LIFC).
-            The method is VBCM, which correlates lesion maps with behavioral scores.
-            The patient measurement is the overlap of individual lesions with the
-            reference template/voxel space, not patient-specific diffusion tractography.
+          reason: The exposure is correctly defined as lesion load in BA44/45 (Broca's
+            area), calculated as the sum of lesioned voxels. The outcome is the non-linguistic
+            scores loading on the executive functions PCA factor. The method is a
+            Pearson's correlation (LSM/ROI analysis).
           source_ids:
-          - P5-S3-C2
-          - P6-S1-C5
-          - P4-S1-C11
+          - P5-S3-C4
+          - P5-S3-C5
+          - P5-S1-C12
         qualifications:
           answer: fits
-          reason: The draft correctly includes the qualification that the association's
-            significance was reduced when controlling for lesion volume. It also correctly
-            notes that age and time post-stroke did not alter the pattern. The distinction
-            between the unadjusted/robust result and the adjusted/attenuated result
-            is preserved.
+          reason: The draft includes the qualification that the relationship was significant
+            for non-linguistic but not linguistic scores, and that it was a post-hoc
+            analysis. These are material qualifiers present in the source.
           source_ids:
-          - P6-S1-C2
-          - P6-S1-C4
+          - P5-S3-C3
+          - P5-S3-C6
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the small sample size limitation and the caveat
-            regarding white matter detection. No material caveats regarding the specific
-            analysis of executive functions and LIFC are omitted.
+          reason: The draft includes the small sample size limitation. No other material
+            caveats specific to this post-hoc analysis appear to be missing from the
+            provided source window that would change the interpretation of the correlation
+            itself.
           source_ids:
           - P7-S4-C2
-          - P5-S2-C13
       optional_pending: []
       verdict: draft
       reason: All five core checks fit the source.
@@ -805,18 +829,19 @@ relationship_review:
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations: []
     analysis_identity:
-      id: R007
+      id: R005
       exposure:
-        text: executive functions measure
+        text: lesion load in Broca’s area (BA44/45)
       outcome:
-        text: tissue damage in the left inferior frontal cortex (LIFC)
-      analysis_label: VBCM with lesion volume correction
-      relation: sensitivity
+        text: non-linguistic scores (executive functions PCA factor)
+      analysis_label: post-hoc ROI analysis
+      relation: association
       evidence_ids:
-      - P6-S1-C4
+      - P5-S3-C6
       qualifier_ids:
-      - P5-S1-C5
-      - P5-S1-C6
+      - P5-S3-C3
+      - P5-S3-C4
+      - P5-S3-C5
       context_ids: []
       table_ids: []
       approved: false
@@ -900,21 +925,56 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 5
-  quote: "Performance on the executive functions factor was uniquely related \nto\
-    \ a cluster of voxels in the left frontal lobe, with peak voxels in the left \n\
-    dorsolateral prefrontal cortex and the left inferior frontal gyrus (LIFG, \npars\
-    \ orbitalis and pars triangularis)."
-  status: pending
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-11-30T04:04:28.738Z'
+  before_digest: sha256:42a89a27eef4bb0886a1b54beaf128060299bd9b4790d217513533876c42bcaa
+  after_digest: sha256:161b5fe3ec87ef435ecc175ab1c534aabaa151414b9c70233acc1e40c7e52759
+  ids:
+  - relationship-source-check
+  record: 20261130T040428Z_resolve_m-massontrottier_regions-brocas-area-akkad2023-r005.json
+portal_reviews:
+- by: human:michele
+  date: '2026-11-30'
+  verdict: agree_defer
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+  reviewed_digest: sha256:42a89a27eef4bb0886a1b54beaf128060299bd9b4790d217513533876c42bcaa
+  record: 20261130T040501Z_verdict_m-massontrottier_regions-brocas-area-akkad2023-r005.json
+- by: human:michele
+  date: '2026-12-02'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+  reviewed_digest: sha256:161b5fe3ec87ef435ecc175ab1c534aabaa151414b9c70233acc1e40c7e52759
+  record: 20261202T033455Z-02_verdict_m-massontrottier_regions-brocas-area-akkad2023-r005.json
+reviewer: human:michele
+reviewed_on: '2026-12-03'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

@@ -15,6 +15,11 @@
  ],
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
- "submitted": "2026-12-02T05:02:47.236Z",
- "portal": 1
+ "submitted": "2026-12-02T05:02:41.936Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "left_parietal_phonology_cluster__Akkad2023__R001.md: resolved relationship-source-check by michele; draft remains unapproved",
+  "at": "2026-12-03T07:30:05+00:00"
+ }
 }

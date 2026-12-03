@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/brocas_area_executive_function__Akkad2023__R006.md",
+  "canonical": "regions/brocas_area_executive_function.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "a5db2e4e87b16d05068e6e66b52430848d41e8369a1b95a4ab537cef58839ba1",
+  "before": null,
+  "after": "fb63a1d216b12c10085c08ac6efbaac142d4fe1b98670282d2c0dc307ed6d9dc",
+  "line": "2026-12-03 | APPROVED | @Akkad2023 | brocas_area_executive_function | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261202T033710Z-02_verdict_m-massontrottier_regions-brocas-area-executive-function-a.json"
+  ],
+  "done": true
+}

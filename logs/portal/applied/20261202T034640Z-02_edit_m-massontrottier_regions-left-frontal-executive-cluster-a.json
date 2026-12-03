@@ -1,13 +1,13 @@
 {
  "kind": "edit",
- "id": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+ "id": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
  "citation": "@Akkad2023",
  "finding": "f1",
  "fields": {},
  "passages_added": [],
  "passages_edited": [
   {
-   "index": 3,
+   "index": 1,
    "old": {
     "page": 2,
     "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
@@ -22,23 +22,28 @@
    }
   },
   {
-   "index": 10,
+   "index": 3,
    "old": {
     "page": 3,
     "quote": "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). \n2.2.2.",
     "section": "Original source P3-S1-C8",
-    "supports": "claim"
+    "supports": "method"
    },
    "new": {
     "page": 3,
     "quote": "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). ",
     "section": "Original source P3-S1-C8",
-    "supports": "claim"
+    "supports": "method"
    }
   }
  ],
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
- "submitted": "2026-12-02T05:16:41.550Z",
- "portal": 1
+ "submitted": "2026-12-02T03:46:40.015Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "left_frontal_executive_cluster__Akkad2023__R004.md f1: source_passages by michele",
+  "at": "2026-12-03T07:30:05+00:00"
+ }
 }

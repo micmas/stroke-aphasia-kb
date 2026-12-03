@@ -171,5 +171,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-12-02T05:06:34.379Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "semantic_factor_cluster__Akkad2023__R002.md: approve by michele (1/1 findings agreed) — auto_approve via promote.py",
+  "at": "2026-12-03T07:30:05+00:00"
+ }
 }

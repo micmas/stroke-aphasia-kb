@@ -1,35 +1,35 @@
 ---
-id: semantic_factor_cluster
-name: semantic factor cluster
+id: lifc_executive_cluster
+name: left inferior frontal cortex cluster
 kind: network
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: semantic_factor
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: executive_functions
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: needs_source_review
     instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
-  target: semantic_factor
+    note: Outcome instrument/task is not yet verified for this finding. Do not infer
+      it from the predictor or a paper-wide test list.
+  target: executive_functions
   target_kind: impairment
-  claim: Performance on the semantic factor was uniquely related to two clusters in
-    the left hemisphere with peak voxels in the superior/middle temporal pole and
-    superior/middle temporal gyrus, including voxels across the left insula.
+  claim: Performance on a latent executive functions factor (derived via PCA from
+    non-verbal cognitive processes like problem solving and concept formation) was
+    uniquely related to a cluster of voxels in the left frontal lobe, including the
+    left dorsolateral prefrontal cortex and left inferior frontal gyrus.
   direction: likely
   relationship: correlational
   method: VBCM
   sample:
     n: 36
     population: English speakers with chronic aphasia following a single left-hemisphere
-      stroke and long-term speech production deficits (anomia), with relatively intact
-      comprehension and no speech apraxia
+      stroke and long-term speech production deficits (anomia)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke; concurrent association between
       imaging and assessment
@@ -46,16 +46,16 @@ findings:
     bundles
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion overlap with a data-driven cluster
-    in the left hemisphere (peak in superior/middle temporal pole and superior/middle
-    temporal gyrus, including left insula) identified via Voxel-Based Correlational
-    Morphology (VBCM) of a PCA-derived semantic factor. The semantic factor was derived
-    via Principal Component Analysis (PCA) with varimax rotation from a battery of
-    language and cognitive tests; The association was unique, controlling for other
-    PCA factors (phonology, executive functions, and verbal working memory); Analyses
-    were performed with and without correction for lesion volume. Additional metadata
-    has not been transcribed; review the pending-field flags before approval. PDF
-    image reading (P2-S4-C13, two-model agreement, human verification pending): Participants
+  notes: 'Exposure measurement: Patient lesion overlap with a voxel-based correlational
+    morphology (VBCM) cluster in the left frontal lobe, specifically the left dorsolateral
+    prefrontal cortex and left inferior frontal gyrus (pars orbitalis and pars triangularis).
+    The executive functions factor was one of four orthogonal components extracted
+    via PCA with varimax rotation; The association remained significant when controlling
+    for age and time post-stroke; When controlling for lesion volume, the significance
+    of the executive functions measure was reduced, reaching only voxel-level p <
+    0.05 and FWEc cluster-level p < 0.05. Additional metadata has not been transcribed;
+    review the pending-field flags before approval. PDF image reading (P2-S4-C13,
+    two-model agreement, human verification pending): Participants
 
 
     Thirty-six English speakers with chronic aphasia following a single left-hemisphere
@@ -97,24 +97,32 @@ findings:
     - not_transcribed:sample.phase
     - not_transcribed:strength
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:semantic_factor
   citation: '@Akkad2023'
   source_passages:
-  - section: Original source P5-S2-C10
+  - section: Original source P5-S3-C2
     page: 5
-    quote: "Performance on the semantic factor was uniquely related to two \nclusters\
-      \ in the left hemisphere with peak voxels in the superior/ middle \ntemporal\
-      \ pole and superior/middle temporal gyrus."
+    quote: "Performance on the executive functions factor was uniquely related \n\
+      to a cluster of voxels in the left frontal lobe, with peak voxels in the left\
+      \ \ndorsolateral prefrontal cortex and the left inferior frontal gyrus (LIFG,\
+      \ \npars orbitalis and pars triangularis)."
     supports: claim
-  - section: Original source P5-S2-C11
-    page: 5
-    quote: "The clusters also \nincluded voxels across the left insula."
+  - section: Original source P6-S1-C4
+    page: 6
+    quote: "However, \nincluding lesion volume in the model reduced the significance\
+      \ of the \nexecutive functions measure, which only reached suprathreshold at\
+      \ \nvoxel-level p < 0.05 and FWEc cluster-level p < 0.05, but did not alter\
+      \ \nthe pattern of results in the remaining 3 PCA factors."
     supports: claim
-  - section: Original source P2-S4-C13
-    page: 2
-    quote: "Participants \nThirty-six English speakers with chronic aphasia following\
-      \ a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for\
-      \ a lesion \noverlap map, Table 1 for demographic and clinical data)."
+  - section: Original source P6-S1-C2
+    page: 6
+    quote: "Including age and time post-stroke in the VBCM model with the PCA \nfactor\
+      \ scores did not alter the pattern of results obtained."
+    supports: confounders
+  - page: 2
+    quote: "Thirty-six English speakers with chronic aphasia following a single \n\
+      left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \n\
+      overlap map, Table 1 for demographic and clinical data)."
+    section: Original source P2-S4-C13
     supports: sample
   - section: Original source P2-S5-C2
     page: 2
@@ -123,13 +131,17 @@ findings:
       \ acuity and no \nprevious history of significant neurological or psychiatric\
       \ disease."
     supports: sample
-  - section: Original source P2-S5-C3
-    page: 2
-    quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest\
-      \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
-      \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken word\
-      \ comprehension subtest of the Comprehensive Aphasia Test \nH."
-    supports: sample
+  - page: 3
+    quote: "The non-language cognitive assessments included the Cattel Culture \n\
+      Fair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure\
+      \ Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence\
+      \ Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and\
+      \ card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
+      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt\
+      \ and Benedict, 2001) and the Children’s \nSustained Attention to Response Task\
+      \ (cSART) (Robertson et al., 1997). "
+    section: Original source P3-S1-C8
+    supports: method
   - section: Original source P4-S1-C11
     page: 4
     quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy\
@@ -137,37 +149,70 @@ findings:
       \ using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005),\
       \ a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
     supports: method
-  - section: Original source P5-S1-C3
-    page: 5
-    quote: "The analysis used the four continuous multidimen­\nsional predictors of\
-      \ the PCA factor scores, which are necessarily un­\ncorrelated (orthogonal)\
-      \ with one another; these were entered \nsimultaneously as continuous behavioural\
-      \ covariates."
-    supports: claim
-  - section: Original source P5-S1-C5
-    page: 5
-    quote: "In order to ensure that the results were not merely attrib­\nutable to\
-      \ lesion size, each participants’ lesion volume was calculated \nfrom the lesion\
-      \ identified by the automated lesion identification method \n(Seghier et al.,\
-      \ 2008) and this was entered as a covariate in the VBCM."
-    supports: claim
   - section: Original source P7-S4-C2
     page: 7
     quote: "It is important to note that our \nfindings are limited by a small sample\
       \ size and should be interpreted \nwith caution."
     supports: limitation
-  - section: Original source P5-S2-C13
-    page: 5
-    quote: "Note that VBM and \nstructural MRI scans are not optimised for the detection\
-      \ of white matter \nfibre bundles."
-    supports: limitation
+  edits:
+  - by: human:michele
+    date: '2026-12-02'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261202T050507Z-02_edit_m-massontrottier_regions-lifc-executive-cluster-akkad2023.json
+    passages:
+    - index: 3
+      old:
+        page: 2
+        quote: "Participants \nThirty-six English speakers with chronic aphasia following\
+          \ a single \nleft-hemisphere stroke participated in the study (see Fig.\
+          \ 1 for a lesion \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+      new:
+        page: 2
+        quote: "Thirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion\
+          \ \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+    - index: 5
+      old:
+        page: 3
+        quote: "The non-language cognitive assessments included the Cattel Culture\
+          \ \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex\
+          \ \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult\
+          \ \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
+          \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive\
+          \ \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \n\
+          Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained\
+          \ Attention to Response Task (cSART) (Robertson et al., 1997). \n2.2.2."
+        section: Original source P3-S1-C8
+        supports: method
+      new:
+        page: 3
+        quote: "The non-language cognitive assessments included the Cattel Culture\
+          \ \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex\
+          \ \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult\
+          \ \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
+          \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive\
+          \ \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \n\
+          Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained\
+          \ Attention to Response Task (cSART) (Robertson et al., 1997). "
+        section: Original source P3-S1-C8
+        supports: method
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-03'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Akkad2023
-  proposal_id: R002
+  proposal_id: R007
   review_status_sha256: c4a369558853c060aa4c2265d603cef97efe695659c60a271361fed977cacee2
   review_binding:
     version: candidate-inventory-v1
@@ -284,19 +329,18 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R002
+    id: R007
     exposure:
-      text: semantic factor
+      text: executive functions measure
     outcome:
-      text: tissue damage in two clusters in the left hemisphere (peak in superior/middle
-        temporal pole and superior/middle temporal gyrus, including left insula)
-    analysis_label: VBCM of PCA factors
-    relation: association
+      text: tissue damage in the left inferior frontal cortex (LIFC)
+    analysis_label: VBCM with lesion volume correction
+    relation: sensitivity
     evidence_ids:
-    - P5-S2-C10
-    - P5-S2-C11
+    - P6-S1-C4
     qualifier_ids:
-    - P5-S2-C7
+    - P5-S1-C5
+    - P5-S1-C6
     context_ids: []
     table_ids: []
     approved: false
@@ -746,65 +790,62 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P5-S2-C10
-      - P5-S2-C11
-      source_result: Performance on the semantic factor was uniquely related to two
-        clusters in the left hemisphere with peak voxels in the superior/middle temporal
-        pole and superior/middle temporal gyrus, including voxels across the left
-        insula.
-      result_status: detected
+      - P6-S1-C4
+      source_result: The executive functions factor was uniquely related to a cluster
+        of voxels in the left frontal lobe (including LIFC). While controlling for
+        age and time post-stroke did not alter the pattern, including lesion volume
+        in the model reduced the significance of the executive functions measure,
+        which then only reached suprathreshold at voxel-level p < 0.05 and FWEc cluster-level
+        p < 0.05.
+      result_status: lost_after_adjustment
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the VBCM of the semantic PCA
-            factor, matching the source description in P5-S2-C10 and P5-S2-C11.
+          reason: The selected analysis corresponds to the VBCM analysis of the executive
+            functions PCA factor, specifically the version adjusted for lesion volume
+            as described in P6-S1-C4.
           source_ids:
-          - P5-S2-C10
-          - P5-S2-C11
-          - P4-S1-C11
+          - P6-S1-C4
+          - P5-S1-C5
         direction:
           answer: fits
-          reason: The source states the factor was 'uniquely related' to the clusters,
-            indicating a detected association. The draft's 'likely' direction is consistent
-            with a correlational finding without specifying sign, which is appropriate
-            given the source does not explicitly state positive/negative in the provided
-            snippets.
+          reason: The source states that including lesion volume 'reduced the significance'
+            of the executive functions measure, resulting in it reaching only a relaxed
+            threshold (voxel p<0.05). This aligns with the 'lost_after_adjustment'
+            status, indicating the association was detected but its statistical strength
+            was attenuated by the covariate.
           source_ids:
-          - P5-S2-C10
-          - P5-S2-C11
+          - P6-S1-C4
         construct:
           answer: fits
-          reason: The exposure is the semantic factor (PCA-derived), and the outcome
-            is tissue damage (lesion overlap) in specific left-hemisphere regions.
-            The method is VBCM. The patient measurement is correctly identified as
-            template_lesion_overlap (lesions overlaid on MNI template), not patient_diffusion.
+          reason: The exposure is the executive functions factor (derived from PCA),
+            and the outcome is tissue damage in the left inferior frontal cortex (LIFC).
+            The method is VBCM, which correlates lesion maps with behavioral scores.
+            The patient measurement is the overlap of individual lesions with the
+            reference template/voxel space, not patient-specific diffusion tractography.
           source_ids:
-          - P5-S2-C3
-          - P5-S2-C10
-          - P5-S2-C11
+          - P5-S3-C2
+          - P6-S1-C5
           - P4-S1-C11
         qualifications:
           answer: fits
-          reason: The draft includes the key qualification that the association is
-            'unique' (controlling for other factors) and mentions the lesion volume
-            correction context. It also includes the limitation regarding white matter
-            detection.
+          reason: The draft correctly includes the qualification that the association's
+            significance was reduced when controlling for lesion volume. It also correctly
+            notes that age and time post-stroke did not alter the pattern. The distinction
+            between the unadjusted/robust result and the adjusted/attenuated result
+            is preserved.
           source_ids:
-          - P5-S1-C3
-          - P5-S1-C5
-          - P5-S2-C13
-          - P6-S3-C10
+          - P6-S1-C2
+          - P6-S1-C4
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the small sample size limitation and the white
-            matter detection limitation. No other material caveats from the provided
-            source window appear to be omitted that would change the interpretation
-            of this specific result.
+          reason: The draft includes the small sample size limitation and the caveat
+            regarding white matter detection. No material caveats regarding the specific
+            analysis of executive functions and LIFC are omitted.
           source_ids:
           - P7-S4-C2
           - P5-S2-C13
-          - P6-S3-C10
       optional_pending: []
       verdict: draft
       reason: All five core checks fit the source.
@@ -816,19 +857,18 @@ relationship_review:
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations: []
     analysis_identity:
-      id: R002
+      id: R007
       exposure:
-        text: semantic factor
+        text: executive functions measure
       outcome:
-        text: tissue damage in two clusters in the left hemisphere (peak in superior/middle
-          temporal pole and superior/middle temporal gyrus, including left insula)
-      analysis_label: VBCM of PCA factors
-      relation: association
+        text: tissue damage in the left inferior frontal cortex (LIFC)
+      analysis_label: VBCM with lesion volume correction
+      relation: sensitivity
       evidence_ids:
-      - P5-S2-C10
-      - P5-S2-C11
+      - P6-S1-C4
       qualifier_ids:
-      - P5-S2-C7
+      - P5-S1-C5
+      - P5-S1-C6
       context_ids: []
       table_ids: []
       approved: false
@@ -908,60 +948,147 @@ relationship_review:
           had normal hearing, normal or corrected-to-normal visual acuity and no
 
           previous history of significant neurological or psychiatric disease'
-      P2-S5-C3:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: a529458ff71c2cc1b813baa1e6b5a4b69a329131566b1d252408d0c72f28b22f
-          exclusions_sha256: 5fe648bf798e45e35af50d85e76b46748988857989a18d036a56c20708c2d1ef
-          source_id: P2-S5-C3
-          page: 2
-          text_layer_sha256: 892452e101b80214e5fd9d651e740427dfee3a21cd548c70e21e5327d8e79eef
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: held
-        original_text: "In­\nclusion criteria were: (i) anomia as determined by the\
-          \ naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004);\
-          \ (ii) good single \nword comprehension as indexed by an accuracy score>70%\
-          \ on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
-          \ Test \nH."
-        anchor_text: "In­\nclusion criteria were: (i) anomia as determined by the\
-          \ naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004);\
-          \ (ii) good single \nword comprehension as indexed by an accuracy score>70%\
-          \ on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
-          \ Test "
-        excluded_fragments:
-        - where: trailing
-          text: H.
-          furniture_line: 'H. Akkad et al.                                                                                                                                                                                                                                  '
-          bbox:
-          - 37.6
-          - 33.6
-          - 501.5
-          - 44.1
-          rule: repeated margin line
-        image_sha256: 01cf613a7d242ee1fd0b2eb95fa60b01417ad1c4ff028f28aec587f57aa2fca6
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 5
-  quote: "Performance on the semantic factor was uniquely related to two \nclusters\
-    \ in the left hemisphere with peak voxels in the superior/ middle \ntemporal pole\
-    \ and superior/middle temporal gyrus."
-  status: pending
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-12-02T05:05:07.788Z'
+  before_digest: sha256:48f2a2b573ed57fe599c1bb51d2fae2e8c5daf26321dc116acb9463941b4cc08
+  after_digest: sha256:fec0e989179b913d253ddfe1cefb44df2690e36aa444eaa3ad820c82d24f9666
+  ids:
+  - relationship-source-check
+  record: 20261202T050507Z-01_resolve_m-massontrottier_regions-lifc-executive-cluster-akkad2023.json
+portal_reviews:
+- by: human:michele
+  date: '2026-12-02'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+      '7': fine
+    passage_check_sources:
+      '0':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '0'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+      '1':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '6'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+      '2':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:04:47.508Z'
+        source:
+          draft: drafts/regions/lifc_executive_cluster__Akkad2023__R007.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:48f2a2b573ed57fe599c1bb51d2fae2e8c5daf26321dc116acb9463941b4cc08
+        pdf_fingerprint: 39f5b077194c3427
+      '3':
+        kind: shared_sample_check
+        mode: reused
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '1'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "Thirty-six English speakers with chronic aphasia following a single\
+            \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a\
+            \ lesion \noverlap map, Table 1 for demographic and clinical data)."
+          page: 2
+      '4':
+        kind: shared_sample_check
+        mode: reused
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+      '5':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '3'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "The non-language cognitive assessments included the Cattel Culture\
+            \ \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex\
+            \ \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler\
+            \ Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955),\
+            \ the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive\
+            \ \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \n\
+            Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \n\
+            Sustained Attention to Response Task (cSART) (Robertson et al., 1997). "
+          page: 3
+      '6':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '4'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+      '7':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T03:46:40.015Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '7'
+          draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+        pdf_fingerprint: 39f5b077194c3427
+  reviewed_digest: sha256:48f2a2b573ed57fe599c1bb51d2fae2e8c5daf26321dc116acb9463941b4cc08
+  record: 20261202T050507Z-03_verdict_m-massontrottier_regions-lifc-executive-cluster-akkad2023.json
+reviewer: human:michele
+reviewed_on: '2026-12-03'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

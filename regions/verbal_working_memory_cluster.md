@@ -1,35 +1,38 @@
 ---
-id: brocas_area_executive_function
-name: Broca's area cluster
+id: verbal_working_memory_cluster
+name: verbal working memory cluster
 kind: network
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: linguistic_executive_function
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: verbal_working_memory_factor
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: needs_source_review
     instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
-  target: linguistic_executive_function
+    note: Outcome instrument/task is not yet verified for this finding. Do not infer
+      it from the predictor or a paper-wide test list.
+  target: verbal_working_memory_factor
   target_kind: impairment
-  claim: Lesion load in Broca's area did not significantly correlate with linguistic scores that loaded
-    on the executive functions PCA factor.
-  direction: no_effect
+  claim: Performance on the verbal working memory factor was uniquely related to a
+    large cluster of voxels in the left hemisphere, with peak voxels in the posterior
+    superior temporal gyrus, the superior longitudinal fasciculus and posterior thalamic
+    radiation, also including voxels within left Heschl’s gyrus and the hippocampus.
+  direction: likely
   relationship: correlational
-  method: LSM
+  method: VBCM
   sample:
     n: 36
-    population: English speakers with chronic aphasia following a single left-hemisphere stroke and long-term
-      speech production deficits (anomia), with relatively intact comprehension and no speech apraxia
+    population: English speakers with chronic aphasia following a single left-hemisphere
+      stroke and long-term speech production deficits (anomia), with relatively intact
+      comprehension and no speech apraxia
     phase: not_reported
-    time_post_onset: at least 12 months post-stroke; concurrent assessment
+    time_post_onset: at least 12 months post-stroke; concurrent assessment and scanning
   statistics:
     threshold: not_transcribed
   confounders_controlled: []
@@ -39,36 +42,37 @@ findings:
     description: Not transcribed; see source passages and claim.
   author_limitations:
   - Small sample size
+  - Structural MRI scans were not optimised for the detection of white matter fibre
+    bundles, limiting interpretation of white matter tracts (e.g., superior longitudinal
+    fasciculus and posterior thalamic radiation)
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion load calculated as the sum of lesioned voxels falling within
-    BA44 and BA45 (Broca''s area), where lesioned voxels were estimated using an outlier detection algorithm
-    compared to healthy controls. The linguistic scores were those that loaded on the executive functions
-    PCA factor; The analysis was a post-hoc ROI analysis. Additional metadata has not been transcribed;
-    review the pending-field flags before approval. PDF image reading (P2-S5-C2, two-model agreement,
-    human verification pending): . All were at
+  notes: 'Exposure measurement: Patient lesion tissue concentration (measured via
+    automated outlier detection compared to healthy controls) in a left-hemisphere
+    cluster with peak voxels in the posterior superior temporal gyrus, superior longitudinal
+    fasciculus, and posterior thalamic radiation, including left Heschl’s gyrus and
+    hippocampus. The verbal working memory factor was extracted via Principal Component
+    Analysis (PCA) with varimax rotation from a battery of language and non-language
+    tests; The analysis controlled for variation in other PCA factors (phonology,
+    executive functions, and semantics) and lesion volume. Additional metadata has
+    not been transcribed; review the pending-field flags before approval. PDF image
+    reading (P2-S4-C13, two-model agreement, human verification pending): Participants
+
+
+    Thirty-six English speakers with chronic aphasia following a single left-hemisphere
+    stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1
+    for demographic and clinical data) Original text-layer quotation is preserved
+    below. PDF image reading (P2-S5-C2, two-model agreement, human verification pending):
+    . All were at
 
     least 12 months post-stroke and at the time of scanning and assessment,
 
     had normal hearing, normal or corrected-to-normal visual acuity and no
 
-    previous history of significant neurological or psychiatric disease Original text-layer quotation
-    is preserved below. PDF image reading (P2-S4-C13, two-model agreement, human verification pending):
-    Participants
-
-
-    Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
-    in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data) Original
-    text-layer quotation is preserved below. PDF image reading (P3-S1-C1, two-model agreement, human verification
-    pending): (Swinburn et al., 2004); (iii) relatively spared ability to repeat single
-
-    monosyllabic words from the Psycholinguistic Assessments of Language
-
-    Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as
-
-    determined by the Apraxia Battery for Adults (Dabul, 2000) Original text-layer quotation is preserved
-    below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper;
-    new candidate IDs do not carry earlier decisions forward.'
+    previous history of significant neurological or psychiatric disease Original text-layer
+    quotation is preserved below. Reconcile this new analysis with earlier drafts
+    and source-review decisions for the paper; new candidate IDs do not carry earlier
+    decisions forward.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -94,74 +98,143 @@ findings:
     - not_transcribed:sample.phase
     - not_transcribed:strength
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:linguistic_executive_function
+    - proposed_concept:verbal_working_memory_factor
   citation: '@Akkad2023'
   source_passages:
-  - section: Original source P5-S3-C6
+  - section: Original source P5-S2-C12
     page: 5
-    quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic (r = -0.32, p =\n\
-      0.056) and non-linguistic scores (r = -0.37, p = 0.025), but this rela­\ntionship was only significant\
-      \ for the non-linguistic score. \n3.2.2."
+    quote: "Performance on the verbal working memory factor was uniquely \nrelated\
+      \ to a large cluster of voxels in the left hemisphere, with peak \nvoxels in\
+      \ the posterior superior temporal gyrus, the superior longitudi­\nnal fasciculus\
+      \ and posterior thalamic radiation."
     supports: claim
-  - section: Original source P5-S3-C4
+  - section: Original source P5-S2-C15
     page: 5
-    quote: "To do \nthis, we calculated lesion load in BA44 and BA45 (Broca’s area) for each \nparticipant\
-      \ and ran a Pearson’s correlation against the verbal (linguistic) \nand perceptual (non-linguistic)\
-      \ scores that loaded on this executive \nfunctions PCA factor (see Table 2 for a breakdown on the\
-      \ individual \nexecutive function scores that loaded on this PCA factor)."
-    supports: method
-  - section: Original source P5-S3-C5
+    quote: "The cluster also included voxels within left \nHeschl’s gyrus and the\
+      \ hippocampus."
+    supports: claim
+  - section: Original source P5-S2-C2
     page: 5
-    quote: "Lesion load \nwas calculated as the sum of lesioned voxels that fell within BA44/45 \n(see\
-      \ section 2.3.1 for how lesioned voxels were estimated)."
-    supports: method
+    quote: "Assessments that loaded on Factor 3 \nwere those requiring speech output\
+      \ (e.g. composite picture description) \nand online maintenance and use of auditory\
+      \ inputs (e.g. digit span, \nsentence repetition) along with phonological skills\
+      \ (e.g. reading aloud \nnon-words), hence we refer to this factor as ‘verbal\
+      \ working memory’."
+    supports: claim
+  - page: 2
+    quote: "Thirty-six English speakers with chronic aphasia following a single \n\
+      left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \n\
+      overlap map, Table 1 for demographic and clinical data)."
+    section: Original source P2-S4-C13
+    supports: sample
   - section: Original source P2-S5-C2
     page: 2
-    quote: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad\
-      \ normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant\
-      \ neurological or psychiatric disease."
+    quote: "All were at \nleast 12 months post-stroke and at the time of scanning\
+      \ and assessment, \nhad normal hearing, normal or corrected-to-normal visual\
+      \ acuity and no \nprevious history of significant neurological or psychiatric\
+      \ disease."
     supports: sample
-  - section: Original source P2-S4-C13
-    page: 2
-    quote: "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere\
-      \ stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic\
-      \ and clinical data)."
-    supports: sample
-  - section: Original source P2-S5-C3
-    page: 2
-    quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive\
-      \ Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy\
-      \ score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test \nH."
-    supports: sample
-  - section: Original source P3-S1-C1
-    page: 3
-    quote: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii) relatively spared\
-      \ ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language\
-      \ \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia\
-      \ Battery for Adults (Dabul, 2000)."
-    supports: sample
-  - section: Original source P3-S1-C8
-    page: 3
-    quote: "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell,\
-      \ 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span tasks\
-      \ from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
-      \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
-      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict, 2001)\
-      \ and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). \n\
-      2.2.2."
+  - section: Original source P4-S1-C11
+    page: 4
+    quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy\
+      \ lesion images as \ndescribed above and correlated these with PCA factor scores\
+      \ using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005),\
+      \ a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
     supports: method
+  - section: Original source P5-S1-C4
+    page: 5
+    quote: "The outcome of \nthe analysis therefore denotes which voxels’ variation\
+      \ in tissue con­\ncentration corresponds to the unique variance in a given principal\
+      \ \ncomponent, while controlling for variation in the other components in \n\
+      the analysis."
+    supports: method
+  - section: Original source P5-S1-C5
+    page: 5
+    quote: "In order to ensure that the results were not merely attrib­\nutable to\
+      \ lesion size, each participants’ lesion volume was calculated \nfrom the lesion\
+      \ identified by the automated lesion identification method \n(Seghier et al.,\
+      \ 2008) and this was entered as a covariate in the VBCM."
+    supports: method
+  - section: Original source P5-S2-C13
+    page: 5
+    quote: "Note that VBM and \nstructural MRI scans are not optimised for the detection\
+      \ of white matter \nfibre bundles."
+    supports: limitation
   - section: Original source P7-S4-C2
     page: 7
-    quote: "It is important to note that our \nfindings are limited by a small sample size and should\
-      \ be interpreted \nwith caution."
+    quote: "It is important to note that our \nfindings are limited by a small sample\
+      \ size and should be interpreted \nwith caution."
     supports: limitation
+  - page: 3
+    quote: "The non-language cognitive assessments included the Cattel Culture \n\
+      Fair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure\
+      \ Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence\
+      \ Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and\
+      \ card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
+      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt\
+      \ and Benedict, 2001) and the Children’s \nSustained Attention to Response Task\
+      \ (cSART) (Robertson et al., 1997). "
+    section: Original source P3-S1-C8
+    supports: claim
+  edits:
+  - by: human:michele
+    date: '2026-12-02'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261202T051641Z-02_edit_m-massontrottier_regions-verbal-working-memory-cluster-ak.json
+    passages:
+    - index: 3
+      old:
+        page: 2
+        quote: "Participants \nThirty-six English speakers with chronic aphasia following\
+          \ a single \nleft-hemisphere stroke participated in the study (see Fig.\
+          \ 1 for a lesion \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+      new:
+        page: 2
+        quote: "Thirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion\
+          \ \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+    - index: 10
+      old:
+        page: 3
+        quote: "The non-language cognitive assessments included the Cattel Culture\
+          \ \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex\
+          \ \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult\
+          \ \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
+          \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive\
+          \ \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \n\
+          Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained\
+          \ Attention to Response Task (cSART) (Robertson et al., 1997). \n2.2.2."
+        section: Original source P3-S1-C8
+        supports: claim
+      new:
+        page: 3
+        quote: "The non-language cognitive assessments included the Cattel Culture\
+          \ \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex\
+          \ \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult\
+          \ \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
+          \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive\
+          \ \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \n\
+          Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \nSustained\
+          \ Attention to Response Task (cSART) (Robertson et al., 1997). "
+        section: Original source P3-S1-C8
+        supports: claim
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-03'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Akkad2023
-  proposal_id: R006
+  proposal_id: R003
   review_status_sha256: c4a369558853c060aa4c2265d603cef97efe695659c60a271361fed977cacee2
   review_binding:
     version: candidate-inventory-v1
@@ -278,26 +351,26 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R006
+    id: R003
     exposure:
-      text: lesion load in Broca’s area (BA44/45)
+      text: verbal working memory factor
     outcome:
-      text: linguistic scores (executive functions PCA factor)
-    analysis_label: post-hoc ROI analysis
+      text: tissue damage in a large cluster in the left hemisphere (peak in posterior
+        superior temporal gyrus, superior longitudinal fasciculus, and posterior thalamic
+        radiation, including left Heschl’s gyrus and hippocampus)
+    analysis_label: VBCM of PCA factors
     relation: association
     evidence_ids:
-    - P5-S3-C6
+    - P5-S2-C12
+    - P5-S2-C15
     qualifier_ids:
-    - P5-S3-C3
-    - P5-S3-C4
-    - P5-S3-C5
+    - P5-S2-C7
     context_ids: []
     table_ids: []
     approved: false
     status: requires_source_review
     flags:
     - new_model_candidate_not_verified
-    - null finding
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -342,7 +415,8 @@ relationship_review:
       held_frame_selections:
       - slot: validation
         source_id: P4-S1-C12
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - personal_factors
@@ -359,8 +433,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P2-S4
         - P2-S5
@@ -375,7 +449,8 @@ relationship_review:
         - P6-S2
         - P6-S3
         - P7-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -640,16 +715,17 @@ relationship_review:
     - P7-S2-C9
     - P7-S3-C8
     - P7-S3-C9
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-1
     - TABLE-2-page-4-2
     - TABLE-3-page-6-3
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -700,13 +776,15 @@ relationship_review:
     held_selections:
     - slot: validation
       source_id: P4-S1-C12
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -736,83 +814,102 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P5-S3-C6
-      source_result: Lesion load in Broca's area (BA44/45) was negatively correlated with linguistic scores
-        (r = -0.32, p = 0.056) and non-linguistic scores (r = -0.37, p = 0.025) loading on the executive
-        functions PCA factor. The relationship was statistically significant only for the non-linguistic
-        score, indicating a null finding for the linguistic score at the conventional threshold.
-      result_status: not_detected
+      - P5-S2-C12
+      - P5-S2-C15
+      source_result: Performance on the verbal working memory factor was uniquely
+        related to a large cluster of voxels in the left hemisphere, with peak voxels
+        in the posterior superior temporal gyrus, the superior longitudinal fasciculus
+        and posterior thalamic radiation, also including voxels within left Heschl’s
+        gyrus and the hippocampus.
+      result_status: detected
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis is the post-hoc ROI analysis described in P5-S3-C3 to P5-S3-C6,
-            testing the correlation between lesion load in BA44/45 and specific PCA factor scores. The
-            draft correctly identifies this as a post-hoc analysis distinct from the primary VBCM.
+          reason: The selected analysis corresponds to the VBCM analysis of the 'verbal
+            working memory' PCA factor (Factor 3), as described in P5-S2-C12 and P5-S2-C15.
+            The proposed core correctly identifies this specific factor and the associated
+            anatomical cluster.
           source_ids:
-          - P5-S3-C3
-          - P5-S3-C4
-          - P5-S3-C6
+          - P5-S2-C12
+          - P5-S2-C15
+          - P5-S2-C2
         direction:
           answer: fits
-          reason: The source states the correlation with linguistic scores was r = -0.32, p = 0.056, which
-            is not significant. The draft claims 'did not significantly correlate', which accurately reflects
-            the null result for the linguistic outcome.
+          reason: The source states the factor was 'uniquely related' to the cluster,
+            indicating a detected association. The proposed core uses 'likely' direction
+            which is consistent with a correlational finding in a small sample, and
+            does not contradict the source's assertion of a relationship.
           source_ids:
-          - P5-S3-C6
+          - P5-S2-C12
+          - P5-S2-C15
         construct:
           answer: fits
-          reason: The exposure is correctly identified as lesion load in Broca's area (BA44/45). The outcome
-            is correctly identified as linguistic scores loading on the executive functions PCA factor.
-            The method is a Pearson's correlation (LSM/ROI analysis).
+          reason: The exposure is correctly identified as the 'verbal working memory
+            factor' (Factor 3). The outcome is the tissue damage (lesion overlap)
+            in the specified left-hemisphere cluster. The method is VBCM. The patient
+            measurement is correctly identified as template_lesion_overlap (voxel-based
+            correlation of lesion maps), not patient_diffusion, despite the mention
+            of white matter tracts which are labeled via atlas but measured via structural
+            MRI lesion overlap.
           source_ids:
-          - P5-S3-C4
-          - P5-S3-C5
-          - P5-S3-C6
+          - P5-S2-C2
+          - P5-S2-C12
+          - P5-S2-C15
+          - P4-S1-C11
         qualifications:
           answer: fits
-          reason: The draft includes the qualification that the analysis was post-hoc and that the scores
-            were those loading on the executive functions PCA factor. These are material qualifiers present
-            in the source.
+          reason: 'The proposed core includes the necessary qualifications: the factor
+            was derived via PCA with varimax rotation, and the analysis controlled
+            for other PCA factors and lesion volume. It also includes the limitation
+            regarding white matter tract interpretation, which is material given the
+            specific anatomical labels (SLF, thalamic radiation) in the outcome.'
           source_ids:
-          - P5-S3-C3
-          - P5-S3-C4
+          - P5-S1-C3
+          - P5-S1-C5
+          - P5-S2-C13
+          - P5-S2-C14
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the small sample size limitation. No other material caveats specific
-            to this null finding are omitted that would change its interpretation.
+          reason: The core includes the small sample size limitation (P7-S4-C2) and
+            the white matter interpretation limitation (P5-S2-C13, P5-S2-C14). No
+            other material caveats that change the interpretation of this specific
+            association are omitted.
           source_ids:
           - P7-S4-C2
+          - P5-S2-C13
+          - P5-S2-C14
       optional_pending: []
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations: []
     analysis_identity:
-      id: R006
+      id: R003
       exposure:
-        text: lesion load in Broca’s area (BA44/45)
+        text: verbal working memory factor
       outcome:
-        text: linguistic scores (executive functions PCA factor)
-      analysis_label: post-hoc ROI analysis
+        text: tissue damage in a large cluster in the left hemisphere (peak in posterior
+          superior temporal gyrus, superior longitudinal fasciculus, and posterior
+          thalamic radiation, including left Heschl’s gyrus and hippocampus)
+      analysis_label: VBCM of PCA factors
       relation: association
       evidence_ids:
-      - P5-S3-C6
+      - P5-S2-C12
+      - P5-S2-C15
       qualifier_ids:
-      - P5-S3-C3
-      - P5-S3-C4
-      - P5-S3-C5
+      - P5-S2-C7
       context_ids: []
       table_ids: []
       approved: false
       status: requires_source_review
       flags:
       - new_model_candidate_not_verified
-      - null finding
       candidate_discovery:
         model: gemma4:31b
         model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -823,36 +920,6 @@ relationship_review:
         version: candidate-inventory-v1
     paper_complete: false
     visual_prose_readings:
-      P2-S5-C2:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: c22156d87c55423ee8bec3fa25951a8c512de06836c10704e946943bf7bd61c7
-          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P2-S5-C2
-          page: 2
-          text_layer_sha256: c22156d87c55423ee8bec3fa25951a8c512de06836c10704e946943bf7bd61c7
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: agreed_model_transcription
-        original_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
-          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
-          \ of significant neurological or psychiatric disease."
-        anchor_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
-          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
-          \ of significant neurological or psychiatric disease."
-        excluded_fragments: []
-        image_sha256: f86a78ad69cd11503fd200e3e8728974421f5c68a4897a3646b295bf9cf59d94
-        transcription: '. All were at
-
-          least 12 months post-stroke and at the time of scanning and assessment,
-
-          had normal hearing, normal or corrected-to-normal visual acuity and no
-
-          previous history of significant neurological or psychiatric disease'
       P2-S4-C13:
         binding:
           version: prose-images-v14
@@ -868,131 +935,230 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
-          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
-          \ Table 1 for demographic and clinical data)."
-        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
-          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
-          \ Table 1 for demographic and clinical data)."
+        original_text: "Participants \nThirty-six English speakers with chronic aphasia\
+          \ following a single \nleft-hemisphere stroke participated in the study\
+          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
+          \ data)."
+        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia\
+          \ following a single \nleft-hemisphere stroke participated in the study\
+          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
+          \ data)."
         excluded_fragments: []
         image_sha256: 389fece24d2b6ee70faf586994c29fcb753c6b172965700250110e1e574166a6
         transcription: 'Participants
 
 
-          Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
-          in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)'
-      P2-S5-C3:
+          Thirty-six English speakers with chronic aphasia following a single left-hemisphere
+          stroke participated in the study (see Fig. 1 for a lesion overlap map, Table
+          1 for demographic and clinical data)'
+      P2-S5-C2:
         binding:
           version: prose-images-v14
           code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
           pdf_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
           layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: a529458ff71c2cc1b813baa1e6b5a4b69a329131566b1d252408d0c72f28b22f
-          exclusions_sha256: 5fe648bf798e45e35af50d85e76b46748988857989a18d036a56c20708c2d1ef
-          source_id: P2-S5-C3
+          anchor_sha256: c22156d87c55423ee8bec3fa25951a8c512de06836c10704e946943bf7bd61c7
+          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+          source_id: P2-S5-C2
           page: 2
-          text_layer_sha256: 892452e101b80214e5fd9d651e740427dfee3a21cd548c70e21e5327d8e79eef
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: held
-        original_text: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of\
-          \ \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension\
-          \ as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive\
-          \ Aphasia Test \nH."
-        anchor_text: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \n\
-          the Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension\
-          \ as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive\
-          \ Aphasia Test "
-        excluded_fragments:
-        - where: trailing
-          text: H.
-          furniture_line: 'H. Akkad et al.                                                                                                                                                                                                                                  '
-          bbox:
-          - 37.6
-          - 33.6
-          - 501.5
-          - 44.1
-          rule: repeated margin line
-        image_sha256: 01cf613a7d242ee1fd0b2eb95fa60b01417ad1c4ff028f28aec587f57aa2fca6
-      P3-S1-C1:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 1b64965855f9819640e9f39fd0d921023bff207b91713484cf99a4fde5243c5b
-          exclusions_sha256: 140bc5a6ab19f1e61766389624d50021ed0b006e7f983fe2327d91b5e930f7bc
-          source_id: P3-S1-C1
-          page: 3
-          text_layer_sha256: 8c8de2c86bdd43196a84b5495548b67ed151550be063a6de4b49cdb61e4a4fbf
+          text_layer_sha256: c22156d87c55423ee8bec3fa25951a8c512de06836c10704e946943bf7bd61c7
           models: *id001
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii) relatively\
-          \ spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments\
-          \ of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined\
-          \ by the Apraxia Battery for Adults (Dabul, 2000)."
-        anchor_text: "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
-          \ words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992);\
-          \ (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
-        excluded_fragments:
-        - where: leading
-          text: 'NeuroImage: Clinical 39 (2023) 103452'
-          furniture_line: 'NeuroImage: Clinical 39 (2023) 103452'
-          bbox:
-          - 448.1
-          - 33.7
-          - 558.3
-          - 44.1
-          rule: repeated margin line
-        - where: leading
-          text: '3'
-          furniture_line: '3'
-          bbox:
-          - 296.2
-          - 754.5
-          - 299.8
-          - 764.9
-          rule: repeated margin line
-        image_sha256: e49a5749bc59ad14d4fc1c95895f115405034e3b31fa387db53f5f6912f353bc
-        transcription: '(Swinburn et al., 2004); (iii) relatively spared ability to repeat single
+        original_text: "All were at \nleast 12 months post-stroke and at the time\
+          \ of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
+          \ visual acuity and no \nprevious history of significant neurological or\
+          \ psychiatric disease."
+        anchor_text: "All were at \nleast 12 months post-stroke and at the time of\
+          \ scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
+          \ visual acuity and no \nprevious history of significant neurological or\
+          \ psychiatric disease."
+        excluded_fragments: []
+        image_sha256: f86a78ad69cd11503fd200e3e8728974421f5c68a4897a3646b295bf9cf59d94
+        transcription: '. All were at
 
-          monosyllabic words from the Psycholinguistic Assessments of Language
+          least 12 months post-stroke and at the time of scanning and assessment,
 
-          Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as
+          had normal hearing, normal or corrected-to-normal visual acuity and no
 
-          determined by the Apraxia Battery for Adults (Dabul, 2000)'
+          previous history of significant neurological or psychiatric disease'
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 5
-  quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic (r = -0.32, p =\n0.056)\
-    \ and non-linguistic scores (r = -0.37, p = 0.025), but this rela­\ntionship was only significant\
-    \ for the non-linguistic score. \n3.2.2."
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: checked
-  resolved_by: human:michele
-  resolved_on: '2026-11-30'
-  resolution_record: 20261130T042012Z_resolve_m-massontrottier_regions-brocas-area-executive-function-a.json
 portal_resolutions:
 - by: human:michele
   reviewer: m.massontrottier@uq.edu.au
-  submitted: '2026-11-30T04:20:12.228Z'
-  before_digest: sha256:517ca340779b241f8399f707490759cf6f628bd216bf25b11ec3fb497534d949
-  after_digest: sha256:949d24c26de4f17be18a69d1c6a19becb4f1cc207f87691cc81e273dc81820b2
+  submitted: '2026-12-02T05:16:41.550Z'
+  before_digest: sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64
+  after_digest: sha256:491704acb01b8ff154b1235884bd674a0a3bd850f5a8408a6bceeb8b1d279901
   ids:
   - relationship-source-check
-  record: 20261130T042012Z_resolve_m-massontrottier_regions-brocas-area-executive-function-a.json
+  record: 20261202T051641Z-01_resolve_m-massontrottier_regions-verbal-working-memory-cluster-ak.json
+portal_reviews:
+- by: human:michele
+  date: '2026-12-02'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+      '7': fine
+      '8': fine
+      '9': fine
+      '10': fine
+    passage_check_sources:
+      '0':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:15:52.451Z'
+        source:
+          draft: drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md
+          finding: f1
+          passage: '0'
+          draft_digest: sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64
+        pdf_fingerprint: 39f5b077194c3427
+      '1':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:16:00.911Z'
+        source:
+          draft: drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md
+          finding: f1
+          passage: '1'
+          draft_digest: sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64
+        pdf_fingerprint: 39f5b077194c3427
+      '2':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:16:16.278Z'
+        source:
+          draft: drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64
+        pdf_fingerprint: 39f5b077194c3427
+      '3':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:06:34.379Z'
+        source:
+          draft: drafts/regions/semantic_factor_cluster__Akkad2023__R002.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "Thirty-six English speakers with chronic aphasia following a single\
+            \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a\
+            \ lesion \noverlap map, Table 1 for demographic and clinical data)."
+          page: 2
+      '4':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:06:34.379Z'
+        source:
+          draft: drafts/regions/semantic_factor_cluster__Akkad2023__R002.md
+          finding: f1
+          passage: '3'
+          draft_digest: sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32
+        pdf_fingerprint: 39f5b077194c3427
+      '5':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:06:34.379Z'
+        source:
+          draft: drafts/regions/semantic_factor_cluster__Akkad2023__R002.md
+          finding: f1
+          passage: '5'
+          draft_digest: sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32
+        pdf_fingerprint: 39f5b077194c3427
+      '6':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:16:31.209Z'
+        source:
+          draft: drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md
+          finding: f1
+          passage: '6'
+          draft_digest: sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64
+        pdf_fingerprint: 39f5b077194c3427
+      '7':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:06:34.379Z'
+        source:
+          draft: drafts/regions/semantic_factor_cluster__Akkad2023__R002.md
+          finding: f1
+          passage: '7'
+          draft_digest: sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32
+        pdf_fingerprint: 39f5b077194c3427
+      '8':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:06:34.379Z'
+        source:
+          draft: drafts/regions/semantic_factor_cluster__Akkad2023__R002.md
+          finding: f1
+          passage: '9'
+          draft_digest: sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32
+        pdf_fingerprint: 39f5b077194c3427
+      '9':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:06:34.379Z'
+        source:
+          draft: drafts/regions/semantic_factor_cluster__Akkad2023__R002.md
+          finding: f1
+          passage: '8'
+          draft_digest: sha256:2d647eac83653671fbb63c4999b67ab199bbf71e325321b72a51ca413c25ef32
+        pdf_fingerprint: 39f5b077194c3427
+      '10':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-02T05:05:07.788Z'
+        source:
+          draft: drafts/regions/lifc_executive_cluster__Akkad2023__R007.md
+          finding: f1
+          passage: '5'
+          draft_digest: sha256:48f2a2b573ed57fe599c1bb51d2fae2e8c5daf26321dc116acb9463941b4cc08
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "The non-language cognitive assessments included the Cattel Culture\
+            \ \nFair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex\
+            \ \nFigure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler\
+            \ Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955),\
+            \ the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive\
+            \ \nFunctions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal \n\
+            Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children’s \n\
+            Sustained Attention to Response Task (cSART) (Robertson et al., 1997). "
+          page: 3
+  reviewed_digest: sha256:31009972d9c0e58c288f03280fc8aad862198124f571884cdb6a51718d9afb64
+  record: 20261202T051641Z-03_verdict_m-massontrottier_regions-verbal-working-memory-cluster-ak.json
+reviewer: human:michele
+reviewed_on: '2026-12-03'
+review_tier: B
 ---
 # Source review required
 

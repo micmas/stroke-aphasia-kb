@@ -829,3 +829,9 @@ add an `EXTRACTED` line for every run.
 2026-11-30 | APPROVED | @Adezati2022 | sentence_comprehension_sccan_cluster | reviewer: human:michele | tier: B | operation: 9ef251eb6b24f0ef21eeeee03f838423fcdb0f3a23dbdc1671f61f7aeea01453
 2026-11-30 | PORTAL-APPLIED | — | 11 record(s) | resolve 4, verdict 7 | by: michele
 2026-11-30 | PORTAL-APPLIED | — | 3 record(s) | resolve 2, verdict 1 | by: michele
+2026-12-03 | APPROVED | @Akkad2023 | brocas_area | reviewer: human:michele | tier: B | operation: 24a56abef42ccf183bbc4a0a3035377591a6949d301d455d5f249260c4263534
+2026-12-03 | APPROVED | @Akkad2023 | brocas_area_executive_function | reviewer: human:michele | tier: B | operation: 0f2ee05cfc1b59749841c2773c95da2ba40b27105639e5a49f2e0d299b00b95b
+2026-12-03 | APPROVED | @Akkad2023 | lifc_executive_cluster | reviewer: human:michele | tier: B | operation: 16e6cc7165841103041024da63766981ede21d09293d1db7601224ccd72eb98a
+2026-12-03 | APPROVED | @Akkad2023 | semantic_factor_cluster | reviewer: human:michele | tier: B | operation: 940ddc23cf9de0fd4befa1714a9f0347ac60d397d24167f4626b4eb944cc1762
+2026-12-03 | APPROVED | @Akkad2023 | verbal_working_memory_cluster | reviewer: human:michele | tier: B | operation: 2af3d2869f2a105d35fc9403e88049551f03bf4f5ad92f6cd95de8c6107d10ff
+2026-12-03 | PORTAL-APPLIED | — | 21 record(s) | edit 7, resolve 7, verdict 7, 2 stale | by: michele

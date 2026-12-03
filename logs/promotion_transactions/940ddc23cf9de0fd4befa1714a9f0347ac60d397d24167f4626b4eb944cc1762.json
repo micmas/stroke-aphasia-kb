@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/semantic_factor_cluster__Akkad2023__R002.md",
+  "canonical": "regions/semantic_factor_cluster.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "fb7f24cea85fe50193da4b3fd29e311a41f094e36af058e071e6769732f33e8f",
+  "before": null,
+  "after": "60a09a0e03258021e3262bdf7398fa802cc7a50491374b55a42daa2b677a841f",
+  "line": "2026-12-03 | APPROVED | @Akkad2023 | semantic_factor_cluster | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261202T050634Z-03_verdict_m-massontrottier_regions-semantic-factor-cluster-akkad202.json"
+  ],
+  "done": true
+}

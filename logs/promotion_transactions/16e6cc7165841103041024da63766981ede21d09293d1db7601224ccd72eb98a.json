@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/lifc_executive_cluster__Akkad2023__R007.md",
+  "canonical": "regions/lifc_executive_cluster.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "2a1798e3b7327bae780875cfe67abad9776fa6d44a09221d9803abe77cbf7cd2",
+  "before": null,
+  "after": "a8d1951df27bc589afa4bb896651ebae6a5fe75c6d8136d3fbb938593a733728",
+  "line": "2026-12-03 | APPROVED | @Akkad2023 | lifc_executive_cluster | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261202T050507Z-03_verdict_m-massontrottier_regions-lifc-executive-cluster-akkad2023.json"
+  ],
+  "done": true
+}

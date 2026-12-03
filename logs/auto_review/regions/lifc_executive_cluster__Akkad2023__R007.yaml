@@ -1,0 +1,59 @@
+draft_path: drafts/regions/lifc_executive_cluster__Akkad2023__R007.md
+runs:
+- draft_sha256: 2a1798e3b7327bae780875cfe67abad9776fa6d44a09221d9803abe77cbf7cd2
+  run_id: 1
+  timestamp: '2026-12-03T07:29:58+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: false
+    blocker: true
+    details:
+    - 'f1: confidence=low'
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: null
+    blocker: true
+    details:
+    - no PDFs available in the source-paper directory for any cited paper
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: B
+  tier_reasons:
+  - PDF quote match not run or not passed
+  - new entry id (not appending to an existing entry)
+  - 'f1: confidence=''low'''
+  - 'f1: has provenance.flags'
+  llm_review:
+    model: human:michele
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: override_approve
+      rationale: (portal review)
+      per_finding:
+      - id: f1
+        concern: ''
+        supports_approval: true
+    raw_preview: ''
+    error: null
+    votes: null
+    vote_verdicts: null
+    unanimous: null
+    guardrails: []
+    extractor: null
+    independent: null
+    papers_missing: null
+last_run: '2026-12-03T07:29:58+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

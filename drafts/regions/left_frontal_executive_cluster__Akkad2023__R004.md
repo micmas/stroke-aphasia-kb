@@ -19,20 +19,18 @@ findings:
       or a paper-wide test list.
   target: executive_functions_factor
   target_kind: impairment
-  claim: Performance on the executive functions factor was uniquely related to a cluster
-    of voxels in the left frontal lobe, with peak voxels in the left dorsolateral
-    prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars
-    triangularis).
+  claim: Performance on the executive functions factor was uniquely related to a cluster of voxels in
+    the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior
+    frontal gyrus (pars orbitalis and pars triangularis).
   direction: likely
   relationship: correlational
   method: VBCM
   sample:
     n: 36
-    population: English speakers with chronic aphasia following a single left-hemisphere
-      stroke and long-term speech production deficits (anomia)
+    population: English speakers with chronic aphasia following a single left-hemisphere stroke and long-term
+      speech production deficits (anomia)
     phase: not_reported
-    time_post_onset: at least 12 months post-stroke; concurrent association between
-      imaging and assessment
+    time_post_onset: at least 12 months post-stroke; concurrent association between imaging and assessment
   statistics:
     threshold: not_transcribed
   confounders_controlled: []
@@ -42,37 +40,32 @@ findings:
     description: Not transcribed; see source passages and claim.
   author_limitations:
   - Small sample size
-  - Structural MRI scans were not optimised for the detection of white matter fibre
-    bundles
+  - Structural MRI scans were not optimised for the detection of white matter fibre bundles
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: patient lesion overlap with a data-driven cluster
-    in the left frontal lobe (peak in left dorsolateral prefrontal cortex and left
-    inferior frontal gyrus [pars orbitalis and pars triangularis]) identified via
-    VBCM. The executive functions factor was derived via Principal Component Analysis
-    (PCA) with varimax rotation; The association was unique relative to other PCA
-    factors (phonology, verbal working memory, and semantics) entered simultaneously
-    in the model; Including lesion volume in the model reduced the significance of
-    the executive functions measure, which then only reached suprathreshold at voxel-level
-    p < 0.05 and FWEc cluster-level p < 0.05. Additional metadata has not been transcribed;
-    review the pending-field flags before approval. PDF image reading (P2-S4-C13,
-    two-model agreement, human verification pending): Participants
+  notes: 'Exposure measurement: patient lesion overlap with a data-driven cluster in the left frontal
+    lobe (peak in left dorsolateral prefrontal cortex and left inferior frontal gyrus [pars orbitalis
+    and pars triangularis]) identified via VBCM. The executive functions factor was derived via Principal
+    Component Analysis (PCA) with varimax rotation; The association was unique relative to other PCA factors
+    (phonology, verbal working memory, and semantics) entered simultaneously in the model; Including lesion
+    volume in the model reduced the significance of the executive functions measure, which then only reached
+    suprathreshold at voxel-level p < 0.05 and FWEc cluster-level p < 0.05. Additional metadata has not
+    been transcribed; review the pending-field flags before approval. PDF image reading (P2-S4-C13, two-model
+    agreement, human verification pending): Participants
 
 
-    Thirty-six English speakers with chronic aphasia following a single left-hemisphere
-    stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1
-    for demographic and clinical data) Original text-layer quotation is preserved
-    below. PDF image reading (P2-S5-C2, two-model agreement, human verification pending):
-    . All were at
+    Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
+    in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data) Original
+    text-layer quotation is preserved below. PDF image reading (P2-S5-C2, two-model agreement, human verification
+    pending): . All were at
 
     least 12 months post-stroke and at the time of scanning and assessment,
 
     had normal hearing, normal or corrected-to-normal visual acuity and no
 
-    previous history of significant neurological or psychiatric disease Original text-layer
-    quotation is preserved below. Reconcile this new analysis with earlier drafts
-    and source-review decisions for the paper; new candidate IDs do not carry earlier
-    decisions forward.'
+    previous history of significant neurological or psychiatric disease Original text-layer quotation
+    is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for
+    the paper; new candidate IDs do not carry earlier decisions forward.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -103,61 +96,101 @@ findings:
   source_passages:
   - section: Original source P5-S3-C2
     page: 5
-    quote: "Performance on the executive functions factor was uniquely related \n\
-      to a cluster of voxels in the left frontal lobe, with peak voxels in the left\
-      \ \ndorsolateral prefrontal cortex and the left inferior frontal gyrus (LIFG,\
-      \ \npars orbitalis and pars triangularis)."
+    quote: "Performance on the executive functions factor was uniquely related \nto a cluster of voxels\
+      \ in the left frontal lobe, with peak voxels in the left \ndorsolateral prefrontal cortex and the\
+      \ left inferior frontal gyrus (LIFG, \npars orbitalis and pars triangularis)."
     supports: claim
-  - section: Original source P2-S4-C13
-    page: 2
-    quote: "Participants \nThirty-six English speakers with chronic aphasia following\
-      \ a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for\
-      \ a lesion \noverlap map, Table 1 for demographic and clinical data)."
+  - page: 2
+    quote: "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke\
+      \ participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and\
+      \ clinical data)."
+    section: Original source P2-S4-C13
     supports: sample
   - section: Original source P2-S5-C2
     page: 2
-    quote: "All were at \nleast 12 months post-stroke and at the time of scanning\
-      \ and assessment, \nhad normal hearing, normal or corrected-to-normal visual\
-      \ acuity and no \nprevious history of significant neurological or psychiatric\
-      \ disease."
+    quote: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad\
+      \ normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant\
+      \ neurological or psychiatric disease."
     supports: sample
-  - section: Original source P3-S1-C8
-    page: 3
-    quote: "The non-language cognitive assessments included the Cattel Culture \n\
-      Fair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure\
-      \ Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence\
-      \ Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and\
-      \ card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
-      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt\
-      \ and Benedict, 2001) and the Children’s \nSustained Attention to Response Task\
-      \ (cSART) (Robertson et al., 1997). \n2.2.2."
+  - page: 3
+    quote: "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell,\
+      \ 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span tasks\
+      \ from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the\
+      \ trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
+      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict, 2001)\
+      \ and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). "
+    section: Original source P3-S1-C8
     supports: method
   - section: Original source P4-S1-C11
     page: 4
-    quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy\
-      \ lesion images as \ndescribed above and correlated these with PCA factor scores\
-      \ using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005),\
-      \ a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+    quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as \n\
+      described above and correlated these with PCA factor scores using a \nvoxel-based correlational\
+      \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates\
+      \ et al., 2003)."
     supports: method
   - section: Original source P5-S1-C3
     page: 5
-    quote: "The analysis used the four continuous multidimen­\nsional predictors of\
-      \ the PCA factor scores, which are necessarily un­\ncorrelated (orthogonal)\
-      \ with one another; these were entered \nsimultaneously as continuous behavioural\
-      \ covariates."
+    quote: "The analysis used the four continuous multidimen­\nsional predictors of the PCA factor scores,\
+      \ which are necessarily un­\ncorrelated (orthogonal) with one another; these were entered \nsimultaneously\
+      \ as continuous behavioural covariates."
     supports: method
   - section: Original source P6-S1-C4
     page: 6
-    quote: "However, \nincluding lesion volume in the model reduced the significance\
-      \ of the \nexecutive functions measure, which only reached suprathreshold at\
-      \ \nvoxel-level p < 0.05 and FWEc cluster-level p < 0.05, but did not alter\
-      \ \nthe pattern of results in the remaining 3 PCA factors."
+    quote: "However, \nincluding lesion volume in the model reduced the significance of the \nexecutive\
+      \ functions measure, which only reached suprathreshold at \nvoxel-level p < 0.05 and FWEc cluster-level\
+      \ p < 0.05, but did not alter \nthe pattern of results in the remaining 3 PCA factors."
     supports: claim
   - section: Original source P7-S4-C2
     page: 7
-    quote: "It is important to note that our \nfindings are limited by a small sample\
-      \ size and should be interpreted \nwith caution."
+    quote: "It is important to note that our \nfindings are limited by a small sample size and should\
+      \ be interpreted \nwith caution."
     supports: limitation
+  edits:
+  - by: human:michele
+    date: '2026-12-02'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261202T034640Z-02_edit_m-massontrottier_regions-left-frontal-executive-cluster-a.json
+    passages:
+    - index: 1
+      old:
+        page: 2
+        quote: "Participants \nThirty-six English speakers with chronic aphasia following a single \n\
+          left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table\
+          \ 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+      new:
+        page: 2
+        quote: "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere\
+          \ stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic\
+          \ and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+    - index: 3
+      old:
+        page: 3
+        quote: "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell,\
+          \ 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span\
+          \ tasks from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955),\
+          \ the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System\
+          \ test (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict,\
+          \ 2001) and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al.,\
+          \ 1997). \n2.2.2."
+        section: Original source P3-S1-C8
+        supports: method
+      new:
+        page: 3
+        quote: "The non-language cognitive assessments included the Cattel Culture \nFair IQ Test (Cattell,\
+          \ 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure Test (Osterrieth, 1944), Digit Span\
+          \ tasks from the Wechsler Adult \nIntelligence Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955),\
+          \ the trail \nmaking and card sorting subtests from the Delis-Kaplan Executive \nFunctions System\
+          \ test (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt and Benedict,\
+          \ 2001) and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al.,\
+          \ 1997). "
+        section: Original source P3-S1-C8
+        supports: method
 schema_version: '2.8'
 status: draft
 created_by: agent:relationship-converter
@@ -285,9 +318,8 @@ relationship_review:
     exposure:
       text: executive functions factor
     outcome:
-      text: tissue damage in a cluster in the left frontal lobe (peak in left dorsolateral
-        prefrontal cortex and left inferior frontal gyrus [pars orbitalis and pars
-        triangularis])
+      text: tissue damage in a cluster in the left frontal lobe (peak in left dorsolateral prefrontal
+        cortex and left inferior frontal gyrus [pars orbitalis and pars triangularis])
     analysis_label: VBCM of PCA factors
     relation: association
     evidence_ids:
@@ -345,8 +377,7 @@ relationship_review:
       held_frame_selections:
       - slot: validation
         source_id: P4-S1-C12
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       empty_frame_slots_require_confirmation:
       - validation
       - personal_factors
@@ -363,8 +394,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness.
-          Figures are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
+          are not automatically interpreted.
         caption_candidate_units:
         - P2-S4
         - P2-S5
@@ -379,8 +410,7 @@ relationship_review:
         - P6-S2
         - P6-S3
         - P7-S1
-      approval: Not performed. Structural checks and model selections do not establish
-        semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -645,17 +675,16 @@ relationship_review:
     - P7-S2-C9
     - P7-S3-C8
     - P7-S3-C9
-    pending_policy: Every result passage without direct candidate evidence remains
-      pending, including model-labelled background and restatements; those labels
-      never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains pending, including
+      model-labelled background and restatements; those labels never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-1
     - TABLE-2-page-4-2
     - TABLE-3-page-6-3
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions
-      are model suggestions. No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
+      No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -706,15 +735,13 @@ relationship_review:
     held_selections:
     - slot: validation
       source_id: P4-S1-C12
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
-    policy: All slots and enums remain unverified. Held selections are not evidence
-      of absence. Original response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a design
+    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
+      response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete
-      PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -746,47 +773,42 @@ relationship_review:
       own_result_source_ids:
       - P5-S2-C16
       - P5-S3-C2
-      source_result: Performance on the executive functions factor was uniquely related
-        to a cluster of voxels in the left frontal lobe, with peak voxels in the left
-        dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis
-        and pars triangularis). This association was detected in the primary VBCM
-        analysis (thresholded at p ≤0.001 voxel-level and p < 0.05 FWE corrected at
-        cluster-level). However, when lesion volume was included as a covariate, the
-        significance of this association was reduced, reaching only suprathreshold
-        levels (voxel-level p < 0.05 and FWEc cluster-level p < 0.05), though the
-        pattern of results was not altered.
+      source_result: Performance on the executive functions factor was uniquely related to a cluster of
+        voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and
+        the left inferior frontal gyrus (pars orbitalis and pars triangularis). This association was detected
+        in the primary VBCM analysis (thresholded at p ≤0.001 voxel-level and p < 0.05 FWE corrected at
+        cluster-level). However, when lesion volume was included as a covariate, the significance of this
+        association was reduced, reaching only suprathreshold levels (voxel-level p < 0.05 and FWEc cluster-level
+        p < 0.05), though the pattern of results was not altered.
       result_status: lost_after_adjustment
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the VBCM analysis of the 'Executive
-            Functions' PCA factor (Factor 2). The source explicitly links this factor
-            to the left frontal lobe cluster (P5-S2-C16, P5-S3-C2). The draft correctly
-            identifies the exposure as the executive functions factor and the outcome
-            as the tissue damage in the specified left frontal cluster.
+          reason: The selected analysis corresponds to the VBCM analysis of the 'Executive Functions'
+            PCA factor (Factor 2). The source explicitly links this factor to the left frontal lobe cluster
+            (P5-S2-C16, P5-S3-C2). The draft correctly identifies the exposure as the executive functions
+            factor and the outcome as the tissue damage in the specified left frontal cluster.
           source_ids:
           - P5-S2-C16
           - P5-S3-C2
           - P5-S1-C3
         direction:
           answer: fits
-          reason: The source states the performance was 'uniquely related' to the
-            cluster. The draft uses 'likely' direction which is a reasonable qualitative
-            summary of a significant correlation, though the specific sign (positive/negative)
-            is not explicitly stated in the primary result sentence, the association
-            is detected. The draft does not claim a specific direction that contradicts
-            the source.
+          reason: The source states the performance was 'uniquely related' to the cluster. The draft uses
+            'likely' direction which is a reasonable qualitative summary of a significant correlation,
+            though the specific sign (positive/negative) is not explicitly stated in the primary result
+            sentence, the association is detected. The draft does not claim a specific direction that
+            contradicts the source.
           source_ids:
           - P5-S2-C16
           - P5-S3-C2
         construct:
           answer: fits
-          reason: The exposure is correctly identified as the 'executive functions
-            factor' derived from PCA. The outcome is 'tissue damage' in the left frontal
-            lobe, measured via VBCM (voxel-based correlational morphology) using lesion
-            images. The patient measurement is template_lesion_overlap (lesions overlaid
-            on MNI space), not patient_diffusion. The draft correctly identifies the
+          reason: The exposure is correctly identified as the 'executive functions factor' derived from
+            PCA. The outcome is 'tissue damage' in the left frontal lobe, measured via VBCM (voxel-based
+            correlational morphology) using lesion images. The patient measurement is template_lesion_overlap
+            (lesions overlaid on MNI space), not patient_diffusion. The draft correctly identifies the
             anatomical locations (DLPFC, LIFG pars orbitalis/triangularis).
           source_ids:
           - P5-S1-C12
@@ -794,11 +816,10 @@ relationship_review:
           - P5-S3-C2
         qualifications:
           answer: fits
-          reason: The draft includes the critical qualification that including lesion
-            volume reduced the significance of the executive functions measure to
-            suprathreshold levels (P6-S1-C4). It also notes the uniqueness relative
-            to other factors (P5-S1-C3). The draft correctly treats the loss of significance
-            as a qualification/adjustment effect rather than a null finding for the
+          reason: The draft includes the critical qualification that including lesion volume reduced the
+            significance of the executive functions measure to suprathreshold levels (P6-S1-C4). It also
+            notes the uniqueness relative to other factors (P5-S1-C3). The draft correctly treats the
+            loss of significance as a qualification/adjustment effect rather than a null finding for the
             unadjusted model.
           source_ids:
           - P6-S1-C4
@@ -806,10 +827,9 @@ relationship_review:
           - P5-S2-C7
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the small sample size limitation (P7-S4-C2) and
-            the limitation regarding white matter detection (P6-S3-C10). It also captures
-            the adjustment for lesion volume. No material caveats are omitted that
-            would change the interpretation of the core relationship.
+          reason: The draft includes the small sample size limitation (P7-S4-C2) and the limitation regarding
+            white matter detection (P6-S3-C10). It also captures the adjustment for lesion volume. No
+            material caveats are omitted that would change the interpretation of the core relationship.
           source_ids:
           - P7-S4-C2
           - P6-S3-C10
@@ -819,8 +839,7 @@ relationship_review:
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata
-      not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations: []
@@ -829,9 +848,8 @@ relationship_review:
       exposure:
         text: executive functions factor
       outcome:
-        text: tissue damage in a cluster in the left frontal lobe (peak in left dorsolateral
-          prefrontal cortex and left inferior frontal gyrus [pars orbitalis and pars
-          triangularis])
+        text: tissue damage in a cluster in the left frontal lobe (peak in left dorsolateral prefrontal
+          cortex and left inferior frontal gyrus [pars orbitalis and pars triangularis])
       analysis_label: VBCM of PCA factors
       relation: association
       evidence_ids:
@@ -870,22 +888,19 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "Participants \nThirty-six English speakers with chronic aphasia\
-          \ following a single \nleft-hemisphere stroke participated in the study\
-          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
-          \ data)."
-        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia\
-          \ following a single \nleft-hemisphere stroke participated in the study\
-          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
-          \ data)."
+        original_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
+          \ Table 1 for demographic and clinical data)."
+        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
+          \ Table 1 for demographic and clinical data)."
         excluded_fragments: []
         image_sha256: 389fece24d2b6ee70faf586994c29fcb753c6b172965700250110e1e574166a6
         transcription: 'Participants
 
 
-          Thirty-six English speakers with chronic aphasia following a single left-hemisphere
-          stroke participated in the study (see Fig. 1 for a lesion overlap map, Table
-          1 for demographic and clinical data)'
+          Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
+          in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)'
       P2-S5-C2:
         binding:
           version: prose-images-v14
@@ -901,14 +916,12 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "All were at \nleast 12 months post-stroke and at the time\
-          \ of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
-          \ visual acuity and no \nprevious history of significant neurological or\
-          \ psychiatric disease."
-        anchor_text: "All were at \nleast 12 months post-stroke and at the time of\
-          \ scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
-          \ visual acuity and no \nprevious history of significant neurological or\
-          \ psychiatric disease."
+        original_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
+          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
+          \ of significant neurological or psychiatric disease."
+        anchor_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
+          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
+          \ of significant neurological or psychiatric disease."
         excluded_fragments: []
         image_sha256: f86a78ad69cd11503fd200e3e8728974421f5c68a4897a3646b295bf9cf59d94
         transcription: '. All were at
@@ -925,18 +938,50 @@ relationship_review:
 reviewer_marks:
 - id: relationship-source-check
   page: 5
-  quote: "Performance on the executive functions factor was uniquely related \nto\
-    \ a cluster of voxels in the left frontal lobe, with peak voxels in the left \n\
-    dorsolateral prefrontal cortex and the left inferior frontal gyrus (LIFG, \npars\
-    \ orbitalis and pars triangularis)."
-  status: pending
+  quote: "Performance on the executive functions factor was uniquely related \nto a cluster of voxels\
+    \ in the left frontal lobe, with peak voxels in the left \ndorsolateral prefrontal cortex and the\
+    \ left inferior frontal gyrus (LIFG, \npars orbitalis and pars triangularis)."
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
+    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
+    verified.'
+  result: checked
+  resolved_by: human:michele
+  resolved_on: '2026-12-02'
+  resolution_record: 20261202T034627Z_resolve_m-massontrottier_regions-left-frontal-executive-cluster-a.json
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-12-02T03:46:27.972Z'
+  before_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+  after_digest: sha256:bde6569d572183461b4e2a5d08fa9c8c053c53cd0bd1a643a6c1f758e5c7d99a
+  ids:
+  - relationship-source-check
+  record: 20261202T034627Z_resolve_m-massontrottier_regions-left-frontal-executive-cluster-a.json
+portal_reviews:
+- by: human:michele
+  date: '2026-12-02'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+      '7': fine
+  reviewed_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
+  stale: the draft was changed in this run by another record than the reviewer's own send
+  record: 20261202T034640Z-03_verdict_m-massontrottier_regions-left-frontal-executive-cluster-a.json
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

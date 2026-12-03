@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/verbal_working_memory_cluster__Akkad2023__R003.md",
+  "canonical": "regions/verbal_working_memory_cluster.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "2d53c4d662ab35663d66ac0a46fabc4bf1404694c046e6a5a797fb8b734a93f8",
+  "before": null,
+  "after": "1b45b5a95740cf3ca77a78dd02b27173963292370331e09355c12940cee3687f",
+  "line": "2026-12-03 | APPROVED | @Akkad2023 | verbal_working_memory_cluster | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261202T051641Z-03_verdict_m-massontrottier_regions-verbal-working-memory-cluster-ak.json"
+  ],
+  "done": true
+}
