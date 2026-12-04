@@ -858,3 +858,4 @@ add an `EXTRACTED` line for every run.
 2026-12-04 | APPROVED | @Alyahya2018NounVerb | pca_language_factors | reviewer: human:michele | tier: B | operation: 7235d71392535ad7c1cf1aedbd94309711f2549d3689e8dc8cdd82a306b839b6
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | chapter_review 1 | by: michele
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
+2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
