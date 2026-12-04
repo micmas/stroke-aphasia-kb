@@ -8,15 +8,18 @@ findings:
     status: behaviour_label_present
     category: behaviour_or_language_construct
     original_target: fundamental_language_domains
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Varimax-rotated PCA of language and cognitive assessments; factor loadings
+        in Table4
+    note: Same PCA analysis as R012, restated in Discussion. No verb-specific factor
+      is an interpretation of that solution, not an independent experiment or causal
+      finding. Agent source verification; not human approval.
   target: fundamental_language_domains
   target_kind: impairment
   claim: Noun and verb processing are driven by common underlying language domains,
@@ -40,26 +43,11 @@ findings:
   author_limitations: []
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Principal component analysis (PCA) of performance
-    on matched noun and verb production and comprehension tests, combined with a broader
-    neuropsychological battery. noun and verb materials were pairwise matched on word
-    imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity.
-    Additional metadata has not been transcribed; review the pending-field flags before
-    approval. PDF image reading (P3-S2-C4, two-model agreement, human verification
-    pending): Participants
-
-
-    Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with
-    chronic aphasia participated in this study (34 males and 14 females) Original
-    text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model
-    agreement, human verification pending): . They were recruited on the basis that
-    they
-
-    had a single left hemispheric stroke and were at least 12 months post-
-
-    stroke Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+  notes: 'Same PCA analysis as R012, restated in Discussion. No verb-specific factor
+    is an interpretation of that solution, not an independent experiment or causal
+    finding. Sample: 48 people with chronic aphasia after a single left-hemisphere
+    stroke, at least12 months post-stroke. Concurrent assessment, not treatment response.
+    Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -72,9 +60,7 @@ findings:
     flags:
     - core_profile_machine_prepared
     - human_approval_pending
-    - core_text_check_only
     - paper_completeness_pending
-    - pdf_visual_review_pending
     - not_transcribed:statistics
     - not_transcribed:confounders_controlled
     - not_transcribed:confounders_not_controlled
@@ -163,6 +149,15 @@ findings:
 
       image.'
     supports: confounders
+  edits:
+  - by: agent:codex
+    date: '2026-12-04'
+    fields:
+    - claim
+    - outcome_measurement
+    - notes
+    via: source-review
+    record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 predictor_type: behavioural
 short_definition: Principal component analysis (PCA) of performance on matched noun
   and verb production and comprehension tests, combined with a broader neuropsychological
@@ -171,7 +166,7 @@ assessment:
 - Object and Action Naming Battery (OANB)
 - picture-to-word matching test
 schema_version: '2.8'
-status: draft
+status: rejected
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
@@ -1463,14 +1458,41 @@ reviewer_marks:
 
     verb processing loaded on common underlying language domains: phonological production
     and semantics.'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
   note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
----
+  result: Same PCA analysis as R012, restated in Discussion. No verb-specific factor
+    is an interpretation of that solution, not an independent experiment or causal
+    finding. Reviewed against the main PDF; specific unresolved issues are separate
+    marks. Not final approval.
+  resolved_by: agent:codex
+  resolved_on: '2026-12-04'
+- id: source-audit-20261204
+  page: 1
+  quote: 'Consistent with the behavioural analyses and lesion-symptom mapping results,
+    both noun and
 
+    verb processing loaded on common underlying language domains: phonological production
+    and semantics.'
+  by: agent:codex
+  date: '2026-12-04'
+  status: pending
+  note: Same PCA analysis as R012, restated in Discussion. No verb-specific factor
+    is an interpretation of that solution, not an independent experiment or causal
+    finding. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  result: Reconcile duplicate before promotion.
+reviewer: model:gpt-6
+reviewed_on: '2026-12-04'
+notes: '
+
+
+  Rejected 2026-12-04 by model:gpt-6: Duplicate of the same PCA analysis retained
+  in revised R012, including the absence of a verb-specific factor. Superseded for
+  review purposes, not rejection of the study. Source audit: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+---
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

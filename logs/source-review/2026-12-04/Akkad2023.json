@@ -1,0 +1,86 @@
+{
+  "paper": "Akkad2023",
+  "date": "2026-12-04",
+  "checked_by": "agent:codex",
+  "approved": false,
+  "scope": "Source verification of the two remaining drafts and duplicate comparison with canonical Akkad findings; not human approval or exhaustive extraction. Separate supplements not inspected.",
+  "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+  "checked_pdf_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "visual_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "tables_checked": [
+    1,
+    2,
+    3
+  ],
+  "figures_checked": [
+    1,
+    2
+  ],
+  "draft_hashes_before_check": {
+    "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md": "1bf10d5f0809066690561fce5da31d278ddee04ce1ee2f97524f93567cfe9669",
+    "drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md": "576c28d5d25fbf47b7791befa8383c6ce30e7b12ad284647cdb5c8898d1fd459"
+  },
+  "findings": [
+    {
+      "proposal": "R001",
+      "verdict": "supported_with_qualifications",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "result": "Phonology factor associated with left parietal cluster, including superior parietal and intraparietal regions; Table 3 reports 175 voxels, peak Z=4.16, MNI (-34,-54,58).",
+      "measurement": "PCA factor dominated by PALPA/CAT word and nonword repetition, with other loading tasks in Table 2; not a single instrument score.",
+      "qualifications": [
+        "36 selected chronic anomic participants, at least 12 months after a single left-hemisphere stroke; relatively preserved comprehension/repetition and no speech apraxia.",
+        "Four orthogonal factors entered jointly. Main threshold voxel p<=0.001, cluster FWE p<0.05; phonology pattern unchanged by lesion-volume adjustment. Age/time adjustment did not alter maps.",
+        "Cross-sectional lesion association, not treatment efficacy or individual prognosis.",
+        "One source passage joins pages 2 and 3 but is labelled page 2; the next repeats page 3 and includes the header. This is a source presentation issue, not contradictory evidence."
+      ]
+    },
+    {
+      "proposal": "R004",
+      "verdict": "supported_but_duplicate_of_canonical_finding",
+      "duplicate_of": "regions/lifc_executive_cluster.md#f1",
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "result": "Left frontal executive-factor association, with inferior frontal pars triangularis/orbitalis and dorsolateral prefrontal peaks.",
+      "measurement": "PCA executive factor: D-KEFS Card Sorting free description, correct sorts, recognition, perceptual sorts and verbal sorts (Table 2 loadings 0.892, 0.888, 0.841, 0.836, 0.599). Do not substitute the full cognitive test battery.",
+      "qualifications": [
+        "Main voxel threshold p<=0.001 and cluster FWE p<0.05. After lesion-volume adjustment executive cluster only reached voxel p<0.05 with cluster FWE p<0.05; this sensitivity must remain prominent.",
+        "Same population and analysis as canonical lifc_executive_cluster f1. Different label/ID does not make independent evidence. Preserve existing approval provenance and reconcile before any promotion.",
+        "Post-hoc BA44/45 non-linguistic and linguistic correlations are separate analyses, already represented by other canonical entries. Do not merge those into this whole-brain cluster result."
+      ]
+    }
+  ],
+  "source_inconsistencies": [
+    "The cluster map is Figure 1 on PDF page 3; Figure 2 on page 5 is lesion overlap, despite Results cross-referencing Figure 2 for clusters.",
+    "Page 6 prints executive factor lesion-volume r=-0.426, p=0.10. Retain as reported and unresolved; do not silently correct or infer significance."
+  ],
+  "completeness": "Two remaining drafts do not comprise the entire paper. Canonical entries already cover semantic and verbal-working-memory clusters and the separate post-hoc BA44/45 linguistic/non-linguistic results. Whole-paper completeness is not certified.",
+  "approval_status": "Existing human source checks and approval requests preserved. No new human approval recorded by this audit.",
+  "application": {
+    "phonology": "Existing human approval applied via promote.py after exact replay verification of the submitted passage-only changes.",
+    "executive": "Superseded duplicate, marked rejected via promote.py by model:gpt-6. Existing human-approved lifc_executive_cluster f1 remains unchanged; draft and approval-request history preserved."
+  }
+}

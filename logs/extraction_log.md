@@ -835,3 +835,8 @@ add an `EXTRACTED` line for every run.
 2026-12-03 | APPROVED | @Akkad2023 | semantic_factor_cluster | reviewer: human:michele | tier: B | operation: 940ddc23cf9de0fd4befa1714a9f0347ac60d397d24167f4626b4eb944cc1762
 2026-12-03 | APPROVED | @Akkad2023 | verbal_working_memory_cluster | reviewer: human:michele | tier: B | operation: 2af3d2869f2a105d35fc9403e88049551f03bf4f5ad92f6cd95de8c6107d10ff
 2026-12-03 | PORTAL-APPLIED | — | 21 record(s) | edit 7, resolve 7, verdict 7, 2 stale | by: michele
+2026-12-04 | PORTAL-APPLIED | — | 10 record(s) | edit 4, resolve 2, verdict 4, 1 stale | by: michele
+2026-12-04 | APPROVED | @Akkad2023 | left_parietal_phonology_cluster | reviewer: human:michele | tier: B | operation: d7d584b700bcb014c42454c22aa6bf3a1458ce5e25951717eaf317f883a40cf0
+2026-12-04 | REJECTED | @Alyahya2018NounVerb | word_class_effect | reviewer: model:gpt-6 | reason: Duplicate summary of R001, R002 and R007, verified against Results pages 6–7. Superseded for review purposes, not rejection of the study. Source audit: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.
+2026-12-04 | REJECTED | @Alyahya2018NounVerb | noun_verb_processing_pca | reviewer: model:gpt-6 | reason: Duplicate of the same PCA analysis retained in revised R012, including the absence of a verb-specific factor. Superseded for review purposes, not rejection of the study. Source audit: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.
+2026-12-04 | REJECTED | @Akkad2023 | left_frontal_executive_cluster | reviewer: model:gpt-6 | reason: Same analysis already approved in regions/lifc_executive_cluster.md f1. Superseded duplicate, not rejection of the scientific association or its existing human approval. Source audit: logs/source-review/2026-12-04/Akkad2023.json.

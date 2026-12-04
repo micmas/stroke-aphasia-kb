@@ -13,22 +13,23 @@ findings:
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Picture naming of matched Object and Action Naming Battery items (32 nouns and32 verbs)
+    note: 'Remove the repeated group-level result in R002. Individual comparisons are distinct: RH and
+      KS had verb advantages (chi-square=8.25, p=.004; 5.52, p=.019); 46/48 had no significant difference.
+      Agent source verification; not human approval.'
   target: naming_accuracy
   target_kind: impairment
-  claim: there was no significant difference between noun and verb naming accuracy
-    for the group as a whole, and 46 of 48 patients showed no significant noun-verb
-    naming differences
+  claim: In individual comparisons of matched noun and verb picture naming accuracy, 46 of 48 participants
+    had no significant word-class difference; two participants (RH and KS) had verb advantages (chi-square(1)=8.25,
+    p=0.004 and 5.52, p=0.019, respectively).
   direction: no_effect
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric
-      stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -41,25 +42,10 @@ findings:
   author_limitations: []
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: naming accuracy for a set of 32 nouns and 32 verbs
-    matched pairwise on word imageability, frequency, familiarity, age-of-acquisition,
-    length, and visual complexity of the pictorial image. two patients (RH and KS)
-    showed a significant verb advantage in naming. Additional metadata has not been
-    transcribed; review the pending-field flags before approval. PDF image reading
-    (P3-S2-C4, two-model agreement, human verification pending): Participants
-
-
-    Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with
-    chronic aphasia participated in this study (34 males and 14 females) Original
-    text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model
-    agreement, human verification pending): . They were recruited on the basis that
-    they
-
-    had a single left hemispheric stroke and were at least 12 months post-
-
-    stroke Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+  notes: 'Remove the repeated group-level result in R002. Individual comparisons are distinct: RH and
+    KS had verb advantages (chi-square=8.25, p=.004; 5.52, p=.019); 46/48 had no significant difference.
+    Sample: 48 people with chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
+    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -72,9 +58,7 @@ findings:
     flags:
     - core_profile_machine_prepared
     - human_approval_pending
-    - core_text_check_only
     - paper_completeness_pending
-    - pdf_visual_review_pending
     - not_transcribed:statistics
     - not_transcribed:confounders_controlled
     - not_transcribed:confounders_not_controlled
@@ -111,15 +95,13 @@ findings:
 
       ences.'
     supports: claim
-  - section: Original source P3-S2-C4
-    page: 3
-    quote: 'Participants
-
-      Forty-eight stroke patients (single left ischaemic or haemorrhagic
+  - page: 3
+    quote: 'Forty-eight stroke patients (single left ischaemic or haemorrhagic
 
       stroke) with chronic aphasia participated in this study (34 males and 14
 
       females).'
+    section: Original source P3-S2-C4
     supports: sample
   - section: Original source P3-S2-C8
     page: 3
@@ -129,17 +111,15 @@ findings:
 
       stroke.'
     supports: sample
-  - section: Original source P3-S2-C14
-    page: 3
-    quote: 'Materials
-
-      A noun and verb set was created, which included 32 items in each
+  - page: 3
+    quote: 'A noun and verb set was created, which included 32 items in each
 
       word class matched pairwise on word imageability, frequency, famil-
 
       iarity, age-of-acquisition, length and visual complexity of the pictorial
 
       image.'
+    section: Original source P3-S2-C14
     supports: method
   - section: Original source P3-S3-C2
     page: 3
@@ -155,6 +135,68 @@ findings:
 
       Table 2.'
     supports: method
+  edits:
+  - by: human:michele
+    date: '2026-12-04'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261204T015939Z-02_edit_m-massontrottier_impairments-noun-verb-naming-accuracy-al.json
+    passages:
+    - index: 2
+      old:
+        page: 3
+        quote: 'Participants
+
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic
+
+          stroke) with chronic aphasia participated in this study (34 males and 14
+
+          females).'
+        section: Original source P3-S2-C4
+        supports: sample
+      new:
+        page: 3
+        quote: 'Forty-eight stroke patients (single left ischaemic or haemorrhagic
+
+          stroke) with chronic aphasia participated in this study (34 males and 14
+
+          females).'
+        section: Original source P3-S2-C4
+        supports: sample
+    - index: 4
+      old:
+        page: 3
+        quote: 'Materials
+
+          A noun and verb set was created, which included 32 items in each
+
+          word class matched pairwise on word imageability, frequency, famil-
+
+          iarity, age-of-acquisition, length and visual complexity of the pictorial
+
+          image.'
+        section: Original source P3-S2-C14
+        supports: method
+      new:
+        page: 3
+        quote: 'A noun and verb set was created, which included 32 items in each
+
+          word class matched pairwise on word imageability, frequency, famil-
+
+          iarity, age-of-acquisition, length and visual complexity of the pictorial
+
+          image.'
+        section: Original source P3-S2-C14
+        supports: method
+  - by: agent:codex
+    date: '2026-12-04'
+    fields:
+    - claim
+    - outcome_measurement
+    - notes
+    via: source-review
+    record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 schema_version: '2.8'
 status: draft
 created_by: agent:relationship-converter
@@ -463,40 +505,31 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -523,8 +556,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness.
-          Figures are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
+          are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -538,8 +571,7 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish
-        semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -554,8 +586,7 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension
-        when matched.
+      reason: States no performance differences between noun and verb production/comprehension when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -812,14 +843,12 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal
-        gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex,
-        etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -829,8 +858,7 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower
-        threshold.
+      reason: Executive function factor associated with left frontal regions at lower threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1104,9 +1132,8 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains
-      pending, including model-labelled background and restatements; those labels
-      never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains pending, including
+      model-labelled background and restatements; those labels never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1119,8 +1146,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions
-      are model suggestions. No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
+      No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1200,47 +1227,37 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
+      reason: No validation-design cue; inspect the source rather than inferring a design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
-    policy: All slots and enums remain unverified. Held selections are not evidence
-      of absence. Original response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a design
+    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
+      response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete
-      PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1271,56 +1288,49 @@ relationship_review:
     core_review:
       own_result_source_ids:
       - P6-S3-C4
-      source_result: At the group level, there was no significant difference between
-        noun and verb naming accuracy. At the single-case level, 46 out of 48 patients
-        showed no significant noun-verb naming differences, while two patients (RH
-        and KS) showed a significant verb advantage.
+      source_result: At the group level, there was no significant difference between noun and verb naming
+        accuracy. At the single-case level, 46 out of 48 patients showed no significant noun-verb naming
+        differences, while two patients (RH and KS) showed a significant verb advantage.
       result_status: not_detected
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis R004 refers to 'Single-case noun-verb naming'
-            and the source P6-S3-C4 explicitly reports the single-case results for
-            naming accuracy (46/48 no difference, 2/48 verb advantage). This matches
-            the proposed core's focus on the single-case level finding.
+          reason: The selected analysis R004 refers to 'Single-case noun-verb naming' and the source P6-S3-C4
+            explicitly reports the single-case results for naming accuracy (46/48 no difference, 2/48
+            verb advantage). This matches the proposed core's focus on the single-case level finding.
           source_ids:
           - P6-S3-C4
         direction:
           answer: fits
-          reason: The source states 'no significant difference' for the group and
-            the majority of patients, with a specific 'verb advantage' for the two
-            exceptions. The proposed core correctly characterizes this as 'no_effect'
-            (no significant difference) while including the qualification about the
-            two patients with a verb advantage. It does not falsely claim a zero effect
-            or a noun advantage.
+          reason: The source states 'no significant difference' for the group and the majority of patients,
+            with a specific 'verb advantage' for the two exceptions. The proposed core correctly characterizes
+            this as 'no_effect' (no significant difference) while including the qualification about the
+            two patients with a verb advantage. It does not falsely claim a zero effect or a noun advantage.
           source_ids:
           - P6-S3-C4
         construct:
           answer: fits
-          reason: The exposure is word class (nouns vs verbs) and the outcome is naming
-            accuracy. The source P6-S3-C4 discusses 'noun and verb naming tests' and
-            'noun-verb naming differences'. The patient measurement is behavioral
-            (naming accuracy), not imaging. The proposed core correctly identifies
-            this as a behavioral finding.
+          reason: The exposure is word class (nouns vs verbs) and the outcome is naming accuracy. The
+            source P6-S3-C4 discusses 'noun and verb naming tests' and 'noun-verb naming differences'.
+            The patient measurement is behavioral (naming accuracy), not imaging. The proposed core correctly
+            identifies this as a behavioral finding.
           source_ids:
           - P6-S3-C4
           - P3-S3-C4
         qualifications:
           answer: fits
-          reason: The proposed core includes the qualification that 'two patients
-            (RH and KS) showed a significant verb advantage in naming'. This is explicitly
-            stated in P6-S3-C4. The core does not omit this material detail which
-            qualifies the 'no significant difference' claim.
+          reason: The proposed core includes the qualification that 'two patients (RH and KS) showed a
+            significant verb advantage in naming'. This is explicitly stated in P6-S3-C4. The core does
+            not omit this material detail which qualifies the 'no significant difference' claim.
           source_ids:
           - P6-S3-C4
         missing_material_caveat:
           answer: fits
-          reason: The core captures the main result and the specific exception. No
-            other material caveats from the source passages (such as the use of matched
-            materials or the specific statistical test) are omitted that would change
-            the interpretation of the single-case finding. The 'no significant difference'
-            is a null result, which is correctly represented.
+          reason: The core captures the main result and the specific exception. No other material caveats
+            from the source passages (such as the use of matched materials or the specific statistical
+            test) are omitted that would change the interpretation of the single-case finding. The 'no
+            significant difference' is a null result, which is correctly represented.
           source_ids:
           - P6-S3-C4
       optional_pending: []
@@ -1328,8 +1338,7 @@ relationship_review:
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata
-      not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations: []
@@ -1394,8 +1403,8 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
-          with chronic aphasia participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
+          participated in this study (34 males and 14 females)'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1442,14 +1451,131 @@ reviewer_marks:
     SD = 10.7, range = 0–31) and verb test (Mean = 18.4, SD = 10.7,
 
     range = 0–32).'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
----
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
+    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
+    verified.'
+  result: verified
+  resolved_by: human:michele
+  resolved_on: '2026-12-04'
+  resolution_record: 20261204T015939Z-01_resolve_m-massontrottier_impairments-noun-verb-naming-accuracy-al.json
+- id: source-audit-20261204
+  page: 6
+  quote: 'There was also no signiﬁcant diﬀerence between the noun and verb
 
+    naming tests for the group as whole: noun test (Mean = 17.5,
+
+    SD = 10.7, range = 0–31) and verb test (Mean = 18.4, SD = 10.7,
+
+    range = 0–32).'
+  by: agent:codex
+  date: '2026-12-04'
+  status: done
+  note: 'Remove the repeated group-level result in R002. Individual comparisons are distinct: RH and KS
+    had verb advantages (chi-square=8.25, p=.004; 5.52, p=.019); 46/48 had no significant difference.
+    See logs/source-review/2026-12-04/Alyahya2018NounVerb.json'
+  result: Source verified; revised finding remains subject to human approval.
+portal_resolutions:
+- by: human:michele
+  reviewer: m.massontrottier@uq.edu.au
+  submitted: '2026-12-04T01:59:39.758Z'
+  before_digest: sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088
+  after_digest: sha256:88d758f41495c20d6d304f18a919edf16dbf8451a2c106b9bc7521945b67f46e
+  ids:
+  - relationship-source-check
+  record: 20261204T015939Z-01_resolve_m-massontrottier_impairments-noun-verb-naming-accuracy-al.json
+portal_reviews:
+- by: human:michele
+  date: '2026-12-04'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+    passage_check_sources:
+      '0':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:55:54.213Z'
+        source:
+          draft: drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md
+          finding: f1
+          passage: '0'
+          draft_digest: sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa
+        pdf_fingerprint: dbff95b162f0ce48
+      '1':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:57:59.479Z'
+        source:
+          draft: drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md
+          finding: f1
+          passage: '6'
+          draft_digest: sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa
+        pdf_fingerprint: dbff95b162f0ce48
+      '2':
+        kind: shared_sample_check
+        mode: reused
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:56:42.230Z'
+        source:
+          draft: drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md
+          finding: f1
+          passage: '1'
+          draft_digest: sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa
+        pdf_fingerprint: dbff95b162f0ce48
+        correction:
+          quote: 'Forty-eight stroke patients (single left ischaemic or haemorrhagic
+
+            stroke) with chronic aphasia participated in this study (34 males and 14
+
+            females).'
+          page: 3
+      '3':
+        kind: shared_sample_check
+        mode: reused
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:56:27.512Z'
+        source:
+          draft: drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa
+        pdf_fingerprint: dbff95b162f0ce48
+      '4':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:56:52.640Z'
+        source:
+          draft: drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md
+          finding: f1
+          passage: '3'
+          draft_digest: sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa
+        pdf_fingerprint: dbff95b162f0ce48
+        correction:
+          quote: 'A noun and verb set was created, which included 32 items in each
+
+            word class matched pairwise on word imageability, frequency, famil-
+
+            iarity, age-of-acquisition, length and visual complexity of the pictorial
+
+            image.'
+          page: 3
+  reviewed_digest: sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088
+  record: 20261204T015939Z-03_verdict_m-massontrottier_impairments-noun-verb-naming-accuracy-al.json
+---
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

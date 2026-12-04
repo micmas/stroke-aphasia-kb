@@ -16,8 +16,13 @@ name: portal-apply
 # stops publication (the direct push to main itself is unchanged).
 #
 # Started by the portal's "Apply now" button (functions/api/apply.js, maintainers only),
-# by hand from the Actions tab, or every six hours when the inbox is not empty.
+# automatically when new inbox records reach main, by hand from the Actions tab,
+# or every six hours as a fallback. Existing source and approval checks still apply.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "logs/portal/inbox/**"
   workflow_dispatch:
     inputs:
       requested_by:

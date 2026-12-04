@@ -1,0 +1,496 @@
+{
+  "purpose": "Recovery snapshot only; not a new assessment or approval. Human browser edits are retained verbatim and may conflict with verified source data.",
+  "retrieved_by": "agent:codex",
+  "date": "2026-12-04",
+  "records": [
+    {
+      "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+      "review": {
+        "verdict": "",
+        "rationale": "",
+        "findings": {
+          "f1": {
+            "verdict": "",
+            "concern": "",
+            "edits": {},
+            "passages": {
+              "0": "fine",
+              "1": "fine",
+              "2": "fine",
+              "3": "fine",
+              "4": "fine"
+            },
+            "added": [],
+            "sampleCheckSources": {
+              "0": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":6,\"quote\":\"There was also no signi\ufb01cant di\ufb00erence between the noun and verb naming tests for the group as whole: noun test (Mean = 17.5, SD = 10.7, range = 0\u201331) and verb test (Mean = 18.4, SD = 10.7, range = 0\u201332).\",\"section\":\"Original source P6-S3-C3\",\"supports\":\"claim\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"there was no significant difference between noun and verb naming accuracy for the group as a whole, and 46 of 48 patients showed no significant noun-verb naming differences\",\"cohort\":null,\"field\":\"there was no significant difference between noun and verb naming accuracy for the group as a whole, and 46 of 48 patients showed no significant noun-verb naming differences\",\"method\":\"behavioral_only\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"naming_accuracy\",\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "0",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "1": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":6,\"quote\":\"Additionally, at a single-case level, only two patients out of 48 (RH and KS) showed a signi\ufb01cant verb advantage in naming (\u03c72(1) = 8.25, p = 0.004, \u03c72(1) = 5.52, p = 0.019, respectively), while the remaining 46 patients had no signi\ufb01cant noun-verb naming di\ufb00er- ences.\",\"section\":\"Original source P6-S3-C4\",\"supports\":\"claim\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"there was no significant difference between noun and verb naming accuracy for the group as a whole, and 46 of 48 patients showed no significant noun-verb naming differences\",\"cohort\":null,\"field\":\"there was no significant difference between noun and verb naming accuracy for the group as a whole, and 46 of 48 patients showed no significant noun-verb naming differences\",\"method\":\"behavioral_only\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"naming_accuracy\",\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "1",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "2": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"Participants Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females).\",\"section\":\"Original source P3-S2-C4\",\"supports\":\"sample\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"cohort\":null,\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "2",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48",
+                "correction": {
+                  "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+                  "page": 3
+                }
+              },
+              "3": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"They were recruited on the basis that they had a single left hemispheric stroke and were at least 12 months post- stroke.\",\"section\":\"Original source P3-S2-C8\",\"supports\":\"sample\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"cohort\":null,\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "3",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "4": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"Materials A noun and verb set was created, which included 32 items in each word class matched pairwise on word imageability, frequency, famil- iarity, age-of-acquisition, length and visual complexity of the pictorial image.\",\"section\":\"Original source P3-S2-C14\",\"supports\":\"method\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"there was no significant difference between noun and verb naming accuracy for the group as a whole, and 46 of 48 patients showed no significant noun-verb naming differences\",\"cohort\":null,\"field\":\"behavioral_only\",\"method\":\"behavioral_only\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"naming_accuracy\",\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "4",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48",
+                "correction": {
+                  "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+                  "page": 3
+                }
+              }
+            },
+            "passageEdits": {
+              "2": {
+                "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+                "page": 3
+              },
+              "4": {
+                "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+                "page": 3
+              }
+            }
+          }
+        },
+        "marks": [],
+        "comments": {},
+        "resolutions": {},
+        "digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+      },
+      "revision": "c37c207d-76e4-4860-8703-d5ba38ff74fc",
+      "saved_at": "2026-12-04T03:23:54.318Z",
+      "submitted": false
+    },
+    {
+      "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "review": {
+        "verdict": "",
+        "rationale": "",
+        "findings": {
+          "f1": {
+            "verdict": "agree",
+            "concern": "",
+            "edits": {
+              "target": "comprehension",
+              "outcome_measurement": {
+                "instruments": [
+                  {
+                    "name": "noun and verb picture-to-word matching task"
+                  }
+                ],
+                "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list.",
+                "status": "identified"
+              }
+            },
+            "passages": {
+              "0": "fine",
+              "1": "fine",
+              "2": "fine",
+              "3": "fine",
+              "4": "fine",
+              "5": "fine",
+              "6": "fine"
+            },
+            "added": [],
+            "sampleCheckSources": {
+              "0": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":6,\"quote\":\"There was also no signi\ufb01cant di\ufb00erence between the noun and verb naming tests for the group as whole: noun test (Mean = 17.5, SD = 10.7, range = 0\u201331) and verb test (Mean = 18.4, SD = 10.7, range = 0\u201332).\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "0",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "1": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"Participants Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females).\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "2",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48",
+                "correction": {
+                  "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+                  "page": 3
+                }
+              },
+              "2": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"They were recruited on the basis that they had a single left hemispheric stroke and were at least 12 months post- stroke.\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "3",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "3": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"Materials A noun and verb set was created, which included 32 items in each word class matched pairwise on word imageability, frequency, famil- iarity, age-of-acquisition, length and visual complexity of the pictorial image.\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "4",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48",
+                "correction": {
+                  "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+                  "page": 3
+                }
+              },
+              "4": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":13,\"quote\":\"The \ufb01ndings revealed a lack of word class e\ufb00ect in both tasks once matched on several psycholinguistic features.\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:58:22.546Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+                  "finding": "f1",
+                  "passage": "4",
+                  "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "5": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":13,\"quote\":\"Nevertheless, these previous \ufb01ndings that showed greater verb production de\ufb01cits com- pared to nouns were replicated in this study once unmatched noun and verb materials were used.\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:58:22.546Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+                  "finding": "f1",
+                  "passage": "5",
+                  "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "6": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":6,\"quote\":\"Additionally, at a single-case level, only two patients out of 48 (RH and KS) showed a signi\ufb01cant verb advantage in naming (\u03c72(1) = 8.25, p = 0.004, \u03c72(1) = 5.52, p = 0.019, respectively), while the remaining 46 patients had no signi\ufb01cant noun-verb naming di\ufb00er- ences.\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"source\":\"dbff95b162f0ce48\"}",
+                "mode": "source_only",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "1",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              }
+            },
+            "passageEdits": {
+              "1": {
+                "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+                "page": 3
+              },
+              "3": {
+                "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+                "page": 3
+              }
+            }
+          }
+        },
+        "marks": [],
+        "comments": {},
+        "resolutions": {},
+        "digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+      },
+      "revision": "58e9f5c9-ad22-4a96-bf16-e5280244f3a8",
+      "saved_at": "2026-12-04T03:21:35.632Z",
+      "submitted": false
+    },
+    {
+      "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R009.md",
+      "review": {
+        "verdict": "",
+        "rationale": "",
+        "findings": {
+          "f1": {
+            "verdict": "",
+            "concern": "",
+            "edits": {},
+            "passages": {
+              "1": "fine",
+              "2": "fine"
+            },
+            "added": [],
+            "sampleCheckSources": {
+              "1": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"They were recruited on the basis that they had a single left hemispheric stroke and were at least 12 months post- stroke.\",\"section\":\"Original source P3-S2-C8\",\"supports\":\"sample\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"cohort\":null,\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "3",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48"
+              },
+              "2": {
+                "key": "{\"citation\":\"@Alyahya2018NounVerb\",\"passage\":{\"page\":3,\"quote\":\"Participants Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females).\",\"section\":\"Original source P3-S2-C4\",\"supports\":\"sample\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"cohort\":null,\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"sample\":{\"n\":48,\"phase\":\"not_reported\",\"population\":\"patients with chronic post-stroke aphasia (single left hemispheric stroke)\",\"time_post_onset\":\"at least 12 months post-stroke\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"validation\":null},\"source\":\"dbff95b162f0ce48\",\"version\":1}",
+                "mode": "reused",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:59:39.758Z",
+                "source": {
+                  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+                  "finding": "f1",
+                  "passage": "2",
+                  "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088"
+                },
+                "pdf_fingerprint": "dbff95b162f0ce48",
+                "correction": {
+                  "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+                  "page": 3
+                }
+              }
+            },
+            "passageEdits": {
+              "2": {
+                "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+                "page": 3
+              }
+            }
+          }
+        },
+        "marks": [],
+        "comments": {},
+        "resolutions": {},
+        "digest": "sha256:3a60f1ca4bfae347369c27cd14cd58e2b0a29597cb2c7fc527db486b2326018e"
+      },
+      "revision": "dfa97468-22f6-4646-aa48-8577e2846448",
+      "saved_at": "2026-12-04T03:23:28.918Z",
+      "submitted": false
+    },
+    {
+      "id": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+      "review": {
+        "verdict": "approve",
+        "rationale": "",
+        "findings": {
+          "f1": {
+            "verdict": "agree",
+            "concern": "",
+            "edits": {},
+            "passages": {
+              "0": "fine",
+              "1": "fine",
+              "2": "fine",
+              "3": "fine",
+              "4": "fine",
+              "5": "fine",
+              "6": "fine",
+              "7": "fine"
+            },
+            "added": [],
+            "sampleCheckSources": {
+              "0": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":5,\"quote\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (LIFG, pars orbitalis and pars triangularis).\",\"section\":\"Original source P5-S3-C2\",\"supports\":\"claim\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"cohort\":null,\"field\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"method\":\"VBCM\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"executive_functions_factor\",\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:47:32.779Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "0",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              },
+              "1": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":2,\"quote\":\"Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data).\",\"section\":\"Original source P2-S4-C13\",\"supports\":\"sample\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"cohort\":null,\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:47:46.603Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "1",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              },
+              "2": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":2,\"quote\":\"All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing, normal or corrected-to-normal visual acuity and no previous history of significant neurological or psychiatric disease.\",\"section\":\"Original source P2-S5-C2\",\"supports\":\"sample\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"cohort\":null,\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:47:49.005Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "2",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              },
+              "3": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":3,\"quote\":\"The non-language cognitive assessments included the Cattel Culture Fair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex Figure Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult Intelligence Scale \u2013 Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail making and card sorting subtests from the Delis-Kaplan Executive Functions System test (D-KEFS) (Delis, 2001), the Hopkins Verbal Learning Test (HVLT) (Brandt and Benedict, 2001) and the Children\u2019s Sustained Attention to Response Task (cSART) (Robertson et al., 1997).\",\"section\":\"Original source P3-S1-C8\",\"supports\":\"method\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"cohort\":null,\"field\":\"VBCM\",\"method\":\"VBCM\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"executive_functions_factor\",\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:47:53.277Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "3",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              },
+              "4": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":4,\"quote\":\"Lesion-Symptom mapping For lesion-symptom mapping, we used the fuzzy lesion images as described above and correlated these with PCA factor scores using a voxel-based correlational methodology (VBCM) (Tyler et al., 2005), a variant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).\",\"section\":\"Original source P4-S1-C11\",\"supports\":\"method\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"cohort\":null,\"field\":\"VBCM\",\"method\":\"VBCM\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"executive_functions_factor\",\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:50:43.765Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "4",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427",
+                "correction": {
+                  "quote": "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).",
+                  "page": 4
+                }
+              },
+              "5": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":5,\"quote\":\"The analysis used the four continuous multidimen\u00ad sional predictors of the PCA factor scores, which are necessarily un\u00ad correlated (orthogonal) with one another; these were entered simultaneously as continuous behavioural covariates.\",\"section\":\"Original source P5-S1-C3\",\"supports\":\"method\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"cohort\":null,\"field\":\"VBCM\",\"method\":\"VBCM\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"executive_functions_factor\",\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:50:51.680Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "5",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              },
+              "6": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":6,\"quote\":\"However, including lesion volume in the model reduced the significance of the executive functions measure, which only reached suprathreshold at voxel-level p < 0.05 and FWEc cluster-level p < 0.05, but did not alter the pattern of results in the remaining 3 PCA factors.\",\"section\":\"Original source P6-S1-C4\",\"supports\":\"claim\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"cohort\":null,\"field\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"method\":\"VBCM\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"executive_functions_factor\",\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:47:38.829Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "6",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              },
+              "7": {
+                "key": "{\"citation\":\"@Akkad2023\",\"passage\":{\"page\":7,\"quote\":\"It is important to note that our findings are limited by a small sample size and should be interpreted with caution.\",\"section\":\"Original source P7-S4-C2\",\"supports\":\"limitation\"},\"reviewer\":\"m.massontrottier@uq.edu.au\",\"scope\":{\"analysis_sample\":null,\"claim\":\"Performance on the executive functions factor was uniquely related to a cluster of voxels in the left frontal lobe, with peak voxels in the left dorsolateral prefrontal cortex and the left inferior frontal gyrus (pars orbitalis and pars triangularis).\",\"cohort\":null,\"field\":null,\"method\":\"VBCM\",\"n_analysed\":null,\"outcome_timing\":null,\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"sample\":{\"n\":36,\"phase\":\"not_reported\",\"population\":\"English speakers with chronic aphasia following a single left-hemisphere stroke and long-term speech production deficits (anomia)\",\"time_post_onset\":\"at least 12 months post-stroke; concurrent association between imaging and assessment\"},\"statistics_n\":null,\"statistics_n_analysed\":null,\"subgroup\":null,\"target\":\"executive_functions_factor\",\"validation\":null},\"source\":\"39f5b077194c3427\",\"version\":1}",
+                "mode": "direct",
+                "checked_by": "m.massontrottier@uq.edu.au",
+                "checked_at": "2026-12-04T01:50:55.065Z",
+                "source": {
+                  "draft": "drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md",
+                  "finding": "f1",
+                  "passage": "7",
+                  "draft_digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+                },
+                "pdf_fingerprint": "39f5b077194c3427"
+              }
+            },
+            "sampleCheckOverrides": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false
+            },
+            "passageEdits": {
+              "4": {
+                "quote": "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).",
+                "page": 4
+              }
+            }
+          }
+        },
+        "marks": [],
+        "comments": {},
+        "resolutions": {},
+        "digest": "sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078"
+      },
+      "revision": "20878889-22a5-44c1-a217-7eafe30d759f",
+      "saved_at": "2026-12-04T01:51:05.628Z",
+      "submitted": true
+    }
+  ]
+}

@@ -13,22 +13,24 @@ findings:
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Varimax-rotated PCA of language and cognitive assessments; factor loadings in Table4
+    note: 'Table4: noun/verb naming load on phonological production (.736/.748) and semantics (.617/.536);
+      noun/verb comprehension chiefly on semantics (.816/.829). Common components do not establish causal
+      drivers, and comprehension does not load >.5 on phonological production. Agent source verification;
+      not human approval.'
   target: noun_verb_processing
   target_kind: impairment
-  claim: Noun and verb processing are driven by common fundamental language domains,
-    specifically semantics and phonological production, as evidenced by the loading
-    of noun and verb tests onto these shared PCA components.
+  claim: In the rotated PCA, noun and verb naming loaded on both phonological-production and semantic
+    components, while noun and verb picture-to-word matching loaded chiefly on the semantic component;
+    no separate verb-specific component was extracted.
   direction: likely
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric
-      stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -41,30 +43,11 @@ findings:
   author_limitations: []
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: A data-driven principal component analysis (PCA) of
-    a neuropsychological test battery including noun/verb naming and comprehension,
-    PALPA subtests, Cambridge Semantic Battery, Boston Naming Test, synonym judgment
-    tests, Comprehensive Aphasia Test, and cognitive tests (Brixton Spatial Rule Anticipation
-    Task, digit span, Raven''s Coloured Progressive Matrices), with additional fluency
-    measures from the ''Cookie theft'' task. PCA generated five components: phonological
-    production, phonological recognition, semantics, fluency, and executive function;
-    noun and verb tests loaded together across the semantics and phonological production
-    factors. Additional metadata has not been transcribed; review the pending-field
-    flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human
-    verification pending): Participants
-
-
-    Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with
-    chronic aphasia participated in this study (34 males and 14 females) Original
-    text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model
-    agreement, human verification pending): . They were recruited on the basis that
-    they
-
-    had a single left hemispheric stroke and were at least 12 months post-
-
-    stroke Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+  notes: 'Table4: noun/verb naming load on phonological production (.736/.748) and semantics (.617/.536);
+    noun/verb comprehension chiefly on semantics (.816/.829). Common components do not establish causal
+    drivers, and comprehension does not load >.5 on phonological production. Sample: 48 people with chronic
+    aphasia after a single left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
+    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -77,9 +60,7 @@ findings:
     flags:
     - core_profile_machine_prepared
     - human_approval_pending
-    - core_text_check_only
     - paper_completeness_pending
-    - pdf_visual_review_pending
     - not_transcribed:statistics
     - not_transcribed:confounders_controlled
     - not_transcribed:confounders_not_controlled
@@ -98,18 +79,16 @@ findings:
     page: 1
     quote: 'The PCA generated ﬁve fundamental language and cog-
 
-      nitive components of aphasia: phonological production, phonological recognition,
-      semantics, ﬂuency, and ex-
+      nitive components of aphasia: phonological production, phonological recognition, semantics, ﬂuency,
+      and ex-
 
       ecutive function.'
     supports: claim
   - section: Original source P1-S2-C6
     page: 1
-    quote: 'Consistent with the behavioural analyses and lesion-symptom mapping results,
-      both noun and
+    quote: 'Consistent with the behavioural analyses and lesion-symptom mapping results, both noun and
 
-      verb processing loaded on common underlying language domains: phonological production
-      and semantics.'
+      verb processing loaded on common underlying language domains: phonological production and semantics.'
     supports: claim
   - section: Original source P3-S2-C4
     page: 3
@@ -175,13 +154,21 @@ findings:
 
       mental language domains: semantics and phonological production.'
     supports: claim
+  edits:
+  - by: agent:codex
+    date: '2026-12-04'
+    fields:
+    - claim
+    - outcome_measurement
+    - notes
+    via: source-review
+    record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 predictor_type: behavioural
-short_definition: A data-driven principal component analysis (PCA) of a neuropsychological
-  test battery including noun/verb naming and comprehension, PALPA subtests, Cambridge
-  Semantic Battery, Boston Naming Test, synonym judgment tests, Comprehensive Aphasia
-  Test, and cognitive tests (Brixton Spatial Rule Anticipation Task, digit span, Raven's
-  Coloured Progressive Matrices), with additional fluency measures from the 'Cookie
-  theft' task.
+short_definition: A data-driven principal component analysis (PCA) of a neuropsychological test battery
+  including noun/verb naming and comprehension, PALPA subtests, Cambridge Semantic Battery, Boston Naming
+  Test, synonym judgment tests, Comprehensive Aphasia Test, and cognitive tests (Brixton Spatial Rule
+  Anticipation Task, digit span, Raven's Coloured Progressive Matrices), with additional fluency measures
+  from the 'Cookie theft' task.
 assessment:
 - Psycholinguistic Assessments of Language Processing in Aphasia (PALPA)
 - Cambridge Semantic Battery
@@ -410,8 +397,8 @@ relationship_review:
     exposure:
       text: neuropsychological test battery
     outcome:
-      text: fundamental language components (phonological production, phonological
-        recognition, semantics, fluency, executive function)
+      text: fundamental language components (phonological production, phonological recognition, semantics,
+        fluency, executive function)
     analysis_label: PCA of language and cognitive domains
     relation: performance
     evidence_ids:
@@ -508,40 +495,31 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -568,8 +546,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness.
-          Figures are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
+          are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -583,8 +561,7 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish
-        semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -599,8 +576,7 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension
-        when matched.
+      reason: States no performance differences between noun and verb production/comprehension when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -857,14 +833,12 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal
-        gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex,
-        etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -874,8 +848,7 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower
-        threshold.
+      reason: Executive function factor associated with left frontal regions at lower threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1149,9 +1122,8 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains
-      pending, including model-labelled background and restatements; those labels
-      never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains pending, including
+      model-labelled background and restatements; those labels never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1164,8 +1136,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions
-      are model suggestions. No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
+      No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1245,47 +1217,37 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
+      reason: No validation-design cue; inspect the source rather than inferring a design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
-    policy: All slots and enums remain unverified. Held selections are not evidence
-      of absence. Original response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a design
+    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
+      response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete
-      PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1322,21 +1284,19 @@ relationship_review:
       - P8-S1-C4
       - P8-S1-C5
       - P8-S1-C6
-      source_result: 'The PCA of the neuropsychological battery identified five fundamental
-        language and cognitive components: phonological production, phonological recognition,
-        semantics, fluency, and executive function. Noun and verb processing tasks
-        loaded onto common underlying domains, specifically semantics and phonological
-        production, indicating that performance on these tasks is driven by these
-        shared factors.'
+      source_result: 'The PCA of the neuropsychological battery identified five fundamental language and
+        cognitive components: phonological production, phonological recognition, semantics, fluency, and
+        executive function. Noun and verb processing tasks loaded onto common underlying domains, specifically
+        semantics and phonological production, indicating that performance on these tasks is driven by
+        these shared factors.'
       result_status: qualitative_synthesis
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis is the PCA of the neuropsychological battery.
-            The source confirms this method was used to extract components from the
-            battery (P3-S1-C6, P5-S1-C6) and that the result was the identification
-            of five specific components (P7-S2-C4, P8-S1-C2 to C6).
+          reason: The selected analysis is the PCA of the neuropsychological battery. The source confirms
+            this method was used to extract components from the battery (P3-S1-C6, P5-S1-C6) and that
+            the result was the identification of five specific components (P7-S2-C4, P8-S1-C2 to C6).
           source_ids:
           - P3-S1-C6
           - P5-S1-C6
@@ -1348,19 +1308,18 @@ relationship_review:
           - P8-S1-C6
         direction:
           answer: fits
-          reason: The claim that noun and verb processing are driven by common domains
-            (semantics and phonological production) aligns with the source statement
-            that these tests loaded together on these factors (P8-S1-C9, P1-S2-C6).
-            The direction of the relationship (common support) is preserved.
+          reason: The claim that noun and verb processing are driven by common domains (semantics and
+            phonological production) aligns with the source statement that these tests loaded together
+            on these factors (P8-S1-C9, P1-S2-C6). The direction of the relationship (common support)
+            is preserved.
           source_ids:
           - P8-S1-C9
           - P1-S2-C6
         construct:
           answer: fits
-          reason: The exposure is the neuropsychological battery, and the outcome
-            is the identification of fundamental language components. The patient
-            measurement is non-imaging (behavioral scores entered into PCA). The source
-            confirms the battery contents (P5-S1-C3) and the resulting components
+          reason: The exposure is the neuropsychological battery, and the outcome is the identification
+            of fundamental language components. The patient measurement is non-imaging (behavioral scores
+            entered into PCA). The source confirms the battery contents (P5-S1-C3) and the resulting components
             (P8-S1-C2-C6).
           source_ids:
           - P5-S1-C3
@@ -1371,9 +1330,9 @@ relationship_review:
           - P8-S1-C6
         qualifications:
           answer: fits
-          reason: The draft correctly lists the five components identified by the
-            PCA. It correctly notes that noun and verb tests loaded on semantics and
-            phonological production. No material qualifiers are lost or misapplied.
+          reason: The draft correctly lists the five components identified by the PCA. It correctly notes
+            that noun and verb tests loaded on semantics and phonological production. No material qualifiers
+            are lost or misapplied.
           source_ids:
           - P7-S2-C4
           - P8-S1-C2
@@ -1384,11 +1343,10 @@ relationship_review:
           - P8-S1-C9
         missing_material_caveat:
           answer: fits
-          reason: The draft captures the core finding of the PCA. While the source
-            mentions that single noun/verb lesion-symptom mapping should be treated
-            with caution due to correlation with lesion volume (P13-S3-C9), this caveat
-            applies to the VBCM analysis, not the PCA itself. The PCA is a behavioral
-            data reduction technique. No material caveat regarding the PCA interpretation
+          reason: The draft captures the core finding of the PCA. While the source mentions that single
+            noun/verb lesion-symptom mapping should be treated with caution due to correlation with lesion
+            volume (P13-S3-C9), this caveat applies to the VBCM analysis, not the PCA itself. The PCA
+            is a behavioral data reduction technique. No material caveat regarding the PCA interpretation
             is omitted.
           source_ids:
           - P13-S3-C9
@@ -1399,8 +1357,7 @@ relationship_review:
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata
-      not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     - Specific factor loadings and eigenvalues for the five components
@@ -1411,8 +1368,8 @@ relationship_review:
       exposure:
         text: neuropsychological test battery
       outcome:
-        text: fundamental language components (phonological production, phonological
-          recognition, semantics, fluency, executive function)
+        text: fundamental language components (phonological production, phonological recognition, semantics,
+          fluency, executive function)
       analysis_label: PCA of language and cognitive domains
       relation: performance
       evidence_ids:
@@ -1474,8 +1431,8 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
-          with chronic aphasia participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
+          participated in this study (34 males and 14 females)'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1517,16 +1474,37 @@ reviewer_marks:
   page: 1
   quote: 'The PCA generated ﬁve fundamental language and cog-
 
-    nitive components of aphasia: phonological production, phonological recognition,
-    semantics, ﬂuency, and ex-
+    nitive components of aphasia: phonological production, phonological recognition, semantics, ﬂuency,
+    and ex-
 
     ecutive function.'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
+    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
+    verified.'
+  result: 'Table4: noun/verb naming load on phonological production (.736/.748) and semantics (.617/.536);
+    noun/verb comprehension chiefly on semantics (.816/.829). Common components do not establish causal
+    drivers, and comprehension does not load >.5 on phonological production. Reviewed against the main
+    PDF; specific unresolved issues are separate marks. Not final approval.'
+  resolved_by: agent:codex
+  resolved_on: '2026-12-04'
+- id: source-audit-20261204
+  page: 1
+  quote: 'The PCA generated ﬁve fundamental language and cog-
+
+    nitive components of aphasia: phonological production, phonological recognition, semantics, ﬂuency,
+    and ex-
+
+    ecutive function.'
+  by: agent:codex
+  date: '2026-12-04'
+  status: done
+  note: 'Table4: noun/verb naming load on phonological production (.736/.748) and semantics (.617/.536);
+    noun/verb comprehension chiefly on semantics (.816/.829). Common components do not establish causal
+    drivers, and comprehension does not load >.5 on phonological production. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json'
+  result: Source verified; revised finding remains subject to human approval.
 ---
 
 # Source review required

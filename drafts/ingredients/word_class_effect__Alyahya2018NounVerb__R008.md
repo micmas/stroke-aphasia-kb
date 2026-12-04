@@ -8,15 +8,18 @@ findings:
     status: behaviour_label_present
     category: behaviour_or_language_construct
     original_target: naming_and_comprehension_accuracy
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Picture naming and picture-to-word matching tasks; distinct task scores
+        retained
+    note: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+      not publish this as additional independent evidence. Agent source verification;
+      not human approval.
   target: naming_and_comprehension_accuracy
   target_kind: impairment
   claim: There was no significant difference between noun and verb performance on
@@ -44,28 +47,10 @@ findings:
     and other factors in a regression model
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Comparison of performance between nouns and verbs
-    using a set of 32 items per class matched pairwise on word imageability, frequency,
-    familiarity, age-of-acquisition, length, and visual complexity of the pictorial
-    image. A significant noun advantage in naming emerged when using a subset of 18
-    nouns and 18 verbs that were unmatched on psycholinguistic variables; A significant
-    verb advantage in naming was observed in 2 of 48 patients; A significant verb
-    advantage in comprehension was observed in 1 of 48 patients. Additional metadata
-    has not been transcribed; review the pending-field flags before approval. PDF
-    image reading (P3-S2-C4, two-model agreement, human verification pending): Participants
-
-
-    Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with
-    chronic aphasia participated in this study (34 males and 14 females) Original
-    text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model
-    agreement, human verification pending): . They were recruited on the basis that
-    they
-
-    had a single left hemispheric stroke and were at least 12 months post-
-
-    stroke Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+  notes: 'Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+    not publish this as additional independent evidence. Sample: 48 people with chronic
+    aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
+    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -78,9 +63,7 @@ findings:
     flags:
     - core_profile_machine_prepared
     - human_approval_pending
-    - core_text_check_only
     - paper_completeness_pending
-    - pdf_visual_review_pending
     - not_transcribed:statistics
     - not_transcribed:confounders_controlled
     - not_transcribed:confounders_not_controlled
@@ -198,8 +181,17 @@ findings:
 
       image.'
     supports: method
+  edits:
+  - by: agent:codex
+    date: '2026-12-04'
+    fields:
+    - claim
+    - outcome_measurement
+    - notes
+    via: source-review
+    record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 schema_version: '2.8'
-status: draft
+status: rejected
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
@@ -1495,14 +1487,41 @@ reviewer_marks:
     group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
 
     and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
   note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
----
+  result: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+    not publish this as additional independent evidence. Reviewed against the main
+    PDF; specific unresolved issues are separate marks. Not final approval.
+  resolved_by: agent:codex
+  resolved_on: '2026-12-04'
+- id: source-audit-20261204
+  page: 6
+  quote: 'There was no signiﬁcant diﬀerence between the
 
+    noun and verb picture-to-word matching comprehension tests for the
+
+    group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
+
+    and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
+  by: agent:codex
+  date: '2026-12-04'
+  status: pending
+  note: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+    not publish this as additional independent evidence. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  result: Reconcile duplicate before promotion.
+reviewer: model:gpt-6
+reviewed_on: '2026-12-04'
+notes: '
+
+
+  Rejected 2026-12-04 by model:gpt-6: Duplicate summary of R001, R002 and R007, verified
+  against Results pages 6–7. Superseded for review purposes, not rejection of the
+  study. Source audit: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+---
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.
