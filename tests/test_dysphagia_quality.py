@@ -106,3 +106,16 @@ def test_missing_context_cannot_be_reported_as_complete():
     assert sum(x['id'] == 'statement_context' for x in issues(unit, {'P1': {}})) == 2
     unit['clinical_statement']['missing_details'] = ['population', 'timing']
     assert 'statement_context' not in {x['id'] for x in issues(unit, {'P1': {}})}
+
+def test_rewriting_a_comparison_as_a_standalone_auc_stays_blocked():
+    unit={'origin':'current_study','relation':'incremental_added_set',
+          'exposure':{'text':'Cp+PA+ipsilateral MEP'},'outcome':{'text':'PSD'},
+          'evidence_ids':['P1'],'clinical_statement':{'text':'The three-indicator model had an AUC of 0.939 for PSD status.'}}
+    assert 'statement_scope' in {x['id'] for x in issues(unit,{})}
+
+
+def test_writer_uncertainty_cannot_be_hidden_by_a_fluent_sentence():
+    unit={'origin':'current_study','relation':'association','exposure':{'text':'age'},'outcome':{'text':'dysphagia'},
+          'evidence_ids':['P1'],'statement_scope_status':'needs_split','statement_source_concerns':['Two separate coefficients were bundled.'],
+          'clinical_statement':{'text':'Age was associated with dysphagia after stroke.'}}
+    assert 'statement_scope' in {x['id'] for x in issues(unit,{})}

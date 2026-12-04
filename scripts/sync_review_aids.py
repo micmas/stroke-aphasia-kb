@@ -66,6 +66,22 @@ def prepare(batch):
     if not entries: raise ValueError('No completed review aids found')
     return objects,entries
 
+def register_packets(root,objects):
+    """The website builds from GitHub packets, not just the private asset index."""
+    from chapter_review import write_json
+    count=0
+    for key,(data,_,_) in objects.items():
+        if not key.endswith('/reviewer.json'):continue
+        value=json.loads(data)
+        paper_id=value.get('paper',{}).get('id','')
+        if value.get('chapter')!='dysphagia' or not re.fullmatch(r'DYS-[a-f0-9]{16}',paper_id):raise ValueError('Invalid registered chapter packet')
+        paper_key=paper_id.replace('-','_',1)
+        if any(not path.startswith('dysphagia/'+paper_key+'/') for path in value.get('bindings',{})):raise ValueError('Packet binding belongs to another paper')
+        target=root/'chapters/dysphagia/packets'/f'{paper_key}.json'
+        if target.exists() and json.loads(target.read_text())['paper']['sha256']!=value['paper']['sha256']:raise ValueError('Source PDF differs from the registered paper')
+        write_json(target,value);count+=1
+    return count
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('batch',type=Path);ap.add_argument('--upload',action='store_true');ap.add_argument('--wrangler');args=ap.parse_args()
     root=Path(__file__).resolve().parents[1]
@@ -89,5 +105,6 @@ def main():
             index=r2.get('review-aids/index.json',{'papers':[]})
             merged={p['id']:p for p in index['papers']};merged.update({p['id']:p for p in entries})
             r2.put('review-aids/index.json',{'updated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'papers':list(merged.values()),'approved':False})
-    print(json.dumps({'uploaded':args.upload,'papers':len(entries),'objects':len(objects),'original_bytes':raw,'stored_bytes':stored}))
+    registered=register_packets(root,objects) if r2 else 0
+    print(json.dumps({'registered_packets':registered,'deployment':'Commit and merge registered packet changes to update the online queue' if registered else 'No registered packets changed','uploaded':args.upload,'papers':len(entries),'objects':len(objects),'original_bytes':raw,'stored_bytes':stored}))
 if __name__=='__main__': main()

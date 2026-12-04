@@ -1,9 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runProgress } from '../api/apply.js';
+import { runProgress,selectApplyRun } from '../api/apply.js';
 import { applyState } from '../../web/apply-state.js';
 
 const run = {id:123, head_sha:'a'.repeat(40), run_attempt:2, status:'in_progress'};
+test('a newer queued batch does not hide the active apply run',()=>{
+  const queued={id:456,status:'pending'};
+  assert.equal(selectApplyRun([queued,run]).id,123);
+  assert.equal(selectApplyRun([queued]).id,456);
+  assert.match(applyState(queued).label,/queue/);
+  assert.equal(selectApplyRun([]),undefined);
+});
 test('only matching workflow attempt supplies the record counter', async () => {
   globalThis.fetch = async url => url.includes('check-runs')
     ? Response.json({check_runs:[{external_id:'portal-apply:123:1',output:{summary:JSON.stringify({version:1,total:99,current:99,processed:99})}},

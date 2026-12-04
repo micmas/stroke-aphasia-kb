@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-04",
+  "reviewer": "agent:codex",
+  "approval": "None. All 82 corrected drafts remain unapproved; no clinical finding was published by this source audit.",
+  "status": "selected_results_corrected_whole_paper_completeness_pending",
+  "papers": {
+    "DYS_0623975ddae48398": {
+      "checks": [
+        "Narrative review of rTMS, not an original intervention trial. Its cited-study treatment rows cannot be extracted as independent primary results from this paper."
+      ],
+      "pages_read": [
+        1,
+        2
+      ],
+      "disposition": "Retain as background and citation-chasing source; no primary clinical effect confirmed."
+    },
+    "DYS_13c64013c2b05934": {
+      "pages_read": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "pages_visually_checked": [
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "checks": [
+        "Retrospective development sample; dysphagia status is not prospective swallowing recovery. Inclusion: first unilateral hemispheric stroke, age >18, 2–24 weeks, MMSE >=24; assessments on admission.",
+        "Figure 1 lists 99 participants in each group despite a stated final cohort of 300. Denominator requires clarification, not silent correction.",
+        "Figure 3 age >65 versus 18–55 reports OR 8.107, CI 1.166–56.354 and P=.334: CI/P conflict. Withhold a significance conclusion for this coefficient.",
+        "Figure 3 lobar+deep versus deep reports OR 12.893 (1.612–103.098), P=.016. Lobar alone versus deep: 6.378 (0.942–43.322), P=.058; do not conflate these.",
+        "Table 5 four-indicator joint model AUC .985 (95% CI .974–.995), sensitivity .920, specificity .960, cutoff .737. This is apparent discrimination in the development sample, not validation and not an individual predictor effect.",
+        "P<.1 used in screening/abstract is not proof of a significant independent adjusted effect.",
+        "Table 6 visually checked: four-indicator model versus Cp+PA+ipsilateral MEP has AUC difference .0455 (CI .023–.068), P=.0001; versus PA+ipsilateral MEP .0509 (.027–.074), reported P=.0000. Cp+PA+ipsilateral MEP versus PA+ipsilateral MEP .0054 (-.005–.015), P=.2901. Preserve these exact comparators and avoid interpreting these in-sample differences as external validation."
+      ]
+    },
+    "DYS_46b49b848e8e1373": {
+      "pages_read": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pages_visually_checked": [
+        5,
+        6
+      ],
+      "checks": [
+        "94 selected patients already had post-stroke dysphagia (40 supratentorial,54 infratentorial). Findings concern severity within PSD, not incidence in all stroke patients.",
+        "Methods use maximum PAS and Yale pharyngeal residue score across the FEES examination. Different viscosities and volumes are not separately analysed outcomes here.",
+        "Figure 2 separately supports higher residue (P<.001), PAS (P<.05), secretion scores (P<.05), and more vocal-fold impairment (P<.001) in infratentorial PSD; laryngopharyngeal sensation difference is not significant.",
+        "Figure 3 supports higher residue in lobar than deep intracerebral strokes; PAS and secretion scores are not significant in that comparison. Brainstem versus cerebellar comparisons are not significant. Do not infer equivalence from these null tests.",
+        "Time to oral feeding is FOIS>=4. Text reports group means 92 vs139 days, P=.0359; Figure 4 caption reports P=.0346. Preserve discrepancy if reporting exact log-rank P.",
+        "Observational comparisons do not establish lesion causality or treatment response.",
+        "Figure 4c PR curve prints P=.0015 whereas Results and caption give .015; retained in the draft. The initial FOIS<4 follow-up eligibility is stated alongside the full-cohort numbers-at-risk; denominator needs review."
+      ]
+    },
+    "DYS_64f4b20cb103685d": {
+      "pages_read": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "checks": [
+        "60 acute pontine infarction patients selected for dysphagia,20 each upper/middle/lower. Do not describe this as incidence in an unselected stroke cohort.",
+        "Separate individual MBSImP components, oral total, pharyngeal total and presence of oropharyngeal dysfunction. Totals are explicitly analysed composites.",
+        "Separate lower-versus-upper from lower-versus-middle contrasts. Omnibus P<.05 is not a pairwise P; Bonferroni threshold is .017.",
+        "Tables 4/5 report medians and quartiles, not means/SD. Oral total: upper1(0,7), middle3(0,6.75), lower6.5(5,7.75). Pharyngeal total: upper3.5(2.25,4.75), middle4(3,5), lower6(5,10.75)."
+      ],
+      "pages_visually_checked": [
+        8
+      ]
+    },
+    "DYS_d86dc694635a8b92": {
+      "pages_read": [
+        3,
+        4,
+        5
+      ],
+      "checks": [
+        "113 acute MCA ischemic strokes,62 dysphagic by FEES; left/right effects and status/severity endpoints must remain separate.",
+        "ASPECTS codes an affected segment as0 and subtracts one point for ischemic change. OR<1 per preserved score/segment must not be interpreted as a protective effect of a lesion.",
+        "Left lentiform and insular associations remain in the segment model; frontal operculum unadjusted association is not retained as an independent effect in that model.",
+        "Age/sex-adjusted left total ASPECTS association is lost with additional NIHSS due to collinearity. Preserve this qualification rather than presenting an unconditional independent predictor.",
+        "No detected segment association with dysphagia severity; pneumonia findings are separate null outcomes. Hotspot combinations overlap and are not independent replication groups."
+      ],
+      "pages_visually_checked": [
+        4
+      ]
+    },
+    "DYS_1f0a8dde932c80c3": {
+      "pages_read": [
+        1,
+        5,
+        6
+      ],
+      "checks": [
+        "Network meta-analysis of96studies: extract own pooled comparisons, not individual cited-trial results. Distinguish VFSS, SSA, SWAL-QOL and WST.",
+        "Rank probabilities are not effect magnitudes or evidence of clinically important superiority. Resolve intervention letter codes before interpreting a league-table cell.",
+        "SWAL Results list B as77% highest ranking but then call G the most likely best intervention. This is a source contradiction, not a licence to choose an intervention silently."
+      ]
+    },
+    "DYS_31f56cd51be9caa1": {
+      "pages_read": [
+        1,
+        3,
+        4
+      ],
+      "checks": [
+        "Systematic review of10studies,4637ischemic strokes;1183had dysphagia. Four studies assessed within24hours of admission; assessment instruments vary.",
+        "Own pooled age difference uses SMD; hypertension,diabetes,brainstem and sex use OR. Do not interpret an SMD as an odds ratio or turn pooled associations into independent adjusted causal effects.",
+        "Retain the pooled null sex result alongside detected age/comorbidity/brainstem associations.",
+        "Original Figures 2–6 visually confirm age SMD .42 (.34–.50), female versus male OR 1.07 (.91–1.27), hypertension 1.96 (1.48–2.61), diabetes 1.83 (1.47–2.28), brainstem versus no brainstem 2.12 (1.45–3.09). Forest plots pool event counts; do not promote these to independently adjusted causal predictors despite Discussion wording. Table 1 establishes heterogeneous assessment tools and timing."
+      ],
+      "pages_visually_checked": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "DYS_3fbd6a905709d72e": {
+      "pages_read": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "checks": [
+        "Own meta-analysis: pooled prevalence is42%(95%CI37–48%); this weighted estimate is not the crude fraction of all participants.",
+        "Abstract total26366 conflicts with Results26336; retain discrepancy.",
+        "Pneumonia OR4.08(2.13–7.79) is followed by prose4.35times; do not silently use4.35. Odds ratios are not risk ratios. Mortality is a separate outcome OR4.07(2.17–7.63).",
+        "Male/female and ischemic/hemorrhagic reciprocal comparisons use different study sets; do not count them as independent replications.",
+        "Study-level age meta-regression is not an individual-patient age predictor. Preserve non-significant comorbidity/hemisphere/syndrome results.",
+        "Visual forest plots: Figure 3 random-effects pneumonia OR 4.076 (2.131–7.794), six component studies; Figure 4 mortality OR 4.067 (2.169–7.626), eleven component studies. These are odds ratios, not risk ratios. Table 1 null hypertension, atrial fibrillation, hyperlipidaemia, hemisphere and syndrome estimates must remain distinct; reported P=.000 is not literal zero."
+      ],
+      "pages_visually_checked": [
+        6,
+        7
+      ]
+    },
+    "DYS_9a0f6df9746bdf77": {
+      "pages_read": [
+        1,
+        5,
+        6
+      ],
+      "pages_visually_checked": [
+        6
+      ],
+      "checks": [
+        "Abstract reports Hedges g=.55, whereas Results report .7 with95%CI.46–.94; Figure2 pooled row is .698(.458–.938). Flag discrepancy rather than reproducing abstract estimate unquestioningly.",
+        "Eight studies,273participants in the quantitative synthesis; interventions add tDCS to conventional therapy. Do not attribute cited-study tube-feeding,physiology or individual prognostic results to this review as new primary evidence.",
+        "Figure2 is labelled swallowing function; do not relabel the pooled effect as a specific self-rated benefit or assume all component scales are PAS."
+      ]
+    },
+    "DYS_9fa0a80a78cd1ac8": {
+      "pages_read": [
+        1,
+        2
+      ],
+      "checks": [
+        "Topical narrative review. Physiological explanations and summaries of cited trials are background/citation leads, not new primary clinical effects."
+      ]
+    },
+    "DYS_aedfe2f971e04e8f": {
+      "pages_read": [
+        1,
+        8
+      ],
+      "checks": [
+        "33trials,1341participants; network comparisons must name the comparator. Acupuncture SMD−2.40 is not the same comparison as acupuncture versus conventional dysphagia therapy SMD−1.73(−2.39 to−1.07).",
+        "Swallowing function and feeding/daily function occupy different triangles of Table1; do not take the comparator or endpoint from the other triangle.",
+        "SUCRA rankings are not probabilities of an individual patient benefiting. Preserve mixed outcome scales and co-treatment limitations; no treatment recommendation is created from ranking alone."
+      ]
+    },
+    "DYS_cf20b174adf2326b": {
+      "pages_read": [
+        1,
+        6,
+        8,
+        9
+      ],
+      "pages_visually_checked": [
+        8,
+        9
+      ],
+      "checks": [
+        "Own pooled6RCT TES effect SMD.43(.13–.73),I2=0% is confirmed in Figure3. Outcome is pooled dysphagia scores, not a specifically patient-rated symptom.",
+        "Figure4 low-intensity1mA SMD.46(.09–.82),high-intensity2mA .37(−.17–.91). Between-subgroup heterogeneity P=.796 does not support superiority of1mA. One subgroup significant and the other not is not a significant difference between subgroups.",
+        "Do not count component-trial rows as additional primary results from this review. Missing adverse-event reporting is not proof of safety."
+      ]
+    }
+  },
+  "corrected_drafts": 82,
+  "workflow_checks": {
+    "passage_restore": "Corrected passages remain checked across drafts for the same source PDF; finding verdicts and approvals are not transferred.",
+    "source_integrity": "Original dual extractions and source PDFs retained; existing gemma4:26b reviewer retained.",
+    "completeness": "Selected source-supported results were corrected; remaining comparisons and original proposals retained in each packet audit. This is not certification of whole-paper completeness."
+  }
+}

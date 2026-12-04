@@ -1,0 +1,150 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U006",
+        "id": "U006",
+        "text": "Across six randomized trials in post-stroke dysphagia, TES favoured pooled swallowing scores over the included control conditions (SMD .43, 95% CI .13–.73; I²=0%). This combines outcome scales and is not specifically a patient-rated symptom benefit.",
+        "result_ids": [
+          "P6-S1-C13",
+          "P6-S1-C14"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Check the component control conditions, co-therapy and assessment times before clinical interpretation."
+        ]
+      },
+      {
+        "original": "U010",
+        "id": "U010",
+        "text": "In the 1 mA subgroup of TES trials in post-stroke dysphagia, pooled swallowing scores favoured stimulation over control (SMD .46, 95% CI .09–.82). The between-subgroup test P=.796 does not support superiority over 2 mA.",
+        "result_ids": [
+          "P6-S2-C8",
+          "P6-S2-C9"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "No significant difference between 1 mA and 2 mA subgroups."
+        ]
+      },
+      {
+        "original": "U012",
+        "id": "U012",
+        "text": "In the 2 mA subgroup of TES trials in post-stroke dysphagia, the pooled swallowing-score effect was not statistically significant (SMD .37, 95% CI −.17 to .91). This does not establish no benefit or inferiority to 1 mA; Figure 4 reports between-subgroup P=.796.",
+        "result_ids": [
+          "P6-S2-C10",
+          "P9-S1-C1"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      }
+    ],
+    "pop": [],
+    "timing": [],
+    "note": "Overall and intensity subgroup results checked against Results and Figures 3–4. Difference in subgroup significance does not establish a dose difference. Repeated Discussion claims and methodological endpoints retained in original records."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [
+        "U006"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [
+        "U010"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [
+        "U012"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

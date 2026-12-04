@@ -312,7 +312,7 @@ def batch(run_dir, output, model, execute=False, budget=20000, limit=None, host=
             if sync.returncode:
                 print('Review aids remain saved locally. Online sync failed; rerun scripts/sync_review_aids.py with this batch and --upload. Nothing approved.', flush=True)
             else:
-                print('Review aids synced privately: https://review.dysphagia-kb.app/#/drafts. Nothing approved.', flush=True)
+                print('Review assets uploaded privately and packets registered locally. Commit and merge the packet changes, then wait for deployment to update https://review.dysphagia-kb.app/#/drafts. Nothing approved.', flush=True)
         return int(any(r['status'] not in {'requires_visual_review', 'requires_source_review'} for r in outcomes))
 
 

@@ -1,0 +1,381 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U003",
+        "id": "U003",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, infratentorial strokes had higher Yale pharyngeal residue severity scores than supratentorial strokes (P<.001). This is an observational severity comparison, not dysphagia incidence or a treatment effect.",
+        "result_ids": [
+          "P4-S2-C1"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U004",
+        "id": "U004",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, infratentorial strokes had higher Penetration–Aspiration Scale scores than supratentorial strokes (P<.05). This is an observational severity comparison, not dysphagia incidence or a treatment effect.",
+        "result_ids": [
+          "P4-S2-C1"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U005",
+        "id": "U005",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, infratentorial strokes had higher Murray secretion severity scores than supratentorial strokes (P<.05). This is an observational severity comparison, not dysphagia incidence or a treatment effect.",
+        "result_ids": [
+          "P4-S2-C1"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U006",
+        "id": "U006",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, vocal fold motion impairment was more frequent in infratentorial than supratentorial strokes (P<.001).",
+        "result_ids": [
+          "P4-S2-C2",
+          "P5-S1-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U007",
+        "id": "U007",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, laryngopharyngeal sensation did not differ significantly between infratentorial and supratentorial strokes (P>.05); this does not establish equivalence.",
+        "result_ids": [
+          "P4-S2-C3",
+          "P5-S1-C3"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U001",
+        "id": "U001",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, lobar strokes had higher Yale pharyngeal residue scores than deep intracerebral strokes (P<.05). The severe-oral-intake restriction used for follow-up analyses does not define this comparison.",
+        "result_ids": [
+          "P4-S2-C3",
+          "P5-S1-C8"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U016",
+        "id": "U016",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Penetration–Aspiration Scale scores did not differ significantly between lobar and deep intracerebral stroke subgroups (P>.05). A null result is not evidence of equivalence.",
+        "result_ids": [
+          "P4-S2-C3",
+          "P5-S1-C7"
+        ],
+        "exposure": "lobar and deep intracerebral stroke subgroups",
+        "outcome": "Penetration–Aspiration Scale score",
+        "concerns": []
+      },
+      {
+        "original": "U017",
+        "id": "U017",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Murray secretion severity scores did not differ significantly between lobar and deep intracerebral stroke subgroups (P>.05). A null result is not evidence of equivalence.",
+        "result_ids": [
+          "P4-S2-C3",
+          "P5-S1-C7"
+        ],
+        "exposure": "lobar and deep intracerebral stroke subgroups",
+        "outcome": "Murray secretion severity score",
+        "concerns": []
+      },
+      {
+        "original": "U008",
+        "id": "U101",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Penetration–Aspiration Scale scores did not differ significantly between brainstem and cerebellar stroke subgroups (P>.05). A null result is not evidence of equivalence.",
+        "result_ids": [
+          "P4-S2-C4"
+        ],
+        "exposure": "brainstem and cerebellar stroke subgroups",
+        "outcome": "Penetration–Aspiration Scale score",
+        "concerns": []
+      },
+      {
+        "original": "U008",
+        "id": "U102",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Murray secretion severity scores did not differ significantly between brainstem and cerebellar stroke subgroups (P>.05). A null result is not evidence of equivalence.",
+        "result_ids": [
+          "P4-S2-C4"
+        ],
+        "exposure": "brainstem and cerebellar stroke subgroups",
+        "outcome": "Murray secretion severity score",
+        "concerns": []
+      },
+      {
+        "original": "U019",
+        "id": "U019",
+        "text": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Yale pharyngeal residue scores did not differ significantly between brainstem and cerebellar stroke subgroups (P>.05). A null result is not evidence of equivalence.",
+        "result_ids": [
+          "P4-S2-C4",
+          "P5-S1-C8"
+        ],
+        "exposure": "brainstem and cerebellar stroke subgroups",
+        "outcome": "Yale pharyngeal residue score",
+        "concerns": []
+      },
+      {
+        "original": "U009",
+        "id": "U009",
+        "text": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Mean time was 139 days after infratentorial stroke and 92 days after supratentorial stroke. Results and Figure 4a report log-rank P=.0359; the caption reports .0346. This is an unadjusted association.",
+        "result_ids": [
+          "P4-S2-C5",
+          "P4-S2-C6",
+          "P6-S1-C2"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification.",
+          "Source P-value conflict: .0359 in Results/plot, .0346 in caption."
+        ]
+      },
+      {
+        "original": "U010",
+        "id": "U010",
+        "text": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. PAS>5 was associated with longer time to oral feeding than PAS≤5 (log-rank P=.0005; Figure 4b). No adjusted effect or hazard ratio is reported.",
+        "result_ids": [
+          "P4-S2-C7",
+          "P5-S1-C10",
+          "P6-S1-C2"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification."
+        ]
+      },
+      {
+        "original": "U020",
+        "id": "U020",
+        "text": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Yale pharyngeal residue score ≥3 was associated with longer time to oral feeding than score <3. Results and the Figure 4 caption report log-rank P=.015, but the graph prints .0015; retain this discrepancy.",
+        "result_ids": [
+          "P5-S1-C10",
+          "P6-S1-C2"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification.",
+          "Source P-value conflict: .015 in Results/caption, .0015 in plotted panel."
+        ]
+      },
+      {
+        "original": "U021",
+        "id": "U021",
+        "text": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Vocal fold motion impairment was associated with longer time to oral feeding than normal mobility (log-rank P=.0213; Figure 4d). No adjusted effect or hazard ratio is reported.",
+        "result_ids": [
+          "P5-S1-C10",
+          "P6-S1-C2"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification."
+        ]
+      },
+      {
+        "original": "U022",
+        "id": "U022",
+        "text": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Time to oral feeding did not differ significantly between mRS<3 and mRS≥3 (log-rank P=.1591). This does not establish equivalence.",
+        "result_ids": [
+          "P5-S1-C11"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification."
+        ]
+      }
+    ],
+    "pop": [
+      "P4-S1-C4"
+    ],
+    "timing": [
+      "P2-S3-C2",
+      "P2-S3-C3",
+      "P3-S2-C6"
+    ],
+    "note": "Results sections 3.2–3.4 checked with Figures 2–4. Abstract, caption and Discussion restatements consolidated; bundled subgroup comparisons separated. Figure 4 PR and lesion-site P-value conflicts and follow-up denominator retained. Table 1 demographics are context, not additional swallowing effects."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [
+        "U001"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [
+        "U003"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [
+        "U004"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [
+        "U005"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [
+        "U006"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [
+        "U007"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [
+        "U101",
+        "U102"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [
+        "U009"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [
+        "U010"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [
+        "U016"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [
+        "U017"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U019",
+      "mapped_to": [
+        "U019"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U020",
+      "mapped_to": [
+        "U020"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U021",
+      "mapped_to": [
+        "U021"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [
+        "U022"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U024",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U025",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U026",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

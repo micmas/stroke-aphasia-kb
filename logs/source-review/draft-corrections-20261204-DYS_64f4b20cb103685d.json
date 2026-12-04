@@ -1,0 +1,368 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U002",
+        "id": "U100",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of lip closure than the upper pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C6"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "lip closure impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U002",
+        "id": "U101",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of tongue control during bolus hold than the upper pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C6"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "tongue control during bolus hold impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U002",
+        "id": "U102",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of oral residue than the upper pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C6"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "oral residue impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U002",
+        "id": "U103",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of initiation of pharyngeal swallow than the upper pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C6"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "initiation of pharyngeal swallow impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U002",
+        "id": "U104",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of laryngeal elevation than the upper pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C6"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "laryngeal elevation impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U002",
+        "id": "U105",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of tongue base retraction than the upper pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C6"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "tongue base retraction impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U003",
+        "id": "U110",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of lip closure than the middle pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C7"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "lip closure impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U003",
+        "id": "U111",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of tongue control during bolus hold than the middle pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C7"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "tongue control during bolus hold impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U003",
+        "id": "U112",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of oral residue than the middle pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C7"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "oral residue impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U003",
+        "id": "U113",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of initiation of pharyngeal swallow than the middle pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C7"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "initiation of pharyngeal swallow impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U003",
+        "id": "U114",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of laryngeal elevation than the middle pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C7"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "laryngeal elevation impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U003",
+        "id": "U115",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), the lower pontine group had a higher proportion with impairment of tongue base retraction than the middle pontine group on VFSS (Results report P<.017 after pairwise correction). This is a comparison among dysphagic patients, not incidence in all pontine strokes.",
+        "result_ids": [
+          "P4-S2-C7"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "tongue base retraction impairment",
+        "concerns": [
+          "Exact component counts and pairwise statistics require checking against Table 2; do not substitute the omnibus P value."
+        ]
+      },
+      {
+        "original": "U011",
+        "id": "U011",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), oral MBSImP total scores differed across the three groups (Table 4 H=8.773; P=.012). Median (quartiles) scores were upper 1 (0,7), middle 3 (0,6.75), lower 6.5 (5,7.75). This omnibus test does not identify which pairwise contrast meets a corrected threshold.",
+        "result_ids": [
+          "P6-S1-C4",
+          "P6-S1-C5"
+        ],
+        "exposure": null,
+        "outcome": "Oral MBSImP total score",
+        "concerns": [
+          "Results labels the statistic F, but Table 4 labels it H. Pairwise oral P=.032 and .030 do not meet the stated .017 threshold."
+        ]
+      },
+      {
+        "original": "U014",
+        "id": "U014",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), pharyngeal MBSImP total scores differed across the three groups (Table 5 H=21.671; P<.001). Median (quartiles) scores were upper 3.5 (2.25,4.75), middle 4 (3,5), lower 6 (5,10.75). This is an omnibus group comparison.",
+        "result_ids": [
+          "P6-S1-C7",
+          "P6-S1-C8"
+        ],
+        "exposure": null,
+        "outcome": "Pharyngeal MBSImP total score",
+        "concerns": [
+          "Results labels the statistic F, but Table 5 labels it H."
+        ]
+      },
+      {
+        "original": "U005",
+        "id": "U120",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), oropharyngeal involvement was more frequent in the lower than the upper pontine group (P=.001). This describes stage involvement within the selected dysphagic sample.",
+        "result_ids": [
+          "P4-S2-C8",
+          "P4-S2-C9"
+        ],
+        "exposure": "Lower compared with upper pontine infarction",
+        "outcome": "Oropharyngeal stage involvement",
+        "concerns": []
+      },
+      {
+        "original": "U005",
+        "id": "U121",
+        "text": "In 60 patients selected for dysphagia after acute pontine infarction (20 upper, 20 middle, 20 lower), oropharyngeal involvement was more frequent in the lower than the middle pontine group (P=.003). This describes stage involvement within the selected dysphagic sample.",
+        "result_ids": [
+          "P4-S2-C8",
+          "P4-S2-C9"
+        ],
+        "exposure": "Lower compared with middle pontine infarction",
+        "outcome": "Oropharyngeal stage involvement",
+        "concerns": []
+      }
+    ],
+    "pop": [],
+    "timing": [],
+    "note": "Text-led split of separately tested component comparisons, with original Results source IDs preserved. Tables 4–5 checked for total-score summaries and statistic labels. Exact component table counts remain explicit reviewer checks. Redundant Discussion statements and ambiguous bundled scores retained in original units; not approved and not a completeness claim."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [
+        "U100",
+        "U101",
+        "U102",
+        "U103",
+        "U104",
+        "U105"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [
+        "U110",
+        "U111",
+        "U112",
+        "U113",
+        "U114",
+        "U115"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [
+        "U120",
+        "U121"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [
+        "U011"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [
+        "U014"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U019",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U021",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U024",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U025",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U020",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

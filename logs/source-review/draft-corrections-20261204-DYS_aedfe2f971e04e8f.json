@@ -1,0 +1,229 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U008",
+        "id": "U008",
+        "text": "In this network meta-analysis of post-stroke dysphagia, Acupuncture favoured swallowing function compared with conventional dysphagia therapy (SMD −1.73, 95% CI −2.39 to −1.07). This pooled standardized score is not an absolute symptom reduction or probability of individual benefit.",
+        "result_ids": [
+          "P8-S1-C1"
+        ],
+        "exposure": "Acupuncture compared with conventional dysphagia therapy",
+        "outcome": "Swallowing function",
+        "concerns": [
+          "Assessment scales, co-treatment and timing vary across the included trials."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U009",
+        "text": "In this network meta-analysis of post-stroke dysphagia, Chin tuck against resistance (CTAR) favoured swallowing function compared with conventional dysphagia therapy (SMD −1.16, 95% CI −1.63 to −.68). This pooled standardized score is not an absolute symptom reduction or probability of individual benefit.",
+        "result_ids": [
+          "P8-S1-C1"
+        ],
+        "exposure": "Chin tuck against resistance (CTAR) compared with conventional dysphagia therapy",
+        "outcome": "Swallowing function",
+        "concerns": [
+          "Assessment scales, co-treatment and timing vary across the included trials."
+        ]
+      },
+      {
+        "original": "U010",
+        "id": "U010",
+        "text": "In this network meta-analysis of post-stroke dysphagia, Shaker exercise favoured swallowing function compared with conventional dysphagia therapy (SMD −.90, 95% CI −1.40 to −.40). This pooled standardized score is not an absolute symptom reduction or probability of individual benefit.",
+        "result_ids": [
+          "P8-S1-C1"
+        ],
+        "exposure": "Shaker exercise compared with conventional dysphagia therapy",
+        "outcome": "Swallowing function",
+        "concerns": [
+          "Assessment scales, co-treatment and timing vary across the included trials."
+        ]
+      },
+      {
+        "original": "U011",
+        "id": "U011",
+        "text": "In this network meta-analysis of post-stroke dysphagia, acupuncture favoured feeding and daily function compared with conventional dysphagia therapy (SMD −1.62, 95% CI −2.94 to −.30). This is distinct from the swallowing-function endpoint and does not establish a specific self-rated symptom benefit.",
+        "result_ids": [
+          "P8-S1-C1"
+        ],
+        "exposure": "Acupuncture compared with conventional dysphagia therapy",
+        "outcome": "Feeding and daily function",
+        "concerns": [
+          "Mixed scales and trial timing require review. SUCRA ranking is not an effect magnitude."
+        ]
+      }
+    ],
+    "pop": [],
+    "timing": [],
+    "note": "Results section 3.7/3.8 comparisons checked against Table 1. CDT comparator preserved instead of substituting sham; feeding/daily function separated from swallowing. Rankings and adverse-event narratives retained for further source review, not promoted as effects."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U005",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [
+        "U008"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [
+        "U009"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [
+        "U010"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [
+        "U011"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U019",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U020",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U021",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U024",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U025",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U026",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U027",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U028",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U029",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U030",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U031",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

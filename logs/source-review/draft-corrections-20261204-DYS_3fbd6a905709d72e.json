@@ -1,0 +1,443 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U001",
+        "id": "U001",
+        "text": "In 42 studies of adults with acute stroke, weighted pooled dysphagia prevalence was 42% (95% CI 37–48%). Assessment methods varied. The abstract reports 26,366 participants, whereas Results report 26,336; this denominator conflict is unresolved.",
+        "result_ids": [
+          "P1-S1-C7",
+          "P4-S2-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Participant totals conflict between abstract and Results; pooled prevalence is not the crude fraction."
+        ]
+      },
+      {
+        "original": "U014",
+        "id": "U014",
+        "text": "Across six observational studies of acute stroke, dysphagia was associated with higher odds of pneumonia than no dysphagia (pooled OR 4.08, 95% CI 2.13–7.79). Figure 3 agrees with this estimate; adjacent Results prose instead says 4.35. An odds ratio is not a risk ratio.",
+        "result_ids": [
+          "P4-S2-C7",
+          "P4-S2-C8"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Results prose 4.35 conflicts with pooled estimate and Figure 3."
+        ]
+      },
+      {
+        "original": "U015",
+        "id": "U015",
+        "text": "Across eleven observational studies of acute stroke, dysphagia was associated with higher odds of mortality than no dysphagia (pooled OR 4.07, 95% CI 2.17–7.63). This is an observational odds association, not a causal risk ratio.",
+        "result_ids": [
+          "P4-S2-C9",
+          "P4-S2-C10"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U016",
+        "id": "U016",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was 1.25 (95% CI 1.09–1.43) for female compared with male sex. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P4-S2-C11"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U017",
+        "id": "U017",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was .82 (95% CI .70–.95) for male compared with female sex. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P4-S2-C12"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U019",
+        "id": "U019",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was 1.52 (95% CI 1.13–2.07) for haemorrhagic compared with ischemic stroke. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P4-S2-C14"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "For haemorrhagic stroke, Discussion gives upper CI 2.04 rather than Results 2.07."
+        ]
+      },
+      {
+        "original": "U020",
+        "id": "U020",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was .54 (95% CI .46–.65) for ischemic compared with haemorrhagic stroke. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P4-S2-C15"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U022",
+        "id": "U022",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was 1.40 (95% CI 1.18–1.67) for previous stroke compared with no previous stroke. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P4-S3-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U023",
+        "id": "U023",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was 1.38 (95% CI 1.17–1.61) for severe compared with moderate/mild stroke. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P4-S3-C5"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U027",
+        "id": "U027",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was 1.34 (95% CI .92–1.95) for hyperlipidaemia compared with no hyperlipidaemia. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P5-S1-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U030",
+        "id": "U030",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was 1.14 (95% CI .82–1.60) for right compared with left hemispheric stroke. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P6-S1-C3"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U031",
+        "id": "U031",
+        "text": "In this meta-analysis of acute stroke, the pooled odds ratio for dysphagia was .93 (95% CI .73–1.18) for left compared with right hemispheric stroke. These are observational associations; reciprocal sex/stroke-type analyses use different study sets and are not independent replications.",
+        "result_ids": [
+          "P6-S1-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U033",
+        "id": "U033",
+        "text": "Study-level mean age was not significantly associated with pooled dysphagia prevalence in meta-regression (P=.615). This study-level analysis does not establish an individual-patient age effect.",
+        "result_ids": [
+          "P6-S1-C6",
+          "P6-S1-C7"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      }
+    ],
+    "pop": [],
+    "timing": [],
+    "note": "Corrected odds/risk wording and actual comparisons against Results and Figures 3–4. Preserved denominator and pneumonia discrepancies and null results. Other comparator ambiguities, syndrome bundles and study-level subgroup analyses remain in the source record pending correction; completeness is not claimed."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [
+        "U001"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [
+        "U014"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [
+        "U015"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [
+        "U016"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [
+        "U017"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U019",
+      "mapped_to": [
+        "U019"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U020",
+      "mapped_to": [
+        "U020"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U021",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [
+        "U022"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [
+        "U023"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U024",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U025",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U026",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U027",
+      "mapped_to": [
+        "U027"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U028",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U029",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U030",
+      "mapped_to": [
+        "U030"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U031",
+      "mapped_to": [
+        "U031"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U032",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U033",
+      "mapped_to": [
+        "U033"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U034",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U035",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U036",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U037",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U038",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U039",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U040",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U041",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U042",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U043",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U046",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U047",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U048",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U049",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U050",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U044",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U045",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

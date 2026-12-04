@@ -19,5 +19,10 @@ def test_adapter_retains_quotes_flags_and_unapproved_state(tmp_path):
     assert f['measurement_details'][0]['page']==3
     assert b['approval_requires_passages'] and 'completeness' in b['obligations']
     assert b['reviewer_marks'][-1]['details']==['Check table']
+    unit.update(clinical_source_kind='region',clinical_target_kind='impairment')
+    (tmp_path/'proposals.json').write_text(json.dumps({'units':[unit]}))
+    typed=packet(paper,tmp_path,'review-aids/batch/'+paper['key']+'/')['findings'][0]
+    assert typed['source_kind']=='proposal' and typed['clinical_source_kind']=='region'
+    assert typed['target_kind']=='impairment' and typed['source_status']=='in_review'
     first=b['digest'];(tmp_path/'audit.json').write_text('{"coverage_issues":["new concern"]}')
     assert packet(paper,tmp_path,'review-aids/batch/'+paper['key']+'/')['bindings'][f['source_path']]['digest']!=first

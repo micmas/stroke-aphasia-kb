@@ -198,6 +198,13 @@ def append_ledger(rows: list[dict], path: Path | None = None) -> None:
 
 
 # ------------------------------------------------------------------ appliers
+def _batch_candidates(state: dict) -> list[dict]:
+    """Load the screening register once, preserving in-batch decisions and new sources."""
+    if "candidates" not in state:
+        state["candidates"] = S.load_candidates()
+    return state["candidates"]
+
+
 def _candidate_for_id(cands: list[dict], rid: str):
     return next((c for c in cands if c.get("id") == rid or rid in (c.get("upload_ids") or [])), None)
 
@@ -211,7 +218,7 @@ def apply_paper(rec: dict, by: str, execute: bool, state: dict) -> str:
         return "skip: invalid paper identity"
     if doi and not re.fullmatch(r"10\.\d{4,9}/\S{1,180}", doi):
         return "skip: invalid DOI"
-    cands = state.setdefault("candidates", S.load_candidates())
+    cands = _batch_candidates(state)
     c = _candidate_for_id(cands, rid)
     norm = lambda t: " ".join(re.sub(r"[^\w]+", " ", str(t or "").casefold()).split())
     if c is None:
@@ -241,8 +248,7 @@ def apply_paper(rec: dict, by: str, execute: bool, state: dict) -> str:
 
 
 def apply_screen(rec: dict, by: str, execute: bool, state: dict) -> str:
-    cands = state.setdefault("candidates", S.load_candidates())
-    by_id = {c["id"]: c for c in cands}
+    cands = _batch_candidates(state)
     c = _candidate_for_id(cands, str(rec.get("id")))
     if c is None:
         return f"skip: no candidate {rec.get('id')}"
@@ -655,7 +661,7 @@ def pdf_destination(rec: dict, state: dict) -> tuple[Path | None, dict | None, s
         return None, None, "skip: no id"
     if not (CANDIDATE_ID.match(rid) or CITATION_KEY.match(rid)):
         return None, None, f"skip: {rid!r} is neither a candidate id nor a citation key"
-    cands = state.setdefault("candidates", S.load_candidates())
+    cands = _batch_candidates(state)
     c = _candidate_for_id(cands, rid)
     if c is None:
         c = next((x for x in cands if x.get("key") and str(x["key"]).lstrip("@").lower() == rid.lstrip("@").lower()), None)

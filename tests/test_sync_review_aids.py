@@ -34,3 +34,15 @@ def test_fragment_report_gets_navigation(tmp_path):
     objects,_=prepare(batch)
     report=next(v[0].decode() for k,v in objects.items() if k.endswith('review.html'))
     assert 'Back to draft review' in report and 'Open source-check audit' in report
+
+def test_upload_registration_uses_the_exact_reviewed_packet_and_rejects_source_replacement(tmp_path):
+    from sync_review_aids import register_packets
+    value={'chapter':'dysphagia','paper':{'id':'DYS-0123456789abcdef','sha256':'original'},'findings':[],'bindings':{}}
+    objects={'review-aids/batch/paper/reviewer.json':(json.dumps(value).encode(),'application/json',True)}
+    assert register_packets(tmp_path,objects)==1
+    target=tmp_path/'chapters/dysphagia/packets/DYS_0123456789abcdef.json'
+    assert json.loads(target.read_text())==value
+    value['paper']['sha256']='replacement'
+    objects['review-aids/batch/paper/reviewer.json']=(json.dumps(value).encode(),'application/json',True)
+    with pytest.raises(ValueError,match='Source PDF differs'):register_packets(tmp_path,objects)
+    assert json.loads(target.read_text())['paper']['sha256']=='original'

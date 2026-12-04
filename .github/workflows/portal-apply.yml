@@ -59,7 +59,7 @@ jobs:
       - name: Anything to apply?
         id: inbox
         run: |
-          n=$(ls logs/portal/inbox/*.json 2>/dev/null | wc -l | tr -d ' ')
+          n=$(python3 -c "from pathlib import Path; print(len(list(Path('logs/portal/inbox').glob('*.json'))))")
           echo "count=$n" >> "$GITHUB_OUTPUT"
           echo "$n record(s) in the inbox"
       - uses: actions/setup-python@v5
@@ -118,7 +118,22 @@ jobs:
               PORTAL_PUBLISHED_SHA="$(git rev-parse HEAD)" python3 -c "import sys; sys.path.insert(0, 'scripts'); from portal_import import publish_apply_progress; publish_apply_progress()"
               exit 0
             fi
-            git pull --rebase
+            # Replaying an inbox move as a Git rename can incorrectly move NEW
+            # incoming records into applied/. Re-apply the authoritative records
+            # on the latest main instead; never resolve ledger conflicts by picking
+            # one side. This is an ephemeral runner and every input is on main.
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/portal_import.py --execute --promote --skip-pdf
+            python3 scripts/screen.py register --execute || echo "::warning::citation registration needs follow-up"
+            python3 -m pytest tests -q
+            node --test portal/functions/test/*.test.mjs
+            git add -A
+            if git diff --cached --quiet; then
+              echo "pushed=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -m "Portal reviews applied after concurrent updates"
           done
           exit 1
       - name: Close progress report

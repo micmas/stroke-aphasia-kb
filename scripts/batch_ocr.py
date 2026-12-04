@@ -203,7 +203,7 @@ def run_ocrmypdf(src: Path, dry_run: bool, *, force_ocr: bool = False) -> str:
     return f"  ✓ OCR'd    {src.name}  ({new_density} chars searchable{forced})"
 
 
-def main(argv=None) -> int:
+def main(argv=None, failed: set[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--papers-dir", type=Path, default=DEFAULT_PAPERS_DIR,
@@ -218,6 +218,7 @@ def main(argv=None) -> int:
     p.add_argument("--all", action="store_true",
                    help="Also probe papers that already have findings (skipped by default: "
                         "a paper that was extracted has a text layer)")
+    p.add_argument('--files', nargs='+', help='Only these PDF filenames within papers-dir')
     args = p.parse_args(argv)
 
     papers = args.papers_dir
@@ -225,6 +226,8 @@ def main(argv=None) -> int:
         p.error(f"papers dir not found: {papers}")
 
     pdfs = sorted(f for f in papers.glob("*.pdf") if not f.stem.endswith("_annotated"))
+    if args.files is not None:
+        pdfs = [f for f in pdfs if f.name in args.files]
     n_done = 0
     if not args.all:
         try:
@@ -274,6 +277,8 @@ def main(argv=None) -> int:
             n_ok += 1
         elif result.startswith("  ✗"):
             n_err += 1
+            if failed is not None:
+                failed.add(pdf.name)
 
     print()
     if args.execute:

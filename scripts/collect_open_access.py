@@ -131,6 +131,9 @@ class R2:
                     continue
                 if e.code not in (429,500,502,503,504) or attempt==3: raise RuntimeError(f'R2 {method} failed: HTTP {e.code}') from None
                 time.sleep(2**attempt*2)
+            except (TimeoutError,ConnectionError,urllib.error.URLError):
+                if attempt==3:raise RuntimeError(f'R2 {method} failed after repeated network interruptions') from None
+                time.sleep(2**attempt*2)
         raise RuntimeError('R2 unavailable')
     def get(self,key,default=None):
         raw=self.call('GET',key)
