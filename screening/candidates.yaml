@@ -95,7 +95,13 @@ candidates:
   - search: S011
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 353
+    record: 20261204T052857Z-11_screen_m-massontrottier_c0003.json
   benchmark: true
   legacy:
     decisions:
@@ -329,7 +335,13 @@ candidates:
   - search: S015
   - search: S016
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 354
+    record: 20261204T052857Z-12_screen_m-massontrottier_c0009.json
   benchmark: true
   legacy:
     decisions:
@@ -3067,6 +3079,12 @@ candidates:
       Reopened for full-text review with micmas confirmation on 2026-11-16 after an agent consistency
       audit. Bhogal2003 synthesises therapy trials; no_imaging_primary is a primary-study reason, not
       a synthesis reason. Earlier exclusion preserved; this is not an inclusion or approval.
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 359
+    record: 20261204T053138Z-01_screen_m-massontrottier_c0076.json
   benchmark: true
   legacy:
     decisions:
@@ -4326,6 +4344,12 @@ candidates:
       audit. Bates2003 is indexed as a comparative study and reports lesion-symptom mapping; short format
       alone does not justify not_full_report. Earlier exclusion preserved; this is not an inclusion or
       approval.
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 360
+    record: 20261204T053138Z-02_screen_m-massontrottier_c0110.json
   benchmark: true
   legacy:
     decisions:
@@ -5792,6 +5816,12 @@ candidates:
       audit. Rodrigues2014 concerns recurring utterances and recovery; the therapy_no_patient_factors
       reason needs checking against the actual design and lesion evidence. Earlier exclusion preserved;
       this is not an inclusion or approval.
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 361
+    record: 20261204T053138Z-03_screen_m-massontrottier_c0147.json
   benchmark: true
   legacy:
     decisions:
@@ -6376,6 +6406,12 @@ candidates:
       audit. Pendlebury2009 is a stroke-dementia synthesis; assess whether its cognitive/predictor evidence
       fits current scope instead of relying on a generic out-of-topic note. Earlier exclusion preserved;
       this is not an inclusion or approval.
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 362
+    record: 20261204T053138Z-04_screen_m-massontrottier_c0162.json
   suggestion_ft:
     decision: exclude
     reason: design_out_of_scope
@@ -6695,7 +6731,13 @@ candidates:
   - search: S019
   - search: S022
   - search: S023
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 344
+    record: 20261204T052857Z-02_screen_m-massontrottier_c0181.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0182
@@ -10153,7 +10195,13 @@ candidates:
   - search: S018
   - search: S019
   - search: S022
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 358
+    record: 20261204T052857Z-16_screen_m-massontrottier_c0381.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0382
@@ -12316,7 +12364,13 @@ candidates:
   - search: S002
   - search: S008
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 343
+    record: 20261204T052857Z-01_screen_m-massontrottier_c0499.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0500
@@ -16444,7 +16498,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 348
+    record: 20261204T052857Z-06_screen_m-massontrottier_c0726.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0727
@@ -24059,7 +24119,13 @@ candidates:
   - search: S012
   - search: S022
   - search: S023
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 349
+    record: 20261204T052857Z-07_screen_m-massontrottier_c1153.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1154
@@ -25363,7 +25429,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 357
+    record: 20261204T052857Z-15_screen_m-massontrottier_c1224.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1225
@@ -25383,7 +25455,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 350
+    record: 20261204T052857Z-08_screen_m-massontrottier_c1225.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1226
@@ -25945,7 +26023,13 @@ candidates:
   - search: S009
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 346
+    record: 20261204T052857Z-04_screen_m-massontrottier_c1251.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1252
@@ -35272,7 +35356,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 355
+    record: 20261204T052857Z-13_screen_m-massontrottier_c1768.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1769
@@ -50119,7 +50209,13 @@ candidates:
   - search: S009
   - search: S015
   - search: S016
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 356
+    record: 20261204T052857Z-14_screen_m-massontrottier_c2600.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C2601
@@ -83125,7 +83221,13 @@ candidates:
   sources:
   - search: S002
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 345
+    record: 20261204T052857Z-03_screen_m-massontrottier_c4605.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C4606
@@ -96137,7 +96239,13 @@ candidates:
   - search: S002
   - search: S008
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 351
+    record: 20261204T052857Z-09_screen_m-massontrottier_c5401.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C5402
@@ -128443,7 +128551,13 @@ candidates:
   - search: S007
   - search: S013
   - search: S020
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 352
+    record: 20261204T052857Z-10_screen_m-massontrottier_c7445.json
   doc_type: journal
   doc_type_raw: JOUR/Review
 - id: C7446
@@ -179102,7 +179216,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S011
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 347
+    record: 20261204T052857Z-05_screen_m-massontrottier_c10676.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C10677
@@ -275117,9 +275237,16 @@ candidates:
       Reopened for full-text review with micmas confirmation on 2026-11-16 after an agent consistency
       audit. This is a systematic review of verb-tense treatment, not a primary study; review under the
       synthesis criteria. Earlier exclusion preserved; this is not an inclusion or approval.
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-04'
+    seq: 363
+    record: 20261204T053138Z-05_screen_m-massontrottier_c17210.json
   doc_type: journal
   doc_type_raw: JOUR/Review
   pdf_file: C17210_Valinejad2022.pdf
+  key: '@Valinejad2022'
 - id: C17211
   doi: 10.1007/s13760-021-01784-1
   pmid: '34611842'

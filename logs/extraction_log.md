@@ -860,3 +860,5 @@ add an `EXTRACTED` line for every run.
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
 2026-12-04 | PDFS-PROCESSED | — | screening register | 0 linked, 1 renamed, 2 not matching their record
+2026-12-04 | PORTAL-APPLIED | — | 21 record(s) | screen 21 | by: michele
+2026-12-04 | REGISTERED | — | screening → citations.md | 1 entries appended, 0 linked to existing keys
