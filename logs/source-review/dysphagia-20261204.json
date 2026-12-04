@@ -113,7 +113,14 @@
       "checks": [
         "Systematic review of10studies,4637ischemic strokes;1183had dysphagia. Four studies assessed within24hours of admission; assessment instruments vary.",
         "Own pooled age difference uses SMD; hypertension,diabetes,brainstem and sex use OR. Do not interpret an SMD as an odds ratio or turn pooled associations into independent adjusted causal effects.",
-        "Retain the pooled null sex result alongside detected age/comorbidity/brainstem associations."
+        "Retain the pooled null sex result alongside detected age/comorbidity/brainstem associations.",
+        "Original Figures 2–6 visually confirm age SMD .42 (.34–.50), female versus male OR 1.07 (.91–1.27), hypertension 1.96 (1.48–2.61), diabetes 1.83 (1.47–2.28), brainstem versus no brainstem 2.12 (1.45–3.09). Forest plots pool event counts; do not promote these to independently adjusted causal predictors despite Discussion wording. Table 1 establishes heterogeneous assessment tools and timing."
+      ],
+      "pages_visually_checked": [
+        5,
+        6,
+        7,
+        8
       ]
     },
     "DYS_3fbd6a905709d72e": {
@@ -129,7 +136,12 @@
         "Abstract total26366 conflicts with Results26336; retain discrepancy.",
         "Pneumonia OR4.08(2.13–7.79) is followed by prose4.35times; do not silently use4.35. Odds ratios are not risk ratios. Mortality is a separate outcome OR4.07(2.17–7.63).",
         "Male/female and ischemic/hemorrhagic reciprocal comparisons use different study sets; do not count them as independent replications.",
-        "Study-level age meta-regression is not an individual-patient age predictor. Preserve non-significant comorbidity/hemisphere/syndrome results."
+        "Study-level age meta-regression is not an individual-patient age predictor. Preserve non-significant comorbidity/hemisphere/syndrome results.",
+        "Visual forest plots: Figure 3 random-effects pneumonia OR 4.076 (2.131–7.794), six component studies; Figure 4 mortality OR 4.067 (2.169–7.626), eleven component studies. These are odds ratios, not risk ratios. Table 1 null hypertension, atrial fibrillation, hyperlipidaemia, hemisphere and syndrome estimates must remain distinct; reported P=.000 is not literal zero."
+      ],
+      "pages_visually_checked": [
+        6,
+        7
       ]
     },
     "DYS_9a0f6df9746bdf77": {

@@ -14,3 +14,7 @@ test('pending delivery remains distinct from applied publication',()=>{
  assert.equal(chapterReviewLabel(path,{...saved,submission:{last_error:'retry'}},{}),'Saved securely · GitHub delivery pending');
  assert.equal(chapterReviewLabel(path,saved,{chapterOutcomes:[{path,digest:'d',submitted:saved.updated_at,published:true}]}),'Published in the KB');
 });
+
+test('an approval assessment without an outbox receipt is not called submitted',()=>{
+ assert.equal(chapterReviewLabel(path,{...saved,review:{verdict:'approve'}},{}),'Saved approval assessment · not submitted to GitHub');
+});

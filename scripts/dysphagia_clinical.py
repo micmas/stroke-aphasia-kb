@@ -8,9 +8,10 @@ from pathlib import Path
 import jsonschema
 import pymupdf
 from ollama_client import chat
+from clinical_statistics import statistical_conflicts
 from review_dual_extract import identities, model_identity
 
-VERSION='dysphagia-whole-paper-v2'
+VERSION='dysphagia-whole-paper-v3'
 CHECKS=['passage_location','analysis_identity','direction','numbers','measurement','qualifications','omission']
 def obj(fields):return dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
 def arr(items,maximum=100):return dict(type='array',items=items,maxItems=maximum)
@@ -75,7 +76,7 @@ def structural_findings(data,pages):
     """Deterministic failures always remain holds, independently of model agreement."""
     seen=set();issues={}
     for f in data['findings']:
-        key=f['analysis_key'];found=[]
+        key=f['analysis_key'];found=statistical_conflicts(f.get('claim',''))
         if not key.strip() or key in seen:found.append('Missing or duplicate analysis identity')
         seen.add(key)
         if f['evidence_type']=='cited_study':found.append('Cited-study lead is not original evidence')
@@ -96,9 +97,12 @@ def run(paper,out,writer,checker):
     out.mkdir(parents=True,exist_ok=True)
     tags=identities('http://localhost:11434');wd=model_identity(writer,tags);cd=model_identity(checker,tags)
     if wd==cd:raise ValueError('Writer and checker must use different model weights')
+    audit_path=Path(__file__).resolve().parents[1]/'logs/source-review/dysphagia-20261204.json'
+    audit=json.loads(audit_path.read_text()).get('papers',{}).get(paper['key'],{}) if audit_path.exists() else {}
+    audit_text=json.dumps(audit,ensure_ascii=False)
     pdf=Path(paper['pdf']);pdf_hash=hashlib.sha256(pdf.read_bytes()).hexdigest()
     if pdf_hash!=paper['pdf_sha256']:raise ValueError('Source PDF changed')
-    binding=dict(version=VERSION,pdf_sha256=pdf_hash,writer=wd,checker=cd,
+    binding=dict(version=VERSION,pdf_sha256=pdf_hash,writer=wd,checker=cd,writer_model=writer,checker_model=checker,source_audit_sha256=hashlib.sha256(audit_text.encode()).hexdigest(),
         code=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),writer_prompt=hashlib.sha256(WRITER.encode()).hexdigest(),checker_prompt=hashlib.sha256(CHECKER.encode()).hexdigest())
     if (out/'binding.json').exists() and json.loads((out/'binding.json').read_text())!=binding:raise ValueError('Use a new output directory for changed code/source/models')
     save(out/'binding.json',binding)
@@ -107,9 +111,11 @@ def run(paper,out,writer,checker):
         for number,page in enumerate(doc,1):
             pages.append(page.get_text(sort=True));images.append(page.get_pixmap(matrix=pymupdf.Matrix(1.6,1.6)).tobytes('png'))
     source='\n'.join(f'\n=== PDF PAGE {n} ===\n{text}' for n,text in enumerate(pages,1))
+    source+='\nKNOWN SOURCE-AUDIT CONCERNS (verify each against the original; retain unresolved conflicts):\n'+audit_text
+    save(out/'source-audit-input.json',audit)
     save(out/'source-manifest.json',dict(pages=len(pages),pdf_sha256=pdf_hash,image_sha256=[hashlib.sha256(x).hexdigest() for x in images]))
     if not (out/'writer.json').exists():
-        raw=chat(WRITER+'\nRequired JSON schema:\n'+json.dumps(WRITER_SCHEMA)+'\n'+source,model=writer,images=images,fmt='json',max_tokens=24000,num_ctx=65536,think=False)
+        raw=chat(WRITER+'\nRequired JSON schema:\n'+json.dumps(WRITER_SCHEMA)+'\n'+source,model=writer,images=images,fmt='json',max_tokens=24000,num_ctx=65536,think=True)
         save(out/'writer-response.json',raw)
         if raw.get('truncated_input') or raw.get('truncated_output'):raise ValueError('Writer source/output truncated; no usable result')
         data=json.loads(raw['text']);jsonschema.validate(data,WRITER_SCHEMA);save(out/'writer.json',data)
@@ -117,12 +123,22 @@ def run(paper,out,writer,checker):
     keys=[f['analysis_key'] for f in data['findings']]
     if not (out/'checker.json').exists():
         if keys:
-            schema=checker_schema(list(dict.fromkeys(keys)))
-            raw=chat(CHECKER+'\nRequired JSON schema:\n'+json.dumps(schema)+'\nPROPOSALS:\n'+json.dumps(data,ensure_ascii=False)+'\nORIGINAL PAPER:\n'+source,
-                model=checker,images=images,fmt='json',max_tokens=24000,num_ctx=65536,think=False)
-            save(out/'checker-response.json',raw)
-            if raw.get('truncated_input') or raw.get('truncated_output'):raise ValueError('Checker source/output truncated; no usable result')
-            review=json.loads(raw['text']);jsonschema.validate(review,schema)
+            review=dict(reviews=[],missing_results=[],source_conflicts=[])
+            for start in range(0,len(keys),5):
+                subset=data['findings'][start:start+5]
+                schema=checker_schema(list(dict.fromkeys(f['analysis_key'] for f in subset)))
+                chunk=out/f'checker-{start//5+1:03d}.json'
+                if chunk.exists():
+                    part=json.loads(chunk.read_text());jsonschema.validate(part,schema)
+                else:
+                    raw=chat(CHECKER+'\nRequired JSON schema:\n'+json.dumps(schema)+'\nPROPOSALS:\n'+json.dumps(subset,ensure_ascii=False)+'\nALL EXTRACTED ANALYSIS KEYS (for completeness):\n'+json.dumps(keys)+'\nORIGINAL PAPER:\n'+source,
+                        model=checker,images=images,fmt='json',max_tokens=12000,num_ctx=65536,think=False)
+                    save(out/f'checker-{start//5+1:03d}-response.json',raw)
+                    if raw.get('truncated_input') or raw.get('truncated_output'):raise ValueError('Checker source/output truncated; no usable result')
+                    part=json.loads(raw['text']);jsonschema.validate(part,schema);save(chunk,part)
+                review['reviews'].extend(part['reviews'])
+                for field in ['missing_results','source_conflicts']:
+                    review[field]=list(dict.fromkeys(review[field]+part[field]))
         else:
             # An empty extraction still requires an independent completeness assessment.
             schema=obj(dict(reviews=arr(obj({}),0),missing_results=arr(TEXT,80),source_conflicts=arr(TEXT,40)))
@@ -145,7 +161,7 @@ def run(paper,out,writer,checker):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--writer',default='gemma4:31b');p.add_argument('--checker',default='gemma4:26b');p.add_argument('--papers',nargs='+');args=p.parse_args()
+    p.add_argument('--writer',default='qwen3.8:27b');p.add_argument('--checker',default='gemma4:26b');p.add_argument('--papers',nargs='+');args=p.parse_args()
     for row in json.loads(args.manifest.read_text())['papers']:
         if args.papers and row['key'] not in args.papers:continue
         print('Whole-paper clinical extraction:',row['key'],flush=True)
