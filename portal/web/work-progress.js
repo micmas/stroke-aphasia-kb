@@ -14,5 +14,7 @@ export function workReporter({api,store,onStatus=()=>{}}){
   catch{onStatus('Progress not synced yet. Your browser copy is retained; Coverage may undercount work in progress.');}
   finally{busy=false;if(pending.size)timer=setTimeout(flush,5000);}
  }
- return {queue(id,r){if(!r?.digest)return;pending.set(id,{id,digest:r.digest,active:hasReviewWork(r)});onStatus('Saving progress to Coverage…');clearTimeout(timer);timer=setTimeout(flush,700);},flush};
+ return {queue(id,r){const work=progressMarker(id,r);if(!work)return;pending.set(id,work);onStatus('Saving progress to Coverage…');clearTimeout(timer);timer=setTimeout(flush,700);},flush};
 }
+
+export function progressMarker(id,r){const source=hasReviewWork(r)?r:hasReviewWork(r?.previous)?r.previous:r;return source?.digest?{id,digest:source.digest,active:hasReviewWork(source)}:null;}

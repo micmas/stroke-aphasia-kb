@@ -110,10 +110,13 @@ async function sendAll(records) {
 let workSync;
 function startWorkSync(){
  workSync=workReporter({api,store,onStatus:text=>{for(const n of document.querySelectorAll('.work-sync-status'))n.textContent=text;}});
- for(const d of draftsIndex(state.kb)){
-  const r=store.get(`review:${d.path}`,null);
-  if(r?.digest===state.bindings?.[d.path]?.digest&&hasReviewWork(r))workSync.queue(d.path,r);
- }
+ // Include retained work for retired versions, but never treat it as current approval.
+ try{const prefix=storageKey('review:');for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;
+  const id=key.slice(prefix.length),r=store.get(`review:${id}`,null);
+  if(hasReviewWork(r)||hasReviewWork(r?.previous))workSync.queue(id,r);
+ }}catch{}
+
  if(!DYSPHAGIA)setInterval(async()=>{try{
   const next=await fetch('manifest.json',{cache:'no-store'}).then(r=>r.json());
   if(next.buildId!==state.manifest.buildId&&!document.getElementById('portal-update-notice')){

@@ -17,12 +17,12 @@ export async function saveProgress(bucket, records) {
 }
 export function reviewSummary(baseline, events=[]) {
  const settled=new Set(baseline.settled||[]), drafts=new Map((baseline.drafts||[]).map(d=>[d.id,d]));
- const latest=new Map(), screening=new Set(), outdated=new Set();let updated=baseline.updated_at;
+ const latest=new Map(), screening=new Set(), outdated=new Set(), outdatedWork=new Set();let updated=baseline.updated_at;
  for(const r of [...(baseline.records||[]),...events].sort((a,b)=>String(a.submitted).localeCompare(String(b.submitted)))){
   if(settled.has(recordKey(r)))continue;
   if(r.submitted>updated)updated=r.submitted;
   if(r.kind==='screen'){screening.add(`${r.id}:${r.stage}`);continue;}
-  const d=drafts.get(r.id);if(!d || r.draft_digest!==d.digest){if(r.kind==='verdict')outdated.add(r.id);continue;}
+  const d=drafts.get(r.id);if(!d || r.draft_digest!==d.digest){if(r.kind==='verdict')outdated.add(r.id);if(r.kind==='work')outdatedWork.add(r.id);continue;}
   const key=[r.id,r.reviewer,r.kind].join('\n');
   if(!latest.has(key)||String(r.submitted)>=String(latest.get(key).submitted)){
    const previous=latest.get(key);
@@ -39,7 +39,7 @@ export function reviewSummary(baseline, events=[]) {
   const status=approvals.length&&rejected?'needs_attention':approvals.length?'approval_requested':complete.length?'assessment_submitted':rows.length?'in_progress':'awaiting_review';
   counts[status]++;
  }
- return {browser_work_drafts:new Set([...latest.values()].filter(r=>r.kind==='work').map(r=>r.id)).size,outdated_submissions:outdated.size,draft_papers:baseline.draft_papers??null, browser_work_scope:'synced browsers only', updated_at:updated,checked_at:new Date().toISOString(),total_drafts:baseline.drafts?drafts.size:null,...counts,
+ return {outdated_browser_work:outdatedWork.size,browser_work_drafts:new Set([...latest.values()].filter(r=>r.kind==='work').map(r=>r.id)).size,outdated_submissions:outdated.size,draft_papers:baseline.draft_papers??null, browser_work_scope:'synced browsers only', updated_at:updated,checked_at:new Date().toISOString(),total_drafts:baseline.drafts?drafts.size:null,...counts,
   screening_awaiting_application:screening.size,approved_findings:baseline.approved_findings??null,approved_papers:baseline.approved_papers??null,
   kb_snapshot_at:baseline.updated_at,chapter:baseline.chapter};
 }
