@@ -65,4 +65,14 @@ finding, explicit source-check notes and no unresolved missing-evidence marks.
 A saved approval is a reviewer assessment: this endpoint does not publish findings
 or alter the source proposals. Publication remains a separate step.
 
-First deployment applies `draft-reviews.sql` (also idempotently applied by CI).
+Before the first deployment, provision the draft-review tables once with an
+authorised setup session:
+
+```sh
+portal/node_modules/.bin/wrangler d1 execute dysphagia-screening-staging --remote --file deployment/dysphagia-review/draft-reviews.sql --config deployment/dysphagia-review/wrangler.toml
+```
+
+Routine CI deployment builds and publishes the Worker without importing database
+schema. The existing tables and review records stay in place; the deployment
+credential does not need database-administration permission. Apply future schema
+migrations explicitly before deploying code that requires them.
