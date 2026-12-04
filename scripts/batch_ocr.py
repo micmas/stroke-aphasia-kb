@@ -203,7 +203,7 @@ def run_ocrmypdf(src: Path, dry_run: bool, *, force_ocr: bool = False) -> str:
     return f"  ✓ OCR'd    {src.name}  ({new_density} chars searchable{forced})"
 
 
-def main(argv=None) -> int:
+def main(argv=None, failed: set[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--papers-dir", type=Path, default=DEFAULT_PAPERS_DIR,
@@ -277,6 +277,8 @@ def main(argv=None) -> int:
             n_ok += 1
         elif result.startswith("  ✗"):
             n_err += 1
+            if failed is not None:
+                failed.add(pdf.name)
 
     print()
     if args.execute:

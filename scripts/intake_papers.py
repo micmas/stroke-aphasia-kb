@@ -187,7 +187,7 @@ def screening_pdfs(papers_dir: Path, execute: bool, files: set[str] | None = Non
             src.rename(papers_dir / want)
             if files is not None:
                 files.discard(name);files.add(want)
-            if ok is None and unresolved is not None:
+            if unresolved is not None and (ok is None or name in unresolved):
                 unresolved.add(want)
             c["pdf_file"] = want
             changed = True
@@ -260,7 +260,7 @@ def _cli(argv=None) -> int:
     receipts=intake_cache.load(cache_path)
     all_pdfs=[p for p in args.papers_dir.glob('*.pdf') if not p.stem.endswith('_annotated') and not p.name.startswith('.')]
     selected=intake_cache.pending(all_pdfs,receipts,contexts(),args.reprocess)
-    names={p.name for p in selected};unresolved=set()
+    names={p.name for p in selected};unresolved=set();ocr_failed=set()
     print(f'PDF intake: {len(names)} new, changed or unfinished; {len(all_pdfs)-len(names)} unchanged completed PDFs skipped.')
     if names:
         _banner(1, "Strip publisher cover sheets  (strip_cover_pages.py)")
@@ -273,18 +273,17 @@ def _cli(argv=None) -> int:
             print("skipped — OCR tools missing (macOS: brew install ocrmypdf):\n  " + "\n  ".join(missing))
             rc |= 2
         else:
-            r = batch_ocr.main(papers + ex + ['--files',*sorted(names)])
+            r = batch_ocr.main(papers + ex + ['--files',*sorted(names)],failed=ocr_failed)
+            unresolved.update(ocr_failed)
             rc |= r   # Failed work must remain pending for a retry.
 
     _banner(3, "Screening PDFs: link, check against the record, name  (screen.py pdfs)")
     if names:
         rc |= screening_pdfs(args.papers_dir, args.execute,names,unresolved)
 
-    registration_failed=False
     if names and not args.no_register:
         _banner(4, "Register new PDFs in citations.md  (register_papers.py)")
-        r = register_papers.register(args.papers_dir, ROOT / "citations.md", args.execute,files=names)
-        registration_failed=bool(r)
+        r = register_papers.register(args.papers_dir, ROOT / "citations.md", args.execute,files=names,unresolved=unresolved)
         if r:
             print("  ↑ these files will not be renamed or extracted until they have an entry")
 
@@ -293,7 +292,8 @@ def _cli(argv=None) -> int:
         before={p.stat().st_ino:p.name for p in args.papers_dir.glob('*.pdf') if p.name in names}
         rc |= match_papers._cli(papers + ex + ['--files',*sorted(names)] + (["--allow-probable"] if args.allow_probable else []))
         names={p.name for p in args.papers_dir.glob('*.pdf') if p.name in names or p.stat().st_ino in before}
-    if args.execute and rc==0 and not registration_failed:
+        unresolved.update(p.name for p in args.papers_dir.glob('*.pdf') if before.get(p.stat().st_ino) in unresolved)
+    if args.execute and (rc==0 or (rc==1 and ocr_failed)):
         ctx=contexts()
         for name in names-unresolved:
             p=args.papers_dir/name

@@ -187,7 +187,7 @@ def screening_files(root: Path = ROOT) -> set[str]:
         return set()
 
 
-def register(papers_dir: Path, citations: Path, execute: bool, skip: set[str] | None = None, files: set[str] | None = None) -> int:
+def register(papers_dir: Path, citations: Path, execute: bool, skip: set[str] | None = None, files: set[str] | None = None, unresolved: set[str] | None = None) -> int:
     skip = screening_files() if skip is None else skip
     cites = read_citations(citations)
     known = {k: v["doi"] for k, v in cites.items() if v.get("doi")}
@@ -250,6 +250,8 @@ def register(papers_dir: Path, citations: Path, execute: bool, skip: set[str] | 
 
     for name, why in manual:
         print(f"{'needs a block':16} {name}  ({why})")
+    if unresolved is not None:
+        unresolved.update(name for name,_ in manual)
 
     if new_blocks and execute:
         text = citations.read_text(encoding="utf-8").rstrip("\n") + "\n"
