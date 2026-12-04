@@ -5,10 +5,10 @@
     "citation": "@DYS_46b49b848e8e1373",
     "title": "Characteristics of post-stroke dysphagia: A retrospective study based on FEES.",
     "id": "DYS-46b49b848e8e1373",
-    "pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/assets/9755db53cceeb7c05abae7439f5d2a78fe73d8173c207cae5515802fed520383.pdf",
+    "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/assets/3dea4cf1931058952823ef568f8e1ca7fb40c2ff0f383cafab1d9eb298bca071.pdf",
     "sha256": "726a1bfa0a38ac81dabbaa89cbe0e1d03fab0b38b2fe97700aa3302990557bcc",
-    "original_pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/assets/726a1bfa0a38ac81dabbaa89cbe0e1d03fab0b38b2fe97700aa3302990557bcc.pdf",
-    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/assets/9755db53cceeb7c05abae7439f5d2a78fe73d8173c207cae5515802fed520383.pdf",
+    "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/assets/726a1bfa0a38ac81dabbaa89cbe0e1d03fab0b38b2fe97700aa3302990557bcc.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/assets/3dea4cf1931058952823ef568f8e1ca7fb40c2ff0f383cafab1d9eb298bca071.pdf",
     "annotation_passages_placed": 110,
     "annotation_passages_missed": 0
   },
@@ -21,7 +21,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "PR scores",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "infratentorial stroke group → PR scores",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, infratentorial strokes had higher Yale pharyngeal residue severity scores than supratentorial strokes (P<.001). This is an observational severity comparison, not dysphagia incidence or a treatment effect.",
       "clinical_statement_status": "unverified",
@@ -66,7 +67,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -213,8 +214,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U004",
@@ -224,7 +225,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "PAS scores",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "infratentorial stroke group → PAS scores",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, infratentorial strokes had higher Penetration–Aspiration Scale scores than supratentorial strokes (P<.05). This is an observational severity comparison, not dysphagia incidence or a treatment effect.",
       "clinical_statement_status": "unverified",
@@ -269,7 +271,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -416,8 +418,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U005",
@@ -427,7 +429,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "MSS scores",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "infratentorial stroke group → MSS scores",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, infratentorial strokes had higher Murray secretion severity scores than supratentorial strokes (P<.05). This is an observational severity comparison, not dysphagia incidence or a treatment effect.",
       "clinical_statement_status": "unverified",
@@ -472,7 +475,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -565,8 +568,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U006",
@@ -576,7 +579,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "vocal fold mobility",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "infratentorial stroke group → vocal fold mobility",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, vocal fold motion impairment was more frequent in infratentorial than supratentorial strokes (P<.001).",
       "clinical_statement_status": "unverified",
@@ -623,7 +627,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -728,8 +732,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U007",
@@ -739,7 +743,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "LS",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "infratentorial stroke group → LS",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, laryngopharyngeal sensation did not differ significantly between infratentorial and supratentorial strokes (P>.05); this does not establish equivalence.",
       "clinical_statement_status": "unverified",
@@ -786,7 +791,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -885,8 +890,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U001",
@@ -896,7 +901,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "PR scores",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "lobar stroke → PR scores",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, lobar strokes had higher Yale pharyngeal residue scores than deep intracerebral strokes (P<.05). The severe-oral-intake restriction used for follow-up analyses does not define this comparison.",
       "clinical_statement_status": "unverified",
@@ -943,7 +949,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -1108,8 +1114,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U016",
@@ -1119,7 +1125,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "Penetration–Aspiration Scale score",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "lobar and deep intracerebral stroke subgroups → Penetration–Aspiration Scale score",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Penetration–Aspiration Scale scores did not differ significantly between lobar and deep intracerebral stroke subgroups (P>.05). A null result is not evidence of equivalence.",
       "clinical_statement_status": "unverified",
@@ -1166,7 +1173,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -1301,8 +1308,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U017",
@@ -1312,7 +1319,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "Murray secretion severity score",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "lobar and deep intracerebral stroke subgroups → Murray secretion severity score",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Murray secretion severity scores did not differ significantly between lobar and deep intracerebral stroke subgroups (P>.05). A null result is not evidence of equivalence.",
       "clinical_statement_status": "unverified",
@@ -1359,7 +1367,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -1458,8 +1466,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U101",
@@ -1469,7 +1477,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "Penetration–Aspiration Scale score",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "brainstem and cerebellar stroke subgroups → Penetration–Aspiration Scale score",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Penetration–Aspiration Scale scores did not differ significantly between brainstem and cerebellar stroke subgroups (P>.05). A null result is not evidence of equivalence.",
       "clinical_statement_status": "unverified",
@@ -1510,7 +1519,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -1651,8 +1660,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U102",
@@ -1662,7 +1671,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "Murray secretion severity score",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "brainstem and cerebellar stroke subgroups → Murray secretion severity score",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Murray secretion severity scores did not differ significantly between brainstem and cerebellar stroke subgroups (P>.05). A null result is not evidence of equivalence.",
       "clinical_statement_status": "unverified",
@@ -1703,7 +1713,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -1844,8 +1854,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U019",
@@ -1855,7 +1865,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "Yale pharyngeal residue score",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "brainstem and cerebellar stroke subgroups → Yale pharyngeal residue score",
       "claim": "In 94 patients already diagnosed with post-stroke dysphagia, at the initial FEES examination, Yale pharyngeal residue scores did not differ significantly between brainstem and cerebellar stroke subgroups (P>.05). A null result is not evidence of equivalence.",
       "clinical_statement_status": "unverified",
@@ -1898,7 +1909,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -2045,8 +2056,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U009",
@@ -2056,7 +2067,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "time to oral feeding",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "supratentorial stroke group and infratentorial stroke group → time to oral feeding",
       "claim": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Mean time was 139 days after infratentorial stroke and 92 days after supratentorial stroke. Results and Figure 4a report log-rank P=.0359; the caption reports .0346. This is an unadjusted association.",
       "clinical_statement_status": "unverified",
@@ -2105,7 +2117,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification.",
@@ -2231,8 +2243,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U010",
@@ -2242,7 +2254,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "time-to-oral feeding",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "PAS > 5 versus PAS ≤5 → time-to-oral feeding",
       "claim": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. PAS>5 was associated with longer time to oral feeding than PAS≤5 (log-rank P=.0005; Figure 4b). No adjusted effect or hazard ratio is reported.",
       "clinical_statement_status": "unverified",
@@ -2291,7 +2304,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification."
@@ -2458,8 +2471,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U020",
@@ -2469,7 +2482,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "duration of nasogastric tube placement",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "PR ≥3 versus PR < 3 → duration of nasogastric tube placement",
       "claim": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Yale pharyngeal residue score ≥3 was associated with longer time to oral feeding than score <3. Results and the Figure 4 caption report log-rank P=.015, but the graph prints .0015; retain this discrepancy.",
       "clinical_statement_status": "unverified",
@@ -2516,7 +2530,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification.",
@@ -2690,8 +2704,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U021",
@@ -2701,7 +2715,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "duration of nasogastric tube placement",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "normal vocal fold mobility versus VFMI groups → duration of nasogastric tube placement",
       "claim": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Vocal fold motion impairment was associated with longer time to oral feeding than normal mobility (log-rank P=.0213; Figure 4d). No adjusted effect or hazard ratio is reported.",
       "clinical_statement_status": "unverified",
@@ -2748,7 +2763,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification."
@@ -2891,8 +2906,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     },
     {
       "id": "U022",
@@ -2902,7 +2917,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_46b49b848e8e1373",
       "target": "duration of nasogastric tube placement",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "mRS < 3 and mRS ≥3 groups → duration of nasogastric tube placement",
       "claim": "For the time-to-oral-feeding analysis, Methods specify patients with initial FOIS<4 and follow-up within the first year; oral feeding means FOIS≥4. Time to oral feeding did not differ significantly between mRS<3 and mRS≥3 (log-rank P=.1591). This does not establish equivalence.",
       "clinical_statement_status": "unverified",
@@ -2947,7 +2963,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Figure 4 nevertheless lists all 94 patients at baseline; the eligible follow-up denominator needs clarification."
@@ -3072,13 +3088,13 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_46b49b848e8e1373/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_46b49b848e8e1373/proposals.json"
     }
   ],
   "bindings": {
     "dysphagia/DYS_46b49b848e8e1373/U003": {
-      "digest": "37718ec5b425d42567fe38dad627e439219b01b161771faf3386b32fd12a40cf",
+      "digest": "cfda7e37ec0254e22142dfc5652fb2496ff258868f7c7f39a832ad64c0fbf5b6",
       "findings": [
         "U003"
       ],
@@ -3128,7 +3144,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U004": {
-      "digest": "94b3434bc3885c757466cf1c40445a5c4a3184388cd952ac2ace1a51676657e5",
+      "digest": "fab521121064d510db78def15542281b2973b59539703983e1bc652736f1694e",
       "findings": [
         "U004"
       ],
@@ -3179,7 +3195,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U005": {
-      "digest": "cd012308b6d09ec48e158154efbbf3b7f8cc318993cf8c794c1f8c20dbbc8296",
+      "digest": "4af9e2c5b01ae35204419b7a4326936565a1712ecb883d087feb51b6ba7d7fb0",
       "findings": [
         "U005"
       ],
@@ -3229,7 +3245,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U006": {
-      "digest": "99c544b9fc662205706cec7bed4deb87cad107c4a514d6fbf019e9462ec20c51",
+      "digest": "8cc3e83e472da2f9d9dcd51dffceac617d2f65ebe668a5eec948b5b2325926a4",
       "findings": [
         "U006"
       ],
@@ -3279,7 +3295,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U007": {
-      "digest": "bcf5428d0df2792bd50c4d90ba937fd9b3f8b230cf205650670d7dff22b40211",
+      "digest": "26f3b4916134907873268328b9464a5dd43db2742c40d8aefce2ee3f47344e8c",
       "findings": [
         "U007"
       ],
@@ -3330,7 +3346,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U001": {
-      "digest": "4d7d6b098e9e63b223252c84a93b94ccb8a4c05431dfd1ba0106e614b6d3c9fa",
+      "digest": "dc3719b6972ebe7302e4aaa3b56934673744800bebc52ce5493d96a55c30e143",
       "findings": [
         "U001"
       ],
@@ -3380,7 +3396,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U016": {
-      "digest": "bf2743c3fba98d891d58f77361376d3197843989fd1b790a9a9dafaf49772e2b",
+      "digest": "b20a522847d17bd4b4c0846e96e51fe6d11ac584c538d408f9ccf57763b6463e",
       "findings": [
         "U016"
       ],
@@ -3437,7 +3453,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U017": {
-      "digest": "0d5d3f2a34a37492f6eef88b2e10770b976a35096b0b914541a2d13fc729d74f",
+      "digest": "9add1949f9a2b6a49956f4b4331e5493ed1200608e9183bc9ec5ca209a63327e",
       "findings": [
         "U017"
       ],
@@ -3493,7 +3509,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U101": {
-      "digest": "de02a513c797cb4b1c545b3a8505220291122bcbd9333f470c237a69bf38e880",
+      "digest": "d6daa3f6ef1eec01f7d1086a9a5ca8285a5afeb7e48122830f63d95fc78d3495",
       "findings": [
         "U101"
       ],
@@ -3543,7 +3559,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U102": {
-      "digest": "fb2abef8c361058bc38d8b08eec84239c191d582c5b8449c19277b4b9294ab47",
+      "digest": "396aa6b87ba7d57c7ef63d502eb4ef754432d3400bfd6e2e44213952627f53d8",
       "findings": [
         "U102"
       ],
@@ -3593,7 +3609,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U019": {
-      "digest": "12e11183637014b8363e0d652bc254fb5f5b72f198a089a184448ac3284de1b8",
+      "digest": "076a1e378c6571e7eb4b14e4836926b5fad6e58f6b9f908a810229ad39b33f11",
       "findings": [
         "U019"
       ],
@@ -3648,7 +3664,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U009": {
-      "digest": "5c4ebd0b51d02a040d0b0214758c855fb9978900e047edd71c96a6950081798b",
+      "digest": "e7ff8c40721ae71ce284831fbde3eae9d8100fee9de824c2908c44e20158f535",
       "findings": [
         "U009"
       ],
@@ -3699,7 +3715,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U010": {
-      "digest": "357d1a6be003786a967c237f335bbdb9ccf340118b44aafcbe7f73343d89af86",
+      "digest": "6be68673df2ef836fd5d3dbdb697b4d9f506fd3e95cfd907d219f0379bb98288",
       "findings": [
         "U010"
       ],
@@ -3750,7 +3766,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U020": {
-      "digest": "1e842539a77668906bd0e62b4ee808e34465ee1c45aaae94c4926a8a09e5f068",
+      "digest": "4f77005821369ab7c2ee2cb668ebd22e0e850da4b265104ead3a4c066061e3c8",
       "findings": [
         "U020"
       ],
@@ -3806,7 +3822,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U021": {
-      "digest": "75252d29867c6c2794c3be18404c5d66133824356fc3d40b5d1b4443bcce104b",
+      "digest": "47b53d7c25991a89cee48e886ea1ded78f25569f3743791b86b87da8db6dae78",
       "findings": [
         "U021"
       ],
@@ -3862,7 +3878,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_46b49b848e8e1373/U022": {
-      "digest": "ca78fbce9e5c62bbaf9fcc2bc3b36b399ed7b2d6c9d0e07abec9a4267247c9e9",
+      "digest": "8bbbd6766a122b8ef07f6424e153e069c350d97c25d6dfc208c08d3927107bfc",
       "findings": [
         "U022"
       ],

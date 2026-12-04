@@ -20,6 +20,12 @@ def test_completion_receipts_roundtrip_and_corrupt_receipts_do_not_skip(tmp_path
     C.save(path,records);assert C.load(path)==records
     path.write_text('incomplete');assert C.load(path)=={}
 
+def test_unchanged_completed_file_is_not_reopened(monkeypatch,tmp_path):
+    pdf=tmp_path/'done.pdf';pdf.write_bytes(b'complete')
+    receipts={pdf.name:C.fingerprint(pdf,None)}
+    monkeypatch.setattr(Path,'read_bytes',lambda self:(_ for _ in ()).throw(AssertionError('unchanged PDF reopened')))
+    assert C.pending([pdf],receipts,{})==[]
+
 def test_ocr_selection_does_not_probe_completed_files(monkeypatch,tmp_path):
     import batch_ocr as B
     for name in ['old.pdf','new.pdf']:(tmp_path/name).write_bytes(b'placeholder')

@@ -5,10 +5,10 @@
     "citation": "@DYS_31f56cd51be9caa1",
     "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
     "id": "DYS-31f56cd51be9caa1",
-    "pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/assets/6ae487885ea3b28ed36f9fe7b187a6cc8f0ea42206e7ec0560166c5fe56874a1.pdf",
+    "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
     "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
-    "original_pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
-    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/assets/6ae487885ea3b28ed36f9fe7b187a6cc8f0ea42206e7ec0560166c5fe56874a1.pdf",
+    "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
     "annotation_passages_placed": 14,
     "annotation_passages_missed": 0
   },
@@ -21,7 +21,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_31f56cd51be9caa1",
       "target": "risk of dysphagia",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "elder age → risk of dysphagia",
       "claim": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
       "clinical_statement_status": "unverified",
@@ -59,7 +60,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -146,8 +147,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
     },
     {
       "id": "U008",
@@ -157,7 +158,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_31f56cd51be9caa1",
       "target": "dysphagia",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "gender → dysphagia",
       "claim": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
       "clinical_statement_status": "unverified",
@@ -199,7 +201,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -292,8 +294,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
     },
     {
       "id": "U009",
@@ -303,7 +305,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_31f56cd51be9caa1",
       "target": "dysphagia",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "hypertension → dysphagia",
       "claim": "In this systematic review of ischemic stroke, Hypertension compared with no hypertension was associated with higher odds of dysphagia (OR 1.96, 95% CI 1.48–2.61). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
       "clinical_statement_status": "unverified",
@@ -351,7 +354,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -450,8 +453,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
     },
     {
       "id": "U011",
@@ -461,7 +464,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_31f56cd51be9caa1",
       "target": "dysphagia",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "diabetes → dysphagia",
       "claim": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
       "clinical_statement_status": "unverified",
@@ -509,7 +513,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -608,8 +612,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
     },
     {
       "id": "U013",
@@ -619,7 +623,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_31f56cd51be9caa1",
       "target": "dysphagia",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "stroke site → dysphagia",
       "claim": "In this systematic review of ischemic stroke, Brainstem involvement compared with no brainstem involvement was associated with higher odds of dysphagia (OR 2.12, 95% CI 1.45–3.09). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
       "clinical_statement_status": "unverified",
@@ -659,7 +664,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -764,13 +769,13 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_31f56cd51be9caa1/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
     }
   ],
   "bindings": {
     "dysphagia/DYS_31f56cd51be9caa1/U007": {
-      "digest": "cb02bf516ad0664906439544e333b71a1557724892403feb2be105cc1f81b430",
+      "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
       "findings": [
         "U007"
       ],
@@ -826,7 +831,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U008": {
-      "digest": "4c77079473ee037335458a8a8d2fc5080d8fe7d564f2c5f92d94173fb2bcc44b",
+      "digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
       "findings": [
         "U008"
       ],
@@ -875,7 +880,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U009": {
-      "digest": "7e9733be3f68f44a485c2baab8792b639f6eabe5759e693a402777e781f4dc36",
+      "digest": "bcb8f9a86e9c13726c65da7b7847363226ef84adf18e29af8542ff35d3303175",
       "findings": [
         "U009"
       ],
@@ -924,7 +929,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U011": {
-      "digest": "03d15863d9d81e1b4108792d9d5cc5f84f926cd98982f5095bc3d0fa7e519fd1",
+      "digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
       "findings": [
         "U011"
       ],
@@ -973,7 +978,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U013": {
-      "digest": "48499723e421e10a64761c88c5a0e15e321202fbc3bde314223511c052c0f7a9",
+      "digest": "bd8000f3a795430854e5f68a0ea466cf264d86a799fa53e26161dad82504a4e3",
       "findings": [
         "U013"
       ],

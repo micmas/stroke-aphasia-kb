@@ -5,10 +5,10 @@
     "citation": "@DYS_13c64013c2b05934",
     "title": "Multimodal Neural Assessment for Predicting Post-Stroke Dysphagia: Identifying Critical Risk Factors Using Combined Indicators.",
     "id": "DYS-13c64013c2b05934",
-    "pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/assets/ffcc7bd8ab5ec749d1ce34c83d9e9705c857e8424f5c3ecadd1e528a914d01b1.pdf",
+    "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/assets/823c23978885657c82eed7ef0a6c8f18ae060d3478548d7a5eef3d4a7355c36d.pdf",
     "sha256": "646c41039e14930a53943a564ff3dd654df03e2e23897036997c3de896928468",
-    "original_pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/assets/646c41039e14930a53943a564ff3dd654df03e2e23897036997c3de896928468.pdf",
-    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/assets/ffcc7bd8ab5ec749d1ce34c83d9e9705c857e8424f5c3ecadd1e528a914d01b1.pdf",
+    "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/assets/646c41039e14930a53943a564ff3dd654df03e2e23897036997c3de896928468.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/assets/823c23978885657c82eed7ef0a6c8f18ae060d3478548d7a5eef3d4a7355c36d.pdf",
     "annotation_passages_placed": 111,
     "annotation_passages_missed": 0
   },
@@ -21,7 +21,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "PSD",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "Cp+PA+ipsilateral MEP+contralateral MEP → PSD",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the model using clustering coefficient (Cp), peak amplitude (PA), ipsilateral and contralateral MEPs had AUC .985 (95% CI .974–.995). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
       "clinical_statement_status": "unverified",
@@ -72,7 +73,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Cohort denominator conflicts with Figure 1; dysphagia cases and controls used different assessment criteria."
@@ -173,8 +174,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U011",
@@ -184,7 +185,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "PSD",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "Cp+PA+ipsilateral MEP → PSD",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the model using Cp, PA and ipsilateral MEP had AUC .939 (95% CI .915–.964). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
       "clinical_statement_status": "unverified",
@@ -235,7 +237,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Cohort denominator conflicts with Figure 1; dysphagia cases and controls used different assessment criteria."
@@ -336,8 +338,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U012",
@@ -347,7 +349,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "PSD",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "PA+ipsilateral MEP → PSD",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the model using PA and ipsilateral MEP had AUC .934 (95% CI .908–.959). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
       "clinical_statement_status": "unverified",
@@ -398,7 +401,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Cohort denominator conflicts with Figure 1; dysphagia cases and controls used different assessment criteria."
@@ -499,8 +502,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U015",
@@ -510,7 +513,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Difference in AUC for dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "Four-indicator model compared with Cp+PA+ipsilateral MEP → Difference in AUC for dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the four-indicator model (Cp+PA+ipsilateral+contralateral MEP) had higher AUC than Cp+PA+ipsilateral MEP (difference .0455, 95% CI .023–.068; P=.0001). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
       "clinical_statement_status": "unverified",
@@ -561,7 +565,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -660,8 +664,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U101",
@@ -671,7 +675,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Difference in AUC for dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "Four-indicator model compared with PA+ipsilateral MEP → Difference in AUC for dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the four-indicator model (Cp+PA+ipsilateral+contralateral MEP) had higher AUC than PA+ipsilateral MEP (difference .0509, 95% CI .027–.074; P=printed .0000 (rounded, not zero)). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
       "clinical_statement_status": "unverified",
@@ -722,7 +727,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -821,8 +826,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U016",
@@ -832,7 +837,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "PSD",
-      "target_kind": "unverified",
+      "target_kind": "prognosis",
+      "clinical_source_kind": "predictor",
       "proposal_label": "Cp+PA+ipsilateral MEP → PSD",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, adding Cp to PA+ipsilateral MEP did not significantly improve AUC (difference .0054, 95% CI −.005 to .015; P=.2901). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
       "clinical_statement_status": "unverified",
@@ -883,7 +889,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [],
         "corrections": [
@@ -988,8 +994,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U102",
@@ -999,7 +1005,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "age >65 compared with 18–55 years → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 8.107 (95% CI 1.166–56.354; P=.334) for age >65 compared with 18–55 years. The CI and P value conflict; do not infer significance.",
       "clinical_statement_status": "unverified",
@@ -1046,7 +1053,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Figure 3 confidence interval excludes 1 but P=.334; statistical significance is unresolved."
@@ -1195,8 +1202,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U103",
@@ -1206,7 +1213,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "lobar plus deep lesion compared with deep alone → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 12.893 (95% CI 1.612–103.098; P=.016) for lobar plus deep lesion compared with deep alone. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -1253,7 +1261,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -1402,8 +1410,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U104",
@@ -1413,7 +1421,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "MBI <45 compared with >45 → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 10.448 (95% CI 1.658–65.849; P=.016) for MBI <45 compared with >45. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -1460,7 +1469,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -1609,8 +1618,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U105",
@@ -1620,7 +1629,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "NIHSS score → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 1.558 (95% CI 1.086–2.237; P=.016) for NIHSS score. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -1667,7 +1677,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -1816,8 +1826,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U106",
@@ -1827,7 +1837,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "clustering coefficient (Cp) → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .021 (95% CI .001–.564; P=.021) for clustering coefficient (Cp). This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -1874,7 +1885,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -2023,8 +2034,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U107",
@@ -2034,7 +2045,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "peak amplitude (PA) → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .746 (95% CI .657–.847; P=<.001) for peak amplitude (PA). This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -2081,7 +2093,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -2230,8 +2242,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U108",
@@ -2241,7 +2253,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "ipsilateral MEP → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .774 (95% CI .699–.857; P=<.001) for ipsilateral MEP. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -2288,7 +2301,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -2437,8 +2450,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U109",
@@ -2448,7 +2461,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "contralateral MEP → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .884 (95% CI .843–.926; P=<.001) for contralateral MEP. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -2495,7 +2509,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -2644,8 +2658,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U110",
@@ -2655,7 +2669,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "swallowing duration → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 1.624 (95% CI .553–4.772; P=.378) for swallowing duration. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -2702,7 +2717,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -2851,8 +2866,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U111",
@@ -2862,7 +2877,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "region",
       "proposal_label": "lobar lesion compared with deep alone → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 6.378 (95% CI .942–43.322; P=.058) for lobar lesion compared with deep alone. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -2909,7 +2925,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -3058,8 +3074,8 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     },
     {
       "id": "U112",
@@ -3069,7 +3085,8 @@
       "source_kind": "proposal",
       "citation": "@DYS_13c64013c2b05934",
       "target": "Current post-stroke dysphagia status",
-      "target_kind": "unverified",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
       "proposal_label": "age 55–65 compared with 18–55 years → Current post-stroke dysphagia status",
       "claim": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .997 (95% CI .160–6.204; P=.997) for age 55–65 compared with 18–55 years. This is an adjusted association within this selected cohort.",
       "clinical_statement_status": "unverified",
@@ -3116,7 +3133,7 @@
         }
       },
       "source_check": {
-        "checked_by": "Draft writer; not approval",
+        "checked_by": "agent:codex source correction; not approval",
         "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
         "remaining": [
           "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
@@ -3265,13 +3282,13 @@
       ],
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
-      "audit_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204/DYS_13c64013c2b05934/proposals.json"
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_13c64013c2b05934/proposals.json"
     }
   ],
   "bindings": {
     "dysphagia/DYS_13c64013c2b05934/U010": {
-      "digest": "afb614c781f1696d450323d4c687aa6d3727605f65192533c0f392446eadfdcd",
+      "digest": "b36e96f455c0b709c8fe19c04607745b74dbca000b601cb7eb5737077746a87e",
       "findings": [
         "U010"
       ],
@@ -3322,7 +3339,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U011": {
-      "digest": "4556e9d3890c71c5209c1c65c2b6c9053b2a1ab3ac4bfda02f15f13e3cc44971",
+      "digest": "8b9d4a76815850975a09ff64f2bd29877407b2c38b7a91f0798bfcdd966d2519",
       "findings": [
         "U011"
       ],
@@ -3373,7 +3390,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U012": {
-      "digest": "a2ce413385172d0366bbb9e5cfd7dae65e1aa8d2a7554ac2d6a0703406e50921",
+      "digest": "73c8f0d5a4f82ae4418d37fbcf784c1ff89f677fa226c8d0b6b58e66c67f6edc",
       "findings": [
         "U012"
       ],
@@ -3433,7 +3450,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U015": {
-      "digest": "51eac4aa923a7c8fba03b7176ae45fc1f2f5f20ff992441f97c8e8b7a561862d",
+      "digest": "1d8ef66baaaf37b28e3252e7ce3ff2f08684e0927bf0a55aefaf3a74db8d53ba",
       "findings": [
         "U015"
       ],
@@ -3493,7 +3510,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U101": {
-      "digest": "bdf8820e6963ecfb1ad5fc4683fcfd28691f07953d5f697b6f31b52414fa4f21",
+      "digest": "ff503ae362fdcd90d9eba764ab49fe069bf1dfacb7f1e4dc210e3df7b1103133",
       "findings": [
         "U101"
       ],
@@ -3553,7 +3570,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U016": {
-      "digest": "62f20853d53ef35d4bd09df43c45ad745603f36010dd7d9ea407d657d9bf1436",
+      "digest": "6ca1ac8186704e2c41de5f995b945e3408008da09a897ef0ecde4a17fa91bcbb",
       "findings": [
         "U016"
       ],
@@ -3612,7 +3629,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U102": {
-      "digest": "5af54ef30d4047bb07211b7541e723f8e77c3ed68432de9c8a3511db9463162a",
+      "digest": "f6236be5ecae2841769a18fa200c9a6a38f2279b89299f886b9fcbcb2c95dbf2",
       "findings": [
         "U102"
       ],
@@ -3670,7 +3687,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U103": {
-      "digest": "0490b3862dcf22a0e6116358a0a5c14c38bbd3b64116f844c8e3acb109493cb3",
+      "digest": "740c7527ad0916f5b6b12bba2c186b3a472309d98f68e55dd0a3a2461c960b81",
       "findings": [
         "U103"
       ],
@@ -3728,7 +3745,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U104": {
-      "digest": "1e134744354a9b07889df9e648b7949e4df81ef7f538a0946e2e374993f579bd",
+      "digest": "93cc69191d5bd0953ba04df59f21599510a4b12fca2cd5be6b804e991adbb762",
       "findings": [
         "U104"
       ],
@@ -3786,7 +3803,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U105": {
-      "digest": "91cda8f3eda41f38842ed2de7aa4cbeddd64d9d6fa59bd82da88b144e185fb37",
+      "digest": "55d5fce7c045820b8950bdb98242b065325d9dd3dc8465b7f8e97370aa6f2d6c",
       "findings": [
         "U105"
       ],
@@ -3844,7 +3861,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U106": {
-      "digest": "ed725fbf6aecfe42d0216d0e9739111e796e8587c6bae14a67bc0ac40defc93e",
+      "digest": "72556baae0cf23f89a26a56deb33370237f5762ced2cd96692aed5ebfbbadfd0",
       "findings": [
         "U106"
       ],
@@ -3902,7 +3919,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U107": {
-      "digest": "452247c201fb4b09c886194f3162f0cda62865bfe046fa1fbec41182f932e816",
+      "digest": "73ca6c043e1e0aef9c204b534f803588da4eaffa08d377c55cb5026203d9b5be",
       "findings": [
         "U107"
       ],
@@ -3960,7 +3977,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U108": {
-      "digest": "a3ee4d5a4b919a0afcf0c8f6235e8d2a5f631e40048d19b2b97879a398f58514",
+      "digest": "81aca5e5bf1f8f93b9a64ff042daefbeb1220cbc6a2c88df9425d35cc213bcaf",
       "findings": [
         "U108"
       ],
@@ -4018,7 +4035,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U109": {
-      "digest": "2f56bfb60b25086eb2322f5bd066f199203c1608d4339be228e949e3aa3cb6ea",
+      "digest": "c882759495dddd5a2a1dc9bb137daba54894c9c375b3354b67b2503110bcf555",
       "findings": [
         "U109"
       ],
@@ -4076,7 +4093,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U110": {
-      "digest": "c38100288c810ecda164327ede5376fbe128fb42324f49ad4d53d797b8d11bb9",
+      "digest": "50193666f4a1f9fee59b5a08faf5264264d353b7faf91c53a8789a243c658b46",
       "findings": [
         "U110"
       ],
@@ -4134,7 +4151,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U111": {
-      "digest": "5e3744af104341e60ca22398e8791516c118e2774ef9174b4cfd1767d2f088e4",
+      "digest": "2fe5eedcace53e004616b63db74b10814bd52f029daa690e1ddaa6f4124b3050",
       "findings": [
         "U111"
       ],
@@ -4192,7 +4209,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_13c64013c2b05934/U112": {
-      "digest": "dab9b16147885bcc6a2978b100bd8bd0004252340876b50329fd5de8f2f43e3a",
+      "digest": "bc578579b3317e9f8dca56568df7d058f459a41d6037f651d7ee661e157b8485",
       "findings": [
         "U112"
       ],
