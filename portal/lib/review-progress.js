@@ -1,3 +1,4 @@
+import {readWorkProgress} from './work-progress.js';
 // Private source records in; public counts only out. A submitted approval is not publication.
 export const recordKey = r => [r.kind,r.id,r.reviewer,r.submitted].join('\n');
 export function progressRecords(records) {
@@ -16,12 +17,12 @@ export async function saveProgress(bucket, records) {
 }
 export function reviewSummary(baseline, events=[]) {
  const settled=new Set(baseline.settled||[]), drafts=new Map((baseline.drafts||[]).map(d=>[d.id,d]));
- const latest=new Map(), screening=new Set();let updated=baseline.updated_at;
+ const latest=new Map(), screening=new Set(), outdated=new Set(), outdatedWork=new Set();let updated=baseline.updated_at;
  for(const r of [...(baseline.records||[]),...events].sort((a,b)=>String(a.submitted).localeCompare(String(b.submitted)))){
   if(settled.has(recordKey(r)))continue;
   if(r.submitted>updated)updated=r.submitted;
   if(r.kind==='screen'){screening.add(`${r.id}:${r.stage}`);continue;}
-  const d=drafts.get(r.id);if(!d || r.draft_digest!==d.digest)continue;
+  const d=drafts.get(r.id);if(!d || r.draft_digest!==d.digest){if(r.kind==='verdict')outdated.add(r.id);if(r.kind==='work')outdatedWork.add(r.id);continue;}
   const key=[r.id,r.reviewer,r.kind].join('\n');
   if(!latest.has(key)||String(r.submitted)>=String(latest.get(key).submitted)){
    const previous=latest.get(key);
@@ -38,7 +39,7 @@ export function reviewSummary(baseline, events=[]) {
   const status=approvals.length&&rejected?'needs_attention':approvals.length?'approval_requested':complete.length?'assessment_submitted':rows.length?'in_progress':'awaiting_review';
   counts[status]++;
  }
- return {updated_at:updated,checked_at:new Date().toISOString(),total_drafts:baseline.drafts?drafts.size:null,...counts,
+ return {outdated_browser_work:outdatedWork.size,browser_work_drafts:new Set([...latest.values()].filter(r=>r.kind==='work').map(r=>r.id)).size,outdated_submissions:outdated.size,draft_papers:baseline.draft_papers??null, browser_work_scope:'synced browsers only', updated_at:updated,checked_at:new Date().toISOString(),total_drafts:baseline.drafts?drafts.size:null,...counts,
   screening_awaiting_application:screening.size,approved_findings:baseline.approved_findings??null,approved_papers:baseline.approved_papers??null,
   kb_snapshot_at:baseline.updated_at,chapter:baseline.chapter};
 }
@@ -49,11 +50,11 @@ export async function aphasiaProgress(bucket){
   for(let i=0;i<page.objects.length;i+=20){const rows=await Promise.all(page.objects.slice(i,i+20).map(async x=>{const obj=await bucket.get(x.key);return obj?obj.json():[];}));events.push(...rows.flat());}
   cursor=page.truncated?page.cursor:undefined;
  }while(cursor);
- return reviewSummary(baseline,events);
+ return reviewSummary(baseline,[...events,...await readWorkProgress(bucket)]);
 }
 export async function chapterReviewProgress(db,bucket,chapter){
  const obj=await bucket.get('review-aids/index.json');const index=obj?await obj.json():null;
- const baseline={chapter,updated_at:index?.updated_at||new Date().toISOString(),approved_findings:null,approved_papers:null,approvers:[],drafts:null};
+ const baseline={chapter,updated_at:index?.updated_at||new Date().toISOString(),approved_findings:null,approved_papers:null,draft_papers:index?.papers?.length??null,approvers:[],drafts:null};
  if(!index?.papers?.some(p=>p.packet))return reviewSummary(baseline);
  const packets=await Promise.all(index.papers.filter(p=>p.packet).map(async p=>{
   if(!/^\/review-aids\/[\w-]+\/DYS_[a-f0-9]{16}\/reviewer\.json$/.test(p.packet))throw new Error('Invalid packet');
@@ -64,5 +65,5 @@ export async function chapterReviewProgress(db,bucket,chapter){
  // The private save endpoint already validates approval permission. Do not expose identities.
  baseline.approvers=rows.results.map(r=>r.reviewer);
  const events=rows.results.map(r=>{const v=JSON.parse(r.value);return {id:r.path,reviewer:r.reviewer,submitted:r.updated_at,kind:v.verdict?'verdict':'resolve',draft_digest:v.digest,verdict:v.verdict,per_finding:Object.entries(v.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))};});
- return reviewSummary(baseline,events);
+ return reviewSummary(baseline,[...events,...await readWorkProgress(bucket)]);
 }

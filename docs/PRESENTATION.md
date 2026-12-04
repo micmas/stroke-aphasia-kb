@@ -50,12 +50,13 @@ clinical evidence exports. A normal public build still refreshes both data and U
 
 Every chapter uses `explorer/review-progress.js` through the shared coverage renderer.
 The graph refreshes aggregate saved-review counts every 30 seconds and on demand,
-without replacing the page or resetting its filters. Browser edits count only after
-saving. Counts distinguish work in progress, submitted assessments, approval requests
+without replacing the page or resetting its filters. Browser edits report a progress marker after local saving, and existing browser work
+is reconciled when the current review workspace opens. Review text stays local until the reviewer chooses Save work or Submit review. Older or offline tabs can remain unsynced; zero reported markers
+is not a census of all browser-local work. Counts distinguish work in progress, submitted assessments, approval requests
 and conflicting assessments; they do not turn submissions into approved evidence.
 Unknown draft or approved-evidence totals are labelled unreported.
 
-For Aphasia, a successful save writes a private progress event after its GitHub
+For Aphasia, a successful submission writes a private progress event after its GitHub
 record is committed. A successful portal deployment refreshes a private baseline
 from the current draft bindings, inbox and applied records. Applied or stale-version
 events cannot resurrect pending work. The public endpoint returns counts only,
@@ -67,3 +68,31 @@ scheduled apply job (every six hours). Version, permission, finding and source c
 still gate promotion. Successful promotion triggers site builds. Approved-evidence
 graphs reflect those builds, while the live review graph shows work before publication.
 Dysphagia's saved approval assessments currently require a separate publication step.
+
+Coverage distinguishes extracted drafts awaiting final approval from human review
+activity. Paper counts and draft counts are different units; filters in the public
+paper list do not filter the chapter-wide review graph. Progress markers contain
+only draft identity, version, browser identity and whether work exists, never
+assessment content or approval choices. Authentication and same-origin checks
+protect writes. Markers from obsolete draft versions cannot change current counts.
+The review portal warns when a newer library is available without discarding work.
+
+
+## Central unfinished review copies
+
+The shared review form offers **Save work**, **Load saved work** and **Submit review**.
+Save work stores the full unfinished review in the chapter's private R2 bucket,
+under a reviewer-scoped `review-work/` prefix. It includes checks, corrections,
+notes and draft version, but creates no GitHub review record and cannot approve
+or publish anything. Other signed-in reviewers cannot read that copy. A fresh
+browser loads that review when it has no local copy. Local work is never silently
+replaced; loading a central copy retains a browser backup. Revision and R2 ETag
+checks reject concurrent overwrites. The interface distinguishes browser-only
+changes from a confirmed central save and reports failures without clearing work.
+
+Submit review keeps the existing submission path: Aphasia review records go to
+GitHub's portal inbox; Dysphagia assessments go to its protected review database.
+A submitted central copy remains stored as history, but is no longer unfinished
+work. Central and browser progress markers feed the same aggregate coverage graph;
+no review content is returned by that public endpoint. Save work must be pressed
+again after subsequent edits; progress-only autosync does not back up review text.

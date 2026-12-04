@@ -23,7 +23,8 @@ def build(portal,root=ROOT):
             if r.get('stale') or r.get('reviewed_digest')!=b['digest']:continue
             records.append({'id':path,'kind':'verdict','draft_digest':b['digest'],'reviewer':str(r.get('by','')).removeprefix('human:'),'submitted':r.get('date',''),'verdict':'agree_defer','per_finding':r.get('findings',[])})
     approved=[f for f in kb['findings'] if f.get('source_status')=='approved']
-    result={'chapter':'aphasia','updated_at':manifest['built'],'drafts':drafts,'records':records,'settled':settled,'approvers':manifest.get('approvers',[]),'approved_findings':len(approved),'approved_papers':len({f['citation'] for f in approved})}
+    draft_papers={f.get('citation') for f in kb['findings'] if f.get('source_path') in bindings and f.get('citation')}
+    result={'draft_papers':len(draft_papers) if draft_papers else None,'chapter':'aphasia','updated_at':manifest['built'],'drafts':drafts,'records':records,'settled':settled,'approvers':manifest.get('approvers',[]),'approved_findings':len(approved),'approved_papers':len({f['citation'] for f in approved})}
     # Outside the static site: this contains private reviewer identifiers.
     out=portal.parent/'review-progress.json';out.write_text(json.dumps(result,ensure_ascii=False));return out
 if __name__=='__main__':
