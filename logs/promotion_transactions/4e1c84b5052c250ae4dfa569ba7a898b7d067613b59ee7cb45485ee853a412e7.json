@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/regions/noun_verb_comprehension_accuracy__Alyahya2018NounVerb__R003.md",
+  "canonical": "regions/noun_verb_comprehension_accuracy.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "ff0bc6d18d42c9e0e15ed61518706643e3d78d743737dffe14c2fbceda09a136",
+  "before": null,
+  "after": "753085c67f6ee28df18aef4c8275725ad98ee07a608010d3f841bb84059fc568",
+  "line": "2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_comprehension_accuracy | reviewer: human:michele | tier: B\n",
+  "record_ids": [],
+  "done": true
+}

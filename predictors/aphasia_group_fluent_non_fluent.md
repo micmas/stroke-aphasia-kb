@@ -1,42 +1,43 @@
 ---
-id: lesion_volume_covariate_noun_verb_processing
-name: lesion volume covariate in noun and verb processing VBCM
+id: aphasia_group_fluent_non_fluent
+name: aphasia group (fluent vs non-fluent)
 kind: predictor
 findings:
 - id: f1
   target_audit:
-    status: needs_source_review
-    category: non_behaviour_or_methodological
-    original_target: noun_verb_processing_neural_correlates
-    reason: This endpoint is not a behaviour. Review its scope and target kind; do not relabel it as a
-      behavioural deficit.
+    status: behaviour_label_present
+    category: behaviour_or_language_construct
+    original_target: naming_and_comprehension_accuracy
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: identified
     instruments:
-    - name: Picture naming and picture-to-word matching tasks; distinct task scores retained
-    note: Volume-adjusted separate verb maps lost significance even at voxel p=.005, cluster FWE p<.05.
-      Remaining noun naming cluster1373voxels and comprehension1359voxels. Preserve this as sensitivity
-      analysis of the same cohort, not replication; no adjusted direct-contrast claim is supported. Agent
-      source verification; not human approval.
-  target: noun_verb_processing_neural_correlates
+    - name: Picture naming and picture-to-word matching tasks; distinct task scores
+        retained
+    note: '25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24)
+      versus 22.57 (SD20.34), t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus
+      52.39 (SD8.77), t(46)=4.6; both p<.0001, Bonferroni-corrected comparisons. These
+      totals combine nouns and verbs (out of64), unlike R001/R002 scores out of32.
+      No significant word-class effect or further interactions; subgroup associations
+      are not causal. Agent source verification; not human approval.'
+  target: naming_and_comprehension_accuracy
   target_kind: impairment
-  claim: When lesion volume was added as a covariate to VBCM analyses of noun and verb processing, clusters
-    for verb naming and verb comprehension lost significance (even with a liberal threshold of p = 0.005
-    voxel-level and p < 0.05 FWE-corrected cluster level), whereas smaller clusters remained significant
-    for noun naming (left angular gyrus, posterior supramarginal gyrus, and superior lateral occipital
-    cortex) and noun comprehension (left inferior lateral occipital cortex, occipital fusiform cortex,
-    temporal occipital fusiform cortex, and posterior inferior temporal gyrus).
-  direction: mixed
+  claim: Fluent aphasia patients demonstrated higher naming and picture-to-word matching
+    accuracy compared to non-fluent aphasia patients; however, there was no significant
+    difference in accuracy between noun and verb processing across groups when using
+    matched stimuli.
+  direction: likely
   relationship: correlational
-  method: VBCM
+  method: behavioral_only
   sample:
-    n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric stroke, at least 12
-      months post-stroke)
+    n: not_reported
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
-    time_post_onset: chronic phase (at least 12 months post-stroke)
+    time_post_onset: at least 12 months post-stroke
   statistics:
     threshold: not_transcribed
   confounders_controlled: []
@@ -45,15 +46,18 @@ findings:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
   author_limitations:
-  - The results for single noun or verb tests should be treated with caution due to their high correlation
-    with lesion volume.
+  - The finding of no word-class effect is specific to the use of a matched set of
+    noun-verb items
   evidence_quality: cohort
   strength: weak
-  notes: 'Volume-adjusted separate verb maps lost significance even at voxel p=.005, cluster FWE p<.05.
-    Remaining noun naming cluster1373voxels and comprehension1359voxels. Preserve this as sensitivity
-    analysis of the same cohort, not replication; no adjusted direct-contrast claim is supported. Sample:
-    48 people with chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
-    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: '25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24)
+    versus 22.57 (SD20.34), t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus
+    52.39 (SD8.77), t(46)=4.6; both p<.0001, Bonferroni-corrected comparisons. These
+    totals combine nouns and verbs (out of64), unlike R001/R002 scores out of32. No
+    significant word-class effect or further interactions; subgroup associations are
+    not causal. Sample: 48 people with chronic aphasia after a single left-hemisphere
+    stroke, at least12 months post-stroke. Concurrent assessment, not treatment response.
+    Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -76,60 +80,173 @@ findings:
     - not_transcribed:lesion_mapping
     - not_transcribed:sample.phase
     - not_transcribed:strength
+    - not_transcribed:sample.n
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:noun_verb_processing_neural_correlates
+    - proposed_concept:naming_and_comprehension_accuracy
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P11-S1-C4
-    page: 11
-    quote: 'When
+  - section: Original source P6-S4-C6
+    page: 6
+    quote: 'A 2 × 2 × 2 mixed ANOVA
 
-      adding lesion volume to each of the verb and noun processing analyses
+      was carried out with accuracy as the dependent variable and word class
 
-      (verb naming, noun naming, verb comprehension, and noun compre-
+      (nouns and verbs) and task (production and comprehension) as the
 
-      hension), even using a more liberal threshold (p = 0.005 voxel-level
+      within-subject conditions, and group (ﬂuent and non-ﬂuent aphasia) as
 
-      and p < 0.05 FWE-corrected cluster level), the verb naming and verb
+      the between-subject condition.'
+    supports: method
+  - section: Original source P6-S4-C7
+    page: 6
+    quote: 'Participants were classiﬁed as ﬂuent or
 
-      comprehension clusters dropped out of signiﬁcance; whereas smaller
+      non-ﬂuent according to their BDAE classiﬁcation; in which participants
 
-      clusters were identiﬁed for noun naming (cluster size = 1373 voxels) in
+      with global, mixed non-ﬂuent, Broca''s or transcortical mixed aphasia
 
-      the left angular gyrus, posterior supramarginal gyrus, and superior
+      were classiﬁed as non-ﬂuent aphasia, and participants with anomic,
 
-      lateral
+      conduction or transcortical sensory aphasia were classiﬁed as ﬂuent
 
-      occipital
+      aphasia.'
+    supports: method
+  - section: Original source P6-S4-C8
+    page: 6
+    quote: 'There were 25 participants in the ﬂuent group and 23 in the
 
-      cortex;
-
-      and
-
-      for
-
-      noun
-
-      comprehension
-
-      (cluster
-
-      size = 1359 voxels) in the left inferior lateral occipital cortex, occipital
-
-      fusiform cortex, temporal occipital fusiform cortex and posterior in-
-
-      ferior temporal gyrus.'
-    supports: claim
-  - section: Original source P3-S2-C4
-    page: 3
-    quote: 'Participants
-
-      Forty-eight stroke patients (single left ischaemic or haemorrhagic
-
-      stroke) with chronic aphasia participated in this study (34 males and 14
-
-      females).'
+      non-ﬂuent group.'
     supports: sample
+  - section: Original source P6-S4-C9
+    page: 6
+    quote: 'The results revealed a signiﬁcant group eﬀect (F
+
+      (1,46) = 30.46, p < 0.0001, η2 = 0.39), signiﬁcant eﬀect of task (F
+
+      (1,46) = 110.03, p < 0.0001, η2 = 0.7), and no signiﬁcant eﬀect of
+
+      word class.'
+    supports: claim
+  - section: Original source P6-S4-C10
+    page: 6
+    quote: 'There was a signiﬁcant interaction between aphasia group
+
+      and task (F(1,46) = 16.87, p < 0.0001, η2 = 0.26).'
+    supports: claim
+  - section: Original source P6-S4-C11
+    page: 6
+    quote: 'This interaction
+
+      was
+
+      driven
+
+      by
+
+      higher
+
+      naming
+
+      scores
+
+      among
+
+      the
+
+      ﬂuent
+
+      group
+
+      (Mean = 48.2,
+
+      SD = 13.24)
+
+      compared
+
+      to
+
+      the
+
+      non-ﬂuent
+
+      group
+
+      (Mean = 22.57,
+
+      SD = 20.34)
+
+      (t(46) = 5.21,
+
+      p < 0.0001);
+
+      higher
+
+      scores in response to picture-to-word matching test among the ﬂuent
+
+      group (Mean = 61.24, SD = 3.8) compared to the non-ﬂuent group
+
+      (Mean = 52.39, SD = 8.77) (t(46) = 4.6, p < 0.0001); higher picture-
+
+      to-word matching scores (Mean = 61.24, SD = 3.78) compared to
+
+      naming scores (Mean = 48.2, SD = 13.24) among the ﬂuent group (t
+
+      (24) = 5.26, p < 0.0001); and higher picture-to-word matching scores
+
+      (Mean = 52.39,
+
+      SD = 8.77)
+
+      compared
+
+      to
+
+      naming
+
+      scores
+
+      (Mean = 22.57,
+
+      SD = 20.34)
+
+      among
+
+      the
+
+      non-ﬂuent
+
+      '
+    supports: claim
+  - section: Original source P7-S1-C1
+    page: 7
+    quote: '
+
+      (22) = 9.04, p < 0.0001).'
+    supports: claim
+  - section: Original source P7-S1-C4
+    page: 7
+    quote: 'These results (Fig. 2) conﬁrmed the lack of word class eﬀect
+
+      and indicated an absence of association between noun and verb
+
+      processing and aphasia groups (global, mixed non-ﬂuent, Broca''s or
+
+      transcortical
+
+      mixed
+
+      versus
+
+      anomic,
+
+      conduction
+
+      or
+
+      transcortical
+
+      sensory).'
+    supports: claim
   - section: Original source P3-S2-C8
     page: 3
     quote: 'They were recruited on the basis that they
@@ -138,36 +255,6 @@ findings:
 
       stroke.'
     supports: sample
-  - section: Original source P5-S4-C1
-    page: 5
-    quote: 'tensity values in each vowel across the whole brain were correlated
-
-      with patients'' individual behavioural measures using Voxel-Based
-
-      Correlational Methodology (VBCM: Tyler et al., 2005) conducted in
-
-      SPM8 and running under Matlab 2012a.'
-    supports: method
-  - section: Original source P6-S2-C5
-    page: 6
-    quote: 'Moreover, each patient''s lesion volume
-
-      (proxy of neurological severity) obtained from the output of the auto-
-
-      mated lesion identiﬁcation procedure (Seghier et al., 2008) was entered
-
-      as a covariate in subsequent VBCM analyses at the standard threshold of
-
-      p < 0.001 voxel-level and cluster corrected using FWE p < 0.05.'
-    supports: method
-  - section: Original source P13-S3-C9
-    page: 13
-    quote: 'It must be noted that lesion-symptom mapping
-
-      performed on a single noun or verb tests should be treated with some
-
-      caution, due to their high correlation with lesion volume.'
-    supports: limitation
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -177,18 +264,23 @@ findings:
     - notes
     via: source-review
     record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
-predictor_type: imaging_metric
-short_definition: Patient lesion volume obtained from an automated lesion identification procedure (Seghier
-  et al., 2008) used as a covariate in VBCM analyses of noun and verb naming and comprehension.
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-04'
+    tier: B
+predictor_type: clinical
+short_definition: Classification of patients into fluent (anomic, conduction, or transcortical
+  sensory aphasia) or non-fluent (global, mixed non-fluent, Broca's, or transcortical
+  mixed aphasia) groups based on BDAE criteria.
 assessment:
-- Voxel-Based Correlational Methodology (VBCM)
+- Boston Diagnostic Aphasia Examination
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R021
+  proposal_id: R007
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -395,15 +487,18 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R021
+    id: R007
     exposure:
-      text: noun and verb naming/comprehension
+      text: aphasia group (fluent vs non-fluent)
     outcome:
-      text: neural correlates
-    analysis_label: VBCM with lesion volume covariate (individual tests)
-    relation: sensitivity
+      text: naming and comprehension accuracy
+    analysis_label: Mixed ANOVA on aphasia group and task
+    relation: association
     evidence_ids:
-    - P11-S1-C4
+    - P6-S4-C9
+    - P6-S4-C10
+    - P6-S4-C11
+    - P7-S1-C1
     qualifier_ids: []
     context_ids: []
     table_ids: []
@@ -490,31 +585,40 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -541,8 +645,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -556,7 +660,8 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -571,7 +676,8 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension when matched.
+      reason: States no performance differences between noun and verb production/comprehension
+        when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -828,12 +934,14 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal
+        gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex,
+        etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -843,7 +951,8 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower threshold.
+      reason: Executive function factor associated with left frontal regions at lower
+        threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1117,8 +1226,9 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1131,8 +1241,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1212,37 +1322,47 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a design
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1272,85 +1392,109 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P11-S1-C4
-      source_result: When lesion volume was added as a covariate to VBCM analyses of noun and verb processing,
-        clusters for verb naming and verb comprehension lost significance (even with a liberal threshold
-        of p = 0.005 voxel-level and p < 0.05 FWE-corrected cluster level), whereas smaller clusters remained
-        significant for noun naming (left angular gyrus, posterior supramarginal gyrus, and superior lateral
-        occipital cortex) and noun comprehension (left inferior lateral occipital cortex, occipital fusiform
-        cortex, temporal occipital fusiform cortex, and posterior inferior temporal gyrus).
-      result_status: mixed
-      patient_measurement: voxel_tissue
+      - P6-S4-C9
+      - P6-S4-C10
+      - P6-S4-C11
+      - P7-S1-C1
+      source_result: A 2x2x2 mixed ANOVA revealed a significant main effect of aphasia
+        group (fluent vs. non-fluent) and a significant interaction between group
+        and task. The fluent group demonstrated higher accuracy than the non-fluent
+        group on both naming and comprehension tasks. No significant main effect of
+        word class (noun vs. verb) was detected. The results were corrected for multiple
+        comparisons using Bonferroni correction.
+      result_status: detected
+      patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The source P11-S1-C4 explicitly describes the effect of adding lesion volume to the
-            individual VBCM analyses for verb/noun naming and comprehension. The proposed core correctly
-            identifies this as the specific analysis being reviewed, distinguishing it from the PCA-VBCM
-            analysis mentioned in P11-S1-C6 which remained significant.
+          reason: The source explicitly describes a 2x2x2 mixed ANOVA with accuracy
+            as the dependent variable, word class and task as within-subject factors,
+            and aphasia group as the between-subject factor (P6-S4-C6). The proposed
+            analysis label and evidence IDs correctly identify this specific statistical
+            test and its components.
           source_ids:
-          - P11-S1-C4
-          - P6-S2-C5
+          - P6-S4-C6
+          - P6-S4-C9
         direction:
           answer: fits
-          reason: 'The source reports a mixed outcome: verb clusters dropped out of significance, while
-            noun clusters remained significant (though smaller). The proposed core accurately reflects
-            this ''mixed'' status, preserving the distinction between the loss of significance for verbs
-            and the retention for nouns.'
+          reason: The source reports a significant group effect and interaction, with
+            the fluent group showing higher scores than the non-fluent group on both
+            tasks (P6-S4-C9, P6-S4-C11). The source also explicitly states there was
+            no significant effect of word class (P6-S4-C9, P7-S1-C4). The proposed
+            claim accurately reflects the detected association between group and accuracy,
+            and the null finding for word class, without conflating the two.
           source_ids:
-          - P11-S1-C4
+          - P6-S4-C9
+          - P6-S4-C11
+          - P7-S1-C4
         construct:
           answer: fits
-          reason: The exposure is correctly identified as the addition of lesion volume as a covariate.
-            The outcome is the neural correlates (voxel tissue concentration) of noun/verb processing.
-            The method is VBCM. The patient measurement is voxel_tissue (continuous signal intensity in
-            T1 images), not template_lesion_overlap or patient_diffusion, as the analysis correlates T1
-            intensity with behavior, using lesion volume as a covariate derived from a separate automated
-            procedure.
+          reason: The exposure is correctly identified as the aphasia group classification
+            (fluent vs. non-fluent) based on BDAE criteria (P6-S4-C7). The outcome
+            is correctly identified as naming and comprehension accuracy. The method
+            is correctly identified as a behavioral mixed ANOVA, distinct from the
+            neuroimaging VBCM analyses described elsewhere in the paper.
           source_ids:
-          - P5-S3-C10
-          - P6-S2-C5
-          - P11-S1-C4
+          - P6-S4-C7
+          - P6-S4-C6
         qualifications:
           answer: fits
-          reason: The proposed core includes the critical qualification that the remaining noun clusters
-            were identified using a 'more liberal threshold' (p=0.005) compared to the standard threshold
-            used in other analyses. This is explicitly stated in P11-S1-C4 ('even using a more liberal
-            threshold...'). The limitation regarding caution for single noun/verb tests due to high correlation
-            with lesion volume (P13-S3-C9) is also included.
+          reason: The proposed draft includes the critical qualification that the
+            null word-class effect is specific to the use of matched stimuli. This
+            is supported by the source, which contrasts these results with a subsequent
+            analysis using unmatched items that did show a noun advantage (P7-S1-C6,
+            P7-S1-C7). The draft also correctly notes the use of Bonferroni correction
+            (P7-S1-C2).
           source_ids:
-          - P11-S1-C4
-          - P13-S3-C9
+          - P7-S1-C4
+          - P7-S1-C6
+          - P7-S1-C2
         missing_material_caveat:
           answer: fits
-          reason: The core includes the threshold qualification and the general caution about single-test
-            analyses. No other material caveats from the source passages appear to be omitted that would
-            change the interpretation of this specific result. The distinction between this analysis and
-            the PCA-VBCM analysis (which remained significant) is implicitly handled by the specific focus
-            on 'noun and verb processing VBCM' rather than the PCA factors.
+          reason: The draft captures the essential methodological context (matched
+            items) and statistical corrections. No material caveats regarding the
+            interpretation of this specific behavioral analysis are omitted. The limitation
+            regarding lesion volume covariates applies to the neuroimaging analyses,
+            not this behavioral ANOVA.
           source_ids:
-          - P11-S1-C4
-          - P11-S1-C6
-          - P13-S3-C9
-      optional_pending: []
+          - P6-S4-C6
+          - P7-S1-C4
+      optional_pending:
+      - Specific effect sizes (eta-squared) and F-statistics are not transcribed in
+        the draft but are present in the source (P6-S4-C9, P6-S4-C10).
+      - Exact sample sizes for the fluent (n=25) and non-fluent (n=23) groups are
+        not explicitly stated in the draft text but are available in P6-S4-C8.
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Sample size requires source confirmation; it has not been transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    normalizations: []
+    - Specific effect sizes (eta-squared) and F-statistics are not transcribed in
+      the draft but are present in the source (P6-S4-C9, P6-S4-C10).
+    - Exact sample sizes for the fluent (n=25) and non-fluent (n=23) groups are not
+      explicitly stated in the draft text but are available in P6-S4-C8.
+    normalizations:
+    - field: sample.n
+      original: 48
+      action: not_transcribed
+      reason: Not supported by selected quotations
     analysis_identity:
-      id: R021
+      id: R007
       exposure:
-        text: noun and verb naming/comprehension
+        text: aphasia group (fluent vs non-fluent)
       outcome:
-        text: neural correlates
-      analysis_label: VBCM with lesion volume covariate (individual tests)
-      relation: sensitivity
+        text: naming and comprehension accuracy
+      analysis_label: Mixed ANOVA on aphasia group and task
+      relation: association
       evidence_ids:
-      - P11-S1-C4
+      - P6-S4-C9
+      - P6-S4-C10
+      - P6-S4-C11
+      - P7-S1-C1
       qualifier_ids: []
       context_ids: []
       table_ids: []
@@ -1368,42 +1512,33 @@ relationship_review:
         version: candidate-inventory-v1
     paper_complete: false
     visual_prose_readings:
-      P3-S2-C4:
+      P6-S4-C8:
         binding:
           version: prose-images-v14
           code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
           pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
           layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 46df5b19f9c6d6618a8964d48309bc13197c2e4712be6eb8bbf87074a000907b
+          anchor_sha256: 57201d2a5796370f4e3e8a97ac77f38dcc2cd6f1e18af86f921d73bb2f9c1b8a
           exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P3-S2-C4
-          page: 3
-          text_layer_sha256: 46df5b19f9c6d6618a8964d48309bc13197c2e4712be6eb8bbf87074a000907b
+          source_id: P6-S4-C8
+          page: 6
+          text_layer_sha256: 57201d2a5796370f4e3e8a97ac77f38dcc2cd6f1e18af86f921d73bb2f9c1b8a
           models: *id001
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: 'Participants
+        original_text: 'There were 25 participants in the ﬂuent group and 23 in the
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic
+          non-ﬂuent group.'
+        anchor_text: 'There were 25 participants in the ﬂuent group and 23 in the
 
-          stroke) with chronic aphasia participated in this study (34 males and 14
-
-          females).'
-        anchor_text: 'Participants
-
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic
-
-          stroke) with chronic aphasia participated in this study (34 males and 14
-
-          females).'
+          non-ﬂuent group.'
         excluded_fragments: []
-        image_sha256: b054b5540a4cadb099747748a42140b2d3f630388962976b7f576d46f9d6ce7b
-        transcription: 'Participants
+        image_sha256: b6249cd48dda0b2d7f057ce3800a6fa689bbec38ee440e0cfd60fa46d51f9bde
+        transcription: '. There were 25 participants in the fluent group and 23 in
+          the
 
-
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
-          participated in this study (34 males and 14 females)'
+          non-fluent group'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1440,107 +1575,10 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 11
-  quote: 'When
-
-    adding lesion volume to each of the verb and noun processing analyses
-
-    (verb naming, noun naming, verb comprehension, and noun compre-
-
-    hension), even using a more liberal threshold (p = 0.005 voxel-level
-
-    and p < 0.05 FWE-corrected cluster level), the verb naming and verb
-
-    comprehension clusters dropped out of signiﬁcance; whereas smaller
-
-    clusters were identiﬁed for noun naming (cluster size = 1373 voxels) in
-
-    the left angular gyrus, posterior supramarginal gyrus, and superior
-
-    lateral
-
-    occipital
-
-    cortex;
-
-    and
-
-    for
-
-    noun
-
-    comprehension
-
-    (cluster
-
-    size = 1359 voxels) in the left inferior lateral occipital cortex, occipital
-
-    fusiform cortex, temporal occipital fusiform cortex and posterior in-
-
-    ferior temporal gyrus.'
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: Volume-adjusted separate verb maps lost significance even at voxel p=.005, cluster FWE p<.05.
-    Remaining noun naming cluster1373voxels and comprehension1359voxels. Preserve this as sensitivity
-    analysis of the same cohort, not replication; no adjusted direct-contrast claim is supported. Reviewed
-    against the main PDF; specific unresolved issues are separate marks. Not final approval.
-  resolved_by: agent:codex
-  resolved_on: '2026-12-04'
-- id: source-audit-20261204
-  page: 11
-  quote: 'When
-
-    adding lesion volume to each of the verb and noun processing analyses
-
-    (verb naming, noun naming, verb comprehension, and noun compre-
-
-    hension), even using a more liberal threshold (p = 0.005 voxel-level
-
-    and p < 0.05 FWE-corrected cluster level), the verb naming and verb
-
-    comprehension clusters dropped out of signiﬁcance; whereas smaller
-
-    clusters were identiﬁed for noun naming (cluster size = 1373 voxels) in
-
-    the left angular gyrus, posterior supramarginal gyrus, and superior
-
-    lateral
-
-    occipital
-
-    cortex;
-
-    and
-
-    for
-
-    noun
-
-    comprehension
-
-    (cluster
-
-    size = 1359 voxels) in the left inferior lateral occipital cortex, occipital
-
-    fusiform cortex, temporal occipital fusiform cortex and posterior in-
-
-    ferior temporal gyrus.'
-  by: agent:codex
-  date: '2026-12-04'
-  status: done
-  note: Volume-adjusted separate verb maps lost significance even at voxel p=.005, cluster FWE p<.05.
-    Remaining noun naming cluster1373voxels and comprehension1359voxels. Preserve this as sensitivity
-    analysis of the same cohort, not replication; no adjusted direct-contrast claim is supported. See
-    logs/source-review/2026-12-04/Alyahya2018NounVerb.json
-  result: Source verified; revised finding remains subject to human approval.
+reviewer: human:michele
+reviewed_on: '2026-12-04'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

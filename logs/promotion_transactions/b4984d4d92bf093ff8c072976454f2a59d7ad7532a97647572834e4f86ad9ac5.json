@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+  "canonical": "impairments/noun_verb_naming_accuracy.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "bf2dc31b03f30a5865bd8a246dcfd712ccae69687c42b93aa0c626df9da6afbf",
+  "before": null,
+  "after": "7ef346953b72fdbe2a1cf8e95dd9f7078580efa6fcd1739e5adec8fdc4f1999e",
+  "line": "2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_naming_accuracy | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261204T015822Z-03_verdict_m-massontrottier_impairments-noun-verb-naming-accuracy-al.json"
+  ],
+  "done": true
+}

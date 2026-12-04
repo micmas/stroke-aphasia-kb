@@ -1,33 +1,38 @@
 ---
-id: noun_verb_naming_accuracy
-name: noun-verb naming accuracy
-kind: impairment
+id: noun_verb_comprehension_network
+name: noun and verb comprehension cluster
+kind: network
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: naming_accuracy
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: noun_verb_comprehension
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: identified
     instruments:
-    - name: Picture naming of an unmatched subset of18 nouns and18 verbs
-    note: 'Unmatched subset of18 items per class: nouns mean10.2 (SD6.3) versus verbs8.9 (SD5.9), t(47)=5.26,
-      p<.0001. Distinct from matched32-item comparisons; not a universal verb deficit. Agent source verification;
-      not human approval.'
-  target: naming_accuracy
+    - name: Picture-to-word matching with matched noun/verb items (32 per class; five
+        written choices with simultaneous spoken presentation)
+    note: Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun
+      contrast belongs to R017. Separate maps voxel p=.0005, cluster FWE p<.05. Atlas
+      tract labels do not establish measured tract damage. Lesion-volume sensitivity
+      is R021. Agent source verification; not human approval.
+  target: noun_verb_comprehension
   target_kind: impairment
-  claim: naming accuracy was significantly higher for nouns compared to verbs when using unmatched materials
+  claim: Separate voxel-based analyses of matched noun and verb picture-to-word matching
+    accuracy showed overlapping left temporoparietal and occipitotemporal tissue correlates,
+    including the precuneus and atlas-labelled white matter (Dice similarity coefficient=0.43).
   direction: likely
   relationship: correlational
-  method: behavioral_only
+  method: VBCM
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -37,13 +42,17 @@ findings:
   region_definition:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
-  author_limitations: []
+  author_limitations:
+  - When lesion volume was added as a covariate, the verb comprehension clusters dropped
+    out of significance even at a liberal threshold (p = 0.005 voxel-level)
   evidence_quality: cohort
   strength: weak
-  notes: 'Unmatched subset of18 items per class: nouns mean10.2 (SD6.3) versus verbs8.9 (SD5.9), t(47)=5.26,
-    p<.0001. Distinct from matched32-item comparisons; not a universal verb deficit. Sample: 48 people
-    with chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke. Concurrent
-    assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun
+    contrast belongs to R017. Separate maps voxel p=.0005, cluster FWE p<.05. Atlas
+    tract labels do not establish measured tract damage. Lesion-volume sensitivity
+    is R021. Sample: 48 people with chronic aphasia after a single left-hemisphere
+    stroke, at least12 months post-stroke. Concurrent assessment, not treatment response.
+    Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -66,31 +75,60 @@ findings:
     - not_transcribed:lesion_mapping
     - not_transcribed:sample.phase
     - not_transcribed:strength
-    - not_transcribed:author_limitations
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:naming_accuracy
+    - proposed_concept:noun_verb_comprehension
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P7-S1-C7
-    page: 7
-    quote: 'Results showed a
+  - section: Original source P8-S2-C14
+    page: 8
+    quote: 'The
 
-      signiﬁcant noun-verb naming diﬀerences in the advantage of nouns
+      results showed overlapping regions (Dice similarity coeﬃcient = 0.43),
 
-      (Mean = 10.2, SD = 6.3) compared to verbs (Mean = 8.9, SD = 5.9) (t
+      extending from the left angular gyrus, inferior lateral occipital cortex
 
-      (47) = 5.26, p < 0.0001).
+      and temporal occipital fusiform cortex through the inferior and middle
 
-      3.1.1.4.'
+      temporal gyri, and posterior temporal fusiform cortex.'
     supports: claim
-  - section: Original source P3-S2-C8
-    page: 3
-    quote: 'They were recruited on the basis that they
+  - section: Original source P8-S2-C15
+    page: 8
+    quote: 'The overlap also
 
-      had a single left hemispheric stroke and were at least 12 months post-
+      encompasses the precuneus and the underlying white matter tracts
 
-      stroke.'
-    supports: sample
+      corresponding to the inferior longitudinal fasciculus, posterior segment
+
+      of the arcuate fasciculus, fornix and cortico-spinal tract.'
+    supports: claim
+  - section: Original source P8-S3-C2
+    page: 8
+    quote: 'Additional
+
+      frontal and parietal regions were identiﬁed for verb comprehension but
+
+      not noun comprehension; this includes the left superior frontal gyrus,
+
+      medial frontal cortex, frontal pole, pre-central gyrus, post-central gyrus,
+
+      anterior supramarginal gyrus, and white matter tracts corresponding to
+
+      the anterior segment of the arcuate fasciculus.'
+    supports: claim
+  - section: Original source P9-S1-C1
+    page: 9
+    quote: '
+
+      brain direct contrast showed that left parietal regions encompassing the
+
+      post-central gyrus and anterior supramarginal gyrus and white matter
+
+      tracts corresponding to the anterior segment of the arcuate fasciculus
+
+      were signiﬁcantly related to verb comprehension over-and-above noun
+
+      comprehension (Fig. 3c).'
+    supports: claim
   - section: Original source P3-S2-C4
     page: 3
     quote: 'Participants
@@ -101,28 +139,64 @@ findings:
 
       females).'
     supports: sample
-  - section: Original source P3-S4-C9
+  - section: Original source P3-S2-C8
     page: 3
-    quote: 'In addition, in
+    quote: 'They were recruited on the basis that they
 
-      order to replicate previous studies that found noun-verb diﬀerences
+      had a single left hemispheric stroke and were at least 12 months post-
 
-      using a less matched items, a subset of 18 verbs and 18 nouns un-
+      stroke.'
+    supports: sample
+  - section: Original source P5-S4-C1
+    page: 5
+    quote: 'tensity values in each vowel across the whole brain were correlated
 
-      matched on their imageability, familiarity, frequency, age-of-acquisi-
+      with patients'' individual behavioural measures using Voxel-Based
 
-      tion and length (p = 0.05 to p < 0.0001) were used to examine dif-
+      Correlational Methodology (VBCM: Tyler et al., 2005) conducted in
 
-      ferences between noun and verb production and comprehension.'
+      SPM8 and running under Matlab 2012a.'
     supports: method
-  - section: Original source P1-S1-C10
-    page: 1
-    quote: 'The results revealed no
+  - section: Original source P11-S1-C4
+    page: 11
+    quote: 'When
 
-      performance diﬀerences between noun and verb production and comprehension once matched on multiple
+      adding lesion volume to each of the verb and noun processing analyses
 
-      psycholinguistic features including, most critically, imageability.'
-    supports: confounders
+      (verb naming, noun naming, verb comprehension, and noun compre-
+
+      hension), even using a more liberal threshold (p = 0.005 voxel-level
+
+      and p < 0.05 FWE-corrected cluster level), the verb naming and verb
+
+      comprehension clusters dropped out of signiﬁcance; whereas smaller
+
+      clusters were identiﬁed for noun naming (cluster size = 1373 voxels) in
+
+      the left angular gyrus, posterior supramarginal gyrus, and superior
+
+      lateral
+
+      occipital
+
+      cortex;
+
+      and
+
+      for
+
+      noun
+
+      comprehension
+
+      (cluster
+
+      size = 1359 voxels) in the left inferior lateral occipital cortex, occipital
+
+      fusiform cortex, temporal occipital fusiform cortex and posterior in-
+
+      ferior temporal gyrus.'
+    supports: limitation
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -132,13 +206,17 @@ findings:
     - notes
     via: source-review
     record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-04'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R009
+  proposal_id: R016
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -345,18 +423,20 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R009
+    id: R016
     exposure:
-      text: word class (nouns vs verbs)
+      text: noun and verb comprehension
     outcome:
-      text: naming accuracy
-    analysis_label: Unmatched materials naming
+      text: neural correlates (left angular gyrus, inferior lateral occipital cortex,
+        etc.)
+    analysis_label: VBCM for noun and verb comprehension
     relation: association
     evidence_ids:
-    - P7-S1-C7
-    qualifier_ids:
-    - P1-S1-C11
-    - P13-S1-C6
+    - P8-S2-C14
+    - P8-S2-C15
+    - P8-S3-C2
+    - P10-S1-C2
+    qualifier_ids: []
     context_ids: []
     table_ids: []
     approved: false
@@ -442,31 +522,40 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -493,8 +582,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -508,7 +597,8 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -523,7 +613,8 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension when matched.
+      reason: States no performance differences between noun and verb production/comprehension
+        when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -780,12 +871,14 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal
+        gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex,
+        etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -795,7 +888,8 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower threshold.
+      reason: Executive function factor associated with left frontal regions at lower
+        threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1069,8 +1163,9 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1083,8 +1178,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1164,37 +1259,47 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a design
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1224,76 +1329,107 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P7-S1-C7
-      source_result: Using a subset of 18 nouns and 18 verbs that were unmatched on imageability, familiarity,
-        frequency, age-of-acquisition, and length, the study found a significant advantage for nouns over
-        verbs in naming accuracy (t(47) = 5.26, p < 0.0001). This result is presented as a replication
-        of previous findings and contrasts with the null result obtained when using the matched materials.
+      - P8-S2-C14
+      - P8-S2-C15
+      - P8-S3-C2
+      source_result: Voxel-Based Correlational Methodology (VBCM) identified overlapping
+        neural correlates for noun and verb comprehension (left angular gyrus, inferior
+        lateral occipital cortex, temporal occipital fusiform cortex, inferior/middle
+        temporal gyri, posterior temporal fusiform cortex, precuneus, and associated
+        white matter tracts). A direct contrast analysis revealed that left parietal
+        regions (post-central gyrus, anterior supramarginal gyrus) and the anterior
+        segment of the arcuate fasciculus were significantly associated with verb
+        comprehension over-and-above noun comprehension. The source notes that when
+        lesion volume was added as a covariate, the verb comprehension clusters dropped
+        out of significance even at a liberal threshold.
       result_status: detected
-      patient_measurement: non_imaging
+      patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the behavioral comparison of naming accuracy using
-            the unmatched subset of items, as described in P7-S1-C7 and P3-S4-C9. The proposed core correctly
-            identifies this specific analysis distinct from the matched materials analysis.
+          reason: The draft correctly identifies the analysis as VBCM for noun and
+            verb comprehension, matching the source description in P8-S2-C13 and P8-S2-C14.
+            The specific regions and the direct contrast result (verb > noun) are
+            accurately reflected from P8-S3-C2 and P9-S1-C1.
           source_ids:
-          - P7-S1-C7
-          - P3-S4-C9
+          - P8-S2-C13
+          - P8-S2-C14
+          - P8-S3-C2
+          - P9-S1-C1
         direction:
           answer: fits
-          reason: The source explicitly states a 'significant noun-verb naming differences in the advantage
-            of nouns' (P7-S1-C7). The proposed core claims 'naming accuracy was significantly higher for
-            nouns compared to verbs', which preserves the detected direction of the association.
+          reason: The draft preserves the detected association for the shared network
+            and the specific direction of the direct contrast (verb comprehension
+            over-and-above noun comprehension). It correctly includes the limitation
+            that this specific association was not robust to lesion volume adjustment,
+            without misrepresenting the unadjusted finding as a null.
           source_ids:
-          - P7-S1-C7
+          - P8-S2-C14
+          - P8-S3-C2
+          - P11-S1-C4
         construct:
           answer: fits
-          reason: The exposure is word class (nouns vs verbs) and the outcome is naming accuracy. The
-            measurement is behavioral (naming accuracy), not imaging-based. The proposed core correctly
-            identifies the behavioral nature of the result and the specific materials (unmatched) used.
+          reason: The exposure (noun/verb comprehension performance) and outcome (neural
+            correlates/lesion tissue concentration) are correctly identified. The
+            patient measurement is correctly classified as template_lesion_overlap
+            (VBCM on T1-weighted MRI), not patient_diffusion, as the diffusion data
+            was only used for atlas labeling of white matter tracts (P6-S2-C9), not
+            for the primary correlation analysis.
           source_ids:
-          - P7-S1-C7
-          - P3-S3-C5
+          - P5-S3-C10
+          - P6-S2-C9
+          - P8-S2-C14
         qualifications:
           answer: fits
-          reason: The proposed core includes the qualification that this effect was not observed with
-            matched materials. This is supported by P1-S1-C10 and P13-S1-C6, which state that differences
-            were found only when unmatched materials were used. This qualification is material to interpreting
-            the result as a specific finding about unmatched items rather than a general noun-verb dissociation.
+          reason: The draft includes the critical qualification that the verb > noun
+            association was determined via direct contrast and that it was not robust
+            to lesion volume adjustment (P11-S1-C4). It also notes the high correlation
+            between noun and verb comprehension (P9-S1-C2). These qualifiers are faithful
+            to the source.
           source_ids:
-          - P1-S1-C10
-          - P13-S1-C6
+          - P9-S1-C1
+          - P9-S1-C2
+          - P11-S1-C4
         missing_material_caveat:
           answer: fits
-          reason: The core includes the necessary qualification regarding the matched materials. No other
-            material caveats are omitted that would change the interpretation of this specific behavioral
-            finding. The population and timing are correctly identified.
+          reason: The draft includes the material caveat regarding the loss of significance
+            after adjusting for lesion volume. No other material caveats (such as
+            the specific threshold used or the population selection) are omitted that
+            would change the interpretation of the core relationship.
           source_ids:
-          - P7-S1-C7
-          - P3-S2-C8
-      optional_pending: []
+          - P11-S1-C4
+          - P13-S3-C9
+      optional_pending:
+      - Specific MNI coordinates for the identified clusters
+      - Exact cluster sizes for the unadjusted verb comprehension clusters
+      - Detailed psycholinguistic matching values for the noun/verb items
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
+    - Specific MNI coordinates for the identified clusters
+    - Exact cluster sizes for the unadjusted verb comprehension clusters
+    - Detailed psycholinguistic matching values for the noun/verb items
     normalizations: []
     analysis_identity:
-      id: R009
+      id: R016
       exposure:
-        text: word class (nouns vs verbs)
+        text: noun and verb comprehension
       outcome:
-        text: naming accuracy
-      analysis_label: Unmatched materials naming
+        text: neural correlates (left angular gyrus, inferior lateral occipital cortex,
+          etc.)
+      analysis_label: VBCM for noun and verb comprehension
       relation: association
       evidence_ids:
-      - P7-S1-C7
-      qualifier_ids:
-      - P1-S1-C11
-      - P13-S1-C6
+      - P8-S2-C14
+      - P8-S2-C15
+      - P8-S3-C2
+      - P10-S1-C2
+      qualifier_ids: []
       context_ids: []
       table_ids: []
       approved: false
@@ -1310,38 +1446,6 @@ relationship_review:
         version: candidate-inventory-v1
     paper_complete: false
     visual_prose_readings:
-      P3-S2-C8:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P3-S2-C8
-          page: 3
-          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: agreed_model_transcription
-        original_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        anchor_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        excluded_fragments: []
-        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
-        transcription: '. They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke'
       P3-S2-C4:
         binding:
           version: prose-images-v14
@@ -1376,54 +1480,48 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
-          participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
+          with chronic aphasia participated in this study (34 males and 14 females)'
+      P3-S2-C8:
+        binding:
+          version: prose-images-v14
+          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
+          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
+          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
+          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+          source_id: P3-S2-C8
+          page: 3
+          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          models: *id001
+          model_digests: *id002
+          host: http://localhost:11434
+        status: agreed_model_transcription
+        original_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        anchor_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        excluded_fragments: []
+        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
+        transcription: '. They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke'
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 7
-  quote: 'Results showed a
-
-    signiﬁcant noun-verb naming diﬀerences in the advantage of nouns
-
-    (Mean = 10.2, SD = 6.3) compared to verbs (Mean = 8.9, SD = 5.9) (t
-
-    (47) = 5.26, p < 0.0001).
-
-    3.1.1.4.'
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: 'Unmatched subset of18 items per class: nouns mean10.2 (SD6.3) versus verbs8.9 (SD5.9), t(47)=5.26,
-    p<.0001. Distinct from matched32-item comparisons; not a universal verb deficit. Reviewed against
-    the main PDF; specific unresolved issues are separate marks. Not final approval.'
-  resolved_by: agent:codex
-  resolved_on: '2026-12-04'
-- id: source-audit-20261204
-  page: 7
-  quote: 'Results showed a
-
-    signiﬁcant noun-verb naming diﬀerences in the advantage of nouns
-
-    (Mean = 10.2, SD = 6.3) compared to verbs (Mean = 8.9, SD = 5.9) (t
-
-    (47) = 5.26, p < 0.0001).
-
-    3.1.1.4.'
-  by: agent:codex
-  date: '2026-12-04'
-  status: done
-  note: 'Unmatched subset of18 items per class: nouns mean10.2 (SD6.3) versus verbs8.9 (SD5.9), t(47)=5.26,
-    p<.0001. Distinct from matched32-item comparisons; not a universal verb deficit. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json'
-  result: Source verified; revised finding remains subject to human approval.
+reviewer: human:michele
+reviewed_on: '2026-12-04'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

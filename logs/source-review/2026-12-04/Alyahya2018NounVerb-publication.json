@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-04",
+  "paper": "Alyahya2018NounVerb",
+  "authorized_by": "human:michele",
+  "authorization_channel": "User instruction in Codex chat",
+  "authorization_quote": "can you approve and publish the ones you've verified, and tell me what needs to be resolved for the 3 still held?",
+  "basis": "Explicit maintainer authorization to publish the 16 source-verified drafts following the agent source audit. This is not a claim of new personal PDF verification by the maintainer.",
+  "source_checked_by": "agent:codex",
+  "source_audit": "logs/source-review/2026-12-04/Alyahya2018NounVerb.json",
+  "retained_holds": [
+    "R010",
+    "R011",
+    "R023"
+  ],
+  "retired_duplicates": [
+    "R008",
+    "R013"
+  ],
+  "records": [
+    {
+      "proposal": "R001",
+      "draft": "drafts/regions/word_class_comprehension__Alyahya2018NounVerb__R001.md",
+      "approved_draft_sha256": "d08c2e8ba36db42b802ea20e544753ab3cd39a943f3c51e2dd3b14fba6df1873",
+      "result": "\u2713 Promoted word_class_comprehension__Alyahya2018NounVerb__R001.md \u2192 regions/word_class_comprehension.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | word_class_comprehension | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R002",
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "approved_draft_sha256": "bf2dc31b03f30a5865bd8a246dcfd712ccae69687c42b93aa0c626df9da6afbf",
+      "result": "\u2713 Promoted noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md \u2192 impairments/noun_verb_naming_accuracy.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_naming_accuracy | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R003",
+      "draft": "drafts/regions/noun_verb_comprehension_accuracy__Alyahya2018NounVerb__R003.md",
+      "approved_draft_sha256": "ff0bc6d18d42c9e0e15ed61518706643e3d78d743737dffe14c2fbceda09a136",
+      "result": "\u2713 Promoted noun_verb_comprehension_accuracy__Alyahya2018NounVerb__R003.md \u2192 regions/noun_verb_comprehension_accuracy.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_comprehension_accuracy | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R004",
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+      "approved_draft_sha256": "b6c39417a031671b578bf458f80cb966f628239aaad67c98d67b0dd9c4128ddc",
+      "result": "\u2713 Merged 1 new finding(s) (f2) into impairments/noun_verb_naming_accuracy.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_naming_accuracy | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R006",
+      "draft": "drafts/regions/noun_verb_naming_error_type__Alyahya2018NounVerb__R006.md",
+      "approved_draft_sha256": "4cd6304414fb11205c96d7236ef5b196465cbeafbd5f29433863705861b63a6a",
+      "result": "\u2713 Promoted noun_verb_naming_error_type__Alyahya2018NounVerb__R006.md \u2192 regions/noun_verb_naming_error_type.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_naming_error_type | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R007",
+      "draft": "drafts/predictors/aphasia_group_fluent_non_fluent__Alyahya2018NounVerb__R007.md",
+      "approved_draft_sha256": "2a62468b24e6cddb03696f45963cdfb4bceee10d45427b4db86fe5814c35199c",
+      "result": "\u2713 Promoted aphasia_group_fluent_non_fluent__Alyahya2018NounVerb__R007.md \u2192 predictors/aphasia_group_fluent_non_fluent.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | aphasia_group_fluent_non_fluent | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R009",
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R009.md",
+      "approved_draft_sha256": "d64c7c28056fab92ab3e8a4087937a2270b685126c63927b445ee69b55b5a27b",
+      "result": "\u2713 Merged 1 new finding(s) (f3) into impairments/noun_verb_naming_accuracy.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_naming_accuracy | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R012",
+      "draft": "drafts/predictors/language_cognitive_pca_model__Alyahya2018NounVerb__R012.md",
+      "approved_draft_sha256": "846aa5ae48f463877ae2072b8419950ef2f2f3fd3b6195bf2acdfff41b062936",
+      "result": "\u2713 Promoted language_cognitive_pca_model__Alyahya2018NounVerb__R012.md \u2192 predictors/language_cognitive_pca_model.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | language_cognitive_pca_model | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R014",
+      "draft": "drafts/regions/noun_verb_naming_overlap__Alyahya2018NounVerb__R014.md",
+      "approved_draft_sha256": "1893a43d51829b98bea5d44e59d46929b2e76f2ed2efda5759b67af7fd1f6172",
+      "result": "\u2713 Promoted noun_verb_naming_overlap__Alyahya2018NounVerb__R014.md \u2192 regions/noun_verb_naming_overlap.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_naming_overlap | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R015",
+      "draft": "drafts/predictors/verb_naming_over_noun_naming__Alyahya2018NounVerb__R015.md",
+      "approved_draft_sha256": "55f7ad7fd207c426a4ca9f2db4fa0f1a3d30ebbf586b6de1a3c73ab62aa47463",
+      "result": "\u2713 Promoted verb_naming_over_noun_naming__Alyahya2018NounVerb__R015.md \u2192 predictors/verb_naming_over_noun_naming.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | verb_naming_over_noun_naming | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R016",
+      "draft": "drafts/regions/noun_verb_comprehension_network__Alyahya2018NounVerb__R016.md",
+      "approved_draft_sha256": "548c90535ab2ab312ac12df1248ac67ffc5105fd1dd876ba3461ada596553893",
+      "result": "\u2713 Promoted noun_verb_comprehension_network__Alyahya2018NounVerb__R016.md \u2192 regions/noun_verb_comprehension_network.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | noun_verb_comprehension_network | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R017",
+      "draft": "drafts/regions/verb_comprehension_cluster__Alyahya2018NounVerb__R017.md",
+      "approved_draft_sha256": "3dacd9576947108591a4db72d38eb212afc3b071e353671f5f9c0d2c3a619d7b",
+      "result": "\u2713 Promoted verb_comprehension_cluster__Alyahya2018NounVerb__R017.md \u2192 regions/verb_comprehension_cluster.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | verb_comprehension_cluster | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R018",
+      "draft": "drafts/regions/naming_vs_comprehension_cluster__Alyahya2018NounVerb__R018.md",
+      "approved_draft_sha256": "c68d33c9af09b71ec2f1c31969ee49e5311b5af69b5cd76dd545f986b74e06c4",
+      "result": "\u2713 Promoted naming_vs_comprehension_cluster__Alyahya2018NounVerb__R018.md \u2192 regions/naming_vs_comprehension_cluster.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | naming_vs_comprehension_cluster | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R020",
+      "draft": "drafts/predictors/pca_language_cognitive_factors__Alyahya2018NounVerb__R020.md",
+      "approved_draft_sha256": "9d8bc56168d9f80927358d0d932f92a8edc40caa57e31d7210a5bdc7360377b6",
+      "result": "\u2713 Promoted pca_language_cognitive_factors__Alyahya2018NounVerb__R020.md \u2192 predictors/pca_language_cognitive_factors.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | pca_language_cognitive_factors | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R021",
+      "draft": "drafts/predictors/lesion_volume_covariate_noun_verb_processing__Alyahya2018NounVerb__R021.md",
+      "approved_draft_sha256": "a23fa5a77b3b8f291ed6ec4b8b5e66a34ee486a7269a1bca73beef30a8a1f441",
+      "result": "\u2713 Promoted lesion_volume_covariate_noun_verb_processing__Alyahya2018NounVerb__R021.md \u2192 predictors/lesion_volume_covariate_noun_verb_processing.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | lesion_volume_covariate_noun_verb_processing | reviewer: human:michele | tier: B"
+    },
+    {
+      "proposal": "R022",
+      "draft": "drafts/predictors/pca_language_factors__Alyahya2018NounVerb__R022.md",
+      "approved_draft_sha256": "8292795e56c4960c789f6f603db85f2829690df696ab04e56840a8ff353b5324",
+      "result": "\u2713 Promoted pca_language_factors__Alyahya2018NounVerb__R022.md \u2192 predictors/pca_language_factors.md\n  logged: 2026-12-04 | APPROVED | @Alyahya2018NounVerb | pca_language_factors | reviewer: human:michele | tier: B"
+    }
+  ]
+}
