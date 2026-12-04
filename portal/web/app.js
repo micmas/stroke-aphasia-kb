@@ -36,7 +36,7 @@ import { claimRequirements, clinicalClaimProblems } from './clinical-claim.js';
 import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, restorePassageChecks, passageCheckSources } from './shared-sample-checks.js?v=source-verification-2';
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankChapterPapers, chapterTopics } from './review-priority.js';
-import { loadChapterDrafts } from './chapter-drafts.js';
+import { loadChapterDrafts } from './chapter-drafts.js?v=annotated-sources-1';
 import { loadExportText } from './load-export.js';
 import { openAccessNote } from './open-access.js';
 import {createDysphagiaReview} from './dysphagia-review.js';

@@ -7,7 +7,7 @@ from collect_open_access import R2
 def attach_annotations(packet,url,summary):
     result=copy.deepcopy(packet)
     result['paper'].update({'original_pdf':packet['paper'].get('original_pdf',packet['paper']['pdf']),
-        'annotated_pdf':url,'annotation_passages_placed':len(summary['placed']),
+        'pdf':url,'annotated_pdf':url,'annotation_passages_placed':len(summary['placed']),
         'annotation_passages_missed':len(summary['missed'])})
     assert result['bindings']==packet['bindings'] and result['findings']==packet['findings']
     return result

@@ -46,7 +46,7 @@ def prepare(batch):
         if annotated:
             data=annotated.read_bytes();name='assets/'+hashlib.sha256(data).hexdigest()+'.pdf'
             objects[prefix+name]=(data,'application/pdf',False)
-            reviewer['paper'].update({'original_pdf':reviewer['paper']['pdf'],'annotated_pdf':'/'+prefix+name,
+            reviewer['paper'].update({'original_pdf':reviewer['paper']['pdf'],'pdf':'/'+prefix+name,'annotated_pdf':'/'+prefix+name,
                 'annotation_passages_placed':len(annotation['placed']),'annotation_passages_missed':len(annotation['missed'])})
         objects[prefix+'annotation-audit.json']=(json.dumps(annotation).encode(),'application/json',True)
         objects[prefix+'reviewer.json']=(json.dumps(reviewer,ensure_ascii=False).encode(),'application/json',True)

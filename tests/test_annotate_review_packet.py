@@ -19,4 +19,8 @@ def test_annotation_metadata_keeps_existing_review_bindings():
  result=attach_annotations(original,'/marked.pdf',{'placed':[{}],'missed':[]})
  assert result['bindings']==original['bindings'] and result['findings']==original['findings']
  assert result['paper']['original_pdf']=='/original.pdf'
+ assert result['paper']['pdf']==result['paper']['annotated_pdf']=='/marked.pdf'
+ revised=attach_annotations(result,'/marked-v2.pdf',{'placed':[{},{}],'missed':[]})
+ assert revised['paper']['original_pdf']=='/original.pdf'
+ assert revised['bindings']==original['bindings'] and revised['findings']==original['findings']
  assert 'annotated_pdf' not in original['paper']
