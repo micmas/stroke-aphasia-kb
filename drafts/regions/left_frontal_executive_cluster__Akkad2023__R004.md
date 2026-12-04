@@ -936,6 +936,16 @@ relationship_review:
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
 reviewer_marks:
+- id: duplicate-canonical-akkad-executive
+  page: 5
+  quote: Performance on the executive functions factor was uniquely related
+  status: pending
+  by: agent:codex
+  date: '2026-12-04'
+  note: Source checked against PDF pages 2-7, Tables 1-3 and Figures 1-2. This is the same analysis already
+    represented by regions/lifc_executive_cluster.md finding f1. Reconcile with that canonical finding
+    before promotion; do not count as new evidence. Preserve lesion-volume threshold qualification. See
+    logs/source-review/2026-12-04/Akkad2023.json.
 - id: relationship-source-check
   page: 5
   quote: "Performance on the executive functions factor was uniquely related \nto a cluster of voxels\
