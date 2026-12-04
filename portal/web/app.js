@@ -1,3 +1,4 @@
+import {workReporter,hasReviewWork} from './work-progress.js';
 // Stroke aphasia KB — review portal (portal/web, published by scripts/publish_portal.py).
 //
 // A private site behind Cloudflare Access. It reads the KB exports and the
@@ -104,6 +105,22 @@ async function sendAll(records) {
   for(const r of records)if(r.kind==='screen'&&r.decision==='exclude')oaPdfs.delete(r.id);
   for (const f of out.files || [out.file]) state.mine.inbox.push(f.split('/').pop());
   return out;
+}
+
+let workSync;
+function startWorkSync(){
+ workSync=workReporter({api,store,onStatus:text=>{for(const n of document.querySelectorAll('.work-sync-status'))n.textContent=text;}});
+ for(const d of draftsIndex(state.kb)){
+  const r=store.get(`review:${d.path}`,null);
+  if(r?.digest===state.bindings?.[d.path]?.digest&&hasReviewWork(r))workSync.queue(d.path,r);
+ }
+ if(!DYSPHAGIA)setInterval(async()=>{try{
+  const next=await fetch('manifest.json',{cache:'no-store'}).then(r=>r.json());
+  if(next.buildId!==state.manifest.buildId&&!document.getElementById('portal-update-notice')){
+   const notice=h('div',{id:'portal-update-notice',class:'notice',role:'status'},'A newer review library is available. Some drafts may already be approved. Your browser work is retained. ',h('button',{class:'btn',text:'Load current library',onclick:()=>location.reload()}));
+   document.getElementById('main').before(notice);
+  }
+ }catch{}},30000);
 }
 
 // ---------------------------------------------------------------- data
@@ -438,7 +455,7 @@ function draftView(path) {
   // changed draft starts afresh, the earlier state kept as `previous` for reference (review-state.js).
   const remote=state.chapterReviews?.[path];
   const { review: r, setAside } = carryOver(store.get(key, null) || remote?.review, bound?.digest);
-  const save = () => store.set(key, r);
+  const save = () => {store.set(key, r);workSync?.queue(path,r);};
   if (setAside) save();
   const pdf = paperPdf(d.citation);
   syncSampleChecks(d, r, save);
@@ -736,14 +753,14 @@ function verdictPanel(d, r, save) {
         sent[d.path] = { id: d.path, draft_digest: bound.digest, verdict: r.verdict, per_finding: [...combined.values()], by: state.me.name || state.me.email };
         store.set('draft:sent', sent);
       }
-      store.del(`review:${d.path}`);
+      store.del(`review:${d.path}`);workSync?.queue(d.path,{digest:bound.digest});
       const next = nextPaperDraft(draftsIndex(state.kb), d, x => draftProgress(x).complete);
       state.queue = { ...(state.queue || {}), topic: state.queue?.topic || 'all', paper: d.citation, query: '', filter: 'all', page: 0 };
       toast(next ? 'Review submitted. Opening the next draft from this paper.' : 'Review submitted. Returning to this paper’s list.');
       location.hash = next ? draftHref(next.path) : '#/drafts';
     } catch (e) { toast(`Not sent: ${e.message}`, true); btn.disabled = false; btn.classList.remove('working'); btn.textContent = 'Send this review'; }
   } });
-  bar.append(btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted', text: 'Saved in this browser until you send.' }));
+  bar.append(btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted work-sync-status', text: 'Review text is saved in this browser until you send. Only progress is synced to Coverage.' }));
   return frag(h('div', { class: 'verdict' }, h('h4', { text: 'Overall' }),
     h('div', { class: 'row' }, h('span', { class: 'muted', text: 'This draft should be' }), ['approve', 'agree_defer', 'reject'].map((v) => {
       const disabled = v === 'approve' && approvalBlocked;
@@ -1325,7 +1342,7 @@ async function init() {
       const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
-      window.addEventListener('hashchange',render);render();
+      startWorkSync();window.addEventListener('hashchange',render);render();
       setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){await refreshChapterDrafts(next);render();}}catch{}},30000);return;
     }
     const [me, manifest, kbText, bindings] = await Promise.all([api('me'), fetch('manifest.json', fresh).then((r) => r.json()),
@@ -1354,7 +1371,7 @@ async function init() {
     document.getElementById('who').textContent = me.email;
     document.getElementById('footerVersion').textContent = `KB ${manifest.kbCommit || '?'} · ${kb.findings?.length ?? 0} findings in the drafts export · portal built ${manifest.built || '?'}`;
     if (manifest.config?.explorerUrl) document.getElementById('explorerLink').href = manifest.config.explorerUrl;
-    window.addEventListener('hashchange', render);
+    startWorkSync();window.addEventListener('hashchange', render);
     render();
   } catch (e) {
     main.replaceChildren(h('div', { class: 'error' }, h('p', {}, h('b', { text: 'The portal could not start.' })), h('p', { text: e.message }), h('p', { class: 'small', text: 'If you reached this page without the Cloudflare Access sign-in, open the portal address again and sign in with the email the maintainer allow-listed.' })));
