@@ -20,11 +20,13 @@
         2,
         3,
         10,
-        11
+        11,
+        12
       ],
       "pages_visually_checked": [
         10,
-        11
+        11,
+        12
       ],
       "checks": [
         "Retrospective development sample; dysphagia status is not prospective swallowing recovery. Inclusion: first unilateral hemispheric stroke, age >18, 2–24 weeks, MMSE >=24; assessments on admission.",
@@ -32,7 +34,8 @@
         "Figure 3 age >65 versus 18–55 reports OR 8.107, CI 1.166–56.354 and P=.334: CI/P conflict. Withhold a significance conclusion for this coefficient.",
         "Figure 3 lobar+deep versus deep reports OR 12.893 (1.612–103.098), P=.016. Lobar alone versus deep: 6.378 (0.942–43.322), P=.058; do not conflate these.",
         "Table 5 four-indicator joint model AUC .985 (95% CI .974–.995), sensitivity .920, specificity .960, cutoff .737. This is apparent discrimination in the development sample, not validation and not an individual predictor effect.",
-        "P<.1 used in screening/abstract is not proof of a significant independent adjusted effect."
+        "P<.1 used in screening/abstract is not proof of a significant independent adjusted effect.",
+        "Table 6 visually checked: four-indicator model versus Cp+PA+ipsilateral MEP has AUC difference .0455 (CI .023–.068), P=.0001; versus PA+ipsilateral MEP .0509 (.027–.074), reported P=.0000. Cp+PA+ipsilateral MEP versus PA+ipsilateral MEP .0054 (-.005–.015), P=.2901. Preserve these exact comparators and avoid interpreting these in-sample differences as external validation."
       ]
     },
     "DYS_46b49b848e8e1373": {

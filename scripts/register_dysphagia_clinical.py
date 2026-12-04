@@ -29,7 +29,7 @@ def packet(result,previous,audit):
             comparator=row['comparison'],effect_estimate=row['estimate'],evidence_type=row['evidence_type'],
             analysis_key=row['analysis_key'],limitations=row['limitations'],source_passages=row['source_passages'],
             outcome_measurement=dict(status='requires_human_review',instruments=[],note=row['measurement']),
-            extraction_provenance=result['provenance'])
+            extraction_provenance=result['provenance'],independent_source_review=[x for x in result.get('independent_reviews',[]) if x['analysis_key']==row['analysis_key']])
         flags=[dict(id='source_verification',note='Check this atomic result against the original Methods, Results and table/figure, including direction, estimate, uncertainty, comparison and timing.'),
             dict(id='completeness',note='Check all Results, tables and figures, including null and adjusted analyses. A checked candidate does not establish complete extraction.')]
         individual=result['checks'][row['analysis_key']]

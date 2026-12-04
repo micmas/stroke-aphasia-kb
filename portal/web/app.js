@@ -1,3 +1,4 @@
+import {chapterReviewLabel} from './chapter-review-status.js';
 import {browserReviewBackup} from './review-backup.js';
 import {workReporter,hasReviewWork} from './work-progress.js';
 // Stroke aphasia KB — review portal (portal/web, published by scripts/publish_portal.py).
@@ -1194,7 +1195,7 @@ function reviewBackupControls(){
 }
 
 function mine() {
-  if(DYSPHAGIA){const rows=dysphagia.reviews();return frag(h('div',{class:'page-head'},h('h1',{text:'Reviews you have sent'})),reviewBackupControls(),h('h2',{text:'Finding reviews'}),h('table',{class:'queue'},h('thead',{},h('tr',{},...['Finding','Your assessment','Saved'].map(text=>h('th',{text})))),h('tbody',{},...Object.entries(state.chapterReviews||{}).map(([path,saved])=>h('tr',{},h('td',{},h('a',{href:draftHref(path),text:state.kb.findings.find(f=>f.source_path===path)?.claim||path})),h('td',{text:chapterReviewLabel(path,saved)}),h('td',{text:new Date(saved.updated_at).toLocaleString()}))))),h('h2',{text:'Screening decisions'}),h('p',{class:'small',text:'Your saved Dysphagia decisions. Title/abstract and full-text assessments are recorded separately.'}),h('button',{class:'btn',text:'Download decisions CSV',onclick:()=>{const data=[['id','stage','decision','reason','notes','reviewer','date'],...rows.map(r=>[r.id,r.stage,r.decision,r.reason,r.notes,r.reviewer,r.date])];const csv=data.map(row=>row.map(value=>'"'+String(value||'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=h('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),download:'dysphagia-review-decisions.csv'});link.click();URL.revokeObjectURL(link.href);}}),rows.length?h('table',{class:'queue'},h('thead',{},h('tr',{},...['Paper','Stage','Decision','Reason / notes','Saved'].map(text=>h('th',{text})))),h('tbody',{},...rows.map(r=>h('tr',{},h('td',{text:state.screeningIndex.find(c=>c.id===r.id)?.title||r.id}),h('td',{text:r.stage==='full_text'?'Full text':'Title/abstract'}),h('td',{text:r.decision}),h('td',{text:[r.reason,r.notes].filter(Boolean).join(' · ')}),h('td',{text:r.date}))))):h('p',{class:'notice',text:'Nothing sent yet.'}));}
+  if(DYSPHAGIA){const rows=dysphagia.reviews();return frag(h('div',{class:'page-head'},h('h1',{text:'Reviews you have sent'})),reviewBackupControls(),h('h2',{text:'Finding reviews'}),h('table',{class:'queue'},h('thead',{},h('tr',{},...['Finding','Your assessment','Saved'].map(text=>h('th',{text})))),h('tbody',{},...Object.entries(state.chapterReviews||{}).map(([path,saved])=>h('tr',{},h('td',{},h('a',{href:draftHref(path),text:state.kb.findings.find(f=>f.source_path===path)?.claim||path})),h('td',{text:chapterReviewLabel(path,saved,state)}),h('td',{text:new Date(saved.updated_at).toLocaleString()}))))),h('h2',{text:'Screening decisions'}),h('p',{class:'small',text:'Your saved Dysphagia decisions. Title/abstract and full-text assessments are recorded separately.'}),h('button',{class:'btn',text:'Download decisions CSV',onclick:()=>{const data=[['id','stage','decision','reason','notes','reviewer','date'],...rows.map(r=>[r.id,r.stage,r.decision,r.reason,r.notes,r.reviewer,r.date])];const csv=data.map(row=>row.map(value=>'"'+String(value||'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=h('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),download:'dysphagia-review-decisions.csv'});link.click();URL.revokeObjectURL(link.href);}}),rows.length?h('table',{class:'queue'},h('thead',{},h('tr',{},...['Paper','Stage','Decision','Reason / notes','Saved'].map(text=>h('th',{text})))),h('tbody',{},...rows.map(r=>h('tr',{},h('td',{text:state.screeningIndex.find(c=>c.id===r.id)?.title||r.id}),h('td',{text:r.stage==='full_text'?'Full text':'Title/abstract'}),h('td',{text:r.decision}),h('td',{text:[r.reason,r.notes].filter(Boolean).join(' · ')}),h('td',{text:r.date}))))):h('p',{class:'notice',text:'Nothing sent yet.'}));}
 
   const names = myRecords().sort().reverse();
   const row = (n, applied) => { const [stamp, kind, , ...rest] = n.replace(/\.json$/, '').split('_'); return h('tr', {}, h('td', { text: `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)} ${stamp.slice(9, 11)}:${stamp.slice(11, 13)}` }), h('td', { text: kind }), h('td', { text: rest.join('_') }), h('td', {}, h('span', { class: `badge ${applied ? 'badge-human' : 'badge-legacy'}`, text: applied ? 'applied' : 'waiting for the maintainer' }))); };
@@ -1377,17 +1378,6 @@ function render({ preserveScroll = false } = {}) {
   else if (head !== 'draft') window.scrollTo(0, 0);
 }
 
-function chapterReviewLabel(path,saved){
- const outcomes=(state.chapterOutcomes||[]).filter(r=>r.path===path&&r.digest===saved.digest).sort((a,b)=>String(a.applied_at).localeCompare(String(b.applied_at)));
- const outcome=outcomes.at(-1);
- if(outcome?.published)return 'Published in the KB';
- if(['stale','blocked'].includes(outcome?.status))return 'Needs attention: '+outcome.message;
- if(outcome?.rejected)return 'Rejected · removed from active drafts';
- const submission=(state.chapterSubmissions||[]).filter(r=>r.path===path&&r.digest===saved.digest).at(-1);
- if(submission?.last_error&&!submission.receipt)return 'Saved securely · GitHub delivery pending';
- if(saved.review.verdict==='approve')return 'Approval submitted · publication pending';
- return outcome?'Review recorded · not approved':submission?.receipt?'Submitted to GitHub · not approved':'Saved assessment · not submitted to GitHub';
-}
 function refreshChapterReceipts(){
  state.mine.review_receipts=Object.entries(state.chapterReviews||{}).map(([id,r])=>({id,draft_digest:r.digest,by:state.me.email,verdict:r.review.verdict,per_finding:Object.entries(r.review.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))}));
 }
