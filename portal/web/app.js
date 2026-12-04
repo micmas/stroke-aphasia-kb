@@ -1382,7 +1382,7 @@ function render({ preserveScroll = false } = {}) {
 function restoreChapterPassages(){
  if(!DYSPHAGIA||!state.me)return;
  const drafts=draftsIndex(state.kb),cache=store.get(sampleCacheKey(),{checks:{}});
- const records=[...chapterPassageReviews(state.chapterReviews,drafts,state.me.email),...chapterPassageReviews(state.centralWork,drafts,state.me.email)];
+ const records=[...chapterPassageReviews(state.chapterReviews,drafts,state.me.email,state.bindings),...chapterPassageReviews(state.centralWork,drafts,state.me.email,state.bindings)];
  restorePassageChecks(drafts,state.bindings,records,cache,sampleContext);
  store.set(sampleCacheKey(),cache);
 }

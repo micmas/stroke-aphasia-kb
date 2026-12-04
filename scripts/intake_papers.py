@@ -145,7 +145,7 @@ def identity(pdf: Path, c: dict) -> tuple[bool | None, str]:
     return False, "its DOI is not on the first pages"
 
 
-def screening_pdfs(papers_dir: Path, execute: bool) -> int:
+def screening_pdfs(papers_dir: Path, execute: bool, files: set[str] | None = None, unresolved: set[str] | None = None) -> int:
     """Step 3: link, check and name the PDFs of screening records (see the module docstring)."""
     import screening as S
     import screen as SC
@@ -153,13 +153,15 @@ def screening_pdfs(papers_dir: Path, execute: bool) -> int:
         print("papers/ not reachable")
         return 0
     cands = S.load_candidates()
-    res = SC.link_pdfs(cands)
+    res = SC.link_pdfs(cands) if files is None else SC.link_pdfs(cands,pdfs=[papers_dir/name for name in files])
     for cid, name, how in res["linked"]:
         print(f"{'linked' if execute else 'would link':12} {cid}  ←  {name}   [{how}]")
     changed = bool(res["linked"])
     renamed, bad, unsure = 0, [], []
     for c in cands:
         name = c.get("pdf_file")
+        if files is not None and name not in files:
+            continue
         if not name or c.get("duplicate_of"):
             continue
         src = papers_dir / str(name)
@@ -183,6 +185,10 @@ def screening_pdfs(papers_dir: Path, execute: bool) -> int:
         renamed += 1
         if execute:
             src.rename(papers_dir / want)
+            if files is not None:
+                files.discard(name);files.add(want)
+            if ok is None and unresolved is not None:
+                unresolved.add(want)
             c["pdf_file"] = want
             changed = True
     for cid, name, why in bad:
@@ -190,6 +196,8 @@ def screening_pdfs(papers_dir: Path, execute: bool) -> int:
               f"Open it; if it is the wrong file, move it out of papers/.")
     for cid, name, why in unsure:
         print(f"{'unchecked':12} {cid}: papers/{name} — {why}" + (" (step 2 OCRs it once ocrmypdf is installed)" if why == "no text layer" else ""))
+    if unresolved is not None:
+        unresolved.update(name for _,name,_ in bad+unsure)
     if execute and changed:
         S.save_candidates(cands)
         SC._log("PDFS-PROCESSED", "screening register",
@@ -213,6 +221,7 @@ def _cli(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--papers-dir", type=Path, default=ROOT / "papers")
     ap.add_argument("--execute", action="store_true", help="actually rename / strip / OCR")
+    ap.add_argument('--reprocess',action='store_true',help='Explicitly recheck every PDF, including completed unchanged files')
     ap.add_argument("--allow-probable", action="store_true",
                     help="also rename author/year/title matches (match_papers.py)")
     ap.add_argument("--no-ocr", action="store_true", help="skip the OCR step")
@@ -239,30 +248,58 @@ def _cli(argv=None) -> int:
             return 2
         rc |= pull_from(src, args.papers_dir, args.execute)
 
-    _banner(1, "Strip publisher cover sheets  (strip_cover_pages.py)")
-    rc |= strip_cover_pages._cli(papers + ex)
+    import intake_cache
+    def contexts():
+        import screening as S
+        by_file={c.get('pdf_file'):{k:c.get(k) for k in ('id','key','doi','title')} for c in S.load_candidates() if c.get('pdf_file')}
+        cites=match_papers.read_citations(ROOT/'citations.md')
+        return {p.name:{'candidate':by_file.get(p.name),'citation':cites.get('@'+citation_stem(p)) or cites.get(citation_stem(p)),
+                        'ocr':not args.no_ocr,'register':not args.no_register}
+                for p in args.papers_dir.glob('*.pdf')}
+    cache_path=args.papers_dir/'.intake-state.json'
+    receipts=intake_cache.load(cache_path)
+    all_pdfs=[p for p in args.papers_dir.glob('*.pdf') if not p.stem.endswith('_annotated') and not p.name.startswith('.')]
+    selected=intake_cache.pending(all_pdfs,receipts,contexts(),args.reprocess)
+    names={p.name for p in selected};unresolved=set()
+    print(f'PDF intake: {len(names)} new, changed or unfinished; {len(all_pdfs)-len(names)} unchanged completed PDFs skipped.')
+    if names:
+        _banner(1, "Strip publisher cover sheets  (strip_cover_pages.py)")
+        rc |= strip_cover_pages._cli(papers + ex + [str(args.papers_dir/n) for n in sorted(names)])
 
-    if not args.no_ocr:
+    if names and not args.no_ocr:
         _banner(2, "OCR scanned PDFs  (batch_ocr.py)")
         missing = batch_ocr.missing_tools() if args.execute else []
         if missing:
             print("skipped — OCR tools missing (macOS: brew install ocrmypdf):\n  " + "\n  ".join(missing))
             rc |= 2
         else:
-            r = batch_ocr.main(papers + ex)
-            rc |= (r if r != 1 else 0)   # 1 = some file failed; reported above
+            r = batch_ocr.main(papers + ex + ['--files',*sorted(names)])
+            rc |= r   # Failed work must remain pending for a retry.
 
     _banner(3, "Screening PDFs: link, check against the record, name  (screen.py pdfs)")
-    rc |= screening_pdfs(args.papers_dir, args.execute)
+    if names:
+        rc |= screening_pdfs(args.papers_dir, args.execute,names,unresolved)
 
-    if not args.no_register:
+    registration_failed=False
+    if names and not args.no_register:
         _banner(4, "Register new PDFs in citations.md  (register_papers.py)")
-        r = register_papers.register(args.papers_dir, ROOT / "citations.md", args.execute)
+        r = register_papers.register(args.papers_dir, ROOT / "citations.md", args.execute,files=names)
+        registration_failed=bool(r)
         if r:
             print("  ↑ these files will not be renamed or extracted until they have an entry")
 
     _banner(5, "Rename downloads to their citation key  (match_papers.py)")
-    rc |= match_papers._cli(papers + ex + (["--allow-probable"] if args.allow_probable else []))
+    if names:
+        before={p.stat().st_ino:p.name for p in args.papers_dir.glob('*.pdf') if p.name in names}
+        rc |= match_papers._cli(papers + ex + ['--files',*sorted(names)] + (["--allow-probable"] if args.allow_probable else []))
+        names={p.name for p in args.papers_dir.glob('*.pdf') if p.name in names or p.stat().st_ino in before}
+    if args.execute and rc==0 and not registration_failed:
+        ctx=contexts()
+        for name in names-unresolved:
+            p=args.papers_dir/name
+            if p.is_file() and (ctx.get(name,{}).get('candidate') or ctx.get(name,{}).get('citation')):
+                receipts[name]=intake_cache.fingerprint(p,ctx.get(name))
+        intake_cache.save(cache_path,receipts)
 
     _banner(6, "Papers status  (kb_status.py)")
     st = kb_status.collect(ROOT)

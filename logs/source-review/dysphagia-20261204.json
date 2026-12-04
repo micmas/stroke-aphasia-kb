@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "reviewer": "agent:codex",
-  "approval": "None. Source audit and corrected drafts are not human approval.",
-  "status": "in_progress",
+  "approval": "None. All 82 corrected drafts remain unapproved; no clinical finding was published by this source audit.",
+  "status": "selected_results_corrected_whole_paper_completeness_pending",
   "papers": {
     "DYS_0623975ddae48398": {
       "checks": [
@@ -24,6 +24,8 @@
         12
       ],
       "pages_visually_checked": [
+        7,
+        8,
         10,
         11,
         12
@@ -47,7 +49,8 @@
         6
       ],
       "pages_visually_checked": [
-        5
+        5,
+        6
       ],
       "checks": [
         "94 selected patients already had post-stroke dysphagia (40 supratentorial,54 infratentorial). Findings concern severity within PSD, not incidence in all stroke patients.",
@@ -55,7 +58,8 @@
         "Figure 2 separately supports higher residue (P<.001), PAS (P<.05), secretion scores (P<.05), and more vocal-fold impairment (P<.001) in infratentorial PSD; laryngopharyngeal sensation difference is not significant.",
         "Figure 3 supports higher residue in lobar than deep intracerebral strokes; PAS and secretion scores are not significant in that comparison. Brainstem versus cerebellar comparisons are not significant. Do not infer equivalence from these null tests.",
         "Time to oral feeding is FOIS>=4. Text reports group means 92 vs139 days, P=.0359; Figure 4 caption reports P=.0346. Preserve discrepancy if reporting exact log-rank P.",
-        "Observational comparisons do not establish lesion causality or treatment response."
+        "Observational comparisons do not establish lesion causality or treatment response.",
+        "Figure 4c PR curve prints P=.0015 whereas Results and caption give .015; retained in the draft. The initial FOIS<4 follow-up eligibility is stated alongside the full-cohort numbers-at-risk; denominator needs review."
       ]
     },
     "DYS_64f4b20cb103685d": {
@@ -196,5 +200,11 @@
         "Do not count component-trial rows as additional primary results from this review. Missing adverse-event reporting is not proof of safety."
       ]
     }
+  },
+  "corrected_drafts": 82,
+  "workflow_checks": {
+    "passage_restore": "Corrected passages remain checked across drafts for the same source PDF; finding verdicts and approvals are not transferred.",
+    "source_integrity": "Original dual extractions and source PDFs retained; existing gemma4:26b reviewer retained.",
+    "completeness": "Selected source-supported results were corrected; remaining comparisons and original proposals retained in each packet audit. This is not certification of whole-paper completeness."
   }
 }

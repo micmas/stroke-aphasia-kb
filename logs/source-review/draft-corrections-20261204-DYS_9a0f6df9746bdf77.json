@@ -1,0 +1,156 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U016",
+        "id": "U016",
+        "text": "In the review’s quantitative synthesis of eight studies (273 participants), tDCS added to conventional dysphagia therapy favoured swallowing function over the included control conditions (Hedges g=.698, 95% CI .458–.938, Figure 2; Results rounded g=.7). The abstract instead reports g=.55. The pooled endpoint combines swallowing-function scales and is not a specifically self-rated symptom outcome.",
+        "result_ids": [
+          "P6-S1-C11",
+          "P6-S1-C9",
+          "P4-S2-C7"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Abstract/Results effect-size conflict. Verify component comparator conditions and assessment times; do not attribute component-trial findings to this review as new primary evidence."
+        ]
+      }
+    ],
+    "pop": [],
+    "timing": [],
+    "note": "Own pooled estimate checked against Results and Figure 2. Component-trial statements and Discussion restatements retained outside the primary synthesis draft; no duplicate independent trial evidence or whole-paper completeness claim."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [
+        "U016"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U021",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U024",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U025",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U019",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U020",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

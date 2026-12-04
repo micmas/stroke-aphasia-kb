@@ -1,0 +1,23 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [],
+    "pop": [],
+    "timing": [],
+    "note": "Narrative review: no new primary empirical finding confirmed. Mechanistic descriptions and cited trial effects retained as background, not independent clinical findings."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

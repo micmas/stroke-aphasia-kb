@@ -1,0 +1,28 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [],
+    "pop": [],
+    "timing": [],
+    "note": "Narrative review: cited trial effects remain citation-chasing leads, not independent primary findings from Michou. Original source and review audit preserved."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

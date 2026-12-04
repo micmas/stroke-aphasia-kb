@@ -29,13 +29,14 @@ def packet(paper, directory, prefix):
         context=list(dict.fromkeys(unit.get('context_ids',[])+statement_sources(unit)))
         source=selected(ids,'claim')+selected([i for i in qualifiers if i not in ids],'limitation')+selected([i for i in context if i not in ids+qualifiers],'method')
         f={'id':uid,'source_path':path,'source_status':'in_review','source_id':exposure,'source_kind':'proposal','citation':citation,
-           'target':outcome,'target_kind':'unverified',
+           'target':outcome,'target_kind':unit.get('clinical_target_kind','unverified'),
+           'clinical_source_kind':unit.get('clinical_source_kind','proposal'),
            'proposal_label':f"{exposure} → {outcome}",
            'claim':unit['clinical_statement']['text'] if valid_statement(unit,passages) else '',
            'clinical_statement_status':'unverified' if valid_statement(unit,passages) else 'not_written',
            'clinical_statement_sources':unit.get('clinical_statement',{}),
            'draft_writing_provenance':unit.get('statement_provenance',{}),
-           'source_check':{'checked_by':'Draft writer; not approval','scope':'Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.','remaining':unit.get('statement_source_concerns',[]),'corrections':unit.get('source_corrections',[])},
+           'source_check':{'checked_by':'agent:codex source correction; not approval' if unit.get('statement_provenance',{}).get('source_correction') else 'Draft writer; not approval','scope':'Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.','remaining':unit.get('statement_source_concerns',[]),'corrections':unit.get('source_corrections',[])},
            'clinical_holds':[x for x in issues(unit,source_records) if x['id'] in BLOCKING_CODES],
            'relationship':unit.get('relation',''),'direction':unit.get('direction',''),'strength':'',
            'source_passages':source,'outcome_measurement':{'status':'needs_source_review','instruments':[]},

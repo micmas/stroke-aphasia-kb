@@ -166,7 +166,7 @@ def test_combined_sync_prepares_without_models_before_publishing(monkeypatch, tm
         events.append(script)
         if script == 'intake_papers.py':
             assert args[2:] == ['--execute', '--no-sync']
-            if fail_intake: raise cli.subprocess.CalledProcessError(2, args)
+            if fail_intake: return SimpleNamespace(returncode=2)
         else:
             assert script == 'publish_portal.py' and args[2:] == ['--sync']
         return SimpleNamespace(returncode=0)
@@ -174,7 +174,7 @@ def test_combined_sync_prepares_without_models_before_publishing(monkeypatch, tm
     monkeypatch.setitem(cli.sys.modules, 'portal_import', SimpleNamespace(
         INBOX=tmp_path/'absent', run=lambda *a,**k: events.append('download')))
     assert cli.main(['sync','--intake']) == (1 if fail_intake else 0)
-    assert events == (['download','intake_papers.py'] if fail_intake else
+    assert events == (['download','intake_papers.py','commit','push'] if fail_intake else
                       ['download','intake_papers.py','publish_portal.py','commit','push'])
 
 

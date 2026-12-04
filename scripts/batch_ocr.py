@@ -218,6 +218,7 @@ def main(argv=None) -> int:
     p.add_argument("--all", action="store_true",
                    help="Also probe papers that already have findings (skipped by default: "
                         "a paper that was extracted has a text layer)")
+    p.add_argument('--files', nargs='+', help='Only these PDF filenames within papers-dir')
     args = p.parse_args(argv)
 
     papers = args.papers_dir
@@ -225,6 +226,8 @@ def main(argv=None) -> int:
         p.error(f"papers dir not found: {papers}")
 
     pdfs = sorted(f for f in papers.glob("*.pdf") if not f.stem.endswith("_annotated"))
+    if args.files is not None:
+        pdfs = [f for f in pdfs if f.name in args.files]
     n_done = 0
     if not args.all:
         try:

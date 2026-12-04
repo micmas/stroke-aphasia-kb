@@ -26,6 +26,14 @@ Run `.venv/bin/python kb.py sync` to download uploaded PDFs and publish their
 completion receipts. This does not start extraction or review, approve findings,
 or run intake/OCR. To download and prepare in one action, use
 `.venv/bin/python kb.py sync --intake` once processing is idle, or add `--wait`.
+
+Intake keeps local completion receipts in `papers/.intake-state.json`. After an
+initial pass establishes those receipts, unchanged completed PDFs skip cover-page
+checking, OCR, identity checking and renaming. New files, changed PDF bytes or
+changed paper identities are checked; failed or unresolved work stays pending.
+Use `scripts/intake_papers.py --execute --reprocess` only to deliberately recheck
+everything. Portal sync already uploads only changed file hashes; scanning its
+index is not uploading every PDF again.
 Sync verifies uploaded bytes against both the working PDF and same-record files in
 `_originals`. An already received original is acknowledged even if intake changed
 the working copy. A genuinely different replacement remains pending for review;
@@ -478,3 +486,19 @@ drafts with scripts/snapshot_checked_drafts.py --run-dir <source-check-output>
 regenerate the exports, check them and commit. The publication manifest records
 the source hashes; changed versions are reported for reconciliation rather than
 silently replacing a reviewed draft. This step does not start models.
+
+For existing Dysphagia batches, `scripts/rewrite_dysphagia_drafts.py BATCH --output NEW_BATCH`
+rewrites the saved proposals with their recorded reviewer model. It preserves the
+original dual extractions and source IDs; it does not re-extract or approve evidence.
+Verify the Results text first and use tables and figures to check estimates,
+comparators and qualifications. Consolidate repeated descriptions of one analysis,
+and retain an explicit audit of split, held and corrected proposals. Fluency and
+proposal counts do not establish completeness.
+
+After source review, `scripts/sync_review_aids.py NEW_BATCH --upload` uploads private
+annotated copies and registers the exact packets under `chapters/dysphagia/packets/`.
+Commit and merge those packet changes and wait for the Dysphagia review deployment
+before telling reviewers the new queue is online. Saved reviews, submitted reviews
+and approved published findings are separate states. Source corrections are not
+human approvals; only an explicit authorized approval that passes the shared checks
+publishes a finding. Existing review histories are retained when a packet changes.

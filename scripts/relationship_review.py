@@ -697,7 +697,20 @@ def review_one(run_dir, row, output, model, host, budget, tags):
         if chapter=='dysphagia':
             from dysphagia_draft_writer import write_statement
             pdf=resolve_paper(Path(row['pdf']).parent,Path(row['pdf']).name)
-            units=[write_statement(unit,sources,frame,tables,pdf,output/'clinical-statements'/unit['id'],model,host,min(budget,6000)) for unit in units]
+            rewritten=[]
+            for unit in units:
+                try:
+                    rewritten.append(write_statement(unit,sources,frame,tables,pdf,output/'clinical-statements'/unit['id'],model,host,min(budget,6000)))
+                except Exception as exc:
+                    # Preserve a failed candidate and keep the paper auditable.
+                    # A wording failure is not evidence that the result is absent.
+                    import copy
+                    held=copy.deepcopy(unit)
+                    held['statement_scope_status']='unresolved'
+                    held['statement_source_concerns']=['Draft wording failed validation; original proposal retained: '+str(exc)[:500]]
+                    rewritten.append(held)
+                    issues.append('Draft wording failed validation for '+unit['id'])
+            units=rewritten
         for unit in units:
             label = normalized(unit['exposure']['text']); outcome = normalized(unit['outcome']['text'])
             unit['conditional_or_conflicting_unit_ids'] = [other['id'] for other in units if other is not unit and label and

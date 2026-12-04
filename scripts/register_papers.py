@@ -187,7 +187,7 @@ def screening_files(root: Path = ROOT) -> set[str]:
         return set()
 
 
-def register(papers_dir: Path, citations: Path, execute: bool, skip: set[str] | None = None) -> int:
+def register(papers_dir: Path, citations: Path, execute: bool, skip: set[str] | None = None, files: set[str] | None = None) -> int:
     skip = screening_files() if skip is None else skip
     cites = read_citations(citations)
     known = {k: v["doi"] for k, v in cites.items() if v.get("doi")}
@@ -197,6 +197,8 @@ def register(papers_dir: Path, citations: Path, execute: bool, skip: set[str] | 
     offline = False
 
     for f in sorted(papers_dir.glob("*.pdf")):
+        if files is not None and f.name not in files:
+            continue
         if f.stem.endswith("_annotated") or citation_stem(f).lower() in keys_lower:
             continue
         if f.name in skip or SCREENING_FILE.match(f.name):

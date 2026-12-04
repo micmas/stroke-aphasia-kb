@@ -211,6 +211,7 @@ def _cli(argv=None) -> int:
     ap.add_argument("--execute", action="store_true", help="actually rename")
     ap.add_argument("--allow-probable", action="store_true",
                     help="with --execute: also rename author/year/title matches")
+    ap.add_argument('--files', nargs='+', help='Only these filenames within papers-dir')
     args = ap.parse_args(argv)
 
     cites = read_citations(args.citations)
@@ -222,6 +223,8 @@ def _cli(argv=None) -> int:
     except Exception:  # noqa: BLE001
         by_file = {}
     for f in sorted(args.papers_dir.iterdir()):
+        if args.files is not None and f.name not in args.files:
+            continue
         if f.suffix.lower() not in (".pdf", ".txt") or f.name.startswith("."):
             continue
         stem = citation_stem(f)

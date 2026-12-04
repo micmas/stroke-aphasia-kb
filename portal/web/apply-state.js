@@ -1,6 +1,10 @@
 // Presentation only: counts come from the workflow, never from a timer or inbox deltas.
 export function applyState(run) {
   if (!run) return { label: '', busy: false, poll: false, next: '' };
+  if (['queued','waiting','pending','requested'].includes(run.status)) return {
+    label:'Waiting in GitHub’s queue…',busy:true,poll:true,
+    next:'Your decisions are saved. This batch is waiting for the current apply run or an available runner; no local command is needed.'
+  };
   if (run.status !== 'completed') {
     const p = run.progress;
     const phase = p?.phase === 'published' ? 'publishing' : run.phase || p?.phase;

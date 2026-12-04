@@ -1811,7 +1811,7 @@ def _title_words(t: str) -> list[str]:
     return [w for w in re.findall(r"[a-z]{4,}", str(t or "").lower()) if w not in _TITLE_STOP]
 
 
-def link_pdfs(candidates: list[dict], verbose: bool = True) -> dict:
+def link_pdfs(candidates: list[dict], verbose: bool = True, pdfs: list[Path] | None = None) -> dict:
     """PDFs in papers/ not named after a citation key, linked to their screening record.
 
     The paper's own DOI is the first DOI on its first pages that matches a candidate
@@ -1834,7 +1834,7 @@ def link_pdfs(candidates: list[dict], verbose: bool = True) -> dict:
     rows = {r["id"]: r for r in S.enrich(live, {})}
     open_ = [c for c in live if rows[c["id"]]["stage"] in ("awaiting_ft", "unsure_ft", "included", "awaiting_ta", "unsure_ta")]
     linked_files = {c.get("pdf_file") for c in live if c.get("pdf_file")}
-    for f in sorted(papers.glob("*.pdf")):
+    for f in sorted(pdfs if pdfs is not None else papers.glob("*.pdf")):
         if citation_stem(f).lower() in keys or f.stem.endswith("_annotated"):
             continue
         try:

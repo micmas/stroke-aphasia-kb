@@ -19,7 +19,8 @@ test('Dysphagia corrections remain checked and restore across drafts from centra
  assert.equal(validateReview(r,findings[0],loaded.bindings[first.path],false),null);
  const saved={[first.path]:{review:r,saved_at:'2026-12-04T06:00:00Z'}};
  const context=d=>({reviewer:'reviewer@example.org',digest:loaded.bindings[d.path].digest,pdfFingerprint:loaded.papers[citation].sha256});
- const cache={};restorePassageChecks(drafts,loaded.bindings,chapterPassageReviews(saved,drafts,'reviewer@example.org'),cache,context);
+ const cache={};restorePassageChecks(drafts,loaded.bindings,chapterPassageReviews(saved,drafts,'reviewer@example.org',loaded.bindings),cache,context);
+ assert.deepEqual(chapterPassageReviews(saved,drafts,'reviewer@example.org',{[first.path]:{digest:'d'.repeat(64)}}),[]);
  const other=freshReview(digest);applySharedSampleChecks(second,other,cache,context(second));
  assert.deepEqual(other.findings.U002.passageEdits[0],{quote:'Corrected passage.',page:3});
  assert.equal(other.findings.U002.passages[0],'fine');

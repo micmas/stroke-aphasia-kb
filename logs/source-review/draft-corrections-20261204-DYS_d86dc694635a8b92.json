@@ -1,0 +1,224 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U011",
+        "id": "U011",
+        "text": "In 113 acute MCA ischemic stroke patients assessed with FEES, the multivariable left-hemisphere segment model retained an association between left lentiform nucleus status and dysphagia (OR .089, 95% CI .021–.379; P=.001). ASPECTS subtracts a point for ischemic involvement: the OR below 1 refers to preservation, not protection from a lesion.",
+        "result_ids": [
+          "P4-S1-C2"
+        ],
+        "exposure": "left lentiform nucleus preservation on ASPECTS",
+        "outcome": "FEES-defined dysphagia",
+        "concerns": [
+          "Observational segment association; do not invert the lesion-score coding or infer causality."
+        ]
+      },
+      {
+        "original": "U012",
+        "id": "U012",
+        "text": "In 113 acute MCA ischemic stroke patients assessed with FEES, the multivariable left-hemisphere segment model retained an association between left insula status and dysphagia (OR .209, 95% CI .066–.660; P=.008). ASPECTS subtracts a point for ischemic involvement: the OR below 1 refers to preservation, not protection from a lesion.",
+        "result_ids": [
+          "P4-S1-C2"
+        ],
+        "exposure": "left insula preservation on ASPECTS",
+        "outcome": "FEES-defined dysphagia",
+        "concerns": [
+          "Observational segment association; do not invert the lesion-score coding or infer causality."
+        ]
+      },
+      {
+        "original": "U007",
+        "id": "U007",
+        "text": "In 113 acute MCA ischemic stroke patients assessed with FEES, dysphagia frequency did not differ significantly between left and right MCA infarctions (40/72 and 22/41; P=.500). A null comparison does not establish equivalence.",
+        "result_ids": [
+          "P3-S3-C7"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U015",
+        "id": "U015",
+        "text": "Among dysphagic patients in the acute MCA stroke cohort, FEDSS severity did not differ significantly between left- and right-hemisphere strokes (median 4.5 [IQR 4–5], n=40; 4.0 [2.75–5], n=22; P=.578).",
+        "result_ids": [
+          "P4-S1-C11"
+        ],
+        "exposure": "Left compared with right MCA infarction",
+        "outcome": "FEDSS dysphagia severity",
+        "concerns": []
+      },
+      {
+        "original": "U021",
+        "id": "U021",
+        "text": "In 113 acute MCA ischemic stroke patients assessed with FEES, higher left ASPECT sum score was associated with lower odds of dysphagia after age/sex adjustment (OR .617, 95% CI .457–.834; P=.002). This association was lost after adding NIHSS because of collinearity; it is not an unconditional independent predictor.",
+        "result_ids": [
+          "P4-S1-C9",
+          "P4-S1-C10"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U021",
+        "id": "U101",
+        "text": "In 113 acute MCA ischemic stroke patients assessed with FEES, in the left-hemisphere model including ASPECT sum score, age and sex, NIHSS retained an association with dysphagia (OR 1.206, 95% CI 1.064–1.367; P=.003), while ASPECT sum score lost predictive value with NIHSS included.",
+        "result_ids": [
+          "P4-S1-C10"
+        ],
+        "exposure": "NIHSS score in the adjusted left-hemisphere model",
+        "outcome": "FEES-defined dysphagia",
+        "concerns": []
+      },
+      {
+        "original": "U016",
+        "id": "U016",
+        "text": "In 113 acute MCA ischemic stroke patients assessed with FEES, no significant association was detected between pneumonia and the three left-hemisphere hotspot segments (lentiform nucleus, insula and frontal operculum). This is a separate endpoint from dysphagia presence and does not establish absence of a pneumonia association.",
+        "result_ids": [
+          "P5-S1-C2"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      }
+    ],
+    "pop": [],
+    "timing": [],
+    "note": "Results segment models, hemisphere/null severity comparison and NIHSS qualification checked. Preserved-score coding clarified. Overlapping hotspot combinations and remaining null segment estimates remain in the original source record for completeness review."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U003",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [
+        "U007"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [
+        "U011"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [
+        "U012"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [
+        "U015"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [
+        "U016"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U019",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U020",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U021",
+      "mapped_to": [
+        "U021",
+        "U101"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}

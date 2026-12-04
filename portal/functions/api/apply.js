@@ -60,11 +60,17 @@ export async function runProgress(env, run) {
   return result;
 }
 
+export function selectApplyRun(runs) {
+  // A newer pending run must not hide the older batch holding the workflow lock.
+  return runs.find(r => r.status === 'in_progress')
+    || runs.find(r => ['queued','waiting','pending','requested'].includes(r.status)) || runs[0];
+}
+
 async function latestRun(env) {
-  const res = await gh(env, `actions/workflows/${WORKFLOW}/runs?per_page=1`);
+  const res = await gh(env, `actions/workflows/${WORKFLOW}/runs?branch=${encodeURIComponent(env.GITHUB_BRANCH || 'main')}&per_page=100`);
   if (res.status === 404) return null;                       // the workflow file is not on the branch yet
   if (!res.ok) throw Object.assign(new Error(`GitHub ${res.status} reading the workflow runs`), { status: 502 });
-  const run = (await res.json()).workflow_runs?.[0];
+  const run = selectApplyRun((await res.json()).workflow_runs || []);
   return run ? { status: run.status, conclusion: run.conclusion, started: run.run_started_at || run.created_at, updated: run.updated_at, url: run.html_url, event: run.event, ...(await runProgress(env, run)) } : null;
 }
 

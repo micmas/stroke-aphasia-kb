@@ -151,11 +151,15 @@ def sync(args, with_intake=False):
         sys.path.insert(0, str(ROOT / 'scripts'))
         import portal_import as importer
         importer.run(True, False, 'pdf', intake=False)
+        intake_status = 0
         if with_intake:
-            subprocess.run([sys.executable, str(ROOT / 'scripts/intake_papers.py'),
-                            '--execute', '--no-sync'], cwd=ROOT, check=True)
-            subprocess.run([sys.executable, str(ROOT / 'scripts/publish_portal.py'),
-                            '--sync'], cwd=ROOT, check=True)
+            intake_status = subprocess.run([sys.executable, str(ROOT / 'scripts/intake_papers.py'),
+                            '--execute', '--no-sync'], cwd=ROOT).returncode
+            if not intake_status:
+                intake_status = subprocess.run([sys.executable, str(ROOT / 'scripts/publish_portal.py'),
+                            '--sync'], cwd=ROOT).returncode
+            if intake_status:
+                print('Some PDF preparation or upload work remains. Download receipts are still saved; retry sync --intake for unfinished work.')
         files = git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', *paths)
         files = list(dict.fromkeys(f for f in files.split('\0') if f))
         if files:
@@ -166,7 +170,7 @@ def sync(args, with_intake=False):
         remaining = sum(json.loads(p.read_text()).get('kind') == 'pdf'
                         for p in importer.INBOX.glob('*.json'))
         print(f'Sync published. {remaining} PDF upload(s) remain. No models started.')
-        return 1 if remaining else 0
+        return 1 if remaining or intake_status else 0
 
 
 def main(argv=None):
