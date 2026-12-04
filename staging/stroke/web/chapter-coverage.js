@@ -58,7 +58,7 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
   const exclusionSummary=node('div',{},paragraph('Exclusion reasons will appear when current screening results load.'));
   const page = coveragePage({chapter:collectionName==='Dysphagia'?'dysphagia':'practice',meta, tiles, diagram,
     flowIntro:[
-      node('p', {class:'small muted', text:'Database records, duplicates removed and the initial pool for title/abstract screening are populated. The screening pool is the number remaining after deduplication, not completed reviews. Saved screening counts are refreshed below. Unreported retrieval, approval and publication totals remain blank. Blank boxes do not mean zero.'}),
+      node('p', {class:'small muted', text:'Database records, duplicates removed and the initial pool for title/abstract screening are populated. The screening pool is the number remaining after deduplication, not completed reviews. Saved screening counts are refreshed below. Retrieval uses the same rules as Aphasia: papers retained after title/abstract screening are sought; only an explicit not-retrieved decision counts as not retrieved. Pending and unsure papers are not counted as assessed. Unreported approval and publication totals remain blank. Blank boxes do not mean zero.'}),
       paragraph('Select “Records from databases” to see the export details below.'),
     ],
     exclusions:[exclusionSummary],
@@ -83,13 +83,14 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
       live.replaceChildren(summaryTiles([
         {value:number(manifest.raw_records),label:'database records',detail:'Before deduplication'},
         {value:number(ta.screened),label:'screened',detail:`Title/abstract · ${number(ta.include)} kept · ${number(ta.exclude)} excluded · ${number(ta.unsure)} unsure / conflicting`},
-        {value:number(ft.include),label:'included at full text',detail:`${number(ft.screened)} assessed · ${number(ft.exclude)} excluded · ${number(ft.unsure)} unsure / conflicting`},
+        {value:number(ft.include),label:'included at full text',detail:`${number(data.retrieval.assessed)} assessed · ${number(ft.exclude)} excluded · ${number(ft.unsure)} unsure / conflicting`},
         {value:data.review_aids===null?null:number(data.review_aids),label:'saved review aids',detail:'Unapproved · source checks required'},
       ]),paragraph(`Checked ${new Date(data.updated_at).toLocaleString()}. Refreshes every 30 seconds while this page is open. Conflicting reviewer decisions remain unresolved; full-text totals require current title/abstract inclusion.`));
       exclusionSummary.replaceChildren(...['title_abstract','full_text'].map(stage=>paragraph(`${stage==='title_abstract'?'Title/abstract':'Full text'}: ${Object.entries(data[stage].reasons).map(([reason,count])=>`${reason.replaceAll('_',' ')} (${number(count)})`).join('; ')||'No saved exclusions'}`)));
       diagramWrap.replaceChildren(prismaDiagram(index,{identificationOnly:true,initialScreeningRecords:manifest.unique_records,reportedCounts:{
         'Records screened (title/abstract)':ta.screened,excluded_ta:ta.exclude,
-        'Reports assessed for eligibility':ft.screened,excluded_ft:ft.exclude,
+        'Reports sought for retrieval':data.retrieval.sought,db_not_retrieved:data.retrieval.not_retrieved,
+        'Reports assessed for eligibility':data.retrieval.assessed,excluded_ft:ft.exclude,
         'Papers included':ft.include,
       }}));
 

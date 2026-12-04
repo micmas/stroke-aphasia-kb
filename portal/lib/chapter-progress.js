@@ -12,6 +12,23 @@ export function summarise(rows){
  }
  return counts;
 }
+// Match Aphasia's screening.py PRISMA stages: pending and unsure are not assessed.
+export function fullTextProgress(rows,sought){
+ const groups=new Map();for(const r of rows){if(!groups.has(r.record_id))groups.set(r.record_id,[]);groups.get(r.record_id).push(r);}
+ const assessedRows=[];let notRetrieved=0,unsure=0,decided=0;
+ for(const list of groups.values()){
+  const active=list.filter(r=>['include','exclude','unsure'].includes(JSON.parse(r.value).decision));if(!active.length)continue;
+  decided++;
+  const stages=new Set(active.map(r=>{const d=JSON.parse(r.value);return d.decision==='exclude'&&d.reason==='not_retrieved'?'not_retrieved':d.decision;}));
+  if(stages.size===1&&stages.has('not_retrieved')){notRetrieved++;continue;}
+  if(stages.size>1||stages.has('unsure')){unsure++;assessedRows.push(...active.map(r=>({...r,value:JSON.stringify({...JSON.parse(r.value),decision:'unsure'})})));}
+  else assessedRows.push(...active);
+ }
+ const fullText=summarise(assessedRows);
+ // Preserve the disagreement count even though conflicting stages remain unresolved.
+ fullText.conflicts=[...groups.values()].filter(list=>new Set(list.map(r=>JSON.parse(r.value)).filter(d=>['include','exclude','unsure'].includes(d.decision)).map(d=>d.decision==='exclude'&&d.reason==='not_retrieved'?'not_retrieved':d.decision)).size>1).length;
+ return {full_text:fullText,retrieval:{sought,not_retrieved:notRetrieved,assessed:fullText.include+fullText.exclude,awaiting_full_text:sought-decided,unsure_full_text:unsure}};
+}
 export async function chapterProgress(db,bucket,chapter){
  const queries=chapter==='practice'?['title_abstract','full_text'].map(stage=>db.prepare('SELECT record_id,value FROM practice_decisions WHERE stage = ?').bind(stage)):[db.prepare('SELECT record_id,value FROM screening_decisions'),db.prepare('SELECT record_id,value FROM fulltext_decisions')];
  const [ta,ft]=await db.batch(queries);
@@ -20,5 +37,5 @@ export async function chapterProgress(db,bucket,chapter){
  const byId=new Map();for(const row of ta.results){if(!byId.has(row.record_id))byId.set(row.record_id,[]);byId.get(row.record_id).push(row);}
  for(const [id,rows]of byId)if(summarise(rows).include===1)eligible.add(id);
  const index=await bucket.get('review-aids/index.json');const aids=index?await index.json():null;
- return {updated_at:new Date().toISOString(),title_abstract:summarise(ta.results),full_text:summarise(ft.results.filter(r=>eligible.has(r.record_id))),review_aids:aids?new Set(aids.papers.map(p=>p.id)).size:null,review_aids_updated_at:aids?.updated_at||null,approved_findings:null};
+ return {updated_at:new Date().toISOString(),title_abstract:summarise(ta.results),...fullTextProgress(ft.results.filter(r=>eligible.has(r.record_id)),eligible.size),review_aids:aids?new Set(aids.papers.map(p=>p.id)).size:null,review_aids_updated_at:aids?.updated_at||null,approved_findings:null};
 }
