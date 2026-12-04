@@ -35,7 +35,7 @@ def active_jobs():
     """Include older script launches that predate the shared command lock."""
     result = subprocess.run(['ps', '-axo', 'pid=,command='], check=True,
                             capture_output=True, text=True)
-    runners = ('dysphagia_clinical.py', 'batch_dual_extract.py', 'dual_extract.py', 'review_dual_extract.py',
+    runners = ('batch_dual_extract.py', 'dual_extract.py', 'review_dual_extract.py',
                'extract_analysis_inventory.py', 'batch_extract.py', 'auto_review.py',
                'extract.py', 'recheck_drafts.py', 'refocus.py', 'intake_papers.py', 'source_check_relationships.py')
     jobs = []

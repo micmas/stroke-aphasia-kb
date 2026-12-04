@@ -157,39 +157,6 @@ This requires a fresh review output directory. Earlier label-only packets are no
 repaired automatically, and these checks do not certify clinical accuracy or table
 interpretation. Validate a small source-reviewed pilot before a full batch.
 
-For table-heavy Dysphagia papers, the whole-paper clinical path also supplies the
-original page images to a writer and a checker with different model weights:
-
-```bash
-.venv/bin/python scripts/dysphagia_clinical.py \
-  --manifest /absolute/path/to/batch/manifest.json \
-  --output /absolute/path/outside/repository/clinical-run
-```
-
-Pilot with `--papers DYS_<id>` first. Each output directory is bound to the source
-PDF, code, prompts and model weights; use a new directory after changing any of
-these. Truncated responses are retained for diagnosis but cannot become packets.
-Inspect `result.json`, `writer.json` and `checker.json` against the original
-Results, tables and figures. Missing results and source contradictions remain
-explicit; model agreement is not human approval. Narrative reviews may supply
-citation leads without supplying independent empirical findings.
-
-Prepare annotated packet previews, then inspect their claims and highlighted PDFs:
-
-```bash
-.venv/bin/python scripts/register_dysphagia_clinical.py \
-  /absolute/path/outside/repository/clinical-run \
-  --cache /absolute/path/outside/repository/packet-previews
-```
-
-After the source audit, repeat registration with `--upload` to put annotated PDF
-copies in the private bucket and update `chapters/dysphagia/packets/`. Commit those
-packets and the essential source audit, run the repository checks, and merge to
-`main`. Deployment builds the review queue from those exact registered versions.
-Uploading PDFs alone does not update the queue. Original PDFs and previous saved
-assessments remain preserved; a changed draft requires a review of its new version.
-Approval is a separate browser action, processed through the shared GitHub inbox.
-
 The reviewer selects a provisional study frame, then proposes relationships from
 small groups of likely results, disagreements and flagged passages. Context is
 kept separate from target evidence. Other passages retain visible dispositions
