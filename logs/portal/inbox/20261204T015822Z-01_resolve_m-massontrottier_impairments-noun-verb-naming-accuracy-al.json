@@ -1,0 +1,20 @@
+{
+ "kind": "resolve",
+ "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+ "citation": "@Alyahya2018NounVerb",
+ "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa",
+ "finding_ids": [
+  "f1"
+ ],
+ "resolutions": [
+  {
+   "id": "relationship-source-check",
+   "confirmed": true,
+   "note": "verified"
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-04T01:58:22.546Z",
+ "portal": 1
+}

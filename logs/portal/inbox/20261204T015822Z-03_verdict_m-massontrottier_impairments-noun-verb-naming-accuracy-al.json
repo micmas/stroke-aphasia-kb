@@ -1,0 +1,133 @@
+{
+ "kind": "verdict",
+ "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+ "citation": "@Alyahya2018NounVerb",
+ "verdict": "approve",
+ "rationale": "",
+ "per_finding": [
+  {
+   "id": "f1",
+   "verdict": "agree",
+   "concern": "",
+   "supports_approval": true,
+   "passages": {
+    "0": "fine",
+    "1": "fine",
+    "2": "fine",
+    "3": "fine",
+    "4": "fine",
+    "5": "fine",
+    "6": "fine"
+   },
+   "passage_check_sources": {
+    "0": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:55:54.213Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "0",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    },
+    "1": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:56:42.230Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "1",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48",
+     "correction": {
+      "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+      "page": 3
+     }
+    },
+    "2": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:56:27.512Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "2",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    },
+    "3": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:56:52.640Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "3",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48",
+     "correction": {
+      "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+      "page": 3
+     }
+    },
+    "4": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:56:03.180Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "4",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    },
+    "5": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:57:35.530Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "5",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    },
+    "6": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:57:59.479Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "6",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    }
+   }
+  }
+ ],
+ "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa",
+ "finding_ids": [
+  "f1"
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-04T01:58:22.546Z",
+ "portal": 1
+}
