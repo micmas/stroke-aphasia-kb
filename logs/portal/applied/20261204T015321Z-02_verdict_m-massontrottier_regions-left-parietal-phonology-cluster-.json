@@ -119,7 +119,7 @@
      },
      "pdf_fingerprint": "39f5b077194c3427",
      "correction": {
-      "quote": "In order to ensure that the results were not merely attrib­utable to lesion size, each participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM.",
+      "quote": "In order to ensure that the results were not merely attrib\u00adutable to lesion size, each participants\u2019 lesion volume was calculated \nfrom the lesion identified by the automated lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM.",
       "page": 5
      }
     },
@@ -174,8 +174,15 @@
  "submitted": "2026-12-04T01:53:21.626Z",
  "portal": 1,
  "_outcome": {
-  "status": "recorded",
-  "message": "left_parietal_phonology_cluster__Akkad2023__R001.md: approve by michele (1/1 findings agreed)",
-  "at": "2026-12-04T03:22:51+00:00"
- }
+  "status": "applied",
+  "message": "Applied the existing human approval after reconstructing the trusted submission from c142cfe and verifying that the only scientific-content changes were its exact submitted passage corrections. Promoted via the standard promotion pipeline; no new approval decision.",
+  "at": "2026-12-04T03:28:46.747984+00:00"
+ },
+ "_outcome_history": [
+  {
+   "status": "recorded",
+   "message": "left_parietal_phonology_cluster__Akkad2023__R001.md: approve by michele (1/1 findings agreed)",
+   "at": "2026-12-04T03:22:51+00:00"
+  }
+ ]
 }

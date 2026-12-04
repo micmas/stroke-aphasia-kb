@@ -78,5 +78,9 @@
     "Page 6 prints executive factor lesion-volume r=-0.426, p=0.10. Retain as reported and unresolved; do not silently correct or infer significance."
   ],
   "completeness": "Two remaining drafts do not comprise the entire paper. Canonical entries already cover semantic and verbal-working-memory clusters and the separate post-hoc BA44/45 linguistic/non-linguistic results. Whole-paper completeness is not certified.",
-  "approval_status": "Existing human source checks and approval requests preserved. No new human approval recorded by this audit."
+  "approval_status": "Existing human source checks and approval requests preserved. No new human approval recorded by this audit.",
+  "application": {
+    "phonology": "Existing human approval applied via promote.py after exact replay verification of the submitted passage-only changes.",
+    "executive": "Duplicate of canonical lifc_executive_cluster f1; held."
+  }
 }

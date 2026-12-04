@@ -8,29 +8,32 @@ findings:
     status: behaviour_label_present
     category: behaviour_or_language_construct
     original_target: phonological_factor
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: needs_source_review
     instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    note: Outcome instrument/task is not yet verified for this finding. Do not infer
+      it from the predictor or a paper-wide test list.
   target: phonological_factor
   target_kind: impairment
-  claim: Performance on the phonological factor was uniquely correlated with a cluster of voxels in the
-    left parietal lobe, with peak voxels in the left superior parietal lobe and intraparietal sulcus,
-    including voxels in the left inferior parietal lobule.
+  claim: Performance on the phonological factor was uniquely correlated with a cluster
+    of voxels in the left parietal lobe, with peak voxels in the left superior parietal
+    lobe and intraparietal sulcus, including voxels in the left inferior parietal
+    lobule.
   direction: likely
   relationship: correlational
   method: VBCM
   sample:
     n: 36
-    population: English speakers with chronic aphasia following a single left-hemisphere stroke and long-term
-      speech production deficits (anomia), with relatively intact comprehension and no speech apraxia
+    population: English speakers with chronic aphasia following a single left-hemisphere
+      stroke and long-term speech production deficits (anomia), with relatively intact
+      comprehension and no speech apraxia
     phase: not_reported
-    time_post_onset: at least 12 months post-stroke; concurrent association between imaging and assessment
+    time_post_onset: at least 12 months post-stroke; concurrent association between
+      imaging and assessment
   statistics:
     threshold: not_transcribed
   confounders_controlled: []
@@ -40,37 +43,42 @@ findings:
     description: Not transcribed; see source passages and claim.
   author_limitations:
   - Small sample size
-  - Structural MRI scans were not optimised for the detection of white matter fibre bundles
+  - Structural MRI scans were not optimised for the detection of white matter fibre
+    bundles
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion overlap with a voxel-based correlational morphology (VBCM)
-    analysis of a latent phonological factor (derived via PCA of behavioral tests including word and non-word
-    repetition). The phonological factor was one of four orthogonal PCA factors entered simultaneously
-    as covariates; Analysis controlled for lesion volume. Additional metadata has not been transcribed;
-    review the pending-field flags before approval. PDF image reading (P2-S4-C13, two-model agreement,
-    human verification pending): Participants
+  notes: 'Exposure measurement: Patient lesion overlap with a voxel-based correlational
+    morphology (VBCM) analysis of a latent phonological factor (derived via PCA of
+    behavioral tests including word and non-word repetition). The phonological factor
+    was one of four orthogonal PCA factors entered simultaneously as covariates; Analysis
+    controlled for lesion volume. Additional metadata has not been transcribed; review
+    the pending-field flags before approval. PDF image reading (P2-S4-C13, two-model
+    agreement, human verification pending): Participants
 
 
-    Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
-    in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data) Original
-    text-layer quotation is preserved below. PDF image reading (P2-S5-C2, two-model agreement, human verification
-    pending): . All were at
+    Thirty-six English speakers with chronic aphasia following a single left-hemisphere
+    stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1
+    for demographic and clinical data) Original text-layer quotation is preserved
+    below. PDF image reading (P2-S5-C2, two-model agreement, human verification pending):
+    . All were at
 
     least 12 months post-stroke and at the time of scanning and assessment,
 
     had normal hearing, normal or corrected-to-normal visual acuity and no
 
-    previous history of significant neurological or psychiatric disease Original text-layer quotation
-    is preserved below. PDF image reading (P3-S1-C1, two-model agreement, human verification pending):
-    (Swinburn et al., 2004); (iii) relatively spared ability to repeat single
+    previous history of significant neurological or psychiatric disease Original text-layer
+    quotation is preserved below. PDF image reading (P3-S1-C1, two-model agreement,
+    human verification pending): (Swinburn et al., 2004); (iii) relatively spared
+    ability to repeat single
 
     monosyllabic words from the Psycholinguistic Assessments of Language
 
     Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as
 
-    determined by the Apraxia Battery for Adults (Dabul, 2000) Original text-layer quotation is preserved
-    below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper;
-    new candidate IDs do not carry earlier decisions forward.'
+    determined by the Apraxia Battery for Adults (Dabul, 2000) Original text-layer
+    quotation is preserved below. Reconcile this new analysis with earlier drafts
+    and source-review decisions for the paper; new candidate IDs do not carry earlier
+    decisions forward.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -101,69 +109,76 @@ findings:
   source_passages:
   - section: Original source P5-S2-C8
     page: 5
-    quote: "Performance on the phonological factor was uniquely correlated \nwith a cluster of voxels\
-      \ in the left parietal lobe, with peak voxels in the \nleft superior parietal lobe and intraparietal\
-      \ sulcus."
+    quote: "Performance on the phonological factor was uniquely correlated \nwith\
+      \ a cluster of voxels in the left parietal lobe, with peak voxels in the \n\
+      left superior parietal lobe and intraparietal sulcus."
     supports: claim
   - section: Original source P5-S2-C9
     page: 5
     quote: "The cluster also \nincluded voxels in the left inferior parietal lobule."
     supports: claim
   - page: 2
-    quote: "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke\
-      \ participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and\
-      \ clinical data)."
+    quote: "Thirty-six English speakers with chronic aphasia following a single \n\
+      left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \n\
+      overlap map, Table 1 for demographic and clinical data)."
     section: Original source P2-S4-C13
     supports: sample
   - section: Original source P2-S5-C2
     page: 2
-    quote: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad\
-      \ normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant\
-      \ neurological or psychiatric disease."
+    quote: "All were at \nleast 12 months post-stroke and at the time of scanning\
+      \ and assessment, \nhad normal hearing, normal or corrected-to-normal visual\
+      \ acuity and no \nprevious history of significant neurological or psychiatric\
+      \ disease."
     supports: sample
   - page: 2
-    quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive\
-      \ Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy\
-      \ score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test (Swinburn\
-      \ et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the\
-      \ Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of\
-      \ speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
+    quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest\
+      \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
+      \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken word\
+      \ comprehension subtest of the Comprehensive Aphasia Test (Swinburn et al.,\
+      \ 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words\
+      \ from the Psycholinguistic Assessments of Language \nProcessing in Aphasia\
+      \ (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia\
+      \ Battery for Adults (Dabul, 2000)."
     section: Original source P2-S5-C3
     supports: sample
   - section: Original source P3-S1-C1
     page: 3
-    quote: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii) relatively spared\
-      \ ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language\
-      \ \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia\
-      \ Battery for Adults (Dabul, 2000)."
+    quote: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii)\
+      \ relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic\
+      \ Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence\
+      \ of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul,\
+      \ 2000)."
     supports: sample
   - page: 4
-    quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated\
-      \ these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et\
-      \ al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+    quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed\
+      \ above and correlated these with PCA factor scores using a \nvoxel-based correlational\
+      \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom\
+      \ mapping (VLSM) (Bates et al., 2003)."
     section: Original source P4-S1-C11
     supports: method
   - page: 5
-    quote: "In order to ensure that the results were not merely attrib­utable to lesion size, each participants’\
-      \ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification\
-      \ method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM."
+    quote: "In order to ensure that the results were not merely attrib­utable to lesion\
+      \ size, each participants’ lesion volume was calculated \nfrom the lesion identified\
+      \ by the automated lesion identification method \n(Seghier et al., 2008) and\
+      \ this was entered as a covariate in the VBCM."
     section: Original source P5-S1-C5
     supports: confounders
   - section: Original source P5-S1-C11
     page: 5
-    quote: "Tasks that tapped into input and \noutput phonology (e.g. word and non-word repetition) loaded\
-      \ heavily \non Factor 1, as such we refer to this factor as ‘Phonology’."
+    quote: "Tasks that tapped into input and \noutput phonology (e.g. word and non-word\
+      \ repetition) loaded heavily \non Factor 1, as such we refer to this factor\
+      \ as ‘Phonology’."
     supports: claim
   - section: Original source P7-S4-C2
     page: 7
-    quote: "It is important to note that our \nfindings are limited by a small sample size and should\
-      \ be interpreted \nwith caution."
+    quote: "It is important to note that our \nfindings are limited by a small sample\
+      \ size and should be interpreted \nwith caution."
     supports: limitation
   - section: Original source P6-S3-C10
     page: 6
-    quote: "We \nnote that VBM and structural MRI scans are not optimised for the \ndetection of white\
-      \ matter fibre bundles and therefore, any interpretation \nof white matter tracts in this study\
-      \ are limited."
+    quote: "We \nnote that VBM and structural MRI scans are not optimised for the\
+      \ \ndetection of white matter fibre bundles and therefore, any interpretation\
+      \ \nof white matter tracts in this study are limited."
     supports: limitation
   edits:
   - by: human:michele
@@ -176,35 +191,38 @@ findings:
     - index: 2
       old:
         page: 2
-        quote: "Participants \nThirty-six English speakers with chronic aphasia following a single \n\
-          left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table\
-          \ 1 for demographic and clinical data)."
+        quote: "Participants \nThirty-six English speakers with chronic aphasia following\
+          \ a single \nleft-hemisphere stroke participated in the study (see Fig.\
+          \ 1 for a lesion \noverlap map, Table 1 for demographic and clinical data)."
         section: Original source P2-S4-C13
         supports: sample
       new:
         page: 2
-        quote: "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere\
-          \ stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic\
-          \ and clinical data)."
+        quote: "Thirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion\
+          \ \noverlap map, Table 1 for demographic and clinical data)."
         section: Original source P2-S4-C13
         supports: sample
     - index: 4
       old:
         page: 2
-        quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive\
-          \ Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by\
-          \ an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
-          \ Test \nH."
+        quote: "In­\nclusion criteria were: (i) anomia as determined by the naming\
+          \ subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii)\
+          \ good single \nword comprehension as indexed by an accuracy score>70% on\
+          \ the \nspoken word comprehension subtest of the Comprehensive Aphasia Test\
+          \ \nH."
         section: Original source P2-S5-C3
         supports: sample
       new:
         page: 2
-        quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive\
-          \ Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by\
-          \ an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
-          \ Test (Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
-          \ words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992);\
-          \ (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
+        quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest\
+          \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good\
+          \ single \nword comprehension as indexed by an accuracy score>70% on the\
+          \ \nspoken word comprehension subtest of the Comprehensive Aphasia Test\
+          \ (Swinburn et al., 2004); (iii) relatively spared ability to repeat single\
+          \ \nmonosyllabic words from the Psycholinguistic Assessments of Language\
+          \ \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as\
+          \ \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
         section: Original source P2-S5-C3
         supports: sample
   - by: human:michele
@@ -217,38 +235,44 @@ findings:
     - index: 6
       old:
         page: 4
-        quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as\
-          \ \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational\
-          \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM)\
-          \ (Bates et al., 2003)."
+        quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy\
+          \ lesion images as \ndescribed above and correlated these with PCA factor\
+          \ scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et\
+          \ al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates\
+          \ et al., 2003)."
         section: Original source P4-S1-C11
         supports: method
       new:
         page: 4
-        quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated\
-          \ these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler\
-          \ et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+        quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \n\
+          described above and correlated these with PCA factor scores using a \nvoxel-based\
+          \ correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of\
+          \ voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
         section: Original source P4-S1-C11
         supports: method
     - index: 7
       old:
         page: 5
-        quote: "In order to ensure that the results were not merely attrib­\nutable to lesion size, each\
-          \ participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion\
-          \ identification method \n(Seghier et al., 2008) and this was entered as a covariate in the\
-          \ VBCM."
+        quote: "In order to ensure that the results were not merely attrib­\nutable\
+          \ to lesion size, each participants’ lesion volume was calculated \nfrom\
+          \ the lesion identified by the automated lesion identification method \n\
+          (Seghier et al., 2008) and this was entered as a covariate in the VBCM."
         section: Original source P5-S1-C5
         supports: confounders
       new:
         page: 5
-        quote: "In order to ensure that the results were not merely attrib­utable to lesion size, each\
-          \ participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion\
-          \ identification method \n(Seghier et al., 2008) and this was entered as a covariate in the\
-          \ VBCM."
+        quote: "In order to ensure that the results were not merely attrib­utable\
+          \ to lesion size, each participants’ lesion volume was calculated \nfrom\
+          \ the lesion identified by the automated lesion identification method \n\
+          (Seghier et al., 2008) and this was entered as a covariate in the VBCM."
         section: Original source P5-S1-C5
         supports: confounders
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-04'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
@@ -374,8 +398,8 @@ relationship_review:
     exposure:
       text: phonological factor
     outcome:
-      text: tissue damage in the left parietal lobe (peak in left superior parietal lobe and intraparietal
-        sulcus, including left inferior parietal lobule)
+      text: tissue damage in the left parietal lobe (peak in left superior parietal
+        lobe and intraparietal sulcus, including left inferior parietal lobule)
     analysis_label: VBCM of PCA factors
     relation: association
     evidence_ids:
@@ -433,7 +457,8 @@ relationship_review:
       held_frame_selections:
       - slot: validation
         source_id: P4-S1-C12
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - personal_factors
@@ -450,8 +475,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P2-S4
         - P2-S5
@@ -466,7 +491,8 @@ relationship_review:
         - P6-S2
         - P6-S3
         - P7-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -731,16 +757,17 @@ relationship_review:
     - P7-S2-C9
     - P7-S3-C8
     - P7-S3-C9
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-1
     - TABLE-2-page-4-2
     - TABLE-3-page-6-3
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -791,13 +818,15 @@ relationship_review:
     held_selections:
     - slot: validation
       source_id: P4-S1-C12
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -829,20 +858,22 @@ relationship_review:
       own_result_source_ids:
       - P5-S2-C8
       - P5-S2-C9
-      source_result: Performance on the phonological factor was uniquely correlated with a cluster of
-        voxels in the left parietal lobe, with peak voxels in the left superior parietal lobe and intraparietal
-        sulcus, including voxels in the left inferior parietal lobule. This association was identified
-        using Voxel-Based Correlational Morphology (VBCM) correlating PCA factor scores with lesion maps,
-        controlling for lesion volume.
+      source_result: Performance on the phonological factor was uniquely correlated
+        with a cluster of voxels in the left parietal lobe, with peak voxels in the
+        left superior parietal lobe and intraparietal sulcus, including voxels in
+        the left inferior parietal lobule. This association was identified using Voxel-Based
+        Correlational Morphology (VBCM) correlating PCA factor scores with lesion
+        maps, controlling for lesion volume.
       result_status: detected
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the VBCM analysis of the phonological PCA factor.
-            The source explicitly states that performance on this factor was correlated with tissue damage
-            in the left parietal lobe (P5-S2-C8, P5-S2-C9). The method (VBCM) and the specific factor
-            (Phonology, derived from word/non-word repetition) match the proposed core.
+          reason: The selected analysis corresponds to the VBCM analysis of the phonological
+            PCA factor. The source explicitly states that performance on this factor
+            was correlated with tissue damage in the left parietal lobe (P5-S2-C8,
+            P5-S2-C9). The method (VBCM) and the specific factor (Phonology, derived
+            from word/non-word repetition) match the proposed core.
           source_ids:
           - P5-S2-C8
           - P5-S2-C9
@@ -850,21 +881,23 @@ relationship_review:
           - P4-S1-C11
         direction:
           answer: fits
-          reason: The source states a 'unique correlation' between the phonological factor and the left
-            parietal cluster. The proposed core describes this as a 'likely' association/correlation,
-            which is faithful to the statistical finding of a significant correlation without overclaiming
-            causality or a specific direction of effect (e.g., damage causes impairment vs. impairment
+          reason: The source states a 'unique correlation' between the phonological
+            factor and the left parietal cluster. The proposed core describes this
+            as a 'likely' association/correlation, which is faithful to the statistical
+            finding of a significant correlation without overclaiming causality or
+            a specific direction of effect (e.g., damage causes impairment vs. impairment
             localizes to damage) beyond the correlational nature of VBCM.
           source_ids:
           - P5-S2-C8
           - P5-S2-C9
         construct:
           answer: fits
-          reason: The exposure is the 'phonological factor' (PCA Factor 1), and the outcome is 'tissue
-            damage' (lesion overlap) in the left parietal lobe. The patient measurement is correctly identified
-            as template_lesion_overlap (VBCM uses lesion maps overlaid on standard space), not patient_diffusion.
-            The anatomical locations (left superior parietal, intraparietal sulcus, left inferior parietal
-            lobule) match the source text exactly.
+          reason: The exposure is the 'phonological factor' (PCA Factor 1), and the
+            outcome is 'tissue damage' (lesion overlap) in the left parietal lobe.
+            The patient measurement is correctly identified as template_lesion_overlap
+            (VBCM uses lesion maps overlaid on standard space), not patient_diffusion.
+            The anatomical locations (left superior parietal, intraparietal sulcus,
+            left inferior parietal lobule) match the source text exactly.
           source_ids:
           - P5-S2-C8
           - P5-S2-C9
@@ -872,10 +905,11 @@ relationship_review:
           - P4-S1-C11
         qualifications:
           answer: fits
-          reason: The proposed core includes the qualification that the factor was one of four orthogonal
-            PCA factors entered simultaneously, which is supported by P5-S1-C3 and P5-S1-C4. It also notes
-            control for lesion volume, supported by P5-S1-C5 and P5-S1-C6. The limitations regarding small
-            sample size (P7-S4-C2) and white matter detection limits (P6-S3-C10) are also included.
+          reason: The proposed core includes the qualification that the factor was
+            one of four orthogonal PCA factors entered simultaneously, which is supported
+            by P5-S1-C3 and P5-S1-C4. It also notes control for lesion volume, supported
+            by P5-S1-C5 and P5-S1-C6. The limitations regarding small sample size
+            (P7-S4-C2) and white matter detection limits (P6-S3-C10) are also included.
           source_ids:
           - P5-S1-C3
           - P5-S1-C4
@@ -885,29 +919,31 @@ relationship_review:
           - P6-S3-C10
         missing_material_caveat:
           answer: fits
-          reason: 'The core includes the key methodological caveats: the use of VBCM (which implies lesion
-            overlap), the control for lesion volume, the small sample size, and the limitation regarding
-            white matter interpretation. No material caveat that changes the interpretation of the left
-            parietal phonology association appears to be omitted. The ''unique'' nature of the correlation
-            (controlling for other factors) is captured in the qualifications.'
+          reason: 'The core includes the key methodological caveats: the use of VBCM
+            (which implies lesion overlap), the control for lesion volume, the small
+            sample size, and the limitation regarding white matter interpretation.
+            No material caveat that changes the interpretation of the left parietal
+            phonology association appears to be omitted. The ''unique'' nature of
+            the correlation (controlling for other factors) is captured in the qualifications.'
           source_ids:
           - P5-S1-C4
           - P5-S1-C5
           - P7-S4-C2
           - P6-S3-C10
       optional_pending:
-      - Specific p-values or cluster sizes for the left parietal cluster are not transcribed in the provided
-        source window, but the qualitative association is clear.
+      - Specific p-values or cluster sizes for the left parietal cluster are not transcribed
+        in the provided source window, but the qualitative association is clear.
       - Exact MNI coordinates for the peak voxels are not transcribed.
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    - Specific p-values or cluster sizes for the left parietal cluster are not transcribed in the provided
-      source window, but the qualitative association is clear.
+    - Specific p-values or cluster sizes for the left parietal cluster are not transcribed
+      in the provided source window, but the qualitative association is clear.
     - Exact MNI coordinates for the peak voxels are not transcribed.
     normalizations: []
     analysis_identity:
@@ -915,8 +951,8 @@ relationship_review:
       exposure:
         text: phonological factor
       outcome:
-        text: tissue damage in the left parietal lobe (peak in left superior parietal lobe and intraparietal
-          sulcus, including left inferior parietal lobule)
+        text: tissue damage in the left parietal lobe (peak in left superior parietal
+          lobe and intraparietal sulcus, including left inferior parietal lobule)
       analysis_label: VBCM of PCA factors
       relation: association
       evidence_ids:
@@ -955,19 +991,22 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
-          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
-          \ Table 1 for demographic and clinical data)."
-        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia following a single\
-          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map,\
-          \ Table 1 for demographic and clinical data)."
+        original_text: "Participants \nThirty-six English speakers with chronic aphasia\
+          \ following a single \nleft-hemisphere stroke participated in the study\
+          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
+          \ data)."
+        anchor_text: "Participants \nThirty-six English speakers with chronic aphasia\
+          \ following a single \nleft-hemisphere stroke participated in the study\
+          \ (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical\
+          \ data)."
         excluded_fragments: []
         image_sha256: 389fece24d2b6ee70faf586994c29fcb753c6b172965700250110e1e574166a6
         transcription: 'Participants
 
 
-          Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated
-          in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)'
+          Thirty-six English speakers with chronic aphasia following a single left-hemisphere
+          stroke participated in the study (see Fig. 1 for a lesion overlap map, Table
+          1 for demographic and clinical data)'
       P2-S5-C2:
         binding:
           version: prose-images-v14
@@ -983,12 +1022,14 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
-          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
-          \ of significant neurological or psychiatric disease."
-        anchor_text: "All were at \nleast 12 months post-stroke and at the time of scanning and assessment,\
-          \ \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history\
-          \ of significant neurological or psychiatric disease."
+        original_text: "All were at \nleast 12 months post-stroke and at the time\
+          \ of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
+          \ visual acuity and no \nprevious history of significant neurological or\
+          \ psychiatric disease."
+        anchor_text: "All were at \nleast 12 months post-stroke and at the time of\
+          \ scanning and assessment, \nhad normal hearing, normal or corrected-to-normal\
+          \ visual acuity and no \nprevious history of significant neurological or\
+          \ psychiatric disease."
         excluded_fragments: []
         image_sha256: f86a78ad69cd11503fd200e3e8728974421f5c68a4897a3646b295bf9cf59d94
         transcription: '. All were at
@@ -1013,14 +1054,16 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: held
-        original_text: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of\
-          \ \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension\
-          \ as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive\
-          \ Aphasia Test \nH."
-        anchor_text: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \n\
-          the Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension\
-          \ as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive\
-          \ Aphasia Test "
+        original_text: "In­\nclusion criteria were: (i) anomia as determined by the\
+          \ naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004);\
+          \ (ii) good single \nword comprehension as indexed by an accuracy score>70%\
+          \ on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
+          \ Test \nH."
+        anchor_text: "In­\nclusion criteria were: (i) anomia as determined by the\
+          \ naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004);\
+          \ (ii) good single \nword comprehension as indexed by an accuracy score>70%\
+          \ on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
+          \ Test "
         excluded_fragments:
         - where: trailing
           text: H.
@@ -1047,13 +1090,15 @@ relationship_review:
           model_digests: *id002
           host: http://localhost:11434
         status: agreed_model_transcription
-        original_text: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii) relatively\
-          \ spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments\
-          \ of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined\
-          \ by the Apraxia Battery for Adults (Dabul, 2000)."
-        anchor_text: "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
-          \ words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992);\
-          \ (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
+        original_text: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al.,\
+          \ 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
+          \ words from the Psycholinguistic Assessments of Language \nProcessing in\
+          \ Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by\
+          \ the Apraxia Battery for Adults (Dabul, 2000)."
+        anchor_text: "(Swinburn et al., 2004); (iii) relatively spared ability to\
+          \ repeat single \nmonosyllabic words from the Psycholinguistic Assessments\
+          \ of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech\
+          \ apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
         excluded_fragments:
         - where: leading
           text: 'NeuroImage: Clinical 39 (2023) 103452'
@@ -1074,7 +1119,8 @@ relationship_review:
           - 764.9
           rule: repeated margin line
         image_sha256: e49a5749bc59ad14d4fc1c95895f115405034e3b31fa387db53f5f6912f353bc
-        transcription: '(Swinburn et al., 2004); (iii) relatively spared ability to repeat single
+        transcription: '(Swinburn et al., 2004); (iii) relatively spared ability to
+          repeat single
 
           monosyllabic words from the Psycholinguistic Assessments of Language
 
@@ -1085,22 +1131,6 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 5
-  quote: "Performance on the phonological factor was uniquely correlated \nwith a cluster of voxels in\
-    \ the left parietal lobe, with peak voxels in the \nleft superior parietal lobe and intraparietal\
-    \ sulcus."
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: verified
-  resolved_by: human:michele
-  resolved_on: '2026-12-02'
-  resolution_record: 20261202T050241Z_resolve_m-massontrottier_regions-left-parietal-phonology-cluster-.json
 portal_resolutions:
 - by: human:michele
   reviewer: m.massontrottier@uq.edu.au
@@ -1166,9 +1196,9 @@ portal_reviews:
           draft_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
         pdf_fingerprint: 39f5b077194c3427
         correction:
-          quote: "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere\
-            \ stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic\
-            \ and clinical data)."
+          quote: "Thirty-six English speakers with chronic aphasia following a single\
+            \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a\
+            \ lesion \noverlap map, Table 1 for demographic and clinical data)."
           page: 2
       '3':
         kind: shared_source_passage_check
@@ -1193,13 +1223,14 @@ portal_reviews:
           draft_digest: sha256:949d24c26de4f17be18a69d1c6a19becb4f1cc207f87691cc81e273dc81820b2
         pdf_fingerprint: 39f5b077194c3427
         correction:
-          quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive\
-            \ Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by\
-            \ an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
-            \ Test (Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
-            \ words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992);\
-            \ (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul,\
-            \ 2000)."
+          quote: "In­clusion criteria were: (i) anomia as determined by the naming\
+            \ subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004);\
+            \ (ii) good single \nword comprehension as indexed by an accuracy score>70%\
+            \ on the \nspoken word comprehension subtest of the Comprehensive Aphasia\
+            \ Test (Swinburn et al., 2004); (iii) relatively spared ability to repeat\
+            \ single \nmonosyllabic words from the Psycholinguistic Assessments of\
+            \ Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech\
+            \ apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
           page: 2
       '6':
         kind: shared_source_passage_check
@@ -1257,7 +1288,8 @@ portal_reviews:
           draft_digest: sha256:d4d45b1990b6120b6ef7ad578a311e65686a931fb725846fb173fd353d1cd7c5
         pdf_fingerprint: 39f5b077194c3427
   reviewed_digest: sha256:d4d45b1990b6120b6ef7ad578a311e65686a931fb725846fb173fd353d1cd7c5
-  stale: the draft was changed in this run by another record than the reviewer's own send
+  stale: the draft was changed in this run by another record than the reviewer's own
+    send
   record: 20261202T050247Z-03_verdict_m-massontrottier_regions-left-parietal-phonology-cluster-.json
 - by: human:michele
   date: '2026-12-04'
@@ -1347,10 +1379,10 @@ portal_reviews:
           draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
         pdf_fingerprint: 39f5b077194c3427
         correction:
-          quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and\
-            \ correlated these with PCA factor scores using a \nvoxel-based correlational methodology\
-            \ (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et\
-            \ al., 2003)."
+          quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \n\
+            described above and correlated these with PCA factor scores using a \n\
+            voxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \n\
+            variant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
           page: 4
       '7':
         kind: shared_sample_check
@@ -1364,10 +1396,11 @@ portal_reviews:
           draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
         pdf_fingerprint: 39f5b077194c3427
         correction:
-          quote: "In order to ensure that the results were not merely attrib­utable to lesion size, each\
-            \ participants’ lesion volume was calculated \nfrom the lesion identified by the automated\
-            \ lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate\
-            \ in the VBCM."
+          quote: "In order to ensure that the results were not merely attrib­utable\
+            \ to lesion size, each participants’ lesion volume was calculated \nfrom\
+            \ the lesion identified by the automated lesion identification method\
+            \ \n(Seghier et al., 2008) and this was entered as a covariate in the\
+            \ VBCM."
           page: 5
       '8':
         kind: shared_sample_check
@@ -1404,6 +1437,9 @@ portal_reviews:
         pdf_fingerprint: 39f5b077194c3427
   reviewed_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
   record: 20261204T015321Z-02_verdict_m-massontrottier_regions-left-parietal-phonology-cluster-.json
+reviewer: human:michele
+reviewed_on: '2026-12-04'
+review_tier: B
 ---
 # Source review required
 

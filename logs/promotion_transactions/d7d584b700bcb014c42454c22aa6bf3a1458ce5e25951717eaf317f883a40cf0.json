@@ -1,0 +1,13 @@
+{
+  "draft": "drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md",
+  "canonical": "regions/left_parietal_phonology_cluster.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "c07fa8629f246bbc33e1ddb1fa6773621f9673778b8d951711f17c227bd86309",
+  "before": null,
+  "after": "6068075511269a460eead6a23f3d1c40f204db7373bc242f08d061393b83b7eb",
+  "line": "2026-12-04 | APPROVED | @Akkad2023 | left_parietal_phonology_cluster | reviewer: human:michele | tier: B\n",
+  "record_ids": [
+    "20261204T015321Z-02_verdict_m-massontrottier_regions-left-parietal-phonology-cluster-.json"
+  ],
+  "done": true
+}
