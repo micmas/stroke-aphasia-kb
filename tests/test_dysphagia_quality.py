@@ -95,3 +95,14 @@ def test_statement_cannot_hide_extra_outcomes_behind_a_single_label():
 def test_age_group_description_is_context_but_age_predictor_is_retained():
     assert 'study_characteristics' in {x['id'] for x in issues({'outcome':{'text':'mean age (±SD)'}},{})}
     assert 'study_characteristics' not in {x['id'] for x in issues({'exposure':{'text':'age'},'outcome':{'text':'dysphagia'}},{})}
+
+
+def test_missing_context_cannot_be_reported_as_complete():
+    unit = {'origin': 'current_study', 'outcome': {'text': 'aspiration score'},
+        'evidence_ids': ['P1'], 'clinical_statement': {
+            'text': 'Aspiration scores were lower in the measured group.',
+            'result_ids': ['P1'], 'population_ids': [], 'timing_ids': [],
+            'comparison_ids': [], 'qualification_ids': [], 'missing_details': []}}
+    assert sum(x['id'] == 'statement_context' for x in issues(unit, {'P1': {}})) == 2
+    unit['clinical_statement']['missing_details'] = ['population', 'timing']
+    assert 'statement_context' not in {x['id'] for x in issues(unit, {'P1': {}})}

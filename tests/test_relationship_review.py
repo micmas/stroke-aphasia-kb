@@ -164,3 +164,29 @@ def test_encoding_repair_does_not_accept_duplicate_keys_or_invalid_source(monkey
         monkeypatch.setattr(r, 'chat', lambda *a, **kw: {'text': raw})
         with pytest.raises(error):
             r._call_once('source', schema, tmp_path / str(i), 'test', 'local', 100)
+
+
+def test_dysphagia_production_request_requires_sourced_statement_without_changing_aphasia():
+    from relationship_review import proposal_prompt, chapter_candidates
+    row, unit = fixture('Higher age was associated with higher aspiration scores after stroke.')
+    unit.pop('roles')
+    schema = proposal_schema({'P1'}, {'P1'}, chapter='dysphagia')
+    data = {'units': [unit], 'accounting': {'P1': 'represented'}}
+    import pytest
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(data, schema)
+    unit['clinical_statement'] = {'text': 'Higher age was associated with higher aspiration scores after stroke.',
+        'result_ids': ['P1'], 'population_ids': ['P1'], 'comparison_ids': [],
+        'timing_ids': [], 'qualification_ids': [], 'missing_details': ['timing']}
+    jsonschema.validate(data, schema)
+    unit['clinical_statement']['result_ids'] = ['invented']
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(data, schema)
+    assert 'clinical_statement' not in proposal_schema({'P1'}, {'P1'})['properties']['units']['items']['properties']
+    assert 'NO summaries' not in proposal_prompt('dysphagia')
+    assert 'ONE measured outcome' in proposal_prompt('dysphagia')
+    unit['origin'] = 'prior_study'
+    screened, held = chapter_candidates(data, {'P1': row}, 'dysphagia')
+    assert not screened['units'] and len(held) == 1
+    assert screened['accounting']['P1'] == 'prior_study'
+    assert chapter_candidates(data, {'P1': row}) == (data, [])

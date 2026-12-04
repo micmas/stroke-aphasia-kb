@@ -65,6 +65,12 @@ def issues(unit, sources):
         found.append({'id': code, 'note': note})
     if not valid_statement(unit, sources):
         add('clinical_statement', 'Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding.')
+    statement_details = unit.get('clinical_statement') or {}
+    if valid_statement(unit, sources):
+        missing = statement_details.get('missing_details', [])
+        for detail, field in [('population', 'population_ids'), ('timing', 'timing_ids')]:
+            if not statement_details.get(field) and detail not in missing:
+                add('statement_context', f'No {detail} source was selected and the statement does not declare it missing. Locate its source or explicitly retain it as unresolved.')
     if unit.get('origin') == 'prior_study':
         add('secondary_result', 'This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence.')
     elif unit.get('origin') != 'current_study':

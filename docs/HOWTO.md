@@ -148,6 +148,15 @@ extractions and verifies their source hashes; it does not re-extract the paper.
 Inspect the pilot against the PDF before removing the limit. Different model
 weights do not guarantee independent errors.
 
+For batches whose frozen manifest identifies `chapter: dysphagia`, the relationship
+review now requests a source-linked clinical result sentence with one measured
+outcome, comparison, timing and explicit missing details. The same clinical-quality
+checks used by the review portal also screen those candidates before they enter the
+packet. Held candidates remain in the audit; they are not silently discarded.
+This requires a fresh review output directory. Earlier label-only packets are not
+repaired automatically, and these checks do not certify clinical accuracy or table
+interpretation. Validate a small source-reviewed pilot before a full batch.
+
 The reviewer selects a provisional study frame, then proposes relationships from
 small groups of likely results, disagreements and flagged passages. Context is
 kept separate from target evidence. Other passages retain visible dispositions
