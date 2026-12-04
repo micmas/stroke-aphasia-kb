@@ -859,3 +859,4 @@ add an `EXTRACTED` line for every run.
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | chapter_review 1 | by: michele
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
+2026-12-04 | PDFS-PROCESSED | — | screening register | 0 linked, 1 renamed, 2 not matching their record
