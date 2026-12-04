@@ -37,6 +37,7 @@ import { sampleCheckKey, setPassageCheck, applySharedSampleChecks, restorePassag
 import { selectDrafts, measurementLabel, reviewProgress, pendingFirst, nextPaperDraft } from './draft-queue.js';
 import { rankChapterPapers, chapterTopics } from './review-priority.js';
 import { loadChapterDrafts } from './chapter-drafts.js?v=annotated-sources-1';
+import { pdfScrollTarget } from './pdf-navigation.js';
 import { loadExportText } from './load-export.js';
 import { openAccessNote } from './open-access.js';
 import {createDysphagiaReview} from './dysphagia-review.js';
@@ -1215,7 +1216,7 @@ async function mountPdf(right, url, d, r, save) {
     pages.append(h('div', { class: 'pdf-missing' }, h('h3', { text: 'The PDF could not be loaded' }), h('p', { text: e.message })));
   }
 }
-function setZoom(right, dz) { state.zoom = Math.max(0.5, Math.min(2.5, state.zoom + dz)); const doc = state.docs.get(right.dataset.url); if (doc) layoutPages(right, doc, null, null, null, true); document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`; }
+function setZoom(right, dz) { state.zoom = Math.max(0.5, Math.min(2.5, state.zoom + dz)); const doc = state.docs.get(right.dataset.url); const {d,r,save}=state.reviewCtx||{}; if (doc) layoutPages(right, doc, d, r, save, true); document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`; }
 async function layoutPages(right, doc, d, r, save, keepScroll = false) {
   const wrap = document.getElementById('pdfpages'); const frac = keepScroll ? right.scrollTop / Math.max(1, wrap.scrollHeight) : 0;
   wrap.replaceChildren();
@@ -1262,7 +1263,7 @@ async function renderPage(doc, el, scale) {
     while ((m = re.exec(it.str))) {
       const before = measure.measureText(it.str.slice(0, m.index)).width * k;
       const w = Math.max(2, measure.measureText(m[0]).width * k);
-      layer.append(h('span', { class: 't', 'data-i': wi, 'data-t': m[0], 'data-p': n, style: `left:${x0 + before}px;top:${y}px;font-size:${fontH}px;width:${w}px;height:${fontH * 1.1}px`, text: m[0] }));
+      layer.append(h('span', { class: 't', 'data-i': wi, 'data-t': m[0], 'data-p': n, 'data-rotated': Math.abs(tx[1]) > Math.abs(tx[0]) ? 'true' : 'false', style: `left:${x0 + before}px;top:${y}px;font-size:${fontH}px;width:${w}px;height:${fontH * 1.1}px`, text: m[0] }));
       wi += 1;
     }
   }
@@ -1270,9 +1271,11 @@ async function renderPage(doc, el, scale) {
 }
 function goToPage(n, quote) {
   const el = document.getElementById(`page-${n}`); const right = el?.closest('.right'); if (!el || !right) return;
-  right.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
+  right.scrollTo({ top: pdfScrollTarget(right, el), behavior: 'smooth' });
+  let attempts=0;
   const tryMark = () => {
-    const spans = [...el.querySelectorAll('.t')]; if (!spans.length) { setTimeout(tryMark, 300); return; }
+    if (!el.isConnected) return;
+    const spans = [...el.querySelectorAll('.t')]; if (!spans.length) { if (++attempts < 20) setTimeout(tryMark, 300); return; }
     const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const head = norm(String(quote || '')).split(' ').slice(0, 6).join(' ');
     if (!head) return;
@@ -1281,7 +1284,8 @@ function goToPage(n, quote) {
     const at = acc.indexOf(head);
     if (at < 0) return;
     const i = idx.findIndex((end) => end > at); const s = spans[Math.max(0, i)];
-    if (s) { const m = h('div', { class: 'target', style: `left:${s.offsetLeft - 4}px;top:${s.offsetTop - 4}px;width:${s.offsetWidth + 8}px;height:${s.offsetHeight + 8}px` }); el.append(m); right.scrollTo({ top: el.offsetTop + s.offsetTop - 160, behavior: 'smooth' }); setTimeout(() => m.remove(), 3000); }
+    if (s?.dataset.rotated === 'true') { right.scrollTo({top:pdfScrollTarget(right,el),behavior:'smooth'}); return; }
+    if (s) { const m = h('div', { class: 'target', style: `left:${s.offsetLeft - 4}px;top:${s.offsetTop - 4}px;width:${s.offsetWidth + 8}px;height:${s.offsetHeight + 8}px` }); el.append(m); right.scrollTo({ top: pdfScrollTarget(right,el,s), behavior: 'smooth' }); setTimeout(() => m.remove(), 3000); }
   };
   tryMark();
 }
