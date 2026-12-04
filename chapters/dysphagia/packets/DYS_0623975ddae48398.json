@@ -1,0 +1,521 @@
+{
+  "schema": "shared-review-v1",
+  "chapter": "dysphagia",
+  "paper": {
+    "citation": "@DYS_0623975ddae48398",
+    "title": "Repetitive Transcranial Magnetic Stimulation: a Novel Approach for Treating Oropharyngeal Dysphagia.",
+    "id": "DYS-0623975ddae48398",
+    "pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-4957a2e96285/DYS_0623975ddae48398/assets/92a065383041a0be73a73b86e994b2f3933c892fffb0dac43741970ab3ed63d6.pdf",
+    "sha256": "98a87df0bd2f8cf723f88e82aa7152f2233cc3a0dbf4b344b7ec742bc045d62a",
+    "original_pdf": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/assets/98a87df0bd2f8cf723f88e82aa7152f2233cc3a0dbf4b344b7ec742bc045d62a.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-4957a2e96285/DYS_0623975ddae48398/assets/92a065383041a0be73a73b86e994b2f3933c892fffb0dac43741970ab3ed63d6.pdf",
+    "annotation_passages_placed": 3,
+    "annotation_passages_missed": 0
+  },
+  "findings": [
+    {
+      "id": "U001",
+      "source_path": "dysphagia/DYS_0623975ddae48398/U001",
+      "source_status": "in_review",
+      "source_id": "Real rTMS",
+      "source_kind": "proposal",
+      "citation": "@DYS_0623975ddae48398",
+      "target": "dysphagia severity degree (self-rated)",
+      "target_kind": "unverified",
+      "proposal_label": "Real rTMS → dysphagia severity degree (self-rated)",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        }
+      ],
+      "relationship": "intervention_contrast",
+      "direction": "negative",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "supports": "claim",
+          "source_id": "P4-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "\nvideofluoroscopy and direct visualisation of changes in\nphysiology [65, 66••] to self-rated dysphagia awareness\nmeasures [60].",
+          "page": 6,
+          "source_id": "P6-S1-C1"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results maintained\nover 2 months.\n[65]\n30 (17 male)\n68.2 ± 1 yoa\nInfarct (n = 15),\nhaemorrhage\n(n = 13), TB I\n(n = 2)\nRCT (2 rTMS\narms vs.\nControl)\n5 Hz rTMS\n(100 % rMT)\n20 blocks of\n50 pulses\nAffected\nMylohyoid ‘\nhot spot’\n90 mm\nfigure 8\n10 days,\n20 min/day\n1Hz rTMS improved\nfunctional dysphagia\nscale and AP scores\n1 Hz rTMS\n(100 % rMT)\n1 block of\n1200 pulses\nUnaffected\nSham\nAffected\n[61••]\n18 (10 male)\n71 ± 7 yoa\n3 haemorrhage,\n15 infarction\nRCT (treatment\nvs. Control)\n5 Hz rTMS\n(90 % rMT)\n10 blocks of\n50 pulses\nUnaffected\nPharyngeal\n70 mm\nfigure 8\n10 days,\n10 min/day\nReal rTMS reduced\nAP scores and\nresidue\n[66••]\n18 (15 male)\n66 ± 3 yoa\nHemispheric\nand sub-hemispheric\nRCT (3 arms) T1:\nrTMS T2: PES\nT3: PAS\n5 Hz rTMS\n(90 % rMT)\n5 blocks of\n50 pulses\nUnaffected\nPharyngeal\n70 mm\nfigure 8\nSingle\nNo significant\ndifference between\nreal and sham for\ncortical excitability\nand no difference\nin cumulative AP\nscores\n[62]\n4 (2 male)\n56–80 yoa\nBilateral stroke\nUncontrolled\ncase series\n3 Hz rTMS\n(130 % rMT)\nTwice × 300 LH\nand 300 RH,\ntotal 1200\npulses/day\nBilateral\nPharyngeal\n70 mm\nfigure 8\n6 day\nReduced AP score in\nthree fourths of\n",
+          "page": 4,
+          "source_id": "P4-S1-C2"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results maintained\nover 2 months.\n[65]\n30 (17 male)\n68.2 ± 1 yoa\nInfarct (n = 15),\nhaemorrhage\n(n = 13), TB I\n(n = 2)\nRCT (2 rTMS\narms vs.\nControl)\n5 Hz rTMS\n(100 % rMT)\n20 blocks of\n50 pulses\nAffected\nMylohyoid ‘\nhot spot’\n90 mm\nfigure 8\n10 days,\n20 min/day\n1Hz rTMS improved\nfunctional dysphagia\nscale and AP scores\n1 Hz rTMS\n(100 % rMT)\n1 block of\n1200 pulses\nUnaffected\nSham\nAffected\n[61••]\n18 (10 male)\n71 ± 7 yoa\n3 haemorrhage,\n15 infarction\nRCT (treatment\nvs. Control)\n5 Hz rTMS\n(90 % rMT)\n10 blocks of\n50 pulses\nUnaffected\nPharyngeal\n70 mm\nfigure 8\n10 days,\n10 min/day\nReal rTMS reduced\nAP scores and\nresidue\n[66••]\n18 (15 male)\n66 ± 3 yoa\nHemispheric\nand sub-hemispheric\nRCT (3 arms) T1:\nrTMS T2: PES\nT3: PAS\n5 Hz rTMS\n(90 % rMT)\n5 blocks of\n50 pulses\nUnaffected\nPharyngeal\n70 mm\nfigure 8\nSingle\nNo significant\ndifference between\nreal and sham for\ncortical excitability\nand no difference\nin cumulative AP\nscores\n[62]\n4 (2 male)\n56–80 yoa\nBilateral stroke\nUncontrolled\ncase series\n3 Hz rTMS\n(130 % rMT)\nTwice × 300 LH\nand 300 RH,\ntotal 1200\npulses/day\nBilateral\nPharyngeal\n70 mm\nfigure 8\n6 day\nReduced AP score in\nthree fourths of\n",
+          "page": 4,
+          "source_id": "P4-S1-C2"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Repetitive TMS and Underlying Mechanisms\nIn the recent years, rTMS has become widely used in the form\nof two treatment regimens: low-frequency rTMS, which is\ndefined by stimulation at frequencies lower than or equal to\n1 Hz, and high-frequency rTMS, which is defined by stimu-\nlation at frequencies higher than or equal to 5 Hz.",
+          "page": 3,
+          "source_id": "P3-S1-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Repetitive TMS and Underlying Mechanisms\nIn the recent years, rTMS has become widely used in the form\nof two treatment regimens: low-frequency rTMS, which is\ndefined by stimulation at frequencies lower than or equal to\n1 Hz, and high-frequency rTMS, which is defined by stimu-\nlation at frequencies higher than or equal to 5 Hz.",
+          "page": 3,
+          "source_id": "P3-S1-C2"
+        }
+      ],
+      "proposal_origin": "prior_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/proposals.json"
+    },
+    {
+      "id": "U002",
+      "source_path": "dysphagia/DYS_0623975ddae48398/U002",
+      "source_status": "in_review",
+      "source_id": "Real rTMS",
+      "source_kind": "proposal",
+      "citation": "@DYS_0623975ddae48398",
+      "target": "swallowing reaction time on VFS (liquids and paste boluses), the AP scores with liquids and the residue score paste",
+      "target_kind": "unverified",
+      "proposal_label": "Real rTMS → swallowing reaction time on VFS (liquids and paste boluses), the AP scores with liquids and the residue score paste",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "outcome_separation",
+          "note": "Several swallowing outcome domains appear in this label. Split separately analysed results, or verify that the paper explicitly analysed a named composite. Shared wording or examination does not make them one endpoint."
+        }
+      ],
+      "relationship": "intervention_contrast",
+      "direction": "negative",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "supports": "claim",
+          "source_id": "P4-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: acquisition",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        },
+        {
+          "label": "Swallowing assessment: assessment timing",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "These out-\nc o m e\nm e a s u r e s\nf o r\nt h e\ne f f e c t\nr a n g e\nf r o m\nTable 1 (continued)\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\nHemispheric and\nsub-hemispheric\nstroke\n5 Hz rTMS\n(90 % rMT)\n3000\npulses/session\nSite with\nminimum\nintensity to\nelicit MEP\n‘Tongue’\nhotspot\n70 mm\nfigure 8\n5 days /week,\n2 weeks\nImprovement in\nvideofluoroscopy\nmeasurements and\nquality of life after\nreal rTMS.",
+          "page": 5,
+          "source_id": "P5-S2-C5"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Repetitive TMS and Underlying Mechanisms\nIn the recent years, rTMS has become widely used in the form\nof two treatment regimens: low-frequency rTMS, which is\ndefined by stimulation at frequencies lower than or equal to\n1 Hz, and high-frequency rTMS, which is defined by stimu-\nlation at frequencies higher than or equal to 5 Hz.",
+          "page": 3,
+          "source_id": "P3-S1-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Repetitive TMS and Underlying Mechanisms\nIn the recent years, rTMS has become widely used in the form\nof two treatment regimens: low-frequency rTMS, which is\ndefined by stimulation at frequencies lower than or equal to\n1 Hz, and high-frequency rTMS, which is defined by stimu-\nlation at frequencies higher than or equal to 5 Hz.",
+          "page": 3,
+          "source_id": "P3-S1-C2"
+        }
+      ],
+      "proposal_origin": "prior_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/proposals.json"
+    },
+    {
+      "id": "U003",
+      "source_path": "dysphagia/DYS_0623975ddae48398/U003",
+      "source_status": "in_review",
+      "source_id": "3 Hz rTMS (130 % rMT unaffected)",
+      "source_kind": "proposal",
+      "citation": "@DYS_0623975ddae48398",
+      "target": "dysphagia severity degree (self-rated)",
+      "target_kind": "unverified",
+      "proposal_label": "3 Hz rTMS (130 % rMT unaffected) → dysphagia severity degree (self-rated)",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        }
+      ],
+      "relationship": "intervention_contrast",
+      "direction": "negative",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "supports": "claim",
+          "source_id": "P4-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "\nTable 1\nPublished studies with the oldest first\nStudy\nDemographics\nStudy design\nParameters\nResults/comments\nTotal n participants\nCharacteristics\nStimulation\nDesign\nHemisphere\nLocation\n(motor cortex)\nCoil size\nSchedule\n[60]\n26 (10 male)\n57.3 ± 12 yoa\nAcute hemispheric\nstroke\nRCT (rTMS\nvs. sham)\n3 Hz rTMS\n(120 % rMT)\n10 blocks of\n30 pulses\nAffected\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nReal rTMS increased\nMEP amplitude\nbilaterally, decrease\ndysphagia severity\ndegree (self-rated)\n[55]\n7 (4 male)\n65 ± 10 yoa\nHemispheric or\nsub-hemispheric\nUncontrolled\ncase series\n1 Hz rTMS\n(120 % rMT)\n1 block\nUnaffected\nMylohyoid\n70 mm\nfigure 8\n20 min, once\na day, 5 days\nReal rTMS reduced\nswallowing reaction\ntime on VFS (liquids\nand paste boluses),\nthe AP scores with\nliquids and the\nresidue score paste\n[63]\n22 (16 male) LMI\ngroup: 56 ± 15 yoa\nBI: 58 ± 10 yoa\nLMI = 11, BI = 11\nControlled\ndesign\n3 Hz rTMS\n(130 % rMT\nunaffected)\n10 blocks of\n30 pulses\nBilateral\nOesophageal\n90 mm\nfigure 8\n5 days,\n10 min/day\nBoth groups reduced\ndysphagia severity\ndegree (self-rated).",
+          "page": 4,
+          "source_id": "P4-S1-C1"
+        }
+      ],
+      "proposal_origin": "prior_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_0623975ddae48398/proposals.json"
+    }
+  ],
+  "bindings": {
+    "dysphagia/DYS_0623975ddae48398/U001": {
+      "digest": "441abb42f702e9439a337a2ffbc65a1c6a4230fc005277eb252c1f75db230525",
+      "findings": [
+        "U001"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "secondary_result",
+        "table_result_scope",
+        "treatment_comparison",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "treatment_comparison",
+          "note": "Identify the actual comparison for this result. An uncontrolled before/after series is change over time, not a sham-controlled treatment effect. Preserve dose, co-treatment, timing and uncertainty when reported."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "held_table:TABLE-1-page-4-1",
+            "held_table:TABLE-1-page-5-2",
+            "not_confirmed_current_study",
+            "source_display_check",
+            "table_visual_check:TABLE-1-page-4-1",
+            "table_visual_check:TABLE-1-page-5-2",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U001": 1
+      },
+      "clinical_claim_requirements": {
+        "U001": {
+          "claim": "",
+          "label": "Real rTMS → dysphagia severity degree (self-rated)",
+          "origin": "prior_study",
+          "exposure": "Real rTMS",
+          "target": "dysphagia severity degree (self-rated)",
+          "holds": [
+            {
+              "id": "secondary_result",
+              "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_0623975ddae48398/U002": {
+      "digest": "89b4fb41b166a0ddcecdcf7538516626cafeea0a9ad7f09d0460034c32b25f51",
+      "findings": [
+        "U002"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "secondary_result",
+        "outcome_separation",
+        "table_result_scope",
+        "treatment_comparison",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "outcome_separation",
+          "note": "Several swallowing outcome domains appear in this label. Split separately analysed results, or verify that the paper explicitly analysed a named composite. Shared wording or examination does not make them one endpoint."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "treatment_comparison",
+          "note": "Identify the actual comparison for this result. An uncontrolled before/after series is change over time, not a sham-controlled treatment effect. Preserve dose, co-treatment, timing and uncertainty when reported."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "held_table:TABLE-1-page-4-1",
+            "held_table:TABLE-1-page-5-2",
+            "not_confirmed_current_study",
+            "source_display_check",
+            "table_visual_check:TABLE-1-page-4-1",
+            "table_visual_check:TABLE-1-page-5-2",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U002": 1
+      },
+      "clinical_claim_requirements": {
+        "U002": {
+          "claim": "",
+          "label": "Real rTMS → swallowing reaction time on VFS (liquids and paste boluses), the AP scores with liquids and the residue score paste",
+          "origin": "prior_study",
+          "exposure": "Real rTMS",
+          "target": "swallowing reaction time on VFS (liquids and paste boluses), the AP scores with liquids and the residue score paste",
+          "holds": [
+            {
+              "id": "secondary_result",
+              "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+            },
+            {
+              "id": "outcome_separation",
+              "note": "Several swallowing outcome domains appear in this label. Split separately analysed results, or verify that the paper explicitly analysed a named composite. Shared wording or examination does not make them one endpoint."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_0623975ddae48398/U003": {
+      "digest": "75d3ad1fc9039550c25a106e5c742c81747f13dc4748946c09e1bd989c1d280f",
+      "findings": [
+        "U003"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "secondary_result",
+        "table_result_scope",
+        "treatment_comparison",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "treatment_comparison",
+          "note": "Identify the actual comparison for this result. An uncontrolled before/after series is change over time, not a sham-controlled treatment effect. Preserve dose, co-treatment, timing and uncertainty when reported."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "held_table:TABLE-1-page-4-1",
+            "held_table:TABLE-1-page-5-2",
+            "not_confirmed_current_study",
+            "source_display_check",
+            "table_visual_check:TABLE-1-page-4-1",
+            "table_visual_check:TABLE-1-page-5-2",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U003": 1
+      },
+      "clinical_claim_requirements": {
+        "U003": {
+          "claim": "",
+          "label": "3 Hz rTMS (130 % rMT unaffected) → dysphagia severity degree (self-rated)",
+          "origin": "prior_study",
+          "exposure": "3 Hz rTMS (130 % rMT unaffected)",
+          "target": "dysphagia severity degree (self-rated)",
+          "holds": [
+            {
+              "id": "secondary_result",
+              "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    }
+  }
+}

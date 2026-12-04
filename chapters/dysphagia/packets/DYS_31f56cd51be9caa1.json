@@ -1,0 +1,2313 @@
+{
+  "schema": "shared-review-v1",
+  "chapter": "dysphagia",
+  "paper": {
+    "citation": "@DYS_31f56cd51be9caa1",
+    "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+    "id": "DYS-31f56cd51be9caa1",
+    "pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-451f5b2d66ec/DYS_31f56cd51be9caa1/assets/344bfef3bd5fc50ce4d149c8427a8a1f217149652877820a514ab062c9fe8190.pdf",
+    "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+    "original_pdf": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-451f5b2d66ec/DYS_31f56cd51be9caa1/assets/344bfef3bd5fc50ce4d149c8427a8a1f217149652877820a514ab062c9fe8190.pdf",
+    "annotation_passages_placed": 30,
+    "annotation_passages_missed": 0
+  },
+  "findings": [
+    {
+      "id": "U001",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U001",
+      "source_status": "in_review",
+      "source_id": "elder age",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "elder age → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U002",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U002",
+      "source_status": "in_review",
+      "source_id": "hypertension",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "hypertension → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: assessment timing",
+          "quote": "Study\nCountry\nSample\nsize\nCases of\ndysphagia\nSwallowing disorder assessment\ntool\nDysphagia evaluator\nTimepoint of dysphagia\nassessment\nBeharry\n2019\nNew\nZealand\n340\n81\nBDST\nNurse\n24 hours after admission to\nhospital\nCong 2012\nChina\n496\n103\nWST\nPhysician\nAt the admission to hospital\nFlowers\n2017\nCanada\n160\n76\nClinical symptom and tool\nassessment\nSLP\nWithin 14 days after stroke\nHao 2018\nChina\n177\n87\nSSA\nRehabilitation physician\n24 hours after admission to\nhospital\nHenke 2017\nGermany\n1442\n413\nTwo-step assessment of\nswallowing function\nSLP\n24 hours after admission to\nhospital\nHuang\n2007\nChina\n563\n75\nSwallowing disorders clinical\nscreening system\nPhysician\nDuring the hospital stay\nLapa 2017\nGermany\n59\n14\nClinical swallowing disorder\nassessment and FEES\nSLP\n24 hours after admission to\nhospital\nMeng 2021\nChina\n542\n202\nWST\nRehabilitation technician and stroke\nrehabilitation specialist nurse\n48 hours after admission to\nhospital\nRemesso\n2011\nBrazil\n596\n117\nBedside symptom assessment\nand tool assessment\nMedical team\nWithin 14 days after\nadmission to hospital\nYang 2018\nSouth\nKorea\n262\n15\nVFSS\nRehabilitation physician\nDuring the hospital stay\nNotes: SSA, standardized swallowing assessment; WST, water swallowing test; BDST, Burke Dysphagia Screening Test; VFSS, video fluoroscopy swallowing study; FEES,\nfiberoptic endoscopic evaluation of swallowing.\nhttps://doi.org/10.1371/journal.pone.0270096.t001\nTable 2.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U003",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U003",
+      "source_status": "in_review",
+      "source_id": "diabetes",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "diabetes → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U004",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U004",
+      "source_status": "in_review",
+      "source_id": "brainstem stroke",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "brainstem stroke → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: assessment method",
+          "quote": "Inclusion and exclusion criteria\nThe inclusion criteria for this meta-analysis were as follows: (1) The study population were\npatients with ischemic stroke diagnosed by head CT or MRI, and the patients were aged \u001518\nyears; (2) The swallowing function assessment tool was used to determine whether the patients\nhad dysphagia.",
+          "page": 2,
+          "source_id": "P2-S2-C4"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U005",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U005",
+      "source_status": "in_review",
+      "source_id": "gender",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "gender → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        },
+        {
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U006",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U006",
+      "source_status": "in_review",
+      "source_id": "publication biases",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "synthesized outcomes",
+      "target_kind": "unverified",
+      "proposal_label": "publication biases → synthesized outcomes",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Egger regression tests indicated there were no significant publica-\ntion biases in the synthesized outcomes (all P>0.05).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C9"
+        },
+        {
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Egger regression tests indicated there were no significant publica-\ntion biases in the synthesized outcomes (all P>0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C9"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Egger regression tests indicated there were no significant publica-\ntion biases in the synthesized outcomes (all P>0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C9"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U007",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+      "source_status": "in_review",
+      "source_id": "elder age",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "risk of dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "elder age → risk of dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The results showed that the\nrisk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50,\nP<0.001, Fig 2).",
+          "page": 5,
+          "supports": "claim",
+          "source_id": "P5-S1-C3"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U008",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U008",
+      "source_status": "in_review",
+      "source_id": "gender",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "gender → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "\nthere was no significant difference in the gender between dysphagia and no dysphagia patients\n(OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C1"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: assessment timing",
+          "quote": "Study\nCountry\nSample\nsize\nCases of\ndysphagia\nSwallowing disorder assessment\ntool\nDysphagia evaluator\nTimepoint of dysphagia\nassessment\nBeharry\n2019\nNew\nZealand\n340\n81\nBDST\nNurse\n24 hours after admission to\nhospital\nCong 2012\nChina\n496\n103\nWST\nPhysician\nAt the admission to hospital\nFlowers\n2017\nCanada\n160\n76\nClinical symptom and tool\nassessment\nSLP\nWithin 14 days after stroke\nHao 2018\nChina\n177\n87\nSSA\nRehabilitation physician\n24 hours after admission to\nhospital\nHenke 2017\nGermany\n1442\n413\nTwo-step assessment of\nswallowing function\nSLP\n24 hours after admission to\nhospital\nHuang\n2007\nChina\n563\n75\nSwallowing disorders clinical\nscreening system\nPhysician\nDuring the hospital stay\nLapa 2017\nGermany\n59\n14\nClinical swallowing disorder\nassessment and FEES\nSLP\n24 hours after admission to\nhospital\nMeng 2021\nChina\n542\n202\nWST\nRehabilitation technician and stroke\nrehabilitation specialist nurse\n48 hours after admission to\nhospital\nRemesso\n2011\nBrazil\n596\n117\nBedside symptom assessment\nand tool assessment\nMedical team\nWithin 14 days after\nadmission to hospital\nYang 2018\nSouth\nKorea\n262\n15\nVFSS\nRehabilitation physician\nDuring the hospital stay\nNotes: SSA, standardized swallowing assessment; WST, water swallowing test; BDST, Burke Dysphagia Screening Test; VFSS, video fluoroscopy swallowing study; FEES,\nfiberoptic endoscopic evaluation of swallowing.\nhttps://doi.org/10.1371/journal.pone.0270096.t001\nTable 2.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U009",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U009",
+      "source_status": "in_review",
+      "source_id": "hypertension",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "hypertension → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Hypertension and dysphagia after stroke 3 studies [12, 14, 19] evaluated the relationship\nbetween hypertension and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.75).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C2"
+        },
+        {
+          "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+          "page": 8,
+          "supports": "method",
+          "source_id": "P8-S2-C4"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U010",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U010",
+      "source_status": "in_review",
+      "source_id": "hypertension",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "hypertension → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The results\nshowed that the risk of dysphagia was higher in stroke patients with hypertension (OR = 1.96,\n95%CI:1.48–2.61, P<0.001, Fig 4).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C4"
+        },
+        {
+          "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+          "page": 8,
+          "supports": "method",
+          "source_id": "P8-S2-C4"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U011",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+      "source_status": "in_review",
+      "source_id": "diabetes",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "diabetes → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C5"
+        },
+        {
+          "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+          "page": 8,
+          "supports": "method",
+          "source_id": "P8-S2-C4"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U012",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U012",
+      "source_status": "in_review",
+      "source_id": "diabetes",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "diabetes → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S1-C5"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U013",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U013",
+      "source_status": "in_review",
+      "source_id": "stroke site",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "stroke site → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C8"
+        },
+        {
+          "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S1-C5"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: assessment timing",
+          "quote": "Study\nCountry\nSample\nsize\nCases of\ndysphagia\nSwallowing disorder assessment\ntool\nDysphagia evaluator\nTimepoint of dysphagia\nassessment\nBeharry\n2019\nNew\nZealand\n340\n81\nBDST\nNurse\n24 hours after admission to\nhospital\nCong 2012\nChina\n496\n103\nWST\nPhysician\nAt the admission to hospital\nFlowers\n2017\nCanada\n160\n76\nClinical symptom and tool\nassessment\nSLP\nWithin 14 days after stroke\nHao 2018\nChina\n177\n87\nSSA\nRehabilitation physician\n24 hours after admission to\nhospital\nHenke 2017\nGermany\n1442\n413\nTwo-step assessment of\nswallowing function\nSLP\n24 hours after admission to\nhospital\nHuang\n2007\nChina\n563\n75\nSwallowing disorders clinical\nscreening system\nPhysician\nDuring the hospital stay\nLapa 2017\nGermany\n59\n14\nClinical swallowing disorder\nassessment and FEES\nSLP\n24 hours after admission to\nhospital\nMeng 2021\nChina\n542\n202\nWST\nRehabilitation technician and stroke\nrehabilitation specialist nurse\n48 hours after admission to\nhospital\nRemesso\n2011\nBrazil\n596\n117\nBedside symptom assessment\nand tool assessment\nMedical team\nWithin 14 days after\nadmission to hospital\nYang 2018\nSouth\nKorea\n262\n15\nVFSS\nRehabilitation physician\nDuring the hospital stay\nNotes: SSA, standardized swallowing assessment; WST, water swallowing test; BDST, Burke Dysphagia Screening Test; VFSS, video fluoroscopy swallowing study; FEES,\nfiberoptic endoscopic evaluation of swallowing.\nhttps://doi.org/10.1371/journal.pone.0270096.t001\nTable 2.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: assessment method",
+          "quote": "Inclusion and exclusion criteria\nThe inclusion criteria for this meta-analysis were as follows: (1) The study population were\npatients with ischemic stroke diagnosed by head CT or MRI, and the patients were aged \u001518\nyears; (2) The swallowing function assessment tool was used to determine whether the patients\nhad dysphagia.",
+          "page": 2,
+          "source_id": "P2-S2-C4"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "source_id": "P6-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "source_id": "P6-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "source_id": "P6-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U014",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U014",
+      "source_status": "in_review",
+      "source_id": "brainstem stroke",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "brainstem stroke → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The results\nshowed that the risk of dysphagia was higher in patients with brainstem stroke (OR = 2.12,\n95%CI:1.45–3.09, P<0.001, Fig 6).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C10"
+        },
+        {
+          "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S1-C5"
+        },
+        {
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S1-C8"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: assessment timing",
+          "quote": "Study\nCountry\nSample\nsize\nCases of\ndysphagia\nSwallowing disorder assessment\ntool\nDysphagia evaluator\nTimepoint of dysphagia\nassessment\nBeharry\n2019\nNew\nZealand\n340\n81\nBDST\nNurse\n24 hours after admission to\nhospital\nCong 2012\nChina\n496\n103\nWST\nPhysician\nAt the admission to hospital\nFlowers\n2017\nCanada\n160\n76\nClinical symptom and tool\nassessment\nSLP\nWithin 14 days after stroke\nHao 2018\nChina\n177\n87\nSSA\nRehabilitation physician\n24 hours after admission to\nhospital\nHenke 2017\nGermany\n1442\n413\nTwo-step assessment of\nswallowing function\nSLP\n24 hours after admission to\nhospital\nHuang\n2007\nChina\n563\n75\nSwallowing disorders clinical\nscreening system\nPhysician\nDuring the hospital stay\nLapa 2017\nGermany\n59\n14\nClinical swallowing disorder\nassessment and FEES\nSLP\n24 hours after admission to\nhospital\nMeng 2021\nChina\n542\n202\nWST\nRehabilitation technician and stroke\nrehabilitation specialist nurse\n48 hours after admission to\nhospital\nRemesso\n2011\nBrazil\n596\n117\nBedside symptom assessment\nand tool assessment\nMedical team\nWithin 14 days after\nadmission to hospital\nYang 2018\nSouth\nKorea\n262\n15\nVFSS\nRehabilitation physician\nDuring the hospital stay\nNotes: SSA, standardized swallowing assessment; WST, water swallowing test; BDST, Burke Dysphagia Screening Test; VFSS, video fluoroscopy swallowing study; FEES,\nfiberoptic endoscopic evaluation of swallowing.\nhttps://doi.org/10.1371/journal.pone.0270096.t001\nTable 2.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: assessment method",
+          "quote": "Inclusion and exclusion criteria\nThe inclusion criteria for this meta-analysis were as follows: (1) The study population were\npatients with ischemic stroke diagnosed by head CT or MRI, and the patients were aged \u001518\nyears; (2) The swallowing function assessment tool was used to determine whether the patients\nhad dysphagia.",
+          "page": 2,
+          "source_id": "P2-S2-C4"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "source_id": "P6-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "source_id": "P6-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Brainstem stroke and dysphagia after stroke 6 studies [13–15, 19–21] evaluated the relation-\nship between stroke site and dysphagia, and there was no statistical heterogeneity among the\nstudies (I2 = 0, P = 0.76).",
+          "page": 6,
+          "source_id": "P6-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    },
+    {
+      "id": "U015",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U015",
+      "source_status": "in_review",
+      "source_id": "age",
+      "source_kind": "proposal",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "age → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        }
+      ],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Previous studies\n[43, 44] have shown that age is a risk factor for dysphagia, and with age increases, the risk of\ndysphagia in stroke patients also increases, which is consistent with our findings.",
+          "page": 8,
+          "supports": "claim",
+          "source_id": "P8-S1-C9"
+        },
+        {
+          "quote": "Swallowing disorders can occur in all stages from the cognitive stage to the esophageal\nstage [35].",
+          "page": 8,
+          "supports": "method",
+          "source_id": "P8-S1-C4"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        }
+      ],
+      "proposal_origin": "prior_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_31f56cd51be9caa1/proposals.json"
+    }
+  ],
+  "bindings": {
+    "dysphagia/DYS_31f56cd51be9caa1/U001": {
+      "digest": "2bb17d62e3a8a9f1f4a75e62a0ed35f0be9ddb374e1c0f91459e02c24576d431",
+      "findings": [
+        "U001"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U001": 1
+      },
+      "clinical_claim_requirements": {
+        "U001": {
+          "claim": "",
+          "label": "elder age → dysphagia",
+          "origin": "current_study",
+          "exposure": "elder age",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U002": {
+      "digest": "ef912ce099e751db23de9f88f830a35cffc98b6bc189e47bf523460e33c7b07e",
+      "findings": [
+        "U002"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U002": 1
+      },
+      "clinical_claim_requirements": {
+        "U002": {
+          "claim": "",
+          "label": "hypertension → dysphagia",
+          "origin": "current_study",
+          "exposure": "hypertension",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U003": {
+      "digest": "c54c7e3f8ccba655c454de997c03e02745459c41547bc09beb16d39aa9dc1cf8",
+      "findings": [
+        "U003"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U003": 1
+      },
+      "clinical_claim_requirements": {
+        "U003": {
+          "claim": "",
+          "label": "diabetes → dysphagia",
+          "origin": "current_study",
+          "exposure": "diabetes",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U004": {
+      "digest": "18fb51c53bf0c20f9e24a2388663b89db0a3b0f930c77a1ddbc921680d10a86a",
+      "findings": [
+        "U004"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U004": 1
+      },
+      "clinical_claim_requirements": {
+        "U004": {
+          "claim": "",
+          "label": "brainstem stroke → dysphagia",
+          "origin": "current_study",
+          "exposure": "brainstem stroke",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U005": {
+      "digest": "a36b7823dbe459df8e3cfdfc89a5049e2b55c6a08a518a7b21f991fbb2eb46ca",
+      "findings": [
+        "U005"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U005": 3
+      },
+      "clinical_claim_requirements": {
+        "U005": {
+          "claim": "",
+          "label": "gender → dysphagia",
+          "origin": "current_study",
+          "exposure": "gender",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U006": {
+      "digest": "55fce4f5de8e5bc28d3323a75015f3a9266fbbd6778852313d0e687157f0a773",
+      "findings": [
+        "U006"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U006": 2
+      },
+      "clinical_claim_requirements": {
+        "U006": {
+          "claim": "",
+          "label": "publication biases → synthesized outcomes",
+          "origin": "current_study",
+          "exposure": "publication biases",
+          "target": "synthesized outcomes",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U007": {
+      "digest": "a0d12b7590e564943abf744f1c50a8ee3673cff272d97c5b24543590f9bceded",
+      "findings": [
+        "U007"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "table_result_scope",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "held_table:TABLE-1-page-5-1",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U007": 1
+      },
+      "clinical_claim_requirements": {
+        "U007": {
+          "claim": "",
+          "label": "elder age → risk of dysphagia",
+          "origin": "current_study",
+          "exposure": "elder age",
+          "target": "risk of dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U008": {
+      "digest": "16806ee20854b8eb575a8bda6e72786353ce53dd785bb474363df37100360258",
+      "findings": [
+        "U008"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U008": 2
+      },
+      "clinical_claim_requirements": {
+        "U008": {
+          "claim": "",
+          "label": "gender → dysphagia",
+          "origin": "current_study",
+          "exposure": "gender",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U009": {
+      "digest": "11ddf5a0a787ab9f912fda4d6493ca2453499d9ee13f01fe0b58f920c6379c8f",
+      "findings": [
+        "U009"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U009": 3
+      },
+      "clinical_claim_requirements": {
+        "U009": {
+          "claim": "",
+          "label": "hypertension → dysphagia",
+          "origin": "current_study",
+          "exposure": "hypertension",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U010": {
+      "digest": "5c1a2b6562c3d79dcc730500ecff62606a7bcab953e37406a8fab58ebff442d8",
+      "findings": [
+        "U010"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U010": 3
+      },
+      "clinical_claim_requirements": {
+        "U010": {
+          "claim": "",
+          "label": "hypertension → dysphagia",
+          "origin": "current_study",
+          "exposure": "hypertension",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U011": {
+      "digest": "17a7bdc2b235b260a1e53259bc43a2267db9e4096477b0ac03c3ed99c603254e",
+      "findings": [
+        "U011"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U011": 3
+      },
+      "clinical_claim_requirements": {
+        "U011": {
+          "claim": "",
+          "label": "diabetes → dysphagia",
+          "origin": "current_study",
+          "exposure": "diabetes",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U012": {
+      "digest": "9e02ecd0b79ac71a340011f6d8a4f5b3e1e7d72b5bc2e4ea3781c0baf0bf4e1c",
+      "findings": [
+        "U012"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U012": 2
+      },
+      "clinical_claim_requirements": {
+        "U012": {
+          "claim": "",
+          "label": "diabetes → dysphagia",
+          "origin": "current_study",
+          "exposure": "diabetes",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U013": {
+      "digest": "6fb73a14786f5fbf3124ca18452299cc1821c7be513d5d9b1bba65643d016a45",
+      "findings": [
+        "U013"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U013": 2
+      },
+      "clinical_claim_requirements": {
+        "U013": {
+          "claim": "",
+          "label": "stroke site → dysphagia",
+          "origin": "current_study",
+          "exposure": "stroke site",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U014": {
+      "digest": "1968fea155988bcadd3a9df0623d93497123a705cd045659043dd0d1c4f94d2b",
+      "findings": [
+        "U014"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U014": 3
+      },
+      "clinical_claim_requirements": {
+        "U014": {
+          "claim": "",
+          "label": "brainstem stroke → dysphagia",
+          "origin": "current_study",
+          "exposure": "brainstem stroke",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_31f56cd51be9caa1/U015": {
+      "digest": "1f48624337f7731b615f496eff10f079de3aafa462922187eeef40239a396aea",
+      "findings": [
+        "U015"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "secondary_result",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "not_confirmed_current_study",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U015": 2
+      },
+      "clinical_claim_requirements": {
+        "U015": {
+          "claim": "",
+          "label": "age → dysphagia",
+          "origin": "prior_study",
+          "exposure": "age",
+          "target": "dysphagia",
+          "holds": [
+            {
+              "id": "secondary_result",
+              "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    }
+  }
+}

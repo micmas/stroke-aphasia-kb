@@ -99,8 +99,8 @@ async function sendAll(records) {
     const previous=state.chapterReviews[draft.path];
     const sourceOnly=records.every(r=>r.kind==='resolve');
     const review=sourceOnly?{...(previous?.digest===draft.r.digest?previous.review:{digest:draft.r.digest,verdict:'',rationale:'',findings:{},marks:[]}),resolutions:draft.r.resolutions}:draft.r;
-    const out=await api('draft-reviews',{method:'POST',body:JSON.stringify({path:draft.path,revision:previous?.revision||0,review})});
-    state.chapterReviews[draft.path]=out;refreshChapterReceipts();return out;
+    const out=await api('draft-reviews',{method:'POST',body:JSON.stringify({path:draft.path,revision:previous?.revision||0,review,submit:true})});
+    state.chapterReviews[draft.path]=out;state.oaWarning=out.submission?.last_error||'';refreshChapterReceipts();return out;
   }
   const out = await api('reviews', { method: 'POST', body: JSON.stringify({ records }) });
   state.oaWarning=out.oaWarning||out.coverageWarning||'';
@@ -770,7 +770,7 @@ function verdictPanel(d, r, save) {
       location.hash = next ? draftHref(next.path) : '#/drafts';
     } catch (e) { toast(`Not sent: ${e.message}`, true); btn.disabled = false; btn.classList.remove('working'); btn.textContent = 'Submit review'; }
   } });
-  bar.append(centralSaveControls(d,r), btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted work-sync-status', text: 'Save work backs up unfinished edits privately. Submit review sends an assessment; it does not publish it automatically.' }));
+  bar.append(centralSaveControls(d,r), btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted work-sync-status', text: 'Save work backs up unfinished edits privately. Submit review sends your assessment to GitHub. An authorised approval publishes after the source-version and review checks pass.' }));
   return frag(h('div', { class: 'verdict' }, h('h4', { text: 'Overall' }),
     h('div', { class: 'row' }, h('span', { class: 'muted', text: 'This draft should be' }), ['approve', 'agree_defer', 'reject'].map((v) => {
       const disabled = v === 'approve' && approvalBlocked;
@@ -781,7 +781,7 @@ function verdictPanel(d, r, save) {
     h('p', { id: 'approval-unavailable-reason', class: 'small', hidden: !approvalBlocked, text: approvalReason }),
     h('p', { class: 'small muted', text: '“Kept for more review” submits your assessment and leaves this draft unapproved. It does not refer to other drafts in the queue.' }),
     h('textarea', { rows: 2, placeholder: 'rationale, 1–3 sentences', onchange: (e) => { r.rationale = e.target.value.trim(); save(); } }, esc(r.rationale)),
-    h('p', { class: 'small muted', text: DYSPHAGIA ? 'Only a registered approver can approve. Saving an assessment does not publish this finding; publication is a separate step.' : 'Only someone marked approver in the Reviewer team (portal/reviewers.yaml) approves; if that is not you, your verdict is recorded as an opinion the maintainer reads before promoting.' })), bar);
+    h('p', { class: 'small muted', text: DYSPHAGIA ? 'Only a registered approver can approve. Saving an assessment does not publish this finding; an approved submission is checked in GitHub and then published automatically.' : 'Only someone marked approver in the Reviewer team (portal/reviewers.yaml) approves; if that is not you, your verdict is recorded as an opinion the maintainer reads before promoting.' })), bar);
 }
 
 // Save unfinished work centrally without creating a submitted assessment.
@@ -1194,7 +1194,7 @@ function reviewBackupControls(){
 }
 
 function mine() {
-  if(DYSPHAGIA){const rows=dysphagia.reviews();return frag(h('div',{class:'page-head'},h('h1',{text:'Reviews you have sent'})),reviewBackupControls(),h('h2',{text:'Finding reviews'}),h('table',{class:'queue'},h('thead',{},h('tr',{},...['Finding','Your assessment','Saved'].map(text=>h('th',{text})))),h('tbody',{},...Object.entries(state.chapterReviews||{}).map(([path,saved])=>h('tr',{},h('td',{},h('a',{href:draftHref(path),text:state.kb.findings.find(f=>f.source_path===path)?.claim||path})),h('td',{text:saved.review.verdict==='approve'?'Approved by you · not published':saved.review.verdict==='reject'?'Rejected by you': 'Kept for more review'}),h('td',{text:new Date(saved.updated_at).toLocaleString()}))))),h('h2',{text:'Screening decisions'}),h('p',{class:'small',text:'Your saved Dysphagia decisions. Title/abstract and full-text assessments are recorded separately.'}),h('button',{class:'btn',text:'Download decisions CSV',onclick:()=>{const data=[['id','stage','decision','reason','notes','reviewer','date'],...rows.map(r=>[r.id,r.stage,r.decision,r.reason,r.notes,r.reviewer,r.date])];const csv=data.map(row=>row.map(value=>'"'+String(value||'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=h('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),download:'dysphagia-review-decisions.csv'});link.click();URL.revokeObjectURL(link.href);}}),rows.length?h('table',{class:'queue'},h('thead',{},h('tr',{},...['Paper','Stage','Decision','Reason / notes','Saved'].map(text=>h('th',{text})))),h('tbody',{},...rows.map(r=>h('tr',{},h('td',{text:state.screeningIndex.find(c=>c.id===r.id)?.title||r.id}),h('td',{text:r.stage==='full_text'?'Full text':'Title/abstract'}),h('td',{text:r.decision}),h('td',{text:[r.reason,r.notes].filter(Boolean).join(' · ')}),h('td',{text:r.date}))))):h('p',{class:'notice',text:'Nothing sent yet.'}));}
+  if(DYSPHAGIA){const rows=dysphagia.reviews();return frag(h('div',{class:'page-head'},h('h1',{text:'Reviews you have sent'})),reviewBackupControls(),h('h2',{text:'Finding reviews'}),h('table',{class:'queue'},h('thead',{},h('tr',{},...['Finding','Your assessment','Saved'].map(text=>h('th',{text})))),h('tbody',{},...Object.entries(state.chapterReviews||{}).map(([path,saved])=>h('tr',{},h('td',{},h('a',{href:draftHref(path),text:state.kb.findings.find(f=>f.source_path===path)?.claim||path})),h('td',{text:chapterReviewLabel(path,saved)}),h('td',{text:new Date(saved.updated_at).toLocaleString()}))))),h('h2',{text:'Screening decisions'}),h('p',{class:'small',text:'Your saved Dysphagia decisions. Title/abstract and full-text assessments are recorded separately.'}),h('button',{class:'btn',text:'Download decisions CSV',onclick:()=>{const data=[['id','stage','decision','reason','notes','reviewer','date'],...rows.map(r=>[r.id,r.stage,r.decision,r.reason,r.notes,r.reviewer,r.date])];const csv=data.map(row=>row.map(value=>'"'+String(value||'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=h('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),download:'dysphagia-review-decisions.csv'});link.click();URL.revokeObjectURL(link.href);}}),rows.length?h('table',{class:'queue'},h('thead',{},h('tr',{},...['Paper','Stage','Decision','Reason / notes','Saved'].map(text=>h('th',{text})))),h('tbody',{},...rows.map(r=>h('tr',{},h('td',{text:state.screeningIndex.find(c=>c.id===r.id)?.title||r.id}),h('td',{text:r.stage==='full_text'?'Full text':'Title/abstract'}),h('td',{text:r.decision}),h('td',{text:[r.reason,r.notes].filter(Boolean).join(' · ')}),h('td',{text:r.date}))))):h('p',{class:'notice',text:'Nothing sent yet.'}));}
 
   const names = myRecords().sort().reverse();
   const row = (n, applied) => { const [stamp, kind, , ...rest] = n.replace(/\.json$/, '').split('_'); return h('tr', {}, h('td', { text: `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)} ${stamp.slice(9, 11)}:${stamp.slice(11, 13)}` }), h('td', { text: kind }), h('td', { text: rest.join('_') }), h('td', {}, h('span', { class: `badge ${applied ? 'badge-human' : 'badge-legacy'}`, text: applied ? 'applied' : 'waiting for the maintainer' }))); };
@@ -1377,6 +1377,17 @@ function render({ preserveScroll = false } = {}) {
   else if (head !== 'draft') window.scrollTo(0, 0);
 }
 
+function chapterReviewLabel(path,saved){
+ const outcomes=(state.chapterOutcomes||[]).filter(r=>r.path===path&&r.digest===saved.digest).sort((a,b)=>String(a.applied_at).localeCompare(String(b.applied_at)));
+ const outcome=outcomes.at(-1);
+ if(outcome?.published)return 'Published in the KB';
+ if(['stale','blocked'].includes(outcome?.status))return 'Needs attention: '+outcome.message;
+ if(outcome?.rejected)return 'Rejected · removed from active drafts';
+ const submission=(state.chapterSubmissions||[]).filter(r=>r.path===path&&r.digest===saved.digest).at(-1);
+ if(submission?.last_error&&!submission.receipt)return 'Saved securely · GitHub delivery pending';
+ if(saved.review.verdict==='approve')return 'Approval submitted · publication pending';
+ return outcome?'Review recorded · not approved':submission?.receipt?'Submitted to GitHub · not approved':'Saved assessment · not submitted to GitHub';
+}
 function refreshChapterReceipts(){
  state.mine.review_receipts=Object.entries(state.chapterReviews||{}).map(([id,r])=>({id,draft_digest:r.digest,by:state.me.email,verdict:r.review.verdict,per_finding:Object.entries(r.review.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))}));
 }
@@ -1384,7 +1395,7 @@ async function refreshChapterDrafts(index){
  state.reviewAids=index||await api('review-aids');
  const loaded=await loadChapterDrafts(state.reviewAids);
  state.kb=loaded.kb;state.bindings=loaded.bindings;state.manifest.papers=loaded.papers;
- const saved=await api('draft-reviews');state.chapterReviews=saved.reviews;state.manifest.approvers=saved.approvers;refreshChapterReceipts();
+ const saved=await api('draft-reviews');state.chapterSubmissions=saved.submissions||[];state.chapterOutcomes=saved.outcomes||[];state.chapterReviews=saved.reviews;state.manifest.approvers=saved.approvers;refreshChapterReceipts();
 }
 async function init() {
   const main = document.getElementById('main');

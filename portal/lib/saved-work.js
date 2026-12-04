@@ -20,7 +20,7 @@ export async function savedWork(request,bucket,reviewer){
   const raw=await request.text();if(raw.length>1000000)return reply({error:'Review is too large to save'},413);
   let body;try{body=JSON.parse(raw);}catch{return reply({error:'Invalid review'},400);}
   const {id,review,revision=null,submitted=false}=body;
-  if(typeof id!=='string'||!id||id.length>500||!review||typeof review!=='object'||Array.isArray(review)||!/^sha256:[a-f0-9]{64}$/.test(review.digest||'')||typeof submitted!=='boolean')return reply({error:'Invalid review'},400);
+  if(typeof id!=='string'||!id||id.length>500||!review||typeof review!=='object'||Array.isArray(review)||!/^(?:sha256:)?[a-f0-9]{64}$/.test(review.digest||'')||typeof submitted!=='boolean')return reply({error:'Invalid review'},400);
   const key=prefix+await hash(id)+'.json',old=await bucket.get(key),current=old?await old.json():null;
   if((current?.revision||null)!==revision)return reply({error:'A newer central copy exists. Load it before saving.',current},409);
   const record={id,review,revision:crypto.randomUUID(),saved_at:new Date().toISOString(),submitted};

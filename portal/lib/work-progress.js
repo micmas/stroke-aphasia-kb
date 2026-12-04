@@ -7,7 +7,7 @@ export async function workProgress(request,bucket,reviewer){
  try{
   const raw=await request.text();if(raw.length>50000)return new Response('Too large',{status:413,headers});
   const body=JSON.parse(raw);
-  if(!/^[a-f0-9-]{36}$/.test(body.client||'')||!Array.isArray(body.work)||body.work.length>50||body.work.some(r=>typeof r.id!=='string'||r.id.length>500||!/^sha256:[a-f0-9]{64}$/.test(r.digest||'')||typeof r.active!=='boolean'))return new Response('Invalid progress markers',{status:400,headers});
+  if(!/^[a-f0-9-]{36}$/.test(body.client||'')||!Array.isArray(body.work)||body.work.length>50||body.work.some(r=>typeof r.id!=='string'||r.id.length>500||!/^(?:sha256:)?[a-f0-9]{64}$/.test(r.digest||'')||typeof r.active!=='boolean'))return new Response('Invalid progress markers',{status:400,headers});
   for(const r of body.work){
    const bytes=new TextEncoder().encode([reviewer.email,body.client,r.id].join('\n'));
    const key=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');

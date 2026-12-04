@@ -2,9 +2,9 @@
 import re
 import copy
 
-VERSION = 'dysphagia-clinical-result-v1'
+VERSION = 'dysphagia-clinical-result-v2'
 STATEMENT_FIELDS = ('result_ids', 'population_ids', 'comparison_ids', 'timing_ids', 'qualification_ids')
-BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution', 'statement_scope', 'study_characteristics'}
+BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution', 'statement_scope', 'study_characteristics', 'predictor_list'}
 
 
 def statement_schema(ids):
@@ -35,6 +35,18 @@ only an explicitly analysed composite total remains one outcome. Different bolus
 conditions, groups, adjustments and assessment times require distinct results where
 separately analysed. Do not infer PAS or any scale version from 'AP scores'.
 Sample counts, demographics, eligibility criteria and protocol descriptions are context, not standalone clinical findings. Do not emit empty endpoint placeholders. Split independently analysed comparisons as well as outcomes; one endpoint tested against several separate predictors is several results, not a combined finding. Expand opaque scale abbreviations only when the source defines them; otherwise mark measurement_definition as missing.
+For observational studies, write an association, never a causal or treatment effect.
+Do not call candidate-screening P<0.1 an independently significant adjusted effect.
+A diagnostic AUC on the development sample is apparent discrimination, not validated
+prediction of future recovery. State whether the outcome is current dysphagia status
+or subsequent change. A combination model is ONE joint model result; never assign
+its AUC or odds ratio to each constituent predictor. A list of independently tested
+risk factors is NOT a joint model finding: extract each adjusted coefficient separately.
+If the abstract, text, table, figure, denominator, confidence interval or P value
+conflict, preserve the conflict explicitly and withhold the disputed interpretation.
+Review syntheses may be extracted as current_study with relation descriptive or
+intervention_contrast as appropriate, but clinical_statement MUST identify the pooled
+review result, outcome, comparison, estimate, uncertainty and heterogeneity if supplied.
 Do not create units from cited-study rows in a review or a primary paper's background.
 Account for them as prior_study and retain their sources. A review's own synthesis
 is distinct from its cited studies and must be explicitly identified as synthesis.
@@ -83,6 +95,8 @@ def issues(unit, sources):
     outcome = unit.get('outcome', {}).get('text', '').lower()
     statement = (unit.get('clinical_statement') or {}).get('text', '').lower()
     exposure = unit.get('exposure', {}).get('text', '').lower()
+    if re.search(r'(?:several|multiple|various|following|key|independent) (?:independent )?risk factors|risk factors (?:included|include|were)', statement) and unit.get('relation') != 'prediction_performance':
+        add('predictor_list', 'This sentence bundles separate predictors. Extract each tested coefficient as its own result with its estimate, uncertainty and adjustment, or retain the explicitly tested joint model as one model result.')
     if not outcome.strip() or outcome == 'outcome requires source review':
         add('candidate_structure', 'This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings.')
     if len(re.findall(r'\b(?:versus|vs)\b', exposure)) > 1:

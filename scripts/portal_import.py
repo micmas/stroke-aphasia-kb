@@ -907,7 +907,18 @@ def run(execute: bool, promote: bool, only_kind: str | None, skip_kinds: tuple[s
         target = _draft(str(rec.get("id"))) if kind in DRAFT_KINDS else None
         before = _draft_digest(target) if target is not None and execute else None
         try:
-            if kind == "paper":
+            if kind == "chapter_review":
+                from chapter_review import apply_record, write_json
+                status, message = apply_record(ROOT, rec, by, approver, execute, promote)
+                if execute and status in {'stale','blocked'}:
+                    import hashlib
+                    receipt_id=hashlib.sha256(rec['_record'].encode()).hexdigest()
+                    write_json(ROOT/'chapters/dysphagia/receipts'/f'{receipt_id}.json',dict(path=rec.get('id'),
+                        digest=rec.get('review',{}).get('digest'),record=rec['_record'],reviewer='human:'+by,
+                        submitted=rec.get('submitted'),applied_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                        verdict=rec.get('review',{}).get('verdict'),status=status,published=False,message=message))
+                msg = Outcome(message, status)
+            elif kind == "paper":
                 msg = apply_paper(rec, by, execute, state)
             elif kind == "screen":
                 msg = apply_screen(rec, by, execute, state)

@@ -9,6 +9,7 @@ import subprocess
 import sys
 from build_dysphagia_staging import build as build_screening
 from package_export import package_export
+from chapter_review import public_export
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'staging/stroke/dist'
 WEB=ROOT/'staging/stroke/web'
@@ -69,7 +70,7 @@ def build(exports=None, public=False, reuse_exports=False, presentation_only=Fal
         app="import {initPractice} from '/practice/practice.js';\n"+app
         app="import {initEmptyChapter,renderChapterExtra} from './chapter-empty.js';\n"+app
         app=app.replace("'../export/", "'/aphasia/export/")
-        app=app.replace('function init() {',"function init() {\n  if(window.STROKE_CHAPTER==='practice'){initPractice({prismaDiagram});return;}\n  if(window.STROKE_CHAPTER==='dysphagia'){initEmptyChapter({prismaDiagram});return;}")
+        app=app.replace('function init() {',"function init() {\n  if(window.STROKE_CHAPTER==='practice'){initPractice({prismaDiagram});return;}\n")
         app=app.replace('function render() {',"function render() {\n  if(renderChapterExtra(window.STROKE_CHAPTER,{prismaDiagram}))return;")
         app=app.replace('portalNav(state.index.kb.portal);','// Staging uses the chapter Review hub rather than a silent production link.')
         (dest/'app.js').write_text(app)
@@ -80,7 +81,9 @@ def build(exports=None, public=False, reuse_exports=False, presentation_only=Fal
         else: subprocess.run([sys.executable,str(ROOT/'scripts/export_webapp.py'),'--include',statuses,'--out',str(export/name)],cwd=ROOT,check=True)
         package_export(export/name)
     shutil.copy2(ROOT/'export/model-benchmark.json',export/'model-benchmark.json')
-    # No data export is created for Dysphagia. Its evidence sections cannot load Aphasia data.
+    dys_export=DEST/'dysphagia/export';dys_export.mkdir(exist_ok=True)
+    for filename,drafts in [('stroke-dysphagia-kb.json',False),('stroke-dysphagia-kb-drafts.json',True)]:
+        (dys_export/filename).write_text(json.dumps(public_export(ROOT,drafts),ensure_ascii=False))
     (DEST/'_headers').write_text('/*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex, nofollow\n')
     if public:
         prepare_public(DEST)

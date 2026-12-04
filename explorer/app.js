@@ -26,7 +26,8 @@ import {
   SCREENING_FACETS, STAGE_TEXT, KB_STATE_TEXT, ARM_TEXT,
 } from './kb-index.js';
 
-const KB_VERSIONS = { approved: '../export/stroke-aphasia-kb.json', drafts: '../export/stroke-aphasia-kb-drafts.json' };
+const DYSPHAGIA = window.STROKE_CHAPTER === 'dysphagia';
+const KB_VERSIONS = DYSPHAGIA ? {approved:'/dysphagia/export/stroke-dysphagia-kb.json',drafts:'/dysphagia/export/stroke-dysphagia-kb-drafts.json'} : { approved: '../export/stroke-aphasia-kb.json', drafts: '../export/stroke-aphasia-kb-drafts.json' };
 const DEFAULT_KB = KB_VERSIONS.drafts;
 const PAGE = 60;
 const state = { index: null, source: null, sourceLabel: '', shown: PAGE };
@@ -482,9 +483,9 @@ function overview(index) {
 
   return h('div', { class: 'overview-page' },
     h('header', { class: 'editorial-hero' },
-      h('p', { class: 'eyebrow', text: 'Stroke aphasia knowledge base' }),
-      h('h1', { text: 'What can research tell us about aphasia after stroke?' }),
-      h('p', { class: 'lead', text: 'Explore findings on brain injury, language, treatment and recovery. Follow each finding back to the paper, and see how it was reviewed.' }),
+      h('p', { class: 'eyebrow', text: DYSPHAGIA?'Stroke dysphagia knowledge base':'Stroke aphasia knowledge base' }),
+      h('h1', { text: `What can research tell us about ${DYSPHAGIA?'swallowing':'aphasia'} after stroke?` }),
+      h('p', { class: 'lead', text: `Explore findings on brain injury, ${DYSPHAGIA?'swallowing':'language'}, treatment and recovery. Follow each finding back to the paper, and see how it was reviewed.` }),
       h('p', { class: 'byline', text: 'A research project led by Michele Masson-Trottier, open to collaborators.' }),
       h('div', { class: 'editorial-actions' }, h('a', { class: 'editorial-button', href: '#/findings', text: 'Explore the findings' }), h('a', { href: '#/involve', text: 'Contribute to the project →' }))),
     h('p', { class: 'caveat', text: 'Research in progress. These are findings from groups of participants; they do not predict an individual person’s outcome or replace clinical assessment.' }),
@@ -494,7 +495,7 @@ function overview(index) {
       h('p', {}, h('strong', { text: String(findings.length) }), ' findings to explore'),
       h('p', {}, h('strong', { text: pct(prov.human, findings.length) }), ' approved by a named person')),
     h('div', { class: 'editorial-columns' },
-      h('section', {}, h('h2', { text: 'Read the evidence' }), h('p', { text: 'Look up a brain region, language difficulty or treatment. Read the claim, its supporting passage and the study context together.' }), h('a', { href: '#/matrix', text: 'Browse region–language links →' })),
+      h('section', {}, h('h2', { text: 'Read the evidence' }), h('p', { text: `Look up a brain region, ${DYSPHAGIA?'swallowing':'language'} difficulty or treatment. Read the claim, its supporting passage and the study context together.` }), h('a', { href: '#/matrix', text: DYSPHAGIA?'Browse brain–swallowing links →':'Browse region–language links →' })),
       h('section', {}, h('h2', { text: 'Connect it to imaging' }), h('p', { text: 'CALMaR brings lesion maps, white matter disconnection estimates and literature findings into a research report.' }), h('a', { href: NOTEBOOK_PAGE, text: 'Explore the CALMaR examples →' }))),
     h('section', { class: 'review-summary' }, h('h2', { text: 'How much has been checked?' }),
       stackBar(prov),
@@ -504,7 +505,7 @@ function overview(index) {
       h('p', {}, h('a', { href: '#/coverage', text: 'Search methods, screening decisions and evidence gaps →' })),
       h('div', { class: 'grid-2' },
         h('section', {}, h('h2', { text: ANATOMY }), topicList(ANATOMY)),
-        h('section', {}, h('h2', { text: 'Language difficulties' }), barList(countBy('impairment'), { max: 12, link: x => entryHref(x.id) }))),
+        h('section', {}, h('h2', { text: DYSPHAGIA?'Swallowing difficulties':'Language difficulties' }), barList(countBy('impairment'), { max: 12, link: x => entryHref(x.id) }))),
       h('p', { class: 'small muted', text: 'Bars count findings, not evidence quality. Select a topic to explore its detailed entries.' }),
       h('h2', { text: FACTORS }), topicList(FACTORS),
       h('h2', { text: 'Therapies' }), topicList('Therapies'),
@@ -1357,7 +1358,7 @@ function render() {
   else if (head === 'coverage' && (route.params.has('box') || route.params.has('arm') || route.params.has('search'))) (document.getElementById('boxlist') || document.getElementById('candidates'))?.scrollIntoView({ block: 'start' });
   else window.scrollTo(0, 0);
   const titleEntry = head === 'finding' ? index.byKey.get(`${rest[0]}/${rest[1]}`)?.source_id : rest[0];
-  document.title = `${head ? `${head[0].toUpperCase()}${head.slice(1)}${rest[0] ? ` · ${index.name(titleEntry || rest[0])}` : ''} · ` : ''}Stroke aphasia KB`;
+  document.title = `${head ? `${head[0].toUpperCase()}${head.slice(1)}${rest[0] ? ` · ${index.name(titleEntry || rest[0])}` : ''} · ` : ''}Stroke ${DYSPHAGIA?'dysphagia':'aphasia'} KB`;
 }
 
 function setSource(label, local) {
