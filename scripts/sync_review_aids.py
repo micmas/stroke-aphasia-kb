@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from collect_open_access import R2
 from build_review_packet import packet
+from annotate_review_packet import annotated_packet
 
 def prepare(batch):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+',batch.name): raise ValueError('Invalid batch name')
@@ -40,7 +41,15 @@ def prepare(batch):
         for name in ('audit.json','evidence.json','study-frame.json','proposals.json','status.json','worklist.json','measurement-audit.json','measurement-sources.json'):
             p=directory/name
             if p.exists(): objects[prefix+name]=(p.read_bytes(),'application/json',True)
-        objects[prefix+'reviewer.json']=(json.dumps(packet(paper,directory,prefix),ensure_ascii=False).encode(),'application/json',True)
+        reviewer=packet(paper,directory,prefix)
+        annotated,annotation=annotated_packet(reviewer,paper['pdf'],batch/'annotations'/key)
+        if annotated:
+            data=annotated.read_bytes();name='assets/'+hashlib.sha256(data).hexdigest()+'.pdf'
+            objects[prefix+name]=(data,'application/pdf',False)
+            reviewer['paper'].update({'original_pdf':reviewer['paper']['pdf'],'annotated_pdf':'/'+prefix+name,
+                'annotation_passages_placed':len(annotation['placed']),'annotation_passages_missed':len(annotation['missed'])})
+        objects[prefix+'annotation-audit.json']=(json.dumps(annotation).encode(),'application/json',True)
+        objects[prefix+'reviewer.json']=(json.dumps(reviewer,ensure_ascii=False).encode(),'application/json',True)
         entries.append({'packet':'/'+prefix+'reviewer.json','id':paper['record_id'],'title':paper.get('title') or key,'batch':batch.name,'status':'requires_source_review','approved':False,'review':'/'+prefix+'review.html','audit':'/'+prefix+'audit.json','source_sha256':paper['pdf_sha256']})
     if not entries: raise ValueError('No completed review aids found')
     return objects,entries

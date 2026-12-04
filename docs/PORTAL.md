@@ -616,3 +616,18 @@ a current result. These are correction holds, not evidence exclusions; the origi
 passages and model attempts remain available. Resolve them in a corrected candidate
 version, then review that version. A source-note checkbox alone does not split a
 combined result or turn background prose into a study finding.
+
+### Dysphagia annotated sources
+
+Private review packets may name a separate `annotated_pdf` alongside the original
+`pdf` and original source SHA-256. The shared viewer opens the annotated copy and
+reports unlocated passages. Source PDFs are never edited. Annotation caches retain
+placed/missed passage reports and use a content hash of the source, passages and
+annotation code. Highlights locate selected evidence; they do not verify a claim
+or establish extraction completeness.
+
+For already reviewed packets, use `scripts/sync_dysphagia_annotations.py BATCH`
+with the existing Cloudflare authentication. It reads the live packet, publishes
+an annotated copy and updates only its PDF metadata, preserving finding content
+and review bindings. The normal review-aid publisher also generates annotated
+copies for new packets. Do not regenerate scientific findings just to add highlights.
