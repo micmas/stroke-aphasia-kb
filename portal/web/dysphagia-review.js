@@ -1,17 +1,17 @@
 // Dysphagia data adapter for the shared review UI. No Aphasia records are loaded.
 import {prioritiseInstrumentalStudies} from './dysphagia-priority.js';
-export const reasons = Object.fromEntries([
+export const reasons = {...Object.fromEntries([
   ['wrong_population','Wrong population'], ['wrong_condition','Not swallowing / dysphagia'],
   ['wrong_question','Outside the research questions'], ['wrong_publication_type','Ineligible publication type'],
   ['outside_date_range','Outside date range'], ['duplicate','Duplicate report'], ['other','Other — explain in notes']
-].map(([key,label])=>[key,{label}]));
+].map(([key,label])=>[key,{label}])),not_retrieved:{label:'Full text not retrieved',fullTextOnly:true}};
 
 export function candidate(record, ta, ft) {
   const history=[ta,ft].filter(Boolean).map(d=>({...d,by:d.reviewer}));
   let stage='awaiting_ta';
   if(ta?.decision==='exclude') stage='excluded';
   else if(ta?.decision==='unsure') stage='unsure_ta';
-  else if(ta?.decision==='include') stage=ft?.decision==='include'?'included':ft?.decision==='exclude'?'excluded':ft?.decision==='unsure'?'unsure_ft':'awaiting_ft';
+  else if(ta?.decision==='include') stage=ft?.decision==='include'?'included':ft?.decision==='exclude'?(ft.reason==='not_retrieved'?'not_retrieved':'excluded'):ft?.decision==='unsure'?'unsure_ft':'awaiting_ft';
   return {...record,authors:Array.isArray(record.authors)?record.authors.join('; '):record.authors||'',stage,history};
 }
 

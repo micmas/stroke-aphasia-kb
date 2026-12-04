@@ -96,3 +96,12 @@ A submitted central copy remains stored as history, but is no longer unfinished
 work. Central and browser progress markers feed the same aggregate coverage graph;
 no review content is returned by that public endpoint. Save work must be pressed
 again after subsequent edits; progress-only autosync does not back up review text.
+
+Dysphagia and Practice retrieval totals follow Aphasia's database-arm counting
+rules: current title/abstract inclusions are reports sought; explicit full-text
+`exclude / not_retrieved` decisions are not retrieved; only resolved full-text
+inclusions and eligibility exclusions are assessed. Pending and unsure/conflicting
+full-text decisions remain separate. A missing PDF or an unfinished assessment
+alone does not establish non-retrieval. Dysphagia offers the same full-text-only
+not-retrieved reason. Counts deduplicate reviewer records per paper and refresh
+with saved screening decisions.
