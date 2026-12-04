@@ -1,3 +1,4 @@
+import {chapterPassageReviews} from './chapter-passage-reviews.js';
 import {chapterReviewLabel} from './chapter-review-status.js';
 import {browserReviewBackup} from './review-backup.js';
 import {workReporter,hasReviewWork} from './work-progress.js';
@@ -1378,6 +1379,13 @@ function render({ preserveScroll = false } = {}) {
   else if (head !== 'draft') window.scrollTo(0, 0);
 }
 
+function restoreChapterPassages(){
+ if(!DYSPHAGIA||!state.me)return;
+ const drafts=draftsIndex(state.kb),cache=store.get(sampleCacheKey(),{checks:{}});
+ const records=[...chapterPassageReviews(state.chapterReviews,drafts,state.me.email),...chapterPassageReviews(state.centralWork,drafts,state.me.email)];
+ restorePassageChecks(drafts,state.bindings,records,cache,sampleContext);
+ store.set(sampleCacheKey(),cache);
+}
 function refreshChapterReceipts(){
  state.mine.review_receipts=Object.entries(state.chapterReviews||{}).map(([id,r])=>({id,draft_digest:r.digest,by:state.me.email,verdict:r.review.verdict,per_finding:Object.entries(r.review.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))}));
 }
@@ -1385,7 +1393,7 @@ async function refreshChapterDrafts(index){
  state.reviewAids=index||await api('review-aids');
  const loaded=await loadChapterDrafts(state.reviewAids);
  state.kb=loaded.kb;state.bindings=loaded.bindings;state.manifest.papers=loaded.papers;
- const saved=await api('draft-reviews');state.chapterSubmissions=saved.submissions||[];state.chapterOutcomes=saved.outcomes||[];state.chapterReviews=saved.reviews;state.manifest.approvers=saved.approvers;refreshChapterReceipts();
+ const saved=await api('draft-reviews');state.chapterSubmissions=saved.submissions||[];state.chapterOutcomes=saved.outcomes||[];state.chapterReviews=saved.reviews;state.manifest.approvers=saved.approvers;refreshChapterReceipts();restoreChapterPassages();
 }
 async function init() {
   const main = document.getElementById('main');
@@ -1398,7 +1406,7 @@ async function init() {
       const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
-      await startWorkSync();window.addEventListener('hashchange',render);render();
+      await startWorkSync();restoreChapterPassages();window.addEventListener('hashchange',render);render();
       setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){await refreshChapterDrafts(next);render();}}catch{}},30000);return;
     }
     const [me, manifest, kbText, bindings] = await Promise.all([api('me'), fetch('manifest.json', fresh).then((r) => r.json()),

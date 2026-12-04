@@ -1,0 +1,375 @@
+{
+  "reviewer": "agent:codex",
+  "approved": false,
+  "plan": {
+    "rows": [
+      {
+        "original": "U010",
+        "id": "U010",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the model using clustering coefficient (Cp), peak amplitude (PA), ipsilateral and contralateral MEPs had AUC .985 (95% CI .974–.995). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
+        "result_ids": [
+          "P9-S1-C2",
+          "P11-S1-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Cohort denominator conflicts with Figure 1; dysphagia cases and controls used different assessment criteria."
+        ]
+      },
+      {
+        "original": "U011",
+        "id": "U011",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the model using Cp, PA and ipsilateral MEP had AUC .939 (95% CI .915–.964). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
+        "result_ids": [
+          "P9-S1-C4",
+          "P11-S1-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Cohort denominator conflicts with Figure 1; dysphagia cases and controls used different assessment criteria."
+        ]
+      },
+      {
+        "original": "U012",
+        "id": "U012",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the model using PA and ipsilateral MEP had AUC .934 (95% CI .908–.959). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
+        "result_ids": [
+          "P9-S1-C6",
+          "P11-S1-C4"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": [
+          "Cohort denominator conflicts with Figure 1; dysphagia cases and controls used different assessment criteria."
+        ]
+      },
+      {
+        "original": "U015",
+        "id": "U015",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the four-indicator model (Cp+PA+ipsilateral+contralateral MEP) had higher AUC than Cp+PA+ipsilateral MEP (difference .0455, 95% CI .023–.068; P=.0001). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
+        "result_ids": [
+          "P9-S1-C12",
+          "P12-S3-C3"
+        ],
+        "exposure": "Four-indicator model compared with Cp+PA+ipsilateral MEP",
+        "outcome": "Difference in AUC for dysphagia status",
+        "concerns": []
+      },
+      {
+        "original": "U015",
+        "id": "U101",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the four-indicator model (Cp+PA+ipsilateral+contralateral MEP) had higher AUC than PA+ipsilateral MEP (difference .0509, 95% CI .027–.074; P=printed .0000 (rounded, not zero)). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
+        "result_ids": [
+          "P9-S1-C12",
+          "P12-S3-C3"
+        ],
+        "exposure": "Four-indicator model compared with PA+ipsilateral MEP",
+        "outcome": "Difference in AUC for dysphagia status",
+        "concerns": []
+      },
+      {
+        "original": "U016",
+        "id": "U016",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, adding Cp to PA+ipsilateral MEP did not significantly improve AUC (difference .0054, 95% CI −.005 to .015; P=.2901). This is apparent discrimination of current dysphagia status, not externally validated prediction of future recovery.",
+        "result_ids": [
+          "P9-S1-C13",
+          "P12-S3-C3"
+        ],
+        "exposure": null,
+        "outcome": null,
+        "concerns": []
+      },
+      {
+        "original": "U009",
+        "id": "U102",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 8.107 (95% CI 1.166–56.354; P=.334) for age >65 compared with 18–55 years. The CI and P value conflict; do not infer significance.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "age >65 compared with 18–55 years",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Figure 3 confidence interval excludes 1 but P=.334; statistical significance is unresolved."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U103",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 12.893 (95% CI 1.612–103.098; P=.016) for lobar plus deep lesion compared with deep alone. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "lobar plus deep lesion compared with deep alone",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U104",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 10.448 (95% CI 1.658–65.849; P=.016) for MBI <45 compared with >45. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "MBI <45 compared with >45",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U105",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 1.558 (95% CI 1.086–2.237; P=.016) for NIHSS score. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "NIHSS score",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U106",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .021 (95% CI .001–.564; P=.021) for clustering coefficient (Cp). This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "clustering coefficient (Cp)",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U107",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .746 (95% CI .657–.847; P=<.001) for peak amplitude (PA). This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "peak amplitude (PA)",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U108",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .774 (95% CI .699–.857; P=<.001) for ipsilateral MEP. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "ipsilateral MEP",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U109",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .884 (95% CI .843–.926; P=<.001) for contralateral MEP. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "contralateral MEP",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U110",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 1.624 (95% CI .553–4.772; P=.378) for swallowing duration. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "swallowing duration",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U111",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of 6.378 (95% CI .942–43.322; P=.058) for lobar lesion compared with deep alone. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "lobar lesion compared with deep alone",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      },
+      {
+        "original": "U009",
+        "id": "U112",
+        "text": "In the retrospective development cohort of 300 selected unilateral hemispheric stroke patients assessed on admission 2–24 weeks after stroke, the multivariable logistic model reported an odds ratio for current dysphagia of .997 (95% CI .160–6.204; P=.997) for age 55–65 compared with 18–55 years. This is an adjusted association within this selected cohort.",
+        "result_ids": [
+          "P8-S1-C4",
+          "P10-S2-C4"
+        ],
+        "exposure": "age 55–65 compared with 18–55 years",
+        "outcome": "Current post-stroke dysphagia status",
+        "concerns": [
+          "Continuous predictor scaling must be checked against Methods before clinical interpretation; no causal effect or validated individual prediction is established."
+        ]
+      }
+    ],
+    "pop": [
+      "P2-S3-C5",
+      "P2-S3-C6",
+      "P3-S1-C2"
+    ],
+    "timing": [
+      "P2-S3-C5"
+    ],
+    "note": "Results model comparisons consolidated across abstract/Results/Discussion. Adjusted coefficients separated and checked against Figure 3; AUCs/contrasts checked against Tables 5–6. Remaining baseline screening comparisons (including nulls) retained in source audit for correction, not silently treated as complete. No whole-paper completeness claim."
+  },
+  "coverage": "Partial: selected Results comparisons source-checked; complete paper coverage still requires review.",
+  "original_unit_dispositions": [
+    {
+      "id": "U001",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U002",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U004",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U005",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U006",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U007",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U008",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U009",
+      "mapped_to": [
+        "U102",
+        "U103",
+        "U104",
+        "U105",
+        "U106",
+        "U107",
+        "U108",
+        "U109",
+        "U110",
+        "U111",
+        "U112"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U010",
+      "mapped_to": [
+        "U010"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U011",
+      "mapped_to": [
+        "U011"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U012",
+      "mapped_to": [
+        "U012"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U013",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U014",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U015",
+      "mapped_to": [
+        "U015",
+        "U101"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U016",
+      "mapped_to": [
+        "U016"
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "U017",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U018",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U022",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U023",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    },
+    {
+      "id": "U024",
+      "mapped_to": [],
+      "status": "retained in original units for duplicate/context/unresolved source review"
+    }
+  ]
+}
