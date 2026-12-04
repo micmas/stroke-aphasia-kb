@@ -567,7 +567,20 @@ bucket remain separate. It never loads the Aphasia findings export.
   their screening records, and existing uploads are preserved. Uploads stay under
   `uploads/` in `dysphagia-kb-private`; this page does not add new candidate records.
   The open-access local sync remains separate from reviewer-upload handling.
-- **My reviews:** shows your saved decisions at both stages and exports them as CSV.
+- **Save work:** backs up unfinished findings and passage edits in private storage,
+  using the same conflict-protected service as Aphasia. Existing unprefixed Dysphagia
+  source digests remain valid; changing a digest never inherits approval.
+- **Submit review:** records the version-bound assessment and a durable delivery job
+  together, then sends it to the shared GitHub inbox. If GitHub is unavailable the
+  saved job retries every 15 minutes. Retrying after a lost response cannot create a
+  second record. Delivery pending is distinct from submitted and published.
+- **Approve and submit:** only the registered approver can do this. The GitHub importer
+  re-runs the same validation as the portal against `chapters/dysphagia/packets/`.
+  A passing approval creates canonical evidence under `chapters/dysphagia/approved/`;
+  the site rebuilds and the matching draft leaves the active queue. A changed source,
+  unresolved check or structural clinical hold prevents publication.
+- **My reviews:** shows saved decisions, delivery/publication receipts and reasons a
+  submission needs attention. Screening decisions can be exported as CSV.
 - **Drafts:** completed extraction packets enter the shared source reviewer.
   A candidate's exposure/outcome label is not a result statement. The reviewer
   shows it separately and requires a source-supported claim before approval.
@@ -606,7 +619,9 @@ records. The full-text tables are provisioned additively before first deployment
 website publishing does not require database administration permission. For a fresh
 installation, run `wrangler d1 execute dysphagia-screening-staging --remote --file
 staging/dysphagia/schema.sql --config deployment/dysphagia-review/wrangler.toml`
-using an authorised setup session before deploying the Worker.
+using an authorised setup session before deploying the Worker. Also apply
+`deployment/dysphagia-review/draft-reviews.sql` once to provision versioned finding
+assessments and the durable submission outbox; all statements are additive.
 The shared frontend fixes mouse-click Include advancement in Aphasia as well.
 
 The candidate audit also identifies missing endpoints, separately described

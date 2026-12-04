@@ -18,7 +18,7 @@ from paper_paths import resolve_paper
 from relationship_evidence import main_text_units, pair_evidence, normalized
 from strict_data import load_json
 
-VERSION = 'relationship-review-v7'
+VERSION = 'relationship-review-v8'
 
 
 def read(path):

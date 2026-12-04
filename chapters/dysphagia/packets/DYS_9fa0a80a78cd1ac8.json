@@ -1,0 +1,265 @@
+{
+  "schema": "shared-review-v1",
+  "chapter": "dysphagia",
+  "paper": {
+    "citation": "@DYS_9fa0a80a78cd1ac8",
+    "title": "The neurorehabilitation of post-stroke dysphagia: Physiology and pathophysiology.",
+    "id": "DYS-9fa0a80a78cd1ac8",
+    "pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-625f160f4d23/DYS_9fa0a80a78cd1ac8/assets/9c24c6645f30bf6389cd25b6a831bce7c075a0899a7d9c396c234a1f21469f71.pdf",
+    "sha256": "1c9767f5c44364db2665da17d8733ef2588ffa14d98e8c7cf70a2c334148a0f4",
+    "original_pdf": "/review-aids/dysphagia-batch-20261130-125318/DYS_9fa0a80a78cd1ac8/assets/1c9767f5c44364db2665da17d8733ef2588ffa14d98e8c7cf70a2c334148a0f4.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-625f160f4d23/DYS_9fa0a80a78cd1ac8/assets/9c24c6645f30bf6389cd25b6a831bce7c075a0899a7d9c396c234a1f21469f71.pdf",
+    "annotation_passages_placed": 4,
+    "annotation_passages_missed": 0
+  },
+  "findings": [
+    {
+      "id": "U001",
+      "source_path": "dysphagia/DYS_9fa0a80a78cd1ac8/U001",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_9fa0a80a78cd1ac8",
+      "target": "Outcome requires source review",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → Outcome requires source review",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "result_attribution",
+          "note": "Both extractors classified the supporting passages as context, interpretation or cited evidence rather than a current result. Reconcile this source-attribution disagreement before treating the candidate as a clinical finding. The passage is preserved; these classifications may themselves need correction."
+        },
+        {
+          "id": "candidate_structure",
+          "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+        }
+      ],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "When the motor cortex is stimulated, the volley\nof action potentials travels to the peripheral muscles\ncorresponding to the cortical region being stimulated.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S2-C3"
+        },
+        {
+          "quote": "This\ninduced current can depolarise nerve cells and trigger\naction potentials along the corticofugal or corticospinal\npathways.",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C2"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [],
+      "proposal_origin": "current_study",
+      "proposal_result": "no_test_reported",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_9fa0a80a78cd1ac8/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_9fa0a80a78cd1ac8/proposals.json"
+    },
+    {
+      "id": "U002",
+      "source_path": "dysphagia/DYS_9fa0a80a78cd1ac8/U002",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_9fa0a80a78cd1ac8",
+      "target": "Outcome requires source review",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → Outcome requires source review",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "candidate_structure",
+          "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+        }
+      ],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "These\nstructures are somatotopically represented in the pre-\nmotor and motor cortex of both hemispheres (Fig. 1).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S3-C2"
+        },
+        {
+          "quote": "These\nstructures are somatotopically represented in the pre-\n",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C12"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [],
+      "proposal_origin": "prior_study",
+      "proposal_result": "no_test_reported",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_9fa0a80a78cd1ac8/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_9fa0a80a78cd1ac8/proposals.json"
+    }
+  ],
+  "bindings": {
+    "dysphagia/DYS_9fa0a80a78cd1ac8/U001": {
+      "digest": "bc5b2598dc1c6bab5e40f2ddbf54baeaf28b85c26360a15e5f0c74e2633c8afa",
+      "findings": [
+        "U001"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "result_attribution",
+        "candidate_structure",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "result_attribution",
+          "note": "Both extractors classified the supporting passages as context, interpretation or cited evidence rather than a current result. Reconcile this source-attribution disagreement before treating the candidate as a clinical finding. The passage is preserved; these classifications may themselves need correction."
+        },
+        {
+          "id": "candidate_structure",
+          "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U001": 2
+      },
+      "clinical_claim_requirements": {
+        "U001": {
+          "claim": "",
+          "label": "Exposure requires source review → Outcome requires source review",
+          "origin": "current_study",
+          "exposure": "Exposure requires source review",
+          "target": "Outcome requires source review",
+          "holds": [
+            {
+              "id": "result_attribution",
+              "note": "Both extractors classified the supporting passages as context, interpretation or cited evidence rather than a current result. Reconcile this source-attribution disagreement before treating the candidate as a clinical finding. The passage is preserved; these classifications may themselves need correction."
+            },
+            {
+              "id": "candidate_structure",
+              "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_9fa0a80a78cd1ac8/U002": {
+      "digest": "8a06fc8ab7230a3f915034801ab97f648853276498d9294a5d104b26ce1776da",
+      "findings": [
+        "U002"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "secondary_result",
+        "candidate_structure",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "secondary_result",
+          "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+        },
+        {
+          "id": "candidate_structure",
+          "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "not_confirmed_current_study",
+            "prior_study_attribution_check",
+            "Swallowing protocol, score meaning and analysis scope require human source review"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U002": 2
+      },
+      "clinical_claim_requirements": {
+        "U002": {
+          "claim": "",
+          "label": "Exposure requires source review → Outcome requires source review",
+          "origin": "prior_study",
+          "exposure": "Exposure requires source review",
+          "target": "Outcome requires source review",
+          "holds": [
+            {
+              "id": "secondary_result",
+              "note": "This is a result attributed to a cited study. Keep it as a secondary-source lead; check and extract the original study before approving it as primary evidence. Do not count the review and its cited trial as independent evidence."
+            },
+            {
+              "id": "candidate_structure",
+              "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    }
+  }
+}

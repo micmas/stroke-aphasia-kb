@@ -1,3 +1,4 @@
+import {flushSubmissions} from '../../portal/lib/chapter-submissions.js';
 import {savedWork} from '../../portal/lib/saved-work.js';
 import {workProgress} from '../../portal/lib/work-progress.js';
 import {draftReviews} from '../../portal/lib/draft-reviews.js';
@@ -8,6 +9,7 @@ import {onRequest as decisions} from '../../staging/dysphagia/functions/api/deci
 import {serveOpenAccess,syncOaDecisions} from '../../portal/lib/open-access.js';
 export default {
  async scheduled(controller,env){
+  try{await flushSubmissions(env);}catch{console.warn('Review delivery is pending; retry on the next scheduled run.');}
   for(const stage of ['title_abstract','full_text']){
   const cursorKey=stage==='title_abstract'?'open-access/decision-cursor.json':'open-access/fulltext-cursor.json';
   const progress=await env.PRIVATE.get(cursorKey);
@@ -40,6 +42,10 @@ export default {
   if(url.pathname==='/api/saved-work')return savedWork(request,env.PRIVATE,reviewer);
   if(url.pathname==='/api/work-progress')return workProgress(request,env.PRIVATE,reviewer);
   if(url.pathname==='/api/draft-reviews')return draftReviews(request,env,reviewer);
+  if(url.pathname==='/api/review-aids'){
+   const res=await env.ASSETS.fetch(new Request(new URL('/chapter-library.json',request.url)));
+   if(res.ok){const library=await res.json();return Response.json({library:'/chapter-library.json',updated_at:library.updated_at,papers:library.packets.map(p=>({id:p.paper.id,title:p.paper.title,packet:true}))},{headers:{'Cache-Control':'private, no-store'}});}
+  }
   if(url.pathname==='/api/review-aids'||url.pathname.startsWith('/review-aids/'))return reviewAids(request,env.PRIVATE);
   if(url.pathname==='/api/me')return Response.json(reviewer);
   if(url.pathname==='/api/upload')return uploads(request,env,reviewer);

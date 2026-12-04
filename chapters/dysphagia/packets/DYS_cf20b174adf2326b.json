@@ -1,0 +1,2727 @@
+{
+  "schema": "shared-review-v1",
+  "chapter": "dysphagia",
+  "paper": {
+    "citation": "@DYS_cf20b174adf2326b",
+    "title": "Evaluating the impact of transcranial electrical stimulation on post-stroke dysphagia: a systematic review and meta-analysis.",
+    "id": "DYS-cf20b174adf2326b",
+    "pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-125b811c81e2/DYS_cf20b174adf2326b/assets/6f9a0c838e0f2833851b08c2b9c6261b5e55af6c472b365626000995197507f2.pdf",
+    "sha256": "e2ea6f934bdaae7b77f3f82601e0015d91f25522297285b68b596778a9dad86b",
+    "original_pdf": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/assets/e2ea6f934bdaae7b77f3f82601e0015d91f25522297285b68b596778a9dad86b.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-batch-20261130-125318-quality-125b811c81e2/DYS_cf20b174adf2326b/assets/6f9a0c838e0f2833851b08c2b9c6261b5e55af6c472b365626000995197507f2.pdf",
+    "annotation_passages_placed": 45,
+    "annotation_passages_missed": 0
+  },
+  "findings": [
+    {
+      "id": "U001",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U001",
+      "source_status": "in_review",
+      "source_id": "TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "TES → dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "intervention_contrast",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The meta-analysis\nindicated a significant improvement in dysphagia with TES (standardized mean difference [SMD]\n0.43, 95% confidence interval [CI] 0.13, 0.73).",
+          "page": 1,
+          "supports": "claim",
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: score polarity",
+          "quote": "The studies varied\nin terms of methodology, with sample sizes\nranging from 14 to 59 participants, and\nmean participant ages spanning from 64\nto 71 years.",
+          "page": 5,
+          "source_id": "P5-S1-C9"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: trial count",
+          "quote": "The study protocol was registered with PROSPERO (registration No. CRD42024578243)\nResults: Six randomized controlled trials met the inclusion criteria (I2 ¼ 0.0%).",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Most studies exhibited a low risk of\nbias in random sequence generation and\nblinding of outcome assessment, indicating\nstrong internal validity.",
+          "page": 6,
+          "source_id": "P6-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U002",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U002",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "overall quality assessment",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → overall quality assessment",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Results of quality assessment\nThe\noverall\nquality\nassessment\nof\nthe\nincluded\nstudies,\nusing\nthe\nCochrane\nCollaboration’s risk of bias tool, showed a\nrelatively high standard of methodological\nrigor.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C5"
+        },
+        {
+          "quote": "Meta-analysis on the efficacy of TES for\npost-stroke dysphagia\nSix RCTs were reviewed to assess the effi-\ncacy of TES in the treatment of dysphagia\nfollowing stroke.",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results of quality assessment\nThe\noverall\nquality\nassessment\nof\nthe\nincluded\nstudies,\nusing\nthe\nCochrane\nCollaboration’s risk of bias tool, showed a\nrelatively high standard of methodological\nrigor.",
+          "page": 6,
+          "source_id": "P6-S1-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results of quality assessment\nThe\noverall\nquality\nassessment\nof\nthe\nincluded\nstudies,\nusing\nthe\nCochrane\nCollaboration’s risk of bias tool, showed a\nrelatively high standard of methodological\nrigor.",
+          "page": 6,
+          "source_id": "P6-S1-C5"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The pooled results of the\nmeta-analysis revealed a statistically signif-\nicant improvement in post-stroke dysphagia\namong patients who received TES therapy.",
+          "page": 6,
+          "source_id": "P6-S1-C13"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U003",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U003",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "random sequence generation and blinding of outcome assessment",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → random sequence generation and blinding of outcome assessment",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "methodological_endpoint",
+          "note": "This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding."
+        }
+      ],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Most studies exhibited a low risk of\nbias in random sequence generation and\nblinding of outcome assessment, indicating\nstrong internal validity.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C6"
+        },
+        {
+          "quote": "Meta-analysis on the efficacy of TES for\npost-stroke dysphagia\nSix RCTs were reviewed to assess the effi-\ncacy of TES in the treatment of dysphagia\nfollowing stroke.",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Quality assessment\nThe methodological integrity of the selected\nstudies was appraised using the Cochrane\nCollaboration’s risk of bias assessment\nframework.19 Two independent reviewers\n(Y Zhao and Z Zhang) scrutinized several\nkey aspects, including the generation of\nallocation sequences, concealment of allo-\ncation details, implementation of blinding\nfor both participants and study personnel,\nhandling of incomplete outcome data, pres-\nence of selective outcome reporting, and\nidentification of any other potential biases.",
+          "page": 4,
+          "source_id": "P4-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U004",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U004",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "allocation concealment and selective reporting",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → allocation concealment and selective reporting",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "methodological_endpoint",
+          "note": "This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding."
+        }
+      ],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "However, concerns\nwere noted in allocation concealment and\nselective reporting, with several studies pre-\nsenting unclear or high risk of bias.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "quote": "Meta-analysis on the efficacy of TES for\npost-stroke dysphagia\nSix RCTs were reviewed to assess the effi-\ncacy of TES in the treatment of dysphagia\nfollowing stroke.",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U005",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U005",
+      "source_status": "in_review",
+      "source_id": "TES therapy",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "post-stroke dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "TES therapy → post-stroke dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "intervention_contrast",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The pooled results of the\nmeta-analysis revealed a statistically signif-\nicant improvement in post-stroke dysphagia\namong patients who received TES therapy.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C13"
+        },
+        {
+          "quote": "A homogenous effect size\nwas observed across the included studies, as\nindicated by the lack of significant hetero-\ngeneity (I2 ¼ 0.0%, P ¼ 0.517).",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S1-C11"
+        },
+        {
+          "quote": "The standardized mean difference (SMD)\nwas calculated to be 0.43 with a 95% con-\nfidence interval (CI) ranging from 0.13 to\n0.73 (Figure 3).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S1-C14"
+        },
+        {
+          "quote": "This effect size is indicative\nof a moderate treatment benefit, and the\nstatistical\nsignificance\n(P < 0.01)\nunder-\nscores the reliability of these findings.",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C2"
+        },
+        {
+          "quote": "The\nconsistency of the results across various\nstudies reinforces the potential of TES as\na therapeutic intervention for enhancing\nswallowing function in stroke survivors.",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C3"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U006",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U006",
+      "source_status": "in_review",
+      "source_id": "TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "post-stroke dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "TES → post-stroke dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The standardized mean difference (SMD)\nwas calculated to be 0.43 with a 95% con-\nfidence interval (CI) ranging from 0.13 to\n0.73 (Figure 3).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C14"
+        },
+        {
+          "quote": "A homogenous effect size\nwas observed across the included studies, as\nindicated by the lack of significant hetero-\ngeneity (I2 ¼ 0.0%, P ¼ 0.517).",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S1-C11"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: trial count",
+          "quote": "The study protocol was registered with PROSPERO (registration No. CRD42024578243)\nResults: Six randomized controlled trials met the inclusion criteria (I2 ¼ 0.0%).",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Most studies exhibited a low risk of\nbias in random sequence generation and\nblinding of outcome assessment, indicating\nstrong internal validity.",
+          "page": 6,
+          "source_id": "P6-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U007",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U007",
+      "source_status": "in_review",
+      "source_id": "TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "post-stroke dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "TES → post-stroke dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "This effect size is indicative\nof a moderate treatment benefit, and the\nstatistical\nsignificance\n(P < 0.01)\nunder-\nscores the reliability of these findings.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S2-C2"
+        },
+        {
+          "quote": "The pooled results of the\nmeta-analysis revealed a statistically signif-\nicant improvement in post-stroke dysphagia\namong patients who received TES therapy.",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S1-C13"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Most studies exhibited a low risk of\nbias in random sequence generation and\nblinding of outcome assessment, indicating\nstrong internal validity.",
+          "page": 6,
+          "source_id": "P6-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Study\ndesign:\nRandomized\ncontrolled\ntrials (RCTs) that investigated the effects\nof TES on post-stroke dysphagia and\nprovided comparative data between inter-\nvention groups receiving TES and control\ngroups not receiving such treatment.\n2.",
+          "page": 3,
+          "source_id": "P3-S1-C10"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U008",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U008",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "Outcome requires source review",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → Outcome requires source review",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [
+        {
+          "id": "candidate_structure",
+          "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+        }
+      ],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Homogeneity tests within each sub-\ngroup revealed no statistically significant\nheterogeneity (P > 0.1), indicating unifor-\nmity in treatment effects across the studies\nwithin each intensity category.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S2-C7"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U009",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U009",
+      "source_status": "in_review",
+      "source_id": "low-intensity TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "dysphagia symptoms",
+      "target_kind": "unverified",
+      "proposal_label": "low-intensity TES → dysphagia symptoms",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The results\nof the subgroup analysis showed that low-\nintensity TES had a statistically significant\npositive effect on the improvement of dys-\nphagia symptoms in stroke survivors.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S2-C8"
+        },
+        {
+          "quote": "The\nSMD for low-intensity TES was 0.46 (95%\nCI 0.09, 0.82), with a P-value < 0.01, sup-\nporting the efficacy of low-intensity TES in\nthis context.",
+          "page": 6,
+          "supports": "limitation",
+          "source_id": "P6-S2-C9"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "The meta-analysis\nindicated a significant improvement in dysphagia with TES (standardized mean difference [SMD]\n0.43, 95% confidence interval [CI] 0.13, 0.73).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: trial count",
+          "quote": "The study protocol was registered with PROSPERO (registration No. CRD42024578243)\nResults: Six randomized controlled trials met the inclusion criteria (I2 ¼ 0.0%).",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Most studies exhibited a low risk of\nbias in random sequence generation and\nblinding of outcome assessment, indicating\nstrong internal validity.",
+          "page": 6,
+          "source_id": "P6-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Subgroup analysis suggested that low-intensity TES\nwas effective (SMD 0.46, 95% CI 0.09, 0.82), whereas high-intensity TES showed no significant\nimprovement (SMD 0.37, 95% CI –0.17, 0.91).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Subgroup analysis suggested that low-intensity TES\nwas effective (SMD 0.46, 95% CI 0.09, 0.82), whereas high-intensity TES showed no significant\nimprovement (SMD 0.37, 95% CI –0.17, 0.91).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U010",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U010",
+      "source_status": "in_review",
+      "source_id": "low-intensity TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "dysphagia symptoms",
+      "target_kind": "unverified",
+      "proposal_label": "low-intensity TES → dysphagia symptoms",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The\nSMD for low-intensity TES was 0.46 (95%\nCI 0.09, 0.82), with a P-value < 0.01, sup-\nporting the efficacy of low-intensity TES in\nthis context.",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S2-C9"
+        },
+        {
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "quote": "The results\nof the subgroup analysis showed that low-\nintensity TES had a statistically significant\npositive effect on the improvement of dys-\nphagia symptoms in stroke survivors.",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C8"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Subgroup analysis of TES intensity on\npost-stroke dysphagia outcomes\nSubgroup\nanalysis\nbased\non\ntreatment\nintensity was conducted to evaluate the\neffect of TES on post-stroke dysphagia.",
+          "page": 6,
+          "source_id": "P6-S2-C5"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U011",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U011",
+      "source_status": "in_review",
+      "source_id": "high-intensity TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "post-stroke dysphagia",
+      "target_kind": "unverified",
+      "proposal_label": "high-intensity TES → post-stroke dysphagia",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Conversely, high-intensity TES\ndid not show a statistically significant\nimprovement\nin\npost-stroke\ndysphagia,\n6\nJournal of International Medical Research\n\n",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S2-C10"
+        },
+        {
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "supports": "method",
+          "source_id": "P6-S2-C6"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: trial count",
+          "quote": "The study protocol was registered with PROSPERO (registration No. CRD42024578243)\nResults: Six randomized controlled trials met the inclusion criteria (I2 ¼ 0.0%).",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Despite these concerns, blinding of\noutcome assessment was generally well-\nexecuted across the studies, ensuring reli-\nable results (Figure 2).",
+          "page": 6,
+          "source_id": "P6-S1-C9"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Subgroup analysis suggested that low-intensity TES\nwas effective (SMD 0.46, 95% CI 0.09, 0.82), whereas high-intensity TES showed no significant\nimprovement (SMD 0.37, 95% CI –0.17, 0.91).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Subgroup analysis suggested that low-intensity TES\nwas effective (SMD 0.46, 95% CI 0.09, 0.82), whereas high-intensity TES showed no significant\nimprovement (SMD 0.37, 95% CI –0.17, 0.91).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "source_id": "P1-S1-C1"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U012",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U012",
+      "source_status": "in_review",
+      "source_id": "high-intensity TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "swallowing function",
+      "target_kind": "unverified",
+      "proposal_label": "high-intensity TES → swallowing function",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "\nwith an SMD of 0.37 (95% CI –0.17, 0.91)\nand P > 0.05, suggesting that the treatment\neffect of high-intensity TES was not statis-\ntically significant (Figure 4).",
+          "page": 9,
+          "supports": "claim",
+          "source_id": "P9-S1-C1"
+        },
+        {
+          "quote": "\nexisting evidence to determine the efficacy\nof TES for improving swallowing function\nin\npatients\nwho\nhave\nexperienced\nstroke.26,27 By analysing data across six\nRCTs, the present study provides an over-\nview of the impact of TES, considering var-\niations in treatment intensity and patient\noutcomes.",
+          "page": 10,
+          "supports": "method",
+          "source_id": "P10-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: trial count",
+          "quote": "The study protocol was registered with PROSPERO (registration No. CRD42024578243)\nResults: Six randomized controlled trials met the inclusion criteria (I2 ¼ 0.0%).",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Despite these concerns, blinding of\noutcome assessment was generally well-\nexecuted across the studies, ensuring reli-\nable results (Figure 2).",
+          "page": 6,
+          "source_id": "P6-S1-C9"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Subgroup analysis of TES intensity on\npost-stroke dysphagia outcomes\nSubgroup\nanalysis\nbased\non\ntreatment\nintensity was conducted to evaluate the\neffect of TES on post-stroke dysphagia.",
+          "page": 6,
+          "source_id": "P6-S2-C5"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U013",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U013",
+      "source_status": "in_review",
+      "source_id": "Exposure requires source review",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "publication bias",
+      "target_kind": "unverified",
+      "proposal_label": "Exposure requires source review → publication bias",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "descriptive",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The funnel plot demonstrated symme-\ntry across the included studies (Figure 5),\nsuggesting an absence of publication bias,\nas both smaller and larger studies reported\nsimilar effect sizes.",
+          "page": 9,
+          "supports": "claim",
+          "source_id": "P9-S1-C5"
+        },
+        {
+          "quote": "Complementing the\nvisual assessment, Egger’s linear regression\ntest results confirmed the funnel plot assess-\nment, with no significant evidence of publi-\ncation bias found across different variables\n(P > 0.05 for all).",
+          "page": 9,
+          "supports": "claim",
+          "source_id": "P9-S1-C6"
+        },
+        {
+          "quote": "\nexisting evidence to determine the efficacy\nof TES for improving swallowing function\nin\npatients\nwho\nhave\nexperienced\nstroke.26,27 By analysing data across six\nRCTs, the present study provides an over-\nview of the impact of TES, considering var-\niations in treatment intensity and patient\noutcomes.",
+          "page": 10,
+          "supports": "method",
+          "source_id": "P10-S1-C1"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Publication bias\nPublication bias was evaluated using funnel\nplot analysis, which graphically assesses the\nrelationship between study size and effect\nsize, and Egger’s linear regression test, to\nprovide a statistical measure of publication\nbias.",
+          "page": 9,
+          "source_id": "P9-S1-C4"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Publication bias\nPublication bias was evaluated using funnel\nplot analysis, which graphically assesses the\nrelationship between study size and effect\nsize, and Egger’s linear regression test, to\nprovide a statistical measure of publication\nbias.",
+          "page": 9,
+          "source_id": "P9-S1-C4"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U014",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U014",
+      "source_status": "in_review",
+      "source_id": "low-intensity TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "swallowing function",
+      "target_kind": "unverified",
+      "proposal_label": "low-intensity TES → swallowing function",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The findings provide robust evi-\ndence that low-intensity TES significantly\nimproves swallowing function in stroke sur-\nvivors, offering a promising intervention for\na condition with limited treatment options.",
+          "page": 10,
+          "supports": "claim",
+          "source_id": "P10-S1-C2"
+        },
+        {
+          "quote": "The analysis showed a moderate,\nyet statistically significant, improvement in\nswallowing function with an SMD of 0.43.",
+          "page": 10,
+          "supports": "limitation",
+          "source_id": "P10-S1-C6"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Conclusion: TES may improve swallowing in stroke patients, with potential benefits from\nlow-intensity protocols.\n1Rehabilitation Department of Encephalopathy Centre,\nthe Third Clinical Hospital Affiliated to Changchun\nUniversity of Traditional Chinese Medicine, Changchun,\nJilin Province, China\n2Endoscopic Centre, the Third Clinical Hospital Affiliated\nto Changchun University of Traditional Chinese Medicine,\nChangchun, Jilin Province, China\nCorresponding author:\nJing Bian, Rehabilitation Department of Encephalopathy\nCentre, the Third Clinical Hospital Affiliated to\nChangchun University of Traditional Chinese Medicine,\n1643 Jingyue Street, Jingyue High-Tech Industrial\nDevelopment Zone, Changchun 130022, Jilin Province,\n",
+          "page": 1,
+          "source_id": "P1-S1-C10"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Conclusion: TES may improve swallowing in stroke patients, with potential benefits from\nlow-intensity protocols.\n1Rehabilitation Department of Encephalopathy Centre,\nthe Third Clinical Hospital Affiliated to Changchun\nUniversity of Traditional Chinese Medicine, Changchun,\nJilin Province, China\n2Endoscopic Centre, the Third Clinical Hospital Affiliated\nto Changchun University of Traditional Chinese Medicine,\nChangchun, Jilin Province, China\nCorresponding author:\nJing Bian, Rehabilitation Department of Encephalopathy\nCentre, the Third Clinical Hospital Affiliated to\nChangchun University of Traditional Chinese Medicine,\n1643 Jingyue Street, Jingyue High-Tech Industrial\nDevelopment Zone, Changchun 130022, Jilin Province,\n",
+          "page": 1,
+          "source_id": "P1-S1-C10"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Subgroup analysis suggested that low-intensity TES\nwas effective (SMD 0.46, 95% CI 0.09, 0.82), whereas high-intensity TES showed no significant\nimprovement (SMD 0.37, 95% CI –0.17, 0.91).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Subgroup analysis suggested that low-intensity TES\nwas effective (SMD 0.46, 95% CI 0.09, 0.82), whereas high-intensity TES showed no significant\nimprovement (SMD 0.37, 95% CI –0.17, 0.91).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Consequently, a total of six articles satisfied\nthe selection criteria and were included in\nthe final analysis (Figure 1).20–25\nStudy characteristics\nThe meta-analysis encompassed six studies,\npublished between 2011 and 2018, focusing\non the application of TES for treating dys-\nphagia in stroke patients.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U015",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U015",
+      "source_status": "in_review",
+      "source_id": "TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "swallowing function",
+      "target_kind": "unverified",
+      "proposal_label": "TES → swallowing function",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The analysis showed a moderate,\nyet statistically significant, improvement in\nswallowing function with an SMD of 0.43.",
+          "page": 10,
+          "supports": "claim",
+          "source_id": "P10-S1-C6"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "supports": "method",
+          "source_id": "P3-S2-C5"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: score polarity",
+          "quote": "The studies varied\nin terms of methodology, with sample sizes\nranging from 14 to 59 participants, and\nmean participant ages spanning from 64\nto 71 years.",
+          "page": 5,
+          "source_id": "P5-S1-C9"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Author, year\nStroke Type\nSex, F/M\nSample\nSize\nMean\nage,\nyears\nTreatment\nduration,\ndays\nSession\nduration,\nmin\nDosage,\nmA\nElectrode\nsize, cm2\nCurrent\ndensity,\nmA/cm2 Intervention\nMean time\npost-stroke\nto treatment,\ndays\nOutcome measures\nAhn et al.,\n2017\nIschemic stroke 11/15\n26\n64\n10\n20\n1\n25\n0.04\nAnodal to both hemi-\nspheres’ pharyngeal\nmotor cortex\n357\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nKumar et al.,\n2011\nIschemic stroke 7/7\n14\n70\n5\n30\n2\n15\n0.133\nAnodal to unaffected\ninferior sensorimotor\ncortex and premotor\nregions\n4.03\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nPingue et al.,\n2018\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n20/20\n40\n65.25 10\n30\n2\n25\n0.08\nAnodal to affected, cath-\nodal to unaffected\npharyngeal motor\ncortex\n29.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nShigematsu\net al., 2013\nIschemic stroke\nand\nintracerebral\nhaemorrhage\n7/13\n20\n65.8\n10\n20\n1\n35\n0.029\nAnodal to affected pha-\nryngeal motor cortex\n87.5\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nSuntrup et al.,\n2018\nIschemic stroke 25/34\n59\n68.05 4\n20\n1\n35\n0.029\nAnodal to unaffected\npharyngeal motor\ncortex\n4.85\nFEES, clinical swallow\nassessments,\ndysphagia scales\nYang et al.,\n2012\nIschemic stroke 6/10\n16\n71\n10\n20\n1\n25\n0.04\nAnodal to affected pha-\nryngeal motor cortex\n25.9\nVFSS, clinical swallow\nassessments,\ndysphagia scales\nF, female; M, male; VFSS, video fluoroscopic swallow studies; FEES, fibreoptic endoscopic evaluation of swallowing.",
+          "page": 7,
+          "source_id": "P7-S1-C3"
+        },
+        {
+          "label": "Swallowing assessment: trial count",
+          "quote": "The study protocol was registered with PROSPERO (registration No. CRD42024578243)\nResults: Six randomized controlled trials met the inclusion criteria (I2 ¼ 0.0%).",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: rater blinding",
+          "quote": "Most studies exhibited a low risk of\nbias in random sequence generation and\nblinding of outcome assessment, indicating\nstrong internal validity.",
+          "page": 6,
+          "source_id": "P6-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Study\ndesign:\nRandomized\ncontrolled\ntrials (RCTs) that investigated the effects\nof TES on post-stroke dysphagia and\nprovided comparative data between inter-\nvention groups receiving TES and control\ngroups not receiving such treatment.\n2.",
+          "page": 3,
+          "source_id": "P3-S1-C10"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U016",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U016",
+      "source_status": "in_review",
+      "source_id": "TES",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "swallowing function",
+      "target_kind": "unverified",
+      "proposal_label": "TES → swallowing function",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The lack of heterogeneity suggests that TES\nis beneficial across various clinical settings\nand stroke populations.",
+          "page": 10,
+          "supports": "claim",
+          "source_id": "P10-S1-C7"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "supports": "method",
+          "source_id": "P3-S2-C5"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Interventions: TES, including transcra-\nnial direct current stimulation and its\nvarious modalities.",
+          "page": 3,
+          "source_id": "P3-S2-C3"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Study\ndesign:\nRandomized\ncontrolled\ntrials (RCTs) that investigated the effects\nof TES on post-stroke dysphagia and\nprovided comparative data between inter-\nvention groups receiving TES and control\ngroups not receiving such treatment.\n2.",
+          "page": 3,
+          "source_id": "P3-S1-C10"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U017",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U017",
+      "source_status": "in_review",
+      "source_id": "low-intensity TES (1 mA)",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "swallowing function",
+      "target_kind": "unverified",
+      "proposal_label": "low-intensity TES (1 mA) → swallowing function",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "In the\npresent subgroup analysis, patients with less\nsevere dysphagia and those who received\nearlier\nintervention\npost-stroke\nwere\nobserved to exhibit greater improvements\nin swallowing function when treated with\nlow-intensity TES (1 mA), as indicated by\na statistically significant standardized mean\ndifference of 0.46 (95% CI 0.09, 0.82,\nP < 0.01).",
+          "page": 11,
+          "supports": "claim",
+          "source_id": "P11-S1-C2"
+        },
+        {
+          "quote": "\nMeta-Analysis and Systematic Review\nEvaluating the impact of\ntranscranial electrical\nstimulation on post-stroke\ndysphagia: a systematic\nreview and meta-analysis\nYanan Zhao1, Zhicheng Zhang2, Cuicui Wang1,\nHui Zhang1, Ying Wang1 and Jing Bian1\nAbstract\nObjective: To conduct a systematic review and meta-analysis to assess the impact of transcranial\nelectrical stimulation (TES), proposed as a potential therapy for post-stroke dysphagia, on swal-\nlowing function in stroke survivors.",
+          "page": 1,
+          "supports": "method",
+          "source_id": "P1-S1-C1"
+        },
+        {
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "supports": "method",
+          "source_id": "P3-S2-C5"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Outcomes: Parameters relating to swal-\nlowing function, assessed through objec-\ntive measures, such as video fluoroscopic\nswallow studies, clinical swallow assess-\nments, or validated dysphagia scales.",
+          "page": 3,
+          "source_id": "P3-S2-C5"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Participants: Patients who had experi-\nenced a stroke and were diagnosed with\npost-stroke dysphagia, including patients\nwith either acute or chronic phases of\nstroke, to encompass a broad patient\npopulation.\n3.",
+          "page": 3,
+          "source_id": "P3-S2-C2"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "Subgroup analysis of TES intensity on\npost-stroke dysphagia outcomes\nSubgroup\nanalysis\nbased\non\ntreatment\nintensity was conducted to evaluate the\neffect of TES on post-stroke dysphagia.",
+          "page": 6,
+          "source_id": "P6-S2-C5"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    },
+    {
+      "id": "U018",
+      "source_path": "dysphagia/DYS_cf20b174adf2326b/U018",
+      "source_status": "in_review",
+      "source_id": "high-intensity TES (2 mA)",
+      "source_kind": "proposal",
+      "citation": "@DYS_cf20b174adf2326b",
+      "target": "improvement",
+      "target_kind": "unverified",
+      "proposal_label": "high-intensity TES (2 mA) → improvement",
+      "claim": "",
+      "clinical_statement_status": "not_written",
+      "clinical_statement_sources": {},
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Conversely, high-intensity TES\n(2 mA) did not show a statistically signifi-\ncant improvement (SMD 0.37 [95% CI\n–0.17,\n0.91],\nP > 0.05),\nsuggesting\nthat\nhigher intensities may be less effective or\nmay induce maladaptive plasticity.",
+          "page": 11,
+          "supports": "claim",
+          "source_id": "P11-S1-C3"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "The meta-analysis\nindicated a significant improvement in dysphagia with TES (standardized mean difference [SMD]\n0.43, 95% confidence interval [CI] 0.13, 0.73).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "The meta-analysis\nindicated a significant improvement in dysphagia with TES (standardized mean difference [SMD]\n0.43, 95% confidence interval [CI] 0.13, 0.73).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The pooled results of the\nmeta-analysis revealed a statistically signif-\nicant improvement in post-stroke dysphagia\namong patients who received TES therapy.",
+          "page": 6,
+          "source_id": "P6-S1-C13"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "Studies were categorized into two groups:\nlow-intensity TES (1 mA electrical current)\nand high-intensity TES (2 mA electrical cur-\nrent).",
+          "page": 6,
+          "source_id": "P6-S2-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "The analysis demonstrates not only the\neffectiveness of TES but also its applicabil-\nity as a standard treatment modality in\npost-stroke\nrehabilitation\nprotocols\nto\naddress dysphagia, a prevalent and debili-\ntating condition among this patient cohort.",
+          "page": 6,
+          "source_id": "P6-S2-C4"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/audit.json",
+      "original_record_url": "/review-aids/dysphagia-batch-20261130-125318/DYS_cf20b174adf2326b/proposals.json"
+    }
+  ],
+  "bindings": {
+    "dysphagia/DYS_cf20b174adf2326b/U001": {
+      "digest": "62c876fb80dda783e440341c216e8520e22a09c24c5a6be2de5e3815941ebd03",
+      "findings": [
+        "U001"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "treatment_comparison",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "treatment_comparison",
+          "note": "Identify the actual comparison for this result. An uncontrolled before/after series is change over time, not a sham-controlled treatment effect. Preserve dose, co-treatment, timing and uncertainty when reported."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U001": 2
+      },
+      "clinical_claim_requirements": {
+        "U001": {
+          "claim": "",
+          "label": "TES → dysphagia",
+          "origin": "current_study",
+          "exposure": "TES",
+          "target": "dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U002": {
+      "digest": "142c15c05a287afe21f6302f37275d193c5298d224282e9d4af186b328c4840c",
+      "findings": [
+        "U002"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "overlapping_evidence_roles",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U002": 2
+      },
+      "clinical_claim_requirements": {
+        "U002": {
+          "claim": "",
+          "label": "Exposure requires source review → overall quality assessment",
+          "origin": "current_study",
+          "exposure": "Exposure requires source review",
+          "target": "overall quality assessment",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U003": {
+      "digest": "42b03eee88867dd673f8fe6b9f5fb099cc3e9c9ac33412cbd6345c7a8ca472cc",
+      "findings": [
+        "U003"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "methodological_endpoint",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "methodological_endpoint",
+          "note": "This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "overlapping_evidence_roles",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U003": 2
+      },
+      "clinical_claim_requirements": {
+        "U003": {
+          "claim": "",
+          "label": "Exposure requires source review → random sequence generation and blinding of outcome assessment",
+          "origin": "current_study",
+          "exposure": "Exposure requires source review",
+          "target": "random sequence generation and blinding of outcome assessment",
+          "holds": [
+            {
+              "id": "methodological_endpoint",
+              "note": "This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U004": {
+      "digest": "e39099f1637c61f3ea8d14cfdaa2da9306d3f45b45842ae5615e82160468125c",
+      "findings": [
+        "U004"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "methodological_endpoint",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "methodological_endpoint",
+          "note": "This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "overlapping_evidence_roles",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U004": 2
+      },
+      "clinical_claim_requirements": {
+        "U004": {
+          "claim": "",
+          "label": "Exposure requires source review → allocation concealment and selective reporting",
+          "origin": "current_study",
+          "exposure": "Exposure requires source review",
+          "target": "allocation concealment and selective reporting",
+          "holds": [
+            {
+              "id": "methodological_endpoint",
+              "note": "This describes study methods or risk of bias. Check whether it belongs in evidence-quality context rather than as an independent clinical finding."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U005": {
+      "digest": "1ad21956339ca7478292a60fc6cc387b1bd53bc50c4d082584ec5249c47689e6",
+      "findings": [
+        "U005"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "treatment_comparison",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "treatment_comparison",
+          "note": "Identify the actual comparison for this result. An uncontrolled before/after series is change over time, not a sham-controlled treatment effect. Preserve dose, co-treatment, timing and uncertainty when reported."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "nonverbatim_or_missing_label",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U005": 6
+      },
+      "clinical_claim_requirements": {
+        "U005": {
+          "claim": "",
+          "label": "TES therapy → post-stroke dysphagia",
+          "origin": "current_study",
+          "exposure": "TES therapy",
+          "target": "post-stroke dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U006": {
+      "digest": "8e4534b4bfa82a4e56decc83f2ef7915d6291b655a5c083243197f31e9f3d2d4",
+      "findings": [
+        "U006"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "table_result_scope",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "held_table:TABLE-1-page-7-1",
+            "outcome_label_from_context_check_analysis",
+            "overlapping_evidence_roles",
+            "unresolved_relationship_field",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U006": 3
+      },
+      "clinical_claim_requirements": {
+        "U006": {
+          "claim": "",
+          "label": "TES → post-stroke dysphagia",
+          "origin": "current_study",
+          "exposure": "TES",
+          "target": "post-stroke dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U007": {
+      "digest": "dec55b767f636a2e6c1e89328c69d320f498a85f4eef6b0ace027486a23bb1b0",
+      "findings": [
+        "U007"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "table_result_scope",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "held_table:TABLE-1-page-7-1",
+            "outcome_label_from_context_check_analysis",
+            "overlapping_evidence_roles",
+            "unresolved_relationship_field",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U007": 3
+      },
+      "clinical_claim_requirements": {
+        "U007": {
+          "claim": "",
+          "label": "TES → post-stroke dysphagia",
+          "origin": "current_study",
+          "exposure": "TES",
+          "target": "post-stroke dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U008": {
+      "digest": "11d69774aadb0a38e30c33e81cdf2840de976df3d9b6ec261eb693e1efde7221",
+      "findings": [
+        "U008"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "candidate_structure",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "candidate_structure",
+          "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U008": 1
+      },
+      "clinical_claim_requirements": {
+        "U008": {
+          "claim": "",
+          "label": "Exposure requires source review → Outcome requires source review",
+          "origin": "current_study",
+          "exposure": "Exposure requires source review",
+          "target": "Outcome requires source review",
+          "holds": [
+            {
+              "id": "candidate_structure",
+              "note": "This candidate has no identified clinical endpoint. Sample counts and study descriptions belong in study context, not as standalone clinical findings."
+            }
+          ]
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U009": {
+      "digest": "89fccafd38ac2787da360e0022bd7481ca38486864ce8cd70542ed049cec882a",
+      "findings": [
+        "U009"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "label_source_not_attached",
+            "nonverbatim_or_missing_label",
+            "overlapping_evidence_roles",
+            "unresolved_relationship_field",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U009": 2
+      },
+      "clinical_claim_requirements": {
+        "U009": {
+          "claim": "",
+          "label": "low-intensity TES → dysphagia symptoms",
+          "origin": "current_study",
+          "exposure": "low-intensity TES",
+          "target": "dysphagia symptoms",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U010": {
+      "digest": "01b84a0e15d22b64a33fc02883185a4a28a064efea5bca93f53e5e81bf921372",
+      "findings": [
+        "U010"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "outcome_label_from_context_check_analysis",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U010": 3
+      },
+      "clinical_claim_requirements": {
+        "U010": {
+          "claim": "",
+          "label": "low-intensity TES → dysphagia symptoms",
+          "origin": "current_study",
+          "exposure": "low-intensity TES",
+          "target": "dysphagia symptoms",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U011": {
+      "digest": "b7a6e72632972b089f0ba6cb3d2ae02e3c96dcf937e4f81e3a86908236f06227",
+      "findings": [
+        "U011"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U011": 2
+      },
+      "clinical_claim_requirements": {
+        "U011": {
+          "claim": "",
+          "label": "high-intensity TES → post-stroke dysphagia",
+          "origin": "current_study",
+          "exposure": "high-intensity TES",
+          "target": "post-stroke dysphagia",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U012": {
+      "digest": "4204a87118f9276e86d9a90cb069f502b311cc48a55fc125263e24ea5e82cfe4",
+      "findings": [
+        "U012"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "table_result_scope",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "table_result_scope",
+          "note": "Verify the exact table row, study, arm, comparator and bolus condition visually. A page-level table passage may contain multiple studies; its other rows cannot supply this result’s context."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "discussion_or_author_claim_check",
+            "held_table:TABLE-1-page-7-1",
+            "nonverbatim_or_missing_label",
+            "outcome_label_from_context_check_analysis",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U012": 2
+      },
+      "clinical_claim_requirements": {
+        "U012": {
+          "claim": "",
+          "label": "high-intensity TES → swallowing function",
+          "origin": "current_study",
+          "exposure": "high-intensity TES",
+          "target": "swallowing function",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U013": {
+      "digest": "3aa5c1077558f910f775f24c48f82e469ce099b9ed3eb44042b2c62a08cd05cc",
+      "findings": [
+        "U013"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "discussion_or_author_claim_check",
+            "nonverbatim_or_missing_label",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U013": 3
+      },
+      "clinical_claim_requirements": {
+        "U013": {
+          "claim": "",
+          "label": "Exposure requires source review → publication bias",
+          "origin": "current_study",
+          "exposure": "Exposure requires source review",
+          "target": "publication bias",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U014": {
+      "digest": "f1cdb6ac841fe7d31922383b769e739021a8710b2b3d59d54829e78b51d13045",
+      "findings": [
+        "U014"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "discussion_or_author_claim_check",
+            "overlapping_evidence_roles",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U014": 2
+      },
+      "clinical_claim_requirements": {
+        "U014": {
+          "claim": "",
+          "label": "low-intensity TES → swallowing function",
+          "origin": "current_study",
+          "exposure": "low-intensity TES",
+          "target": "swallowing function",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U015": {
+      "digest": "43a9c197c9ed9a1990bee0063705722c933666b64b39fd64b0e1907f7c7e3e39",
+      "findings": [
+        "U015"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "discussion_or_author_claim_check",
+            "unresolved_relationship_field",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U015": 3
+      },
+      "clinical_claim_requirements": {
+        "U015": {
+          "claim": "",
+          "label": "TES → swallowing function",
+          "origin": "current_study",
+          "exposure": "TES",
+          "target": "swallowing function",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U016": {
+      "digest": "378699ac16fa752df251364f41fc162067363ee1b8f25439b5e928c3d048fdd3",
+      "findings": [
+        "U016"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "direction_unsupported",
+            "discussion_or_author_claim_check",
+            "outcome_label_from_context_check_analysis",
+            "unresolved_relationship_field",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U016": 3
+      },
+      "clinical_claim_requirements": {
+        "U016": {
+          "claim": "",
+          "label": "TES → swallowing function",
+          "origin": "current_study",
+          "exposure": "TES",
+          "target": "swallowing function",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U017": {
+      "digest": "37b9398d53e9a2aa54bcd2bfb9dac2f6dfa00cd69d918ae03a3e99c8093d124c",
+      "findings": [
+        "U017"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "discussion_or_author_claim_check",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U017": 3
+      },
+      "clinical_claim_requirements": {
+        "U017": {
+          "claim": "",
+          "label": "low-intensity TES (1 mA) → swallowing function",
+          "origin": "current_study",
+          "exposure": "low-intensity TES (1 mA)",
+          "target": "swallowing function",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    },
+    "dysphagia/DYS_cf20b174adf2326b/U018": {
+      "digest": "26051dfe66e7a43d9467007a08ffd5d73132b1ae5e01e4d1ef0cf5149760bbb7",
+      "findings": [
+        "U018"
+      ],
+      "obligations": [
+        "clinical_statement",
+        "interpretation",
+        "measurement",
+        "completeness",
+        "extraction_checks"
+      ],
+      "reviewer_marks": [
+        {
+          "id": "clinical_statement",
+          "note": "Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding."
+        },
+        {
+          "id": "interpretation",
+          "note": "Verify the proposed relationship, direction, population and timing against the original Results. If this is a review, distinguish its synthesis from findings of cited primary studies."
+        },
+        {
+          "id": "measurement",
+          "note": "Verify the swallowing assessment, score definition, bolus conditions, timing, denominator and analysis unit. Record any corrections in the finding or measurement fields."
+        },
+        {
+          "id": "completeness",
+          "note": "Check the whole paper’s Results, all tables and figures, and the detailed audit for omitted, suppressed or conflicting results. Reviewing the displayed proposals alone does not establish completeness."
+        },
+        {
+          "id": "extraction_checks",
+          "note": "Resolve the extraction-specific concerns shown in the detailed source-check record.",
+          "details": [
+            "discussion_or_author_claim_check",
+            "Swallowing protocol, score meaning and analysis scope require human source review",
+            "Measurement scope requires resolution; original selections retained in measurement_holds"
+          ]
+        }
+      ],
+      "approval_requires_passages": true,
+      "passage_counts": {
+        "U018": 1
+      },
+      "clinical_claim_requirements": {
+        "U018": {
+          "claim": "",
+          "label": "high-intensity TES (2 mA) → improvement",
+          "origin": "current_study",
+          "exposure": "high-intensity TES (2 mA)",
+          "target": "improvement",
+          "holds": []
+        }
+      },
+      "quality_version": "dysphagia-clinical-result-v1"
+    }
+  }
+}

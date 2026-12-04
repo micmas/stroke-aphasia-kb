@@ -54,16 +54,20 @@ export async function aphasiaProgress(bucket){
 }
 export async function chapterReviewProgress(db,bucket,chapter){
  const obj=await bucket.get('review-aids/index.json');const index=obj?await obj.json():null;
- const baseline={chapter,updated_at:index?.updated_at||new Date().toISOString(),approved_findings:null,approved_papers:null,draft_papers:index?.papers?.length??null,approvers:[],drafts:null};
- if(!index?.papers?.some(p=>p.packet))return reviewSummary(baseline);
+ let baseline={chapter,updated_at:index?.updated_at||new Date().toISOString(),approved_findings:null,approved_papers:null,draft_papers:index?.papers?.length??null,approvers:[],drafts:null};
+ const canonical=await bucket.get('coverage/chapter-baseline.json');
+ if(canonical)baseline=await canonical.json();
+ if(!canonical&&!index?.papers?.some(p=>p.packet))return reviewSummary(baseline);
+ if(!canonical){
  const packets=await Promise.all(index.papers.filter(p=>p.packet).map(async p=>{
   if(!/^\/review-aids\/[\w-]+\/DYS_[a-f0-9]{16}\/reviewer\.json$/.test(p.packet))throw new Error('Invalid packet');
   const source=await bucket.get(p.packet.slice(1)+'.gz');return new Response(source.body.pipeThrough(new DecompressionStream('gzip'))).json();
  }));
  baseline.drafts=packets.flatMap(p=>Object.entries(p.bindings).map(([id,b])=>({id,digest:b.digest,findings:b.findings})));
+ }
  const rows=await db.prepare('SELECT path,reviewer,value,updated_at FROM draft_review_state').all();
  // The private save endpoint already validates approval permission. Do not expose identities.
- baseline.approvers=rows.results.map(r=>r.reviewer);
+ if(!canonical)baseline.approvers=rows.results.map(r=>r.reviewer);
  const events=rows.results.map(r=>{const v=JSON.parse(r.value);return {id:r.path,reviewer:r.reviewer,submitted:r.updated_at,kind:v.verdict?'verdict':'resolve',draft_digest:v.digest,verdict:v.verdict,per_finding:Object.entries(v.findings||{}).map(([id,f])=>({id,verdict:f.verdict}))};});
  return reviewSummary(baseline,[...events,...await readWorkProgress(bucket)]);
 }

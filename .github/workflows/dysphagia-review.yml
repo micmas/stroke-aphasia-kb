@@ -12,6 +12,8 @@ on:
       - 'staging/dysphagia/functions/**'
       - 'staging/dysphagia/web/**'
       - 'scripts/build_dysphagia_review.py'
+      - 'scripts/chapter_review.py'
+      - 'chapters/dysphagia/**'
       - 'explorer/project-shell.*'
       - '.github/workflows/dysphagia-review.yml'
   workflow_dispatch:
@@ -37,4 +39,10 @@ jobs:
       - run: npm ci
         working-directory: portal
       - run: python3 scripts/build_dysphagia_review.py
+      - name: Configure the existing repository submission credential
+        env:
+          REVIEW_SUBMISSION_TOKEN: ${{ secrets.PORTAL_PUSH_TOKEN }}
+        run: printf '%s' "$REVIEW_SUBMISSION_TOKEN" | portal/node_modules/.bin/wrangler secret put GITHUB_TOKEN --config deployment/dysphagia-review/wrangler.toml
       - run: portal/node_modules/.bin/wrangler deploy --config deployment/dysphagia-review/wrangler.toml
+      - name: Update the live coverage baseline after deployment
+        run: portal/node_modules/.bin/wrangler r2 object put dysphagia-kb-private/coverage/chapter-baseline.json --file deployment/dysphagia-review/dist/chapter-progress.json --remote --config deployment/dysphagia-review/wrangler.toml

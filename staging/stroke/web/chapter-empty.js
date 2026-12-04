@@ -7,6 +7,7 @@ function link(text,url){const a=el('a',text);a.href=url;return a;}
 export function renderChapterExtra(chapter,views={}){
  const route=location.hash.replace(/^#\//,'').split('?')[0]||'';
  if(chapter==='aphasia'&&route!=='review')return false;
+ if(chapter==='dysphagia'&&!['coverage','searches','review','fulltext','pdfs','drafts'].includes(route))return false;
  const main=document.getElementById('main');main.replaceChildren();
  if(chapter==='aphasia'){
  main.append(el('h1','Aphasia review'),section('Explore the review material','Draft findings are available in this staging explorer. Active screening and source-PDF review remain in the existing Aphasia review portal.'));
@@ -29,9 +30,10 @@ export function renderChapterExtra(chapter,views={}){
  main.append(section('Help build the Dysphagia chapter','Contribute to eligibility screening, source checking, adapting extraction to swallowing research, or reviewing findings. Review responsibility stays with a named person.'));main.append(link('Open the screening workspace','/dysphagia/screening/'));
  }else if(route==='review'){
  main.append(section('Dysphagia review workspace','Screen search records now. Open the protected workspace for source PDFs, full-text screening and synced review aids.'));
- const nav=el('div','','section-links');for(const [text,url]of [['Title & abstract screening','/dysphagia/screening/'],['Full-text screening','#/fulltext'],['Drafts','#/drafts'],['PDFs','#/pdfs']])nav.append(link(text,url));main.append(nav);
+ const nav=el('div','','section-links');for(const [text,url]of [['Title & abstract screening','https://review.dysphagia-kb.app/#/screen'],['Full-text screening','https://review.dysphagia-kb.app/#/fulltext'],['Drafts','https://review.dysphagia-kb.app/#/drafts'],['PDFs','https://review.dysphagia-kb.app/#/papers']])nav.append(link(text,url));main.append(nav);
+ }else if(['drafts','fulltext','pdfs'].includes(route)){main.append(section('Protected review workspace','Open the shared reviewer for saved work, source PDFs and submissions.'),link('Open Dysphagia review','https://review.dysphagia-kb.app/#/'+(route==='pdfs'?'papers':route)));
  }else {const [title,text]=messages[route]||['Nothing here yet','Choose a section from the chapter navigation.'];main.append(section(title,text));}
- document.getElementById('footerVersion').textContent='Dysphagia · no extracted evidence published';window.scrollTo(0,0);
+ document.getElementById('footerVersion').textContent='Dysphagia · live chapter progress';window.scrollTo(0,0);
  if(route==='coverage'&&new URLSearchParams(location.hash.split('?')[1]).get('arm')==='databases'){
   const details=document.getElementById('database-searches');
   if(details)window.scrollTo(0,details.getBoundingClientRect().top+window.scrollY-document.querySelector('.app-header').getBoundingClientRect().height-24);
