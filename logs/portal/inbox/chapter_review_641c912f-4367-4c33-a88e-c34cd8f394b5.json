@@ -1,0 +1,27 @@
+{
+ "kind": "chapter_review",
+ "chapter": "dysphagia",
+ "id": "dysphagia/DYS_0623975ddae48398/U001",
+ "review": {
+  "verdict": "agree_defer",
+  "rationale": "",
+  "findings": {
+   "U001": {
+    "verdict": "unsure",
+    "concern": "Source audit entered by Codex at the maintainer’s request (4 December 2026), not a personal clinical approval: this is a narrative review. Table 1 attributes this result to a cited trial; retain it as a lead to the original study, not an independent primary finding from Michou 2016. No source-passage check or approval is being claimed.",
+    "edits": {},
+    "passages": {},
+    "added": []
+   }
+  },
+  "marks": [],
+  "comments": {},
+  "resolutions": {},
+  "digest": "441abb42f702e9439a337a2ffbc65a1c6a4230fc005277eb252c1f75db230525"
+ },
+ "submission_id": "641c912f-4367-4c33-a88e-c34cd8f394b5",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-04T04:47:54.623Z",
+ "portal": 1
+}
