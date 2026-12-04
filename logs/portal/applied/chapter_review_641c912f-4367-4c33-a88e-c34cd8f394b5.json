@@ -23,5 +23,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-12-04T04:47:54.623Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "recorded",
+  "message": "Assessment recorded; no finding approved or published",
+  "at": "2026-12-04T04:48:23+00:00"
+ }
 }
