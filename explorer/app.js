@@ -194,10 +194,11 @@ function loadBench() {
     .then((d) => { state.bench = d && d.schema === 1 ? d : null; if (parseRoute().segments[0] === 'models') render(); });
 }
 function models(index) {
-  loadBench();
+  if(!DYSPHAGIA)loadBench();
   const b = state.bench;
   const head = h('div', { class: 'page-head' }, h('h1', { text: 'Models' }), h('span', { class: 'muted small', text: 'How AI assists the research' }));
   const intro = h('p', { class: 'lead' }, 'AI helps us find and organise evidence in papers. We test what it gets right and what it misses. Agreement between models is not proof that a finding is correct.');
+  if(DYSPHAGIA)return frag(head,intro,h('details',{class:'editorial-details',open:''},h('summary',{text:'Current method and limitations'}),h('p',{text:'Dysphagia extraction separates clinical outcomes, comparisons, timing and adjusted analyses. Local source checking uses the original paper, tables and figures; unresolved discrepancies remain visible and prevent unsupported approval.'}),h('p',{class:'notice',text:'Aphasia benchmark scores do not establish extraction accuracy for Dysphagia. A model check is not approval or proof of complete paper coverage.'}),h('a',{href:'https://github.com/micmas/stroke-aphasia-kb/blob/main/docs/PORTAL.md#dysphagia-review',text:'Dysphagia extraction and review workflow'})));
   if (b === 'loading' || b === undefined) return frag(head, intro, h('p', { class: 'loading', text: 'Loading the latest comparison…' }));
   if (!b) return frag(head, intro, h('p', { class: 'notice' }, 'No comparison has been published yet. The method and the decision log are in ', h('a', { href: REPO_DOCS.models, target: '_blank', rel: 'noopener', text: 'MODELS.md' }), '.'));
   const current = b.current_method;

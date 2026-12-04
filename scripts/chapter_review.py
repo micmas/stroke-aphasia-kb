@@ -75,6 +75,8 @@ def apply_record(root, record, by, approver, execute, promote):
             result['source_passages'][int(i)].update(passage)
         result['source_passages'].extend(copy.deepcopy(one.get('added') or []))
         result['source_status'] = 'approved'
+        if result.get('clinical_source_kind') in {'region','predictor','therapy','review'}:
+            result['source_kind']=result['clinical_source_kind']
         result['review'] = dict(reviewer='human:'+by.removeprefix('human:'), reviewed_on=now[:10], record=record_id,
             source_digest=binding['digest'], resolutions=review.get('resolutions', {}))
         result['paper'] = copy.deepcopy(packet['paper'])
