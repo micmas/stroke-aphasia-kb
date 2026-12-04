@@ -59,7 +59,7 @@ jobs:
       - name: Anything to apply?
         id: inbox
         run: |
-          n=$(ls logs/portal/inbox/*.json 2>/dev/null | wc -l | tr -d ' ')
+          n=$(python3 -c "from pathlib import Path; print(len(list(Path('logs/portal/inbox').glob('*.json'))))")
           echo "count=$n" >> "$GITHUB_OUTPUT"
           echo "$n record(s) in the inbox"
       - uses: actions/setup-python@v5

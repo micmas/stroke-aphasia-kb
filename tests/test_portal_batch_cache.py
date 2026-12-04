@@ -33,3 +33,22 @@ def test_empty_register_is_cached():
         assert P._batch_candidates(state) == []
         assert P._batch_candidates(state) == []
         load.assert_called_once_with()
+
+
+def test_apply_workflow_accepts_missing_or_empty_inbox(tmp_path):
+    import os
+    import subprocess
+    import yaml
+    workflow = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/portal-apply.yml").read_text())
+    step = next(s for s in workflow["jobs"]["apply"]["steps"] if s.get("id") == "inbox")
+    output = tmp_path / "step-output"
+    env = {**os.environ, "GITHUB_OUTPUT": str(output)}
+    inbox = tmp_path / "logs/portal/inbox"
+    for expected in (0, 2):
+        if expected:
+            inbox.mkdir(parents=True)
+            for name in ("one.json", "two.json"):
+                (inbox / name).write_text("{}")
+        subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", step["run"]],
+                       cwd=tmp_path, env=env, check=True, capture_output=True)
+        assert output.read_text().splitlines()[-1] == f"count={expected}"
