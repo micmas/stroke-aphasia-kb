@@ -1,36 +1,38 @@
 ---
-id: noun_verb_naming_error_type
-name: noun vs verb naming error cluster
+id: noun_verb_naming_overlap
+name: noun and verb naming overlap cluster
 kind: network
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: naming_error_type
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: noun_verb_naming
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: identified
     instruments:
-    - name: Naming-error classification; omissions excluded and semantic/rare categories collapsed (Table3)
-    note: 'Table 3: after removing omissions and collapsing categories, semantic errors were 43.01% for
-      nouns versus 28.97% for verbs; partial-name errors were 9.32% versus 22.41%. These are proportions
-      of non-omission errors, not all responses or participants. Both chi-square comparisons p<.05; two
-      outcomes need separate approval consideration. Agent source verification; not human approval.'
-  target: naming_error_type
+    - name: Picture naming of matched Object and Action Naming Battery items (32 nouns
+        and32 verbs)
+    note: Retain overlap of separate noun/verb naming maps (Dice=.77); direct verb-over-noun
+      null is R015. Separate maps used voxel p=.0005, cluster FWE p<.05. White-matter
+      labels are atlas descriptions of T1 clusters, not tract-specific diffusion measurements.
+      Lesion-volume sensitivity is R021. Agent source verification; not human approval.
+  target: noun_verb_naming
   target_kind: impairment
-  claim: The proportion of semantic errors was greater for nouns compared to verbs, while partial name
-    errors (naming parts of the picture other than the target) were more frequent for verbs compared to
-    nouns.
+  claim: Separate voxel-based analyses of matched noun and verb naming accuracy showed
+    overlapping left temporoparietal tissue correlates (Dice similarity coefficient=0.77),
+    with anterior temporal extension and atlas-labelled white-matter involvement.
   direction: likely
   relationship: correlational
-  method: behavioral_only
+  method: VBCM
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -41,15 +43,16 @@ findings:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
   author_limitations:
-  - 'Not transcribed: specific percentages of error categories'
+  - lesion-symptom mapping on single noun or verb tests should be treated with caution
+    due to high correlation with lesion volume
   evidence_quality: cohort
   strength: weak
-  notes: 'Table 3: after removing omissions and collapsing categories, semantic errors were 43.01% for
-    nouns versus 28.97% for verbs; partial-name errors were 9.32% versus 22.41%. These are proportions
-    of non-omission errors, not all responses or participants. Both chi-square comparisons p<.05; two
-    outcomes need separate approval consideration. Sample: 48 people with chronic aphasia after a single
-    left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment, not treatment response.
-    Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Retain overlap of separate noun/verb naming maps (Dice=.77); direct verb-over-noun
+    null is R015. Separate maps used voxel p=.0005, cluster FWE p<.05. White-matter
+    labels are atlas descriptions of T1 clusters, not tract-specific diffusion measurements.
+    Lesion-volume sensitivity is R021. Sample: 48 people with chronic aphasia after
+    a single left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
+    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -73,32 +76,48 @@ findings:
     - not_transcribed:sample.phase
     - not_transcribed:strength
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:naming_error_type
+    - proposed_concept:noun_verb_naming
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P6-S4-C2
-    page: 6
-    quote: 'The
+  - section: Original source P8-S2-C5
+    page: 8
+    quote: 'The results showed
 
-      results as illustrated in Table 3 revealed signiﬁcant diﬀerences between
+      overlapping regions for both noun and verb naming (Dice similarity
 
-      two error classes.'
+      coeﬃcient = 0.77), this overlap extends from the left angular gyrus,
+
+      posterior supramarginal gyrus, superior lateral occipital cortex through
+
+      the posterior middle and inferior temporal gyri, temporal fusiform
+
+      cortex and planum polare to the anterior middle temporal gyrus and
+
+      temporal pole.'
     supports: claim
-  - section: Original source P6-S4-C3
-    page: 6
-    quote: 'First, the proportion of semantic errors was greater
+  - section: Original source P8-S2-C6
+    page: 8
+    quote: 'The overlap also encompasses the posterior cingulate
 
-      for nouns compared to verbs.'
+      gyrus and the underlying white matter tracts corresponding to the
+
+      anterior and posterior segments of the arcuate fasciculus, inferior
+
+      longitudinal
+
+      fasciculus
+
+      and
+
+      internal
+
+      capsule.'
     supports: claim
-  - section: Original source P6-S4-C4
-    page: 6
-    quote: 'Second, partial name errors (name parts
+  - section: Original source P8-S2-C10
+    page: 8
+    quote: 'The results showed that no regions were
 
-      of the picture other than the target, either the object or an action other
-
-      than the target verb) were more frequent for verbs compared to nouns.
-
-      3.1.1.3.'
+      signiﬁcantly related to verb naming over-and-above noun naming.'
     supports: claim
   - section: Original source P3-S2-C4
     page: 3
@@ -118,30 +137,24 @@ findings:
 
       stroke.'
     supports: sample
-  - section: Original source P3-S2-C14
-    page: 3
-    quote: 'Materials
+  - section: Original source P5-S4-C1
+    page: 5
+    quote: 'tensity values in each vowel across the whole brain were correlated
 
-      A noun and verb set was created, which included 32 items in each
+      with patients'' individual behavioural measures using Voxel-Based
 
-      word class matched pairwise on word imageability, frequency, famil-
+      Correlational Methodology (VBCM: Tyler et al., 2005) conducted in
 
-      iarity, age-of-acquisition, length and visual complexity of the pictorial
-
-      image.'
+      SPM8 and running under Matlab 2012a.'
     supports: method
-  - section: Original source P6-S3-C14
-    page: 6
-    quote: 'In further analysis, omissions were re-
+  - section: Original source P13-S3-C9
+    page: 13
+    quote: 'It must be noted that lesion-symptom mapping
 
-      moved as they account for over half of the proportion of errors; rare
+      performed on a single noun or verb tests should be treated with some
 
-      errors (< 10%: word class, preservations, initial phoneme and mixed
-
-      errors) were collapsed into one category (others), and all four semantic
-
-      error classes were collapsed to form one category (semantic errors).'
-    supports: method
+      caution, due to their high correlation with lesion volume.'
+    supports: limitation
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -151,13 +164,17 @@ findings:
     - notes
     via: source-review
     record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-04'
+    tier: B
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R006
+  proposal_id: R014
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -364,19 +381,20 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R006
+    id: R014
     exposure:
-      text: word class (nouns vs verbs)
+      text: noun and verb naming
     outcome:
-      text: type of errors (semantic vs partial name)
-    analysis_label: Error type analysis (naming)
+      text: neural correlates (left angular gyrus, posterior supramarginal gyrus,
+        etc.)
+    analysis_label: VBCM for noun and verb naming
     relation: association
     evidence_ids:
-    - P6-S4-C2
-    - P6-S4-C3
-    - P6-S4-C4
-    qualifier_ids:
-    - P7-S2-C6
+    - P8-S2-C5
+    - P8-S2-C6
+    - P8-S2-C7
+    - P10-S1-C2
+    qualifier_ids: []
     context_ids: []
     table_ids: []
     approved: false
@@ -462,31 +480,40 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -513,8 +540,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -528,7 +555,8 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -543,7 +571,8 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension when matched.
+      reason: States no performance differences between noun and verb production/comprehension
+        when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -800,12 +829,14 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal
+        gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex,
+        etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -815,7 +846,8 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower threshold.
+      reason: Executive function factor associated with left frontal regions at lower
+        threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1089,8 +1121,9 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1103,8 +1136,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1184,37 +1217,47 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a design
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1244,87 +1287,107 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S4-C2
-      - P6-S4-C3
-      - P6-S4-C4
-      source_result: The study found significant differences in the types of naming errors between nouns
-        and verbs. Specifically, the proportion of semantic errors was greater for nouns compared to verbs,
-        while partial name errors (naming parts of the picture other than the target) were more frequent
-        for verbs compared to nouns. This analysis was conducted after removing omissions and collapsing
-        rare error categories.
+      - P8-S2-C5
+      - P8-S2-C6
+      - P8-S2-C7
+      source_result: VBCM analysis identified overlapping neural correlates for noun
+        and verb naming (Dice coefficient = 0.77) extending from the left angular
+        gyrus, posterior supramarginal gyrus, superior lateral occipital cortex, posterior
+        middle and inferior temporal gyri, temporal fusiform cortex, and planum polare
+        to the anterior middle temporal gyrus and temporal pole, as well as the posterior
+        cingulate gyrus and underlying white matter tracts (anterior and posterior
+        segments of the arcuate fasciculus, inferior longitudinal fasciculus, and
+        internal capsule). Additional frontal regions were identified for verb naming
+        but not noun naming. A direct contrast analysis showed no regions significantly
+        related to verb naming over-and-above noun naming.
       result_status: detected
-      patient_measurement: non_imaging
+      patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the 'Type of errors' section (3.1.1.2) in the source,
-            specifically the analysis of naming errors after removing omissions and collapsing categories,
-            as described in P6-S3-C14 and P6-S4-C2.
+          reason: The selected analysis corresponds to the VBCM analysis of noun and
+            verb naming performance in 48 patients with chronic post-stroke aphasia,
+            as described in P8-S2-C5, P8-S2-C6, and P8-S2-C7. The method (VBCM) and
+            population are consistent with the source.
           source_ids:
-          - P6-S3-C14
-          - P6-S4-C2
+          - P8-S2-C5
+          - P8-S2-C6
+          - P8-S2-C7
+          - P3-S2-C4
         direction:
           answer: fits
-          reason: The draft correctly states that semantic errors were greater for nouns and partial name
-            errors were more frequent for verbs, matching the direction reported in P6-S4-C3 and P6-S4-C4.
+          reason: The claim correctly reports the detected overlap in neural correlates
+            for noun and verb naming and the null result of the direct contrast (no
+            regions uniquely associated with verb naming over-and-above noun naming).
+            The direction of the association (overlap) and the null finding are preserved.
           source_ids:
-          - P6-S4-C3
-          - P6-S4-C4
+          - P8-S2-C5
+          - P8-S2-C10
         construct:
           answer: fits
-          reason: The exposure (word class) and outcome (error type) are correctly identified. The measurement
-            is behavioral (naming errors), not imaging-based, so 'non_imaging' is the correct patient_measurement
-            classification.
+          reason: The exposure (noun and verb naming performance) and outcome (neural
+            correlates/tissue concentration) are correctly identified. The patient
+            measurement is template_lesion_overlap, as VBCM correlates continuous
+            signal intensity from T1-weighted MRI scans (normalized to MNI space)
+            with behavioral measures, which is a form of lesion-symptom mapping using
+            template-based overlap rather than patient-specific diffusion tractography.
           source_ids:
-          - P6-S3-C10
-          - P6-S3-C11
-          - P6-S3-C12
+          - P5-S3-C10
+          - P5-S4-C1
+          - P8-S2-C5
         qualifications:
           answer: fits
-          reason: The draft includes the qualification that omissions were removed, which is a material
-            methodological detail from P6-S3-C14. The draft does not incorrectly attribute imaging findings
-            to this behavioral result.
+          reason: The qualifications include the high correlation between noun and
+            verb naming (r = 0.94) and the null result of the direct contrast, which
+            are both present in the source (P8-S2-C11, P8-S2-C10). The limitation
+            regarding lesion volume correlation is also included (P13-S3-C9).
           source_ids:
-          - P6-S3-C14
+          - P8-S2-C10
+          - P8-S2-C11
+          - P13-S3-C9
         missing_material_caveat:
           answer: fits
-          reason: No material caveats are missing. The draft correctly notes the removal of omissions
-            and does not conflate this behavioral finding with the VBCM imaging results or the lack of
-            overall accuracy differences.
+          reason: No material caveats are missing. The draft includes the key limitation
+            about lesion volume correlation and the null result of the direct contrast.
+            The threshold used (p = 0.0005 voxel-level, FWE p < 0.05) is not explicitly
+            stated in the draft but is not a material caveat for the qualitative claim
+            of overlap.
           source_ids:
-          - P6-S3-C14
-          - P6-S3-C3
+          - P13-S3-C9
+          - P8-S2-C10
       optional_pending:
-      - Specific percentages of error categories (semantic vs partial name) are not transcribed in the
-        draft, but the qualitative direction is captured.
+      - Exact voxel-level threshold (p = 0.0005) and cluster-level correction (FWE
+        p < 0.05) used for the naming VBCM analysis
+      - Specific MNI coordinates of peak clusters
+      - Cluster sizes for the overlapping regions
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    - Specific percentages of error categories (semantic vs partial name) are not transcribed in the draft,
-      but the qualitative direction is captured.
-    normalizations:
-    - field: bucket
-      original: impairments
-      action: route_from_kind
-      value: regions
+    - Exact voxel-level threshold (p = 0.0005) and cluster-level correction (FWE p
+      < 0.05) used for the naming VBCM analysis
+    - Specific MNI coordinates of peak clusters
+    - Cluster sizes for the overlapping regions
+    normalizations: []
     analysis_identity:
-      id: R006
+      id: R014
       exposure:
-        text: word class (nouns vs verbs)
+        text: noun and verb naming
       outcome:
-        text: type of errors (semantic vs partial name)
-      analysis_label: Error type analysis (naming)
+        text: neural correlates (left angular gyrus, posterior supramarginal gyrus,
+          etc.)
+      analysis_label: VBCM for noun and verb naming
       relation: association
       evidence_ids:
-      - P6-S4-C2
-      - P6-S4-C3
-      - P6-S4-C4
-      qualifier_ids:
-      - P7-S2-C6
+      - P8-S2-C5
+      - P8-S2-C6
+      - P8-S2-C7
+      - P10-S1-C2
+      qualifier_ids: []
       context_ids: []
       table_ids: []
       approved: false
@@ -1375,8 +1438,8 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
-          participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
+          with chronic aphasia participated in this study (34 males and 14 females)'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1413,44 +1476,10 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 6
-  quote: 'The
-
-    results as illustrated in Table 3 revealed signiﬁcant diﬀerences between
-
-    two error classes.'
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: 'Table 3: after removing omissions and collapsing categories, semantic errors were 43.01% for
-    nouns versus 28.97% for verbs; partial-name errors were 9.32% versus 22.41%. These are proportions
-    of non-omission errors, not all responses or participants. Both chi-square comparisons p<.05; two
-    outcomes need separate approval consideration. Reviewed against the main PDF; specific unresolved
-    issues are separate marks. Not final approval.'
-  resolved_by: agent:codex
-  resolved_on: '2026-12-04'
-- id: source-audit-20261204
-  page: 6
-  quote: 'The
-
-    results as illustrated in Table 3 revealed signiﬁcant diﬀerences between
-
-    two error classes.'
-  by: agent:codex
-  date: '2026-12-04'
-  status: done
-  note: 'Table 3: after removing omissions and collapsing categories, semantic errors were 43.01% for
-    nouns versus 28.97% for verbs; partial-name errors were 9.32% versus 22.41%. These are proportions
-    of non-omission errors, not all responses or participants. Both chi-square comparisons p<.05; two
-    outcomes need separate approval consideration. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json'
-  result: Source verified; revised finding remains subject to human approval.
+reviewer: human:michele
+reviewed_on: '2026-12-04'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

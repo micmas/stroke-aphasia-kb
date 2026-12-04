@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/lesion_volume_covariate_noun_verb_processing__Alyahya2018NounVerb__R021.md",
+  "canonical": "predictors/lesion_volume_covariate_noun_verb_processing.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "a23fa5a77b3b8f291ed6ec4b8b5e66a34ee486a7269a1bca73beef30a8a1f441",
+  "before": null,
+  "after": "19bd902218e76a35cfcc03b8c2fe03b7ac2f28fe34af88efe7a0a7989088edc8",
+  "line": "2026-12-04 | APPROVED | @Alyahya2018NounVerb | lesion_volume_covariate_noun_verb_processing | reviewer: human:michele | tier: B\n",
+  "record_ids": [],
+  "done": true
+}

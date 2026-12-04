@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/aphasia_group_fluent_non_fluent__Alyahya2018NounVerb__R007.md",
+  "canonical": "predictors/aphasia_group_fluent_non_fluent.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "2a62468b24e6cddb03696f45963cdfb4bceee10d45427b4db86fe5814c35199c",
+  "before": null,
+  "after": "e8bba2e8ed5e85a7aa37450697c92face5a0adf3d867945777c3a575a149772d",
+  "line": "2026-12-04 | APPROVED | @Alyahya2018NounVerb | aphasia_group_fluent_non_fluent | reviewer: human:michele | tier: B\n",
+  "record_ids": [],
+  "done": true
+}

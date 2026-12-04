@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/verb_naming_over_noun_naming__Alyahya2018NounVerb__R015.md",
+  "canonical": "predictors/verb_naming_over_noun_naming.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "55f7ad7fd207c426a4ca9f2db4fa0f1a3d30ebbf586b6de1a3c73ab62aa47463",
+  "before": null,
+  "after": "658112b05630853deacf0fabe7b50036598bdcc9aa19ad5c7f99bf2bc56ff284",
+  "line": "2026-12-04 | APPROVED | @Alyahya2018NounVerb | verb_naming_over_noun_naming | reviewer: human:michele | tier: B\n",
+  "record_ids": [],
+  "done": true
+}

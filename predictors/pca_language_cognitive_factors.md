@@ -1,35 +1,54 @@
 ---
-id: word_class_comprehension
-name: word class (nouns vs verbs) comprehension
-kind: classical
+id: pca_language_cognitive_factors
+name: PCA language and cognitive factors
+kind: predictor
 findings:
 - id: f1
   target_audit:
-    status: behaviour_label_present
-    category: behaviour_or_language_construct
-    original_target: comprehension_accuracy
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    status: needs_source_review
+    category: non_behaviour_or_methodological
+    original_target: neural_correlates
+    reason: This endpoint is not a behaviour. Review its scope and target kind; do
+      not relabel it as a behavioural deficit.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: identified
     instruments:
-    - name: Picture-to-word matching with matched noun/verb items (32 per class; five written choices
-        with simultaneous spoken presentation)
-    note: Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58), verb mean 28.7/32
-      (SD 3.78); no significant difference reported. Lack of significance is not demonstrated equivalence.
-      Agent source verification; not human approval.
-  target: comprehension_accuracy
-  target_kind: impairment
-  claim: There was no significant difference between noun and verb picture-to-word matching comprehension
-    accuracy for the group as a whole when materials were matched on multiple psycholinguistic features.
-  direction: no_effect
+    - name: Varimax-rotated PCA of language and cognitive assessments; factor loadings
+        in Table4
+    note: 'Five separate PCA associations bundled together. Standard voxel p=.001,
+      cluster FWE p<.05 for four factors; executive factor only at relaxed voxel p=.005
+      with cluster FWE p<.05 (Table6 footnote). Table6/Results use overlapping but
+      not identical anatomy labels. Do not read every named region as a separate independently
+      tested effect. Volume-adjusted results belong to R022. Agent source verification;
+      not human approval. Statistical adjustment does not imply anatomically exclusive
+      regions: several named regions occur across factors, including parietal operculum
+      in phonological production and fluency.'
+  target: neural_correlates
+  target_kind: region
+  claim: 'Voxel-based correlational mapping of PCA factor scores identified tissue
+    correlates associated with each factor after accounting for the other factors
+    in the same model: phonological production (parietal operculum cortex), phonological
+    recognition (left posterior superior temporal gyrus, Heschl''s gyrus, posterior
+    superior and inferior temporal gyri), semantics (left superior lateral occipital
+    cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior
+    inferior temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal
+    gyrus, temporal pole, and precuneus), and fluency (left frontal and parietal regions
+    including anterior supramarginal gyrus, central opercular cortex, pre- and post-central
+    gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum cortex,
+    and white matter tracts corresponding to frontal aslant tract, cortico-spinal
+    tract, and internal capsule). No significant clusters were identified for the
+    executive function factor at the standard threshold, although it correlated with
+    left frontal regions (left superior frontal gyrus, paracingulate gyrus, supplementary
+    motor cortex, and pre-central gyrus) at a relaxed threshold.'
+  direction: likely
   relationship: correlational
-  method: behavioral_only
+  method: VBCM
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -39,13 +58,21 @@ findings:
   region_definition:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
-  author_limitations: []
+  author_limitations:
+  - The fluency factor's neural correlates were not significant after controlling
+    for lesion volume
   evidence_quality: cohort
   strength: weak
-  notes: 'Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58), verb mean 28.7/32
-    (SD 3.78); no significant difference reported. Lack of significance is not demonstrated equivalence.
-    Sample: 48 people with chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
-    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Five separate PCA associations bundled together. Standard voxel p=.001,
+    cluster FWE p<.05 for four factors; executive factor only at relaxed voxel p=.005
+    with cluster FWE p<.05 (Table6 footnote). Table6/Results use overlapping but not
+    identical anatomy labels. Do not read every named region as a separate independently
+    tested effect. Volume-adjusted results belong to R022. Sample: 48 people with
+    chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
+    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.
+    Statistical adjustment does not imply anatomically exclusive regions: several
+    named regions occur across factors, including parietal operculum in phonological
+    production and fluency.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -68,29 +95,10 @@ findings:
     - not_transcribed:lesion_mapping
     - not_transcribed:sample.phase
     - not_transcribed:strength
-    - not_transcribed:author_limitations
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:comprehension_accuracy
+    - proposed_concept:neural_correlates
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P6-S2-C15
-    page: 6
-    quote: 'There was no signiﬁcant diﬀerence between the
-
-      noun and verb picture-to-word matching comprehension tests for the
-
-      group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-      and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
-    supports: claim
-  - section: Original source P3-S2-C8
-    page: 3
-    quote: 'They were recruited on the basis that they
-
-      had a single left hemispheric stroke and were at least 12 months post-
-
-      stroke.'
-    supports: sample
   - section: Original source P3-S2-C4
     page: 3
     quote: 'Participants
@@ -101,30 +109,190 @@ findings:
 
       females).'
     supports: sample
-  - section: Original source P2-S3-C7
-    page: 2
-    quote: 'In the current study, these methodological challenges were ad-
+  - section: Original source P3-S2-C8
+    page: 3
+    quote: 'They were recruited on the basis that they
 
-      dressed by investigating noun and verb processing using a noun-verb
+      had a single left hemispheric stroke and were at least 12 months post-
 
-      set matched on multiple psycholinguistic variables simultaneously in-
+      stroke.'
+    supports: sample
+  - section: Original source P5-S1-C3
+    page: 5
+    quote: 'This
 
-      cluding word imageability, frequency, familiarity, age-of-acquisition,
+      included: (1) subtests from the Psycholinguistic Assessments of Lan-
 
-      length and visual complexity.'
+      guage Processing in Aphasia (PALPA: Kay et al., 1992): auditory dis-
+
+      crimination using non-word (PALPA 1) and word minimal pairs (PALPA
+
+      2), and immediate and delayed repetition of non-words (PALPA 8) and
+
+      words (PALPA 9); (2) tests from the Cambridge Semantic Battery
+
+      (Bozeat et al., 2000): spoken word-to-picture matching, a written word-
+
+      to-picture matching version of the same task, the picture version of the
+
+      Camel and Cactus test, and the picture naming test; (3) the Boston
+
+      Naming Test (Kaplan et al., 1983); (4) the 96-trial synonym judgment
+
+      test (Jeﬀeries et al., 2009); (5) the verb synonym judgment test
+
+      (Alyahya et al., 2018); (6) the spoken sentence comprehension task
+
+      from the Comprehensive Aphasia Test (CAT: Swinburn et al., 2005);
+
+      and (7) cognitive tests including: the Brixton Spatial Rule Anticipation
+
+      Task (Burgess and Shallice, 1997), forward and backward digit span
+
+      (Wechsler, 1987), and Raven''s Coloured Progressive Matrices (Raven,
+
+      1962).'
     supports: method
-  - section: Original source P6-S3-C2
+  - section: Original source P5-S1-C6
+    page: 5
+    quote: 'Participants'' scores on the newly developed noun/verb naming and
+
+      picture-to-word
+
+      matching
+
+      tests
+
+      as
+
+      well
+
+      as
+
+      all
+
+      background
+
+      neu-
+
+      ropsychological measures were converted into percentages and entered
+
+      into a PCA.'
+    supports: method
+  - section: Original source P6-S1-C11
     page: 6
-    quote: 'Furthermore,
+    quote: 'Finally, patients'' factor scores obtained from the
 
-      the performance of each participant was investigated, and only one
+      PCA (of the entire aphasiological and neuropsychological assessments
 
-      patient (MD) showed a signiﬁcant verb advantage (χ2(1) = 5.32,
+      including the noun and verb measures) were entered simultaneously
 
-      p = 0.021), while the remaining 47 patients showed no signiﬁcant
+      into a VBCM analysis.'
+    supports: method
+  - section: Original source P6-S2-C2
+    page: 6
+    quote: 'The
 
-      diﬀerence between noun and verb comprehension.'
+      standard threshold of p = 0.001 voxel-level, cluster-level corrected
+
+      using FWE p < 0.05 was used in the direct contrasts and the PCA-
+
+      VBCM analyses, when several measures were entered simultaneously in
+
+      the same model, as these eﬀects are expected to be more subtle.'
+    supports: method
+  - section: Original source P9-S2-C5
+    page: 9
+    quote: 'Performance on the phonological production factor was un-
+
+      iquely associated with parietal operculum cortex.'
     supports: claim
+  - section: Original source P9-S2-C6
+    page: 9
+    quote: 'Performance on the
+
+      phonological recognition factor was uniquely associated with the left
+
+      posterior superior temporal gyrus, Heschl''s gyrus (including H1 and
+
+      H2), and posterior superior and inferior temporal gyri.'
+    supports: claim
+  - section: Original source P9-S2-C7
+    page: 9
+    quote: 'Performance on
+
+      the semantic factor was uniquely associated with left superior lateral
+
+      occipital cortex, occipital fusiform gyrus, temporal occipital fusiform
+
+      cortex, anterior inferior temporal gyrus, anterior temporal fusiform
+
+      cortex, anterior middle temporal gyrus, temporal pole and precuneus.'
+    supports: claim
+  - section: Original source P9-S2-C8
+    page: 9
+    quote: 'Performance on the ﬂuency factor was uniquely associated with left
+
+      frontal and partial regions involving the anterior supramarginal gyrus,
+
+      central opercular cortex, pre- and post-central gyri, posterior para-
+
+      hippocampal gyrus, planum polare, parietal operculum cortex and the
+
+      white matter tracts corresponding to frontal aslant tract, cortico-spinal
+
+      tract, and internal capsule.'
+    supports: claim
+  - section: Original source P9-S2-C9
+    page: 9
+    quote: 'There were no signiﬁcant clusters identiﬁed
+
+      for executive function factor.'
+    supports: claim
+  - section: Original source P9-S2-C10
+    page: 9
+    quote: 'This factor, however, correlated with left
+
+      frontal regions at a slightly lower threshold (p = 0.005 voxel-level,
+
+      cluster corrected using FWE p < 0.05).'
+    supports: claim
+  - section: Original source P9-S3-C2
+    page: 9
+    quote: 'This cluster included the left
+
+      superior frontal gyrus, paracingulate gyrus, supplementary motor
+
+      cortex and pre-central gyrus.'
+    supports: claim
+  - section: Original source P11-S2-C5
+    page: 11
+    quote: 'Three of the ﬁve components did not signiﬁcantly
+
+      correlate with lesion volume [phonological production (r = 0.22,
+
+      p = 0.12); phonological recognition (r = 0.18, p = 0.21); and executive
+
+      function (r = 0.14, p = 0.33)], and therefore controlling for lesion vo-
+
+      lume did not have a signiﬁcant eﬀect on the neural correlates identiﬁed
+
+      from the previous analysis conducted without accounting for lesion
+
+      volume, as the clusters were smaller in size but they covered the same
+
+      regions.'
+    supports: limitation
+  - section: Original source P12-S1-C2
+    page: 12
+    quote: 'Secondly,
+
+      there were no signiﬁcant clusters remaining for the ﬂuency factor
+
+      (correlation with lesion volume r = 0.59, p < 0.0001).
+
+      4.'
+    supports: limitation
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -134,13 +302,34 @@ findings:
     - notes
     via: source-review
     record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-04'
+    tier: B
+predictor_type: imaging_metric
+short_definition: Factor scores derived from a principal component analysis (PCA)
+  of a neuropsychological battery including noun/verb production and comprehension
+  tests, PALPA subtests, Cambridge Semantic Battery, Boston Naming Test, synonym judgment
+  tests, Comprehensive Aphasia Test, and cognitive tests (Brixton Spatial Rule Anticipation
+  Task, digit span, Raven's Coloured Progressive Matrices), and 'Cookie theft' fluency
+  measures.
+assessment:
+- PALPA
+- Cambridge Semantic Battery
+- Boston Naming Test
+- synonym judgment test
+- Comprehensive Aphasia Test
+- Brixton Spatial Rule Anticipation Task
+- digit span
+- Raven's Coloured Progressive Matrices
+- Cookie theft picture description task
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R001
+  proposal_id: R020
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -347,18 +536,24 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R001
+    id: R020
     exposure:
-      text: word class (nouns vs verbs)
+      text: PCA factors (phonological production, recognition, semantics, fluency,
+        executive function)
     outcome:
-      text: comprehension accuracy
-    analysis_label: Noun and verb picture-to-word matching comprehension
+      text: neural correlates
+    analysis_label: PCA-VBCM for language components
     relation: association
     evidence_ids:
-    - P6-S2-C15
-    qualifier_ids:
-    - P1-S1-C10
-    - P13-S1-C2
+    - P9-S2-C5
+    - P9-S2-C6
+    - P9-S2-C7
+    - P9-S2-C8
+    - P9-S2-C10
+    - P9-S3-C2
+    - P10-S1-C2
+    - P12-S1-C9
+    qualifier_ids: []
     context_ids: []
     table_ids: []
     approved: false
@@ -444,31 +639,40 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -495,8 +699,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -510,7 +714,8 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -525,7 +730,8 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension when matched.
+      reason: States no performance differences between noun and verb production/comprehension
+        when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -782,12 +988,14 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal
+        gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex,
+        etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -797,7 +1005,8 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower threshold.
+      reason: Executive function factor associated with left frontal regions at lower
+        threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1071,8 +1280,9 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1085,8 +1295,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1166,37 +1376,47 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a design
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1226,92 +1446,111 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S2-C15
-      source_result: No significant difference in picture-to-word matching comprehension accuracy between
-        nouns and verbs for the group as a whole (N=48) when materials were matched on multiple psycholinguistic
-        features including imageability.
-      result_status: not_detected
-      patient_measurement: non_imaging
+      - P9-S2-C5
+      - P9-S2-C6
+      - P9-S2-C7
+      - P9-S2-C8
+      - P9-S2-C10
+      - P9-S3-C2
+      source_result: Voxel-based correlational mapping (VBCM) of PCA factor scores
+        identified unique neural correlates for phonological production, phonological
+        recognition, semantics, and fluency. The executive function factor showed
+        no significant clusters at the standard threshold but was associated with
+        left frontal regions at a relaxed threshold. The fluency factor's correlates
+        were not significant after controlling for lesion volume.
+      result_status: mixed
+      patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the group-level comparison of noun vs. verb comprehension
-            accuracy using the matched picture-to-word matching test, as described in P6-S2-C15.
+          reason: The draft correctly identifies the analysis as PCA-VBCM, where PCA
+            factor scores are entered into a Voxel-Based Correlational Methodology
+            model to identify neural correlates. The source confirms this method (P6-S1-C11,
+            P6-S2-C2).
           source_ids:
-          - P6-S2-C15
-          - P3-S3-C15
+          - P6-S1-C11
+          - P6-S2-C2
+          - P9-S2-C4
         direction:
           answer: fits
-          reason: The source explicitly states 'no significant difference' (P6-S2-C15), which aligns with
-            the 'no_effect' direction in the draft. The draft correctly identifies this as a null result
-            for the group.
+          reason: 'The draft accurately reflects the mixed results: significant associations
+            for four factors, a null result for executive function at the standard
+            threshold, and a detected association for executive function at a relaxed
+            threshold. It also correctly notes the loss of significance for the fluency
+            factor after adjusting for lesion volume.'
           source_ids:
-          - P6-S2-C15
-          - P13-S1-C2
+          - P9-S2-C5
+          - P9-S2-C6
+          - P9-S2-C7
+          - P9-S2-C8
+          - P9-S2-C9
+          - P9-S2-C10
+          - P11-S1-C6
+          - P12-S1-C2
         construct:
           answer: fits
-          reason: The exposure is word class (nouns vs verbs) and the outcome is comprehension accuracy.
-            The method is correctly identified as a behavioral picture-to-word matching test. The patient
-            measurement is non-imaging (behavioral accuracy), distinct from the lesion-symptom mapping
-            analyses also present in the paper.
+          reason: The exposure is correctly defined as PCA factors derived from a
+            neuropsychological battery. The outcome is neural correlates identified
+            via VBCM. The patient measurement is template_lesion_overlap, as VBCM
+            correlates continuous tissue intensity (lesion overlap with reference
+            maps) with behavioral scores, not patient-specific diffusion tractography.
           source_ids:
-          - P3-S3-C12
-          - P6-S2-C15
+          - P5-S1-C6
+          - P5-S3-C10
+          - P6-S1-C11
+          - P6-S2-C9
         qualifications:
           answer: fits
-          reason: The draft includes the critical qualification that materials were matched on psycholinguistic
-            features (including imageability), which is the condition under which the null result was
-            observed (P1-S1-C10, P13-S1-C2). It also notes the single-case exception (P6-S3-C2).
+          reason: 'The draft includes the necessary qualifications: orthogonalization
+            via varimax rotation, simultaneous entry of factors, the specific thresholds
+            used (standard vs. relaxed for executive function), and the impact of
+            lesion volume covariate on the fluency factor.'
           source_ids:
-          - P1-S1-C10
-          - P13-S1-C2
-          - P6-S3-C2
+          - P3-S1-C10
+          - P6-S1-C15
+          - P6-S2-C2
+          - P9-S2-C10
+          - P11-S1-C6
+          - P12-S1-C2
         missing_material_caveat:
           answer: fits
-          reason: 'The draft captures the essential context: the null result is specific to the matched
-            materials. The source notes that unmatched materials showed differences (P1-S1-C11, P13-S1-C6),
-            but the selected analysis is specifically the matched one. The draft''s qualifications adequately
-            reflect the conditions of the null finding without omitting material caveats that would change
-            the interpretation of this specific result.'
+          reason: The draft includes the material caveat that the fluency factor's
+            neural correlates were not significant after controlling for lesion volume,
+            which is a critical limitation of that specific finding. It also notes
+            the relaxed threshold for the executive function factor.
           source_ids:
-          - P13-S1-C2
-          - P13-S1-C6
-      optional_pending:
-      - Specific statistical test used for the group comparison (e.g., paired t-test vs. Wilcoxon) is
-        not explicitly named in the source snippet P6-S2-C15, only the means/SDs and the lack of significance
-        are reported.
-      - Exact p-value for the group comparison is not transcribed in the source snippet, only 'no significant
-        difference'.
+          - P11-S1-C6
+          - P12-S1-C2
+          - P9-S2-C10
+      optional_pending: []
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    - Specific statistical test used for the group comparison (e.g., paired t-test vs. Wilcoxon) is not
-      explicitly named in the source snippet P6-S2-C15, only the means/SDs and the lack of significance
-      are reported.
-    - Exact p-value for the group comparison is not transcribed in the source snippet, only 'no significant
-      difference'.
-    normalizations:
-    - field: bucket
-      original: impairments
-      action: route_from_kind
-      value: regions
+    normalizations: []
     analysis_identity:
-      id: R001
+      id: R020
       exposure:
-        text: word class (nouns vs verbs)
+        text: PCA factors (phonological production, recognition, semantics, fluency,
+          executive function)
       outcome:
-        text: comprehension accuracy
-      analysis_label: Noun and verb picture-to-word matching comprehension
+        text: neural correlates
+      analysis_label: PCA-VBCM for language components
       relation: association
       evidence_ids:
-      - P6-S2-C15
-      qualifier_ids:
-      - P1-S1-C10
-      - P13-S1-C2
+      - P9-S2-C5
+      - P9-S2-C6
+      - P9-S2-C7
+      - P9-S2-C8
+      - P9-S2-C10
+      - P9-S3-C2
+      - P10-S1-C2
+      - P12-S1-C9
+      qualifier_ids: []
       context_ids: []
       table_ids: []
       approved: false
@@ -1328,38 +1567,6 @@ relationship_review:
         version: candidate-inventory-v1
     paper_complete: false
     visual_prose_readings:
-      P3-S2-C8:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P3-S2-C8
-          page: 3
-          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: agreed_model_transcription
-        original_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        anchor_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        excluded_fragments: []
-        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
-        transcription: '. They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke'
       P3-S2-C4:
         binding:
           version: prose-images-v14
@@ -1394,51 +1601,48 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
-          participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
+          with chronic aphasia participated in this study (34 males and 14 females)'
+      P3-S2-C8:
+        binding:
+          version: prose-images-v14
+          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
+          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
+          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
+          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+          source_id: P3-S2-C8
+          page: 3
+          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          models: *id001
+          model_digests: *id002
+          host: http://localhost:11434
+        status: agreed_model_transcription
+        original_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        anchor_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        excluded_fragments: []
+        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
+        transcription: '. They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke'
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 6
-  quote: 'There was no signiﬁcant diﬀerence between the
-
-    noun and verb picture-to-word matching comprehension tests for the
-
-    group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-    and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58), verb mean 28.7/32
-    (SD 3.78); no significant difference reported. Lack of significance is not demonstrated equivalence.
-    Reviewed against the main PDF; specific unresolved issues are separate marks. Not final approval.
-  resolved_by: agent:codex
-  resolved_on: '2026-12-04'
-- id: source-audit-20261204
-  page: 6
-  quote: 'There was no signiﬁcant diﬀerence between the
-
-    noun and verb picture-to-word matching comprehension tests for the
-
-    group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-    and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
-  by: agent:codex
-  date: '2026-12-04'
-  status: done
-  note: Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58), verb mean 28.7/32 (SD
-    3.78); no significant difference reported. Lack of significance is not demonstrated equivalence. See
-    logs/source-review/2026-12-04/Alyahya2018NounVerb.json
-  result: Source verified; revised finding remains subject to human approval.
+reviewer: human:michele
+reviewed_on: '2026-12-04'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

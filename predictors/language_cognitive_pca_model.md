@@ -1,36 +1,38 @@
 ---
-id: noun_verb_comprehension_accuracy
-name: noun versus verb comprehension accuracy
-kind: classical
+id: language_cognitive_pca_model
+name: language and cognitive components PCA
+kind: predictor
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: comprehension_accuracy
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    original_target: noun_verb_processing
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: identified
     instruments:
-    - name: Picture-to-word matching with matched noun/verb items (32 per class; five written choices
-        with simultaneous spoken presentation)
-    note: 'Remove the repeated group-level result in R001. Individual comparisons are distinct: MD had
-      a verb advantage (chi-square=5.32, p=.021); 47/48 had no significant difference. Do not interpret
-      individual non-significance as equivalence. Agent source verification; not human approval.'
-  target: comprehension_accuracy
+    - name: Varimax-rotated PCA of language and cognitive assessments; factor loadings
+        in Table4
+    note: 'Table4: noun/verb naming load on phonological production (.736/.748) and
+      semantics (.617/.536); noun/verb comprehension chiefly on semantics (.816/.829).
+      Common components do not establish causal drivers, and comprehension does not
+      load >.5 on phonological production. Agent source verification; not human approval.'
+  target: noun_verb_processing
   target_kind: impairment
-  claim: In individual comparisons of matched noun and verb picture-to-word matching accuracy, 47 of 48
-    participants had no significant word-class difference; one participant (MD) had a significant verb
-    advantage (chi-square(1)=5.32, p=0.021).
-  direction: no_effect
+  claim: In the rotated PCA, noun and verb naming loaded on both phonological-production
+    and semantic components, while noun and verb picture-to-word matching loaded chiefly
+    on the semantic component; no separate verb-specific component was extracted.
+  direction: likely
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left ischaemic or haemorrhagic stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -43,11 +45,12 @@ findings:
   author_limitations: []
   evidence_quality: cohort
   strength: weak
-  notes: 'Remove the repeated group-level result in R001. Individual comparisons are distinct: MD had
-    a verb advantage (chi-square=5.32, p=.021); 47/48 had no significant difference. Do not interpret
-    individual non-significance as equivalence. Sample: 48 people with chronic aphasia after a single
-    left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment, not treatment response.
-    Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Table4: noun/verb naming load on phonological production (.736/.748) and
+    semantics (.617/.536); noun/verb comprehension chiefly on semantics (.816/.829).
+    Common components do not establish causal drivers, and comprehension does not
+    load >.5 on phonological production. Sample: 48 people with chronic aphasia after
+    a single left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
+    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -72,30 +75,25 @@ findings:
     - not_transcribed:strength
     - not_transcribed:author_limitations
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:comprehension_accuracy
+    - proposed_concept:noun_verb_processing
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P6-S2-C15
-    page: 6
-    quote: 'There was no signiﬁcant diﬀerence between the
+  - section: Original source P1-S2-C5
+    page: 1
+    quote: 'The PCA generated ﬁve fundamental language and cog-
 
-      noun and verb picture-to-word matching comprehension tests for the
+      nitive components of aphasia: phonological production, phonological recognition,
+      semantics, ﬂuency, and ex-
 
-      group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-      and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
+      ecutive function.'
     supports: claim
-  - section: Original source P6-S3-C2
-    page: 6
-    quote: 'Furthermore,
+  - section: Original source P1-S2-C6
+    page: 1
+    quote: 'Consistent with the behavioural analyses and lesion-symptom mapping results,
+      both noun and
 
-      the performance of each participant was investigated, and only one
-
-      patient (MD) showed a signiﬁcant verb advantage (χ2(1) = 5.32,
-
-      p = 0.021), while the remaining 47 patients showed no signiﬁcant
-
-      diﬀerence between noun and verb comprehension.'
+      verb processing loaded on common underlying language domains: phonological production
+      and semantics.'
     supports: claim
   - section: Original source P3-S2-C4
     page: 3
@@ -115,26 +113,52 @@ findings:
 
       stroke.'
     supports: sample
-  - section: Original source P3-S2-C14
-    page: 3
-    quote: 'Materials
-
-      A noun and verb set was created, which included 32 items in each
-
-      word class matched pairwise on word imageability, frequency, famil-
-
-      iarity, age-of-acquisition, length and visual complexity of the pictorial
-
-      image.'
-    supports: method
-  - section: Original source P3-S3-C12
-    page: 3
+  - section: Original source P5-S1-C3
+    page: 5
     quote: 'This
 
-      picture-to-word matching test involved the target picture above ﬁve
+      included: (1) subtests from the Psycholinguistic Assessments of Lan-
 
-      written-word choices.'
+      guage Processing in Aphasia (PALPA: Kay et al., 1992): auditory dis-
+
+      crimination using non-word (PALPA 1) and word minimal pairs (PALPA
+
+      2), and immediate and delayed repetition of non-words (PALPA 8) and
+
+      words (PALPA 9); (2) tests from the Cambridge Semantic Battery
+
+      (Bozeat et al., 2000): spoken word-to-picture matching, a written word-
+
+      to-picture matching version of the same task, the picture version of the
+
+      Camel and Cactus test, and the picture naming test; (3) the Boston
+
+      Naming Test (Kaplan et al., 1983); (4) the 96-trial synonym judgment
+
+      test (Jeﬀeries et al., 2009); (5) the verb synonym judgment test
+
+      (Alyahya et al., 2018); (6) the spoken sentence comprehension task
+
+      from the Comprehensive Aphasia Test (CAT: Swinburn et al., 2005);
+
+      and (7) cognitive tests including: the Brixton Spatial Rule Anticipation
+
+      Task (Burgess and Shallice, 1997), forward and backward digit span
+
+      (Wechsler, 1987), and Raven''s Coloured Progressive Matrices (Raven,
+
+      1962).'
     supports: method
+  - section: Original source P8-S1-C9
+    page: 8
+    quote: 'Note that the noun and verb tests
+
+      loaded together across similar factors, which indicates that successful
+
+      performance for the two word classes is driven by common funda-
+
+      mental language domains: semantics and phonological production.'
+    supports: claim
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -144,13 +168,35 @@ findings:
     - notes
     via: source-review
     record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-04'
+    tier: B
+predictor_type: behavioural
+short_definition: A data-driven principal component analysis (PCA) of a neuropsychological
+  test battery including noun/verb naming and comprehension, PALPA subtests, Cambridge
+  Semantic Battery, Boston Naming Test, synonym judgment tests, Comprehensive Aphasia
+  Test, and cognitive tests (Brixton Spatial Rule Anticipation Task, digit span, Raven's
+  Coloured Progressive Matrices), with additional fluency measures from the 'Cookie
+  theft' task.
+assessment:
+- Psycholinguistic Assessments of Language Processing in Aphasia (PALPA)
+- Cambridge Semantic Battery
+- Boston Naming Test
+- synonym judgment test
+- verb synonym judgment test
+- Comprehensive Aphasia Test (CAT)
+- Brixton Spatial Rule Anticipation Task
+- digit span
+- Raven's Coloured Progressive Matrices
+- Cookie theft picture description task
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R003
+  proposal_id: R012
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -357,15 +403,22 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R003
+    id: R012
     exposure:
-      text: word class (nouns vs verbs)
+      text: neuropsychological test battery
     outcome:
-      text: comprehension accuracy
-    analysis_label: Single-case noun-verb comprehension
-    relation: association
+      text: fundamental language components (phonological production, phonological
+        recognition, semantics, fluency, executive function)
+    analysis_label: PCA of language and cognitive domains
+    relation: performance
     evidence_ids:
-    - P6-S3-C2
+    - P1-S2-C5
+    - P7-S2-C4
+    - P8-S1-C2
+    - P8-S1-C3
+    - P8-S1-C4
+    - P8-S1-C5
+    - P8-S1-C6
     qualifier_ids: []
     context_ids: []
     table_ids: []
@@ -452,31 +505,40 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -503,8 +565,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -518,7 +580,8 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -533,7 +596,8 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension when matched.
+      reason: States no performance differences between noun and verb production/comprehension
+        when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -790,12 +854,14 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal
+        gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex,
+        etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -805,7 +871,8 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower threshold.
+      reason: Executive function factor associated with left frontal regions at lower
+        threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1079,8 +1146,9 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1093,8 +1161,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1174,37 +1242,47 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a design
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1234,77 +1312,114 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S3-C2
-      source_result: The study found no significant difference between noun and verb picture-to-word matching
-        comprehension accuracy for the group as a whole. At the single-case level, only one patient (MD)
-        showed a significant verb advantage, while the remaining 47 patients showed no significant difference.
-      result_status: not_detected
+      - P1-S2-C5
+      - P7-S2-C4
+      - P8-S1-C2
+      - P8-S1-C3
+      - P8-S1-C4
+      - P8-S1-C5
+      - P8-S1-C6
+      source_result: 'The PCA of the neuropsychological battery identified five fundamental
+        language and cognitive components: phonological production, phonological recognition,
+        semantics, fluency, and executive function. Noun and verb processing tasks
+        loaded onto common underlying domains, specifically semantics and phonological
+        production, indicating that performance on these tasks is driven by these
+        shared factors.'
+      result_status: qualitative_synthesis
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis R003 correctly identifies the single-case noun-verb comprehension
-            analysis. The source P6-S3-C2 explicitly describes the investigation of individual participant
-            performance on the comprehension test, distinguishing it from the group-level analysis in
-            P6-S2-C15.
+          reason: The selected analysis is the PCA of the neuropsychological battery.
+            The source confirms this method was used to extract components from the
+            battery (P3-S1-C6, P5-S1-C6) and that the result was the identification
+            of five specific components (P7-S2-C4, P8-S1-C2 to C6).
           source_ids:
-          - P6-S3-C2
-          - P6-S2-C15
+          - P3-S1-C6
+          - P5-S1-C6
+          - P7-S2-C4
+          - P8-S1-C2
+          - P8-S1-C3
+          - P8-S1-C4
+          - P8-S1-C5
+          - P8-S1-C6
         direction:
           answer: fits
-          reason: The draft correctly characterizes the result as 'no_effect' (no significant difference)
-            for the group and the vast majority of patients. It accurately notes the exception of one
-            patient with a verb advantage, preserving the nuance of the single-case finding without overgeneralizing
-            it to the group.
+          reason: The claim that noun and verb processing are driven by common domains
+            (semantics and phonological production) aligns with the source statement
+            that these tests loaded together on these factors (P8-S1-C9, P1-S2-C6).
+            The direction of the relationship (common support) is preserved.
           source_ids:
-          - P6-S3-C2
+          - P8-S1-C9
+          - P1-S2-C6
         construct:
           answer: fits
-          reason: 'The exposure (word class: nouns vs verbs) and outcome (comprehension accuracy via picture-to-word
-            matching) are correctly identified. The patient measurement is correctly classified as non_imaging,
-            as this is a behavioral result from the neuropsychological battery, not a neuroimaging correlation
-            (VBCM) result. The draft does not conflate this with the lesion-symptom mapping analyses described
-            elsewhere in the paper.'
+          reason: The exposure is the neuropsychological battery, and the outcome
+            is the identification of fundamental language components. The patient
+            measurement is non-imaging (behavioral scores entered into PCA). The source
+            confirms the battery contents (P5-S1-C3) and the resulting components
+            (P8-S1-C2-C6).
           source_ids:
-          - P3-S3-C12
-          - P6-S3-C2
+          - P5-S1-C3
+          - P8-S1-C2
+          - P8-S1-C3
+          - P8-S1-C4
+          - P8-S1-C5
+          - P8-S1-C6
         qualifications:
           answer: fits
-          reason: The draft includes the qualification that one patient showed a significant verb advantage,
-            which is a material detail from the source P6-S3-C2. It does not omit this exception, which
-            is crucial for a faithful representation of the single-case analysis.
+          reason: The draft correctly lists the five components identified by the
+            PCA. It correctly notes that noun and verb tests loaded on semantics and
+            phonological production. No material qualifiers are lost or misapplied.
           source_ids:
-          - P6-S3-C2
+          - P7-S2-C4
+          - P8-S1-C2
+          - P8-S1-C3
+          - P8-S1-C4
+          - P8-S1-C5
+          - P8-S1-C6
+          - P8-S1-C9
         missing_material_caveat:
           answer: fits
-          reason: No material caveats are missing. The draft correctly reflects the behavioral nature
-            of the result and the specific finding regarding the single patient. It does not incorrectly
-            apply neuroimaging caveats (like lesion volume covariates) to this behavioral result.
+          reason: The draft captures the core finding of the PCA. While the source
+            mentions that single noun/verb lesion-symptom mapping should be treated
+            with caution due to correlation with lesion volume (P13-S3-C9), this caveat
+            applies to the VBCM analysis, not the PCA itself. The PCA is a behavioral
+            data reduction technique. No material caveat regarding the PCA interpretation
+            is omitted.
           source_ids:
-          - P6-S3-C2
-      optional_pending: []
+          - P13-S3-C9
+      optional_pending:
+      - Specific factor loadings and eigenvalues for the five components
+      - Detailed list of all tests included in the PCA beyond the summary in P5-S1-C3
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    normalizations:
-    - field: bucket
-      original: impairments
-      action: route_from_kind
-      value: regions
+    - Specific factor loadings and eigenvalues for the five components
+    - Detailed list of all tests included in the PCA beyond the summary in P5-S1-C3
+    normalizations: []
     analysis_identity:
-      id: R003
+      id: R012
       exposure:
-        text: word class (nouns vs verbs)
+        text: neuropsychological test battery
       outcome:
-        text: comprehension accuracy
-      analysis_label: Single-case noun-verb comprehension
-      relation: association
+        text: fundamental language components (phonological production, phonological
+          recognition, semantics, fluency, executive function)
+      analysis_label: PCA of language and cognitive domains
+      relation: performance
       evidence_ids:
-      - P6-S3-C2
+      - P1-S2-C5
+      - P7-S2-C4
+      - P8-S1-C2
+      - P8-S1-C3
+      - P8-S1-C4
+      - P8-S1-C5
+      - P8-S1-C6
       qualifier_ids: []
       context_ids: []
       table_ids: []
@@ -1356,8 +1471,8 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
-          participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
+          with chronic aphasia participated in this study (34 males and 14 females)'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1394,46 +1509,10 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
-- id: relationship-source-check
-  page: 6
-  quote: 'There was no signiﬁcant diﬀerence between the
-
-    noun and verb picture-to-word matching comprehension tests for the
-
-    group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-    and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
-  status: done
-  by: agent:relationship-converter
-  date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: 'Remove the repeated group-level result in R001. Individual comparisons are distinct: MD had
-    a verb advantage (chi-square=5.32, p=.021); 47/48 had no significant difference. Do not interpret
-    individual non-significance as equivalence. Reviewed against the main PDF; specific unresolved issues
-    are separate marks. Not final approval.'
-  resolved_by: agent:codex
-  resolved_on: '2026-12-04'
-- id: source-audit-20261204
-  page: 6
-  quote: 'There was no signiﬁcant diﬀerence between the
-
-    noun and verb picture-to-word matching comprehension tests for the
-
-    group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-    and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
-  by: agent:codex
-  date: '2026-12-04'
-  status: done
-  note: 'Remove the repeated group-level result in R001. Individual comparisons are distinct: MD had a
-    verb advantage (chi-square=5.32, p=.021); 47/48 had no significant difference. Do not interpret individual
-    non-significance as equivalence. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json'
-  result: Source verified; revised finding remains subject to human approval.
+reviewer: human:michele
+reviewed_on: '2026-12-04'
+review_tier: B
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.
