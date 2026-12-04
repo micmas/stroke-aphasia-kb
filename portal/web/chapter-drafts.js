@@ -13,7 +13,7 @@ export async function loadChapterDrafts(index, get = async url => {
   for (const f of packet.findings) {
     const requirements = claimRequirements(f);
     if (requirements && bindings[f.source_path]) bindings[f.source_path] = {
-      ...bindings[f.source_path], clinical_claim_requirements: { [f.id]: requirements }
+      ...bindings[f.source_path], clinical_claim_requirements: { ...bindings[f.source_path].clinical_claim_requirements, [f.id]: requirements }
     };
   }
  }

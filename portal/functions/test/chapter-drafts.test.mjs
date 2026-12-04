@@ -22,3 +22,12 @@ test('legacy packets retain their original PDF and are not labelled annotated', 
   assert.equal(result.papers['@old'].source,'/original.pdf');
   assert.equal(result.papers['@old'].original,true);
 });
+
+test('multiple findings in one draft retain every clinical approval requirement',async()=>{
+  const findings=['U001','U002'].map(id=>({id,source_path:'shared',source_kind:'proposal',target:'swallowing safety',source_id:'treatment',claim:''}));
+  const packet={schema:'shared-review-v1',chapter:'dysphagia',paper:{citation:'@test',title:'Test',pdf:'/source.pdf'},findings,bindings:{shared:{digest:'unchanged'}}};
+  const result=await loadChapterDrafts({papers:[{packet:'/packet.json'}]},async()=>packet);
+  assert.deepEqual(Object.keys(result.bindings.shared.clinical_claim_requirements),['U001','U002']);
+  assert.equal(result.bindings.shared.digest,'unchanged');
+  assert.deepEqual(packet.bindings.shared,{digest:'unchanged'});
+});
