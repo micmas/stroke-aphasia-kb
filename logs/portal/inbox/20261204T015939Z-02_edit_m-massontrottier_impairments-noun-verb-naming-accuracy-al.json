@@ -1,0 +1,44 @@
+{
+ "kind": "edit",
+ "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+ "citation": "@Alyahya2018NounVerb",
+ "finding": "f1",
+ "fields": {},
+ "passages_added": [],
+ "passages_edited": [
+  {
+   "index": 2,
+   "old": {
+    "page": 3,
+    "quote": "Participants\nForty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+    "section": "Original source P3-S2-C4",
+    "supports": "sample"
+   },
+   "new": {
+    "page": 3,
+    "quote": "Forty-eight stroke patients (single left ischaemic or haemorrhagic\nstroke) with chronic aphasia participated in this study (34 males and 14\nfemales).",
+    "section": "Original source P3-S2-C4",
+    "supports": "sample"
+   }
+  },
+  {
+   "index": 4,
+   "old": {
+    "page": 3,
+    "quote": "Materials\nA noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+    "section": "Original source P3-S2-C14",
+    "supports": "method"
+   },
+   "new": {
+    "page": 3,
+    "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
+    "section": "Original source P3-S2-C14",
+    "supports": "method"
+   }
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-04T01:59:39.758Z",
+ "portal": 1
+}
