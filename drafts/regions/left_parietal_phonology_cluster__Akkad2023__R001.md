@@ -137,18 +137,17 @@ findings:
       \ \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia\
       \ Battery for Adults (Dabul, 2000)."
     supports: sample
-  - section: Original source P4-S1-C11
-    page: 4
-    quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as \n\
-      described above and correlated these with PCA factor scores using a \nvoxel-based correlational\
-      \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates\
-      \ et al., 2003)."
+  - page: 4
+    quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated\
+      \ these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et\
+      \ al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+    section: Original source P4-S1-C11
     supports: method
-  - section: Original source P5-S1-C5
-    page: 5
-    quote: "In order to ensure that the results were not merely attrib­\nutable to lesion size, each participants’\
+  - page: 5
+    quote: "In order to ensure that the results were not merely attrib­utable to lesion size, each participants’\
       \ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification\
       \ method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM."
+    section: Original source P5-S1-C5
     supports: confounders
   - section: Original source P5-S1-C11
     page: 5
@@ -208,6 +207,46 @@ findings:
           \ (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
         section: Original source P2-S5-C3
         supports: sample
+  - by: human:michele
+    date: '2026-12-04'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261204T015321Z-01_edit_m-massontrottier_regions-left-parietal-phonology-cluster-.json
+    passages:
+    - index: 6
+      old:
+        page: 4
+        quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as\
+          \ \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational\
+          \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM)\
+          \ (Bates et al., 2003)."
+        section: Original source P4-S1-C11
+        supports: method
+      new:
+        page: 4
+        quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated\
+          \ these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler\
+          \ et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+        section: Original source P4-S1-C11
+        supports: method
+    - index: 7
+      old:
+        page: 5
+        quote: "In order to ensure that the results were not merely attrib­\nutable to lesion size, each\
+          \ participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion\
+          \ identification method \n(Seghier et al., 2008) and this was entered as a covariate in the\
+          \ VBCM."
+        section: Original source P5-S1-C5
+        supports: confounders
+      new:
+        page: 5
+        quote: "In order to ensure that the results were not merely attrib­utable to lesion size, each\
+          \ participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion\
+          \ identification method \n(Seghier et al., 2008) and this was entered as a covariate in the\
+          \ VBCM."
+        section: Original source P5-S1-C5
+        supports: confounders
 schema_version: '2.8'
 status: draft
 created_by: agent:relationship-converter
@@ -1220,6 +1259,151 @@ portal_reviews:
   reviewed_digest: sha256:d4d45b1990b6120b6ef7ad578a311e65686a931fb725846fb173fd353d1cd7c5
   stale: the draft was changed in this run by another record than the reviewer's own send
   record: 20261202T050247Z-03_verdict_m-massontrottier_regions-left-parietal-phonology-cluster-.json
+- by: human:michele
+  date: '2026-12-04'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': not_in_paper
+      '6': fine
+      '7': fine
+      '8': fine
+      '9': fine
+      '10': fine
+    passage_check_sources:
+      '0':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:52:01.866Z'
+        source:
+          draft: drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md
+          finding: f1
+          passage: '0'
+          draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+        pdf_fingerprint: 39f5b077194c3427
+      '1':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:52:07.188Z'
+        source:
+          draft: drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md
+          finding: f1
+          passage: '1'
+          draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+        pdf_fingerprint: 39f5b077194c3427
+      '2':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:46.603Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '1'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '3':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:49.005Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '4':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:52:30.841Z'
+        source:
+          draft: drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md
+          finding: f1
+          passage: '4'
+          draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+        pdf_fingerprint: 39f5b077194c3427
+      '6':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:50:43.765Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '4'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and\
+            \ correlated these with PCA factor scores using a \nvoxel-based correlational methodology\
+            \ (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et\
+            \ al., 2003)."
+          page: 4
+      '7':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:53:06.402Z'
+        source:
+          draft: drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md
+          finding: f1
+          passage: '7'
+          draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "In order to ensure that the results were not merely attrib­utable to lesion size, each\
+            \ participants’ lesion volume was calculated \nfrom the lesion identified by the automated\
+            \ lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate\
+            \ in the VBCM."
+          page: 5
+      '8':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:52:15.433Z'
+        source:
+          draft: drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md
+          finding: f1
+          passage: '8'
+          draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+        pdf_fingerprint: 39f5b077194c3427
+      '9':
+        kind: shared_source_passage_check
+        mode: source_only
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:50:55.065Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '7'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '10':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:53:15.210Z'
+        source:
+          draft: drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md
+          finding: f1
+          passage: '10'
+          draft_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+        pdf_fingerprint: 39f5b077194c3427
+  reviewed_digest: sha256:d9fb31bdc074fb91ba0ccbfdaef72945f88e5a2aad37e0795752cb6ef69da8bd
+  record: 20261204T015321Z-02_verdict_m-massontrottier_regions-left-parietal-phonology-cluster-.json
 ---
 # Source review required
 

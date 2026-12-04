@@ -1,0 +1,1302 @@
+{
+  "paper": "Alyahya2018NounVerb",
+  "checked_by": "agent:codex",
+  "date": "2026-12-04",
+  "approved": false,
+  "pdf_sha256": "5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5",
+  "scope": "All21 current draft files, their146 source passages and the relevant main-paper Methods, Results, Tables1-6 and Figures1-5. Not certification of exhaustive extraction of every main-paper result; separate supplements excluded.",
+  "visual_pages": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "records": [
+    {
+      "proposal": "R001",
+      "path": "drafts/regions/word_class_comprehension__Alyahya2018NounVerb__R001.md",
+      "original_sha256": "6129743bedf0dea3991d5279c9b6a6042f445420745f1df2e1419dad62c853d8",
+      "reviewed_sha256": "d08c2e8ba36db42b802ea20e544753ab3cd39a943f3c51e2dd3b14fba6df1873",
+      "verdict": "supported",
+      "checked_pages": [
+        3,
+        4,
+        6
+      ],
+      "assessment": "Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58), verb mean 28.7/32 (SD 3.78); no significant difference reported. Lack of significance is not demonstrated equivalence.",
+      "before": {
+        "claim": "There was no significant difference between noun and verb picture-to-word matching comprehension accuracy for the group as a whole when materials were matched on multiple psycholinguistic features.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Comparison of comprehension accuracy between nouns and verbs using a picture-to-word matching test where items were pairwise matched on imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity. materials were matched on imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity; one patient showed a significant verb advantage, while 47 patients showed no significant difference. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "There was no significant difference between noun and verb picture-to-word matching comprehension accuracy for the group as a whole when materials were matched on multiple psycholinguistic features.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 2,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 6,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R002",
+      "path": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "original_sha256": "4984fa56bc1e4ca785688ad39a302fa9bc98252399e68c695f9a8580fd925770",
+      "reviewed_sha256": "bf2dc31b03f30a5865bd8a246dcfd712ccae69687c42b93aa0c626df9da6afbf",
+      "verdict": "supported",
+      "checked_pages": [
+        3,
+        4,
+        6
+      ],
+      "assessment": "Group-level matched picture naming, not picture-to-word matching. Noun mean 17.5/32 (SD 10.7), verb mean 18.4/32 (SD 10.7); no significant difference reported. The browser comprehension edit conflicts with this source and is preserved only in the backup.",
+      "before": {
+        "claim": "there was no significant difference between noun and verb naming accuracy for the group as a whole when using materials matched on multiple psycholinguistic features",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: naming accuracy for nouns versus verbs, measured using a set of 32 items per class matched pairwise on word imageability, frequency, familiarity, age-of-acquisition, length, and pictorial visual complexity. noun-verb naming differences were replicated when unmatched materials were used; two patients showed a significant verb advantage in naming. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "there was no significant difference between noun and verb naming accuracy for the group as a whole when using materials matched on multiple psycholinguistic features",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 13,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 13,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 6,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R003",
+      "path": "drafts/regions/noun_verb_comprehension_accuracy__Alyahya2018NounVerb__R003.md",
+      "original_sha256": "531e245b241d79d465dc211eb7d1bf69dec12849f766e6dd197b213758ce969b",
+      "reviewed_sha256": "ff0bc6d18d42c9e0e15ed61518706643e3d78d743737dffe14c2fbceda09a136",
+      "verdict": "narrowed_to_distinct_analysis",
+      "checked_pages": [
+        3,
+        6
+      ],
+      "assessment": "Remove the repeated group-level result in R001. Individual comparisons are distinct: MD had a verb advantage (chi-square=5.32, p=.021); 47/48 had no significant difference. Do not interpret individual non-significance as equivalence.",
+      "before": {
+        "claim": "there was no significant difference between noun and verb picture-to-word matching comprehension tests for the group as a whole, and 47 out of 48 patients showed no significant difference between noun and verb comprehension",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: comprehension accuracy measured using a picture-to-word matching test with a set of 32 nouns and 32 verbs pairwise matched on word imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity of the pictorial image. one patient showed a significant verb advantage. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "In individual comparisons of matched noun and verb picture-to-word matching accuracy, 47 of 48 participants had no significant word-class difference; one participant (MD) had a significant verb advantage (chi-square(1)=5.32, p=0.021).",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R004",
+      "path": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+      "original_sha256": "afdf7b88654e7e8ceb5fdf0c2aa0c16d5d586bc2e0b84a98045065a1cb45b637",
+      "reviewed_sha256": "b6c39417a031671b578bf458f80cb966f628239aaad67c98d67b0dd9c4128ddc",
+      "verdict": "narrowed_to_distinct_analysis",
+      "checked_pages": [
+        3,
+        6
+      ],
+      "assessment": "Remove the repeated group-level result in R002. Individual comparisons are distinct: RH and KS had verb advantages (chi-square=8.25, p=.004; 5.52, p=.019); 46/48 had no significant difference.",
+      "before": {
+        "claim": "there was no significant difference between noun and verb naming accuracy for the group as a whole, and 46 of 48 patients showed no significant noun-verb naming differences",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: naming accuracy for a set of 32 nouns and 32 verbs matched pairwise on word imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity of the pictorial image. two patients (RH and KS) showed a significant verb advantage in naming. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "In individual comparisons of matched noun and verb picture naming accuracy, 46 of 48 participants had no significant word-class difference; two participants (RH and KS) had verb advantages (chi-square(1)=8.25, p=0.004 and 5.52, p=0.019, respectively).",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R006",
+      "path": "drafts/regions/noun_verb_naming_error_type__Alyahya2018NounVerb__R006.md",
+      "original_sha256": "b1aa5a7df43dbe29be4e265b4210f0474e82154fc2daec76fc271e28ba58898f",
+      "reviewed_sha256": "4cd6304414fb11205c96d7236ef5b196465cbeafbd5f29433863705861b63a6a",
+      "verdict": "supported_multiple_outcomes",
+      "checked_pages": [
+        6,
+        7
+      ],
+      "assessment": "Table 3: after removing omissions and collapsing categories, semantic errors were 43.01% for nouns versus 28.97% for verbs; partial-name errors were 9.32% versus 22.41%. These are proportions of non-omission errors, not all responses or participants. Both chi-square comparisons p<.05; two outcomes need separate approval consideration.",
+      "before": {
+        "claim": "The proportion of semantic errors was greater for nouns compared to verbs, while partial name errors (naming parts of the picture other than the target) were more frequent for verbs compared to nouns.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Comparison of naming error types (semantic vs partial name) elicited by a set of nouns and verbs matched on imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity. Analysis of error types was performed after removing omissions, which accounted for over half of the total errors. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "The proportion of semantic errors was greater for nouns compared to verbs, while partial name errors (naming parts of the picture other than the target) were more frequent for verbs compared to nouns.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 6,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R007",
+      "path": "drafts/predictors/aphasia_group_fluent_non_fluent__Alyahya2018NounVerb__R007.md",
+      "original_sha256": "b33a6da6f1a46ae17cbc677470247b558a5e3968930e8670d0b69cd8fd3ab923",
+      "reviewed_sha256": "2a62468b24e6cddb03696f45963cdfb4bceee10d45427b4db86fe5814c35199c",
+      "verdict": "supported_multiple_outcomes",
+      "checked_pages": [
+        6,
+        7
+      ],
+      "assessment": "25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24) versus 22.57 (SD20.34), t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus 52.39 (SD8.77), t(46)=4.6; both p<.0001, Bonferroni-corrected comparisons. These totals combine nouns and verbs (out of64), unlike R001/R002 scores out of32. No significant word-class effect or further interactions; subgroup associations are not causal.",
+      "before": {
+        "claim": "Fluent aphasia patients demonstrated higher naming and picture-to-word matching accuracy compared to non-fluent aphasia patients; however, there was no significant difference in accuracy between noun and verb processing across groups when using matched stimuli.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Classification of patients into fluent (anomic, conduction, or transcortical sensory aphasia) or non-fluent (global, mixed non-fluent, Broca's, or transcortical mixed aphasia) groups based on BDAE criteria. Analysis used a 2x2x2 mixed ANOVA with word class (nouns/verbs) and task (production/comprehension) as within-subject conditions and group as the between-subject condition; Results were corrected for multiple comparisons using Bonferroni correction. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P6-S4-C8, two-model agreement, human verification pending): . There were 25 participants in the fluent group and 23 in the\nnon-fluent group Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "Fluent aphasia patients demonstrated higher naming and picture-to-word matching accuracy compared to non-fluent aphasia patients; however, there was no significant difference in accuracy between noun and verb processing across groups when using matched stimuli.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 7,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 8,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R008",
+      "path": "drafts/ingredients/word_class_effect__Alyahya2018NounVerb__R008.md",
+      "original_sha256": "798d22bbde495aa2911bbf6d31097dfa8b088618271882b9db53f4cf20b61b47",
+      "reviewed_sha256": "bdf930c9f746ee91aa557188d0904e4bbe6a0c4f69c4423212c19109c9ddfbae",
+      "verdict": "duplicate_hold",
+      "checked_pages": [
+        6,
+        7,
+        13
+      ],
+      "assessment": "Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do not publish this as additional independent evidence.",
+      "before": {
+        "claim": "There was no significant difference between noun and verb performance on naming or comprehension tests for the group as a whole when using matched materials, and no significant association was found between word class processing and aphasia group (fluent vs non-fluent).",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Comparison of performance between nouns and verbs using a set of 32 items per class matched pairwise on word imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity of the pictorial image. A significant noun advantage in naming emerged when using a subset of 18 nouns and 18 verbs that were unmatched on psycholinguistic variables; A significant verb advantage in naming was observed in 2 of 48 patients; A significant verb advantage in comprehension was observed in 1 of 48 patients. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "There was no significant difference between noun and verb performance on naming or comprehension tests for the group as a whole when using matched materials, and no significant association was found between word class processing and aphasia group (fluent vs non-fluent).",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 7,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 8,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R009",
+      "path": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R009.md",
+      "original_sha256": "1acdee960b64a940235424f41d60520046bfbd283c937e1b2604a25cad7a6a8c",
+      "reviewed_sha256": "d64c7c28056fab92ab3e8a4087937a2270b685126c63927b445ee69b55b5a27b",
+      "verdict": "supported",
+      "checked_pages": [
+        3,
+        7
+      ],
+      "assessment": "Unmatched subset of18 items per class: nouns mean10.2 (SD6.3) versus verbs8.9 (SD5.9), t(47)=5.26, p<.0001. Distinct from matched32-item comparisons; not a universal verb deficit.",
+      "before": {
+        "claim": "naming accuracy was significantly higher for nouns compared to verbs when using unmatched materials",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: naming accuracy for nouns versus verbs using a subset of 18 items per class that were unmatched on imageability, familiarity, frequency, age-of-acquisition, and length. this effect was not observed when using materials matched on multiple psycholinguistic features including imageability. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "naming accuracy was significantly higher for nouns compared to verbs when using unmatched materials",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R010",
+      "path": "drafts/ingredients/word_imageability__Alyahya2018NounVerb__R010.md",
+      "original_sha256": "190e7d6a6c1d742a6dfc1f58eddfc5f155e7040de574277c95038fe5cf5272c2",
+      "reviewed_sha256": "9e04c79d2f498f54d660b2400c8dfe07f8b8e7accf066d1689c3b3c2c3df4039",
+      "verdict": "source_ambiguity_hold",
+      "checked_pages": [
+        7
+      ],
+      "assessment": "Authors report imageability as the only significant naming predictor: B=1.78, t=2.29, p=.024; model R2=.04, F(1,128)=5.23. Observational unit and regression degrees of freedom are unclear relative to48 participants/64 matched items. This is a stimulus characteristic, not an individual clinical prognosis. Do not infer an unreported unit or clinically meaningful effect.",
+      "before": {
+        "claim": "In a multiple regression model predicting naming accuracy, imageability was the only significant predictor among the tested psycholinguistic variables (including word class, frequency, age-of-acquisition, familiarity, word length, and visual complexity).",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Word imageability as a psycholinguistic variable of the stimulus items used in a naming task. word class was not a significant predictor when other factors were controlled. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "In a multiple regression model predicting naming accuracy, imageability was the only significant predictor among the tested psycholinguistic variables (including word class, frequency, age-of-acquisition, familiarity, word length, and visual complexity).",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R011",
+      "path": "drafts/predictors/imageability_aoa_comprehension_predictor__Alyahya2018NounVerb__R011.md",
+      "original_sha256": "563fd49a7f34d29590779a8b241c6307bf887280570a8bdadc00ae9383a38ca1",
+      "reviewed_sha256": "604eb38be68cfee65d7e8f30fc870bbe1c0cd1bcf08d25aeb32361e2ff18a6ff",
+      "verdict": "source_ambiguity_hold",
+      "checked_pages": [
+        7
+      ],
+      "assessment": "Authors report imageability (B=.584,t=2.46,p<.0001) and word age-of-acquisition (B=1.63,t=3.06,p<.003). The first t/p pair is internally inconsistent; observational unit is unclear. Age-of-acquisition is the age a word is learned, not age at stroke. Preserve source reporting, withhold a definitive quantitative interpretation.",
+      "before": {
+        "claim": "Imageability and age-of-acquisition were significant predictors of accuracy on the picture-to-word matching test.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Multiple regression model using word imageability, frequency, age-of-acquisition, familiarity, word length, and visual complexity as predictors. word class was not a significant predictor in the model. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "The authors report that word imageability and word age-of-acquisition predicted picture-to-word matching accuracy, but unclear regression units and an inconsistent reported t/p pair prevent a secure quantitative interpretation.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 7,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R012",
+      "path": "drafts/predictors/language_cognitive_pca_model__Alyahya2018NounVerb__R012.md",
+      "original_sha256": "5cfd0b053a175605dab4ece393f685b5d7801e57ef85950cfd4056504a29892c",
+      "reviewed_sha256": "846aa5ae48f463877ae2072b8419950ef2f2f3fd3b6195bf2acdfff41b062936",
+      "verdict": "wording_corrected",
+      "checked_pages": [
+        5,
+        7,
+        8
+      ],
+      "assessment": "Table4: noun/verb naming load on phonological production (.736/.748) and semantics (.617/.536); noun/verb comprehension chiefly on semantics (.816/.829). Common components do not establish causal drivers, and comprehension does not load >.5 on phonological production.",
+      "before": {
+        "claim": "Noun and verb processing are driven by common fundamental language domains, specifically semantics and phonological production, as evidenced by the loading of noun and verb tests onto these shared PCA components.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: A data-driven principal component analysis (PCA) of a neuropsychological test battery including noun/verb naming and comprehension, PALPA subtests, Cambridge Semantic Battery, Boston Naming Test, synonym judgment tests, Comprehensive Aphasia Test, and cognitive tests (Brixton Spatial Rule Anticipation Task, digit span, Raven's Coloured Progressive Matrices), with additional fluency measures from the 'Cookie theft' task. PCA generated five components: phonological production, phonological recognition, semantics, fluency, and executive function; noun and verb tests loaded together across the semantics and phonological production factors. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "In the rotated PCA, noun and verb naming loaded on both phonological-production and semantic components, while noun and verb picture-to-word matching loaded chiefly on the semantic component; no separate verb-specific component was extracted.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 1,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 8,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R013",
+      "path": "drafts/predictors/noun_verb_processing_pca__Alyahya2018NounVerb__R013.md",
+      "original_sha256": "78911b331c8283590ff94ce1ae88ad83ac62a003c48051ccf0d9302bbf4faf3c",
+      "reviewed_sha256": "893438530aacb9dbc2a5a0f385cc29d119fbabc3fdeef62423524e2da15d0f51",
+      "verdict": "duplicate_hold",
+      "checked_pages": [
+        8,
+        13
+      ],
+      "assessment": "Same PCA analysis as R012, restated in Discussion. No verb-specific factor is an interpretation of that solution, not an independent experiment or causal finding.",
+      "before": {
+        "claim": "Noun and verb processing are driven by common underlying language domains, specifically phonological production and semantics, with no additional extracted factor unique to verb processing.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Principal component analysis (PCA) of performance on matched noun and verb production and comprehension tests, combined with a broader neuropsychological battery. noun and verb materials were pairwise matched on word imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "Noun and verb processing are driven by common underlying language domains, specifically phonological production and semantics, with no additional extracted factor unique to verb processing.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 1,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 13,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R014",
+      "path": "drafts/regions/noun_verb_naming_overlap__Alyahya2018NounVerb__R014.md",
+      "original_sha256": "8a34a05d0c146226d7f6f2326a0b4431c0ebff580ea80d415be472659b2f65d1",
+      "reviewed_sha256": "1893a43d51829b98bea5d44e59d46929b2e76f2ed2efda5759b67af7fd1f6172",
+      "verdict": "narrowed_to_distinct_analysis",
+      "checked_pages": [
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "assessment": "Retain overlap of separate noun/verb naming maps (Dice=.77); direct verb-over-noun null is R015. Separate maps used voxel p=.0005, cluster FWE p<.05. White-matter labels are atlas descriptions of T1 clusters, not tract-specific diffusion measurements. Lesion-volume sensitivity is R021.",
+      "before": {
+        "claim": "Noun and verb naming share overlapping neural correlates extending from the left angular gyrus, posterior supramarginal gyrus, superior lateral occipital cortex, posterior middle and inferior temporal gyri, temporal fusiform cortex, and planum polare to the anterior middle temporal gyrus and temporal pole, as well as the posterior cingulate gyrus and white matter tracts of the arcuate fasciculus (anterior and posterior segments), inferior longitudinal fasciculus, and internal capsule; no regions were significantly related to verb naming over-and-above noun naming when entered simultaneously in a direct contrast model.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Voxel-based correlational methodology (VBCM) using continuous signal intensity from T1-weighted MRI scans to identify tissue concentrations correlating with noun and verb naming performance. noun and verb naming were highly correlated (r = 0.94); direct contrast analysis showed no regions uniquely associated with verb naming over-and-above noun naming. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "Separate voxel-based analyses of matched noun and verb naming accuracy showed overlapping left temporoparietal tissue correlates (Dice similarity coefficient=0.77), with anterior temporal extension and atlas-labelled white-matter involvement.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 13,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R015",
+      "path": "drafts/predictors/verb_naming_over_noun_naming__Alyahya2018NounVerb__R015.md",
+      "original_sha256": "5be48c3f4f57ba5faf3500dfb20e78d99ce22c8bc011cab361e2f27754fd2c04",
+      "reviewed_sha256": "55f7ad7fd207c426a4ca9f2db4fa0f1a3d30ebbf586b6de1a3c73ab62aa47463",
+      "verdict": "supported",
+      "checked_pages": [
+        6,
+        8,
+        9
+      ],
+      "assessment": "Direct contrast entered noun and verb naming simultaneously, voxel p=.001, cluster FWE p<.05. No significant verb-over-noun regions; not proof of identical neural representations. Separate-map extra frontal regions are not a significant direct contrast.",
+      "before": {
+        "claim": "No brain regions were significantly related to verb naming performance over-and-above noun naming performance.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Voxel-based correlational analysis of T1-weighted signal intensity (tissue concentration) using a direct contrast model where noun and verb naming scores were entered simultaneously as regressors. analysis used a direct contrast model with both noun and verb naming scores entered simultaneously; results were thresholded at p = 0.001 voxel-level, cluster-level corrected using FWE p < 0.05. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "No brain regions were significantly related to verb naming performance over-and-above noun naming performance.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 13,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R016",
+      "path": "drafts/regions/noun_verb_comprehension_network__Alyahya2018NounVerb__R016.md",
+      "original_sha256": "e7523a4a972a19e81735f6568c32b200ca24ee88ab8f5fb0421fd9cb291a1e74",
+      "reviewed_sha256": "548c90535ab2ab312ac12df1248ac67ffc5105fd1dd876ba3461ada596553893",
+      "verdict": "narrowed_to_distinct_analysis",
+      "checked_pages": [
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "assessment": "Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun contrast belongs to R017. Separate maps voxel p=.0005, cluster FWE p<.05. Atlas tract labels do not establish measured tract damage. Lesion-volume sensitivity is R021.",
+      "before": {
+        "claim": "Noun and verb comprehension share overlapping neural correlates in the left angular gyrus, inferior lateral occipital cortex, temporal occipital fusiform cortex, inferior and middle temporal gyri, and posterior temporal fusiform cortex, as well as the precuneus and white matter tracts (inferior longitudinal fasciculus, posterior arcuate fasciculus, fornix, and cortico-spinal tract). However, left parietal regions (post-central gyrus, anterior supramarginal gyrus) and the anterior segment of the arcuate fasciculus are significantly related to verb comprehension over-and-above noun comprehension.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Patient lesion tissue concentration (measured via VBCM on T1-weighted MRI) correlated with performance on a picture-to-word matching test using a matched set of nouns and verbs. The association for verb comprehension over-and-above noun comprehension was determined via whole brain direct contrast; Noun and verb comprehension performance were highly correlated (r = 0.8). Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "Separate voxel-based analyses of matched noun and verb picture-to-word matching accuracy showed overlapping left temporoparietal and occipitotemporal tissue correlates, including the precuneus and atlas-labelled white matter (Dice similarity coefficient=0.43).",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 8,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 7,
+          "page": 11,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R017",
+      "path": "drafts/regions/verb_comprehension_cluster__Alyahya2018NounVerb__R017.md",
+      "original_sha256": "633c9cedb90c65239d59c49f0454abe209e9c54f8d27e098c3054d0814f38e82",
+      "reviewed_sha256": "3dacd9576947108591a4db72d38eb212afc3b071e353671f5f9c0d2c3a619d7b",
+      "verdict": "supported",
+      "checked_pages": [
+        6,
+        9,
+        10
+      ],
+      "assessment": "Direct contrast voxel p=.001, cluster FWE p<.05. Table5 verb>noun comprehension cluster1347voxels; postcentral peak Z3.96 MNI(-30,-40,44), anterior supramarginal peakZ3.50(-62,-34,36). Anterior arcuate label from prose/atlas; not tractography. Do not generalise individual verb-map loss with volume adjustment to an explicitly unreported adjusted direct contrast.",
+      "before": {
+        "claim": "Left parietal regions encompassing the post-central gyrus and anterior supramarginal gyrus, and white matter tracts corresponding to the anterior segment of the arcuate fasciculus, were significantly related to verb comprehension over-and-above noun comprehension.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Voxel-based correlational methodology (VBCM) direct contrast of tissue concentration associated with verb comprehension over-and-above noun comprehension. measured using a direct contrast between noun and verb picture-to-word matching tests; noun and verb items were matched on imageability, frequency, familiarity, age-of-acquisition, length, and visual complexity. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "Left parietal regions encompassing the post-central gyrus and anterior supramarginal gyrus, and white matter tracts corresponding to the anterior segment of the arcuate fasciculus, were significantly related to verb comprehension over-and-above noun comprehension.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 11,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R018",
+      "path": "drafts/regions/naming_vs_comprehension_cluster__Alyahya2018NounVerb__R018.md",
+      "original_sha256": "73175da7fb9dfd07d7588336351ab6b2b837e842461f5931f07fa0f42c5b6e76",
+      "reviewed_sha256": "ea5d8437ef9b8bd9aea0c80e75d81d092425418e375a8e1191a801e863b176ec",
+      "verdict": "supported_multiple_contrasts",
+      "checked_pages": [
+        6,
+        9,
+        10,
+        11
+      ],
+      "assessment": "Naming and comprehension each sum noun/verb scores. Direct contrast voxel p=.001, cluster FWE p<.05. Naming>comprehension and reverse-null are distinct contrasts; Figures4/Table5 support the direction. Regional association is not proof of a causal task-specific module.",
+      "before": {
+        "claim": "The left angular gyrus, posterior supramarginal gyrus, parietal operculum cortex, planum temporale, planum polare, anterior middle temporal gyrus, frontal pole, and orbito-frontal cortex, and the white matter tracts corresponding to the anterior segment of the arcuate fasciculus were related to naming over-and-above comprehension, whereas no regions were associated with comprehension over-and-above naming.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Voxel-based correlational methodology (VBCM) using T1-weighted MRI signal intensity to identify tissue variations uniquely associated with naming performance over-and-above comprehension performance. analysis used a whole brain direct contrast; results thresholded at p = 0.001 voxel-level, cluster-level corrected using FWE p < 0.05. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "The left angular gyrus, posterior supramarginal gyrus, parietal operculum cortex, planum temporale, planum polare, anterior middle temporal gyrus, frontal pole, and orbito-frontal cortex, and the white matter tracts corresponding to the anterior segment of the arcuate fasciculus were related to naming over-and-above comprehension, whereas no regions were associated with comprehension over-and-above naming.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 13,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R020",
+      "path": "drafts/predictors/pca_language_cognitive_factors__Alyahya2018NounVerb__R020.md",
+      "original_sha256": "030e510a3db8032bb61554956385bb5608856e96464e07ce4ade830559314396",
+      "reviewed_sha256": "594e1a55ab0298d38edd79c92b4dd3362f5fe2d6a303935191413adf578ca01b",
+      "verdict": "supported_with_threshold_qualification",
+      "checked_pages": [
+        5,
+        6,
+        8,
+        9,
+        11,
+        12
+      ],
+      "assessment": "Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for four factors; executive factor only at relaxed voxel p=.005 with cluster FWE p<.05 (Table6 footnote). Table6/Results use overlapping but not identical anatomy labels. Do not read every named region as a separate independently tested effect. Volume-adjusted results belong to R022.",
+      "before": {
+        "claim": "Voxel-based correlational mapping of PCA factor scores identified unique neural correlates for phonological production (parietal operculum cortex), phonological recognition (left posterior superior temporal gyrus, Heschl's gyrus, posterior superior and inferior temporal gyri), semantics (left superior lateral occipital cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole, and precuneus), and fluency (left frontal and parietal regions including anterior supramarginal gyrus, central opercular cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal tract, and internal capsule). No significant clusters were identified for the executive function factor at the standard threshold, although it correlated with left frontal regions (left superior frontal gyrus, paracingulate gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Factor scores derived from a principal component analysis (PCA) of a neuropsychological battery including noun/verb production and comprehension tests, PALPA subtests, Cambridge Semantic Battery, Boston Naming Test, synonym judgment tests, Comprehensive Aphasia Test, and cognitive tests (Brixton Spatial Rule Anticipation Task, digit span, Raven's Coloured Progressive Matrices), and 'Cookie theft' fluency measures. Factors were orthogonalized using varimax rotation; VBCM analysis entered all factors simultaneously to identify unique correlations; Standard threshold for PCA-VBCM was p = 0.001 voxel-level, cluster-level corrected using FWE p < 0.05; Executive function factor results were obtained at a relaxed threshold of p = 0.005 voxel-level, cluster corrected using FWE p < 0.05. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "Voxel-based correlational mapping of PCA factor scores identified unique neural correlates for phonological production (parietal operculum cortex), phonological recognition (left posterior superior temporal gyrus, Heschl's gyrus, posterior superior and inferior temporal gyri), semantics (left superior lateral occipital cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole, and precuneus), and fluency (left frontal and parietal regions including anterior supramarginal gyrus, central opercular cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal tract, and internal capsule). No significant clusters were identified for the executive function factor at the standard threshold, although it correlated with left frontal regions (left superior frontal gyrus, paracingulate gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 7,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 8,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 9,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 10,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 11,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 12,
+          "page": 9,
+          "normalized_text_match": true
+        },
+        {
+          "index": 13,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 14,
+          "page": 12,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R021",
+      "path": "drafts/predictors/lesion_volume_covariate_noun_verb_processing__Alyahya2018NounVerb__R021.md",
+      "original_sha256": "e54f17e08c1775ac6be3d6ec93c9cde809b182fa1b46f99299117275581a49c9",
+      "reviewed_sha256": "a23fa5a77b3b8f291ed6ec4b8b5e66a34ee486a7269a1bca73beef30a8a1f441",
+      "verdict": "supported_with_threshold_qualification",
+      "checked_pages": [
+        6,
+        11
+      ],
+      "assessment": "Volume-adjusted separate verb maps lost significance even at voxel p=.005, cluster FWE p<.05. Remaining noun naming cluster1373voxels and comprehension1359voxels. Preserve this as sensitivity analysis of the same cohort, not replication; no adjusted direct-contrast claim is supported.",
+      "before": {
+        "claim": "When lesion volume was added as a covariate to VBCM analyses of noun and verb processing, clusters for verb naming and verb comprehension lost significance (even with a liberal threshold of p = 0.005 voxel-level and p < 0.05 FWE-corrected cluster level), whereas smaller clusters remained significant for noun naming (left angular gyrus, posterior supramarginal gyrus, and superior lateral occipital cortex) and noun comprehension (left inferior lateral occipital cortex, occipital fusiform cortex, temporal occipital fusiform cortex, and posterior inferior temporal gyrus).",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Patient lesion volume obtained from an automated lesion identification procedure (Seghier et al., 2008) used as a covariate in VBCM analyses of noun and verb naming and comprehension. The finding for noun processing was observed using a more liberal threshold (p = 0.005 voxel-level and p < 0.05 FWE-corrected cluster level) than the standard threshold used in other analyses. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "When lesion volume was added as a covariate to VBCM analyses of noun and verb processing, clusters for verb naming and verb comprehension lost significance (even with a liberal threshold of p = 0.005 voxel-level and p < 0.05 FWE-corrected cluster level), whereas smaller clusters remained significant for noun naming (left angular gyrus, posterior supramarginal gyrus, and superior lateral occipital cortex) and noun comprehension (left inferior lateral occipital cortex, occipital fusiform cortex, temporal occipital fusiform cortex, and posterior inferior temporal gyrus).",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 5,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 13,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R022",
+      "path": "drafts/predictors/pca_language_factors__Alyahya2018NounVerb__R022.md",
+      "original_sha256": "14fe51b25bb677cb0171c363785079be850e240290207b6fb51ab62e1fba101c",
+      "reviewed_sha256": "8292795e56c4960c789f6f603db85f2829690df696ab04e56840a8ff353b5324",
+      "verdict": "corrected",
+      "checked_pages": [
+        6,
+        11,
+        12
+      ],
+      "assessment": "The generic opening statement that clusters remain is qualified by the next paragraph/page: fluency has NO significant cluster after volume adjustment; semantic cluster shrinks; other factors retain smaller maps. Figure5b labels adjusted voxel p=.005, whereas Methods specifies p<.001. Executive map already requires .005 unadjusted; do not claim robust standard-threshold survival.",
+      "before": {
+        "claim": "When lesion volume was added as a covariate in the VBCM analysis, the identified neural correlate clusters for the PCA-derived language factors remained significant, although some clusters (specifically for the semantic factor) showed a reduction in size and others (specifically for the fluency factor) disappeared.",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: Patient-specific factor scores derived from a principal component analysis (PCA) of a comprehensive neuropsychological battery (including noun/verb naming and comprehension tests), used as regressors in a Voxel-Based Correlational Methodology (VBCM) analysis. Analysis used a standard threshold of p = 0.001 voxel-level, cluster-level corrected using FWE p < 0.05; The PCA factors were orthogonal and entered simultaneously into the VBCM model; Three of the five components (phonological production, phonological recognition, and executive function) did not significantly correlate with lesion volume, and their neural correlates were not significantly affected by the covariate. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "After lesion-volume adjustment, no significant fluency-related cluster remained. The semantic map became smaller and more restricted, while phonological-production, phonological-recognition and executive maps were described as retaining similar regions with smaller clusters. Threshold reporting differs between Methods and Figure 5b; the executive association required a relaxed threshold.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 5,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 6,
+          "page": 12,
+          "normalized_text_match": true
+        },
+        {
+          "index": 7,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 8,
+          "page": 3,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "proposal": "R023",
+      "path": "drafts/predictors/lesion_volume__Alyahya2018NounVerb__R023.md",
+      "original_sha256": "3aa90bc5288f6b8c0fd17fe77d840c9882c8b808dd12570f07b299cf68382ca0",
+      "reviewed_sha256": "8938dd2eb35cdf51da0801bdae08935e57b4b1d609c451f55c83608afba0f4a3",
+      "verdict": "source_ambiguity_hold",
+      "checked_pages": [
+        11
+      ],
+      "assessment": "Printed lesion-volume correlations: verb naming r=.65, verb matching r=.67, noun naming r=.62, noun matching r=.56 (p<.0001). Positive signs conflict with an assumed worse-performance interpretation; no undocumented sign reversal or clinical direction is justified.",
+      "before": {
+        "claim": "lesion volume correlated with behavioural performance on verb naming, verb picture-to-word matching, noun naming, and noun picture-to-word matching",
+        "outcome_measurement": {
+          "status": "needs_source_review",
+          "instruments": [],
+          "note": "Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor or a paper-wide test list."
+        },
+        "notes": "Exposure measurement: lesion volume obtained from an automated lesion identification procedure based on fuzzy clustering of T1-weighted MRI scans. measured across four specific tasks: verb naming, verb picture-to-word matching, noun naming, and noun picture-to-word matching. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
+      },
+      "after_claim": "The paper reports correlations between lesion volume and all four noun/verb task scores (r=0.56–0.67, p<0.0001), but the printed positive signs do not justify interpreting larger lesions as poorer performance without clarification of score coding.",
+      "passage_checks": [
+        {
+          "index": 0,
+          "page": 11,
+          "normalized_text_match": true
+        },
+        {
+          "index": 1,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 2,
+          "page": 3,
+          "normalized_text_match": true
+        },
+        {
+          "index": 3,
+          "page": 6,
+          "normalized_text_match": true
+        },
+        {
+          "index": 4,
+          "page": 13,
+          "normalized_text_match": true
+        }
+      ],
+      "approved": false
+    }
+  ],
+  "limitations": [
+    "PCA and regression results are associations, not causal effects or treatment recommendations.",
+    "Regression unit/t-p reporting ambiguities and lesion-volume correlation sign ambiguity retained.",
+    "Several drafts bundle multiple outcomes or contrasts; these remain explicitly labelled and cannot be counted as independent studies.",
+    "Shared cohort across related publications must be reconciled before evidence synthesis.",
+    "Existing human decisions are retained as history; scientific revisions do not inherit approval."
+  ]
+}

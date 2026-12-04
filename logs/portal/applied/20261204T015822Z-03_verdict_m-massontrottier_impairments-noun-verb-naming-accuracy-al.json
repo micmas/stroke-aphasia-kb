@@ -1,6 +1,6 @@
 {
  "kind": "verdict",
- "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md",
+ "id": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
  "citation": "@Alyahya2018NounVerb",
  "verdict": "approve",
  "rationale": "",
@@ -15,12 +15,14 @@
     "1": "fine",
     "2": "fine",
     "3": "fine",
-    "4": "fine"
+    "4": "fine",
+    "5": "fine",
+    "6": "fine"
    },
    "passage_check_sources": {
     "0": {
-     "kind": "shared_source_passage_check",
-     "mode": "source_only",
+     "kind": "shared_sample_check",
+     "mode": "direct",
      "checked_by": "m.massontrottier@uq.edu.au",
      "checked_at": "2026-12-04T01:55:54.213Z",
      "source": {
@@ -32,21 +34,8 @@
      "pdf_fingerprint": "dbff95b162f0ce48"
     },
     "1": {
-     "kind": "shared_source_passage_check",
-     "mode": "source_only",
-     "checked_by": "m.massontrottier@uq.edu.au",
-     "checked_at": "2026-12-04T01:57:59.479Z",
-     "source": {
-      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
-      "finding": "f1",
-      "passage": "6",
-      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
-     },
-     "pdf_fingerprint": "dbff95b162f0ce48"
-    },
-    "2": {
      "kind": "shared_sample_check",
-     "mode": "reused",
+     "mode": "direct",
      "checked_by": "m.massontrottier@uq.edu.au",
      "checked_at": "2026-12-04T01:56:42.230Z",
      "source": {
@@ -61,9 +50,9 @@
       "page": 3
      }
     },
-    "3": {
+    "2": {
      "kind": "shared_sample_check",
-     "mode": "reused",
+     "mode": "direct",
      "checked_by": "m.massontrottier@uq.edu.au",
      "checked_at": "2026-12-04T01:56:27.512Z",
      "source": {
@@ -74,9 +63,9 @@
      },
      "pdf_fingerprint": "dbff95b162f0ce48"
     },
-    "4": {
-     "kind": "shared_source_passage_check",
-     "mode": "source_only",
+    "3": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
      "checked_by": "m.massontrottier@uq.edu.au",
      "checked_at": "2026-12-04T01:56:52.640Z",
      "source": {
@@ -90,16 +79,60 @@
       "quote": "A noun and verb set was created, which included 32 items in each\nword class matched pairwise on word imageability, frequency, famil-\niarity, age-of-acquisition, length and visual complexity of the pictorial\nimage.",
       "page": 3
      }
+    },
+    "4": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:56:03.180Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "4",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    },
+    "5": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:57:35.530Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "5",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
+    },
+    "6": {
+     "kind": "shared_sample_check",
+     "mode": "direct",
+     "checked_by": "m.massontrottier@uq.edu.au",
+     "checked_at": "2026-12-04T01:57:59.479Z",
+     "source": {
+      "draft": "drafts/impairments/noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md",
+      "finding": "f1",
+      "passage": "6",
+      "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa"
+     },
+     "pdf_fingerprint": "dbff95b162f0ce48"
     }
    }
   }
  ],
- "draft_digest": "sha256:2ffdf1290bced2e484729268e410e8d961bb7ab3e703aa1ceeeab24496ea2088",
+ "draft_digest": "sha256:56b751b2dabb705eb4fcff5a8e27476d3071df0d4ab0be738d8ede71f861f3fa",
  "finding_ids": [
   "f1"
  ],
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
- "submitted": "2026-12-04T01:59:39.758Z",
- "portal": 1
+ "submitted": "2026-12-04T01:58:22.546Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "recorded",
+  "message": "noun_verb_naming_accuracy__Alyahya2018NounVerb__R002.md: approve by michele (1/1 findings agreed)",
+  "at": "2026-12-04T03:22:51+00:00"
+ }
 }

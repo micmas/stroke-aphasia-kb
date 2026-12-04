@@ -642,3 +642,12 @@ not rewrite the paper index. The normal publisher refuses to overwrite a packet
 whose source, findings or review bindings differ; use a new versioned batch for
 new scientific evidence. Cached annotations are staged from a source snapshot and
 checked for unchanged page count and text before being committed to the cache.
+
+
+### Keeping review work together
+
+- **Save work** stores the full unfinished review in the private Cloudflare workspace. It is not an approval or a GitHub submission.
+- **Submit review** writes the assessment to GitHub. New inbox commits automatically start the application workflow; source checks, version checks and approver permissions still apply. The sites rebuild after successful application.
+- **My reviews → Download all browser review work** creates a recovery copy of this browser’s reviews, earlier draft versions and your shared passage checks. It does not submit or approve anything. Keep this file when moving browsers or reconciling older work.
+
+A source review by an agent is recorded separately from human decisions. If a scientific finding changes, the earlier decision remains in history and does not approve the new wording. Conflicting browser edits should be preserved in a backup before reconciliation, not silently overwritten.

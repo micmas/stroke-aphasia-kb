@@ -13,27 +13,24 @@ findings:
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Picture-to-word matching with matched noun/verb items (32 per class; five written choices
+        with simultaneous spoken presentation)
+    note: Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun contrast belongs to
+      R017. Separate maps voxel p=.0005, cluster FWE p<.05. Atlas tract labels do not establish measured
+      tract damage. Lesion-volume sensitivity is R021. Agent source verification; not human approval.
   target: noun_verb_comprehension
   target_kind: impairment
-  claim: Noun and verb comprehension share overlapping neural correlates in the left
-    angular gyrus, inferior lateral occipital cortex, temporal occipital fusiform
-    cortex, inferior and middle temporal gyri, and posterior temporal fusiform cortex,
-    as well as the precuneus and white matter tracts (inferior longitudinal fasciculus,
-    posterior arcuate fasciculus, fornix, and cortico-spinal tract). However, left
-    parietal regions (post-central gyrus, anterior supramarginal gyrus) and the anterior
-    segment of the arcuate fasciculus are significantly related to verb comprehension
-    over-and-above noun comprehension.
+  claim: Separate voxel-based analyses of matched noun and verb picture-to-word matching accuracy showed
+    overlapping left temporoparietal and occipitotemporal tissue correlates, including the precuneus and
+    atlas-labelled white matter (Dice similarity coefficient=0.43).
   direction: likely
   relationship: correlational
   method: VBCM
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric
-      stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -44,31 +41,15 @@ findings:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
   author_limitations:
-  - When lesion volume was added as a covariate, the verb comprehension clusters dropped
-    out of significance even at a liberal threshold (p = 0.005 voxel-level)
+  - When lesion volume was added as a covariate, the verb comprehension clusters dropped out of significance
+    even at a liberal threshold (p = 0.005 voxel-level)
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Patient lesion tissue concentration (measured via
-    VBCM on T1-weighted MRI) correlated with performance on a picture-to-word matching
-    test using a matched set of nouns and verbs. The association for verb comprehension
-    over-and-above noun comprehension was determined via whole brain direct contrast;
-    Noun and verb comprehension performance were highly correlated (r = 0.8). Additional
-    metadata has not been transcribed; review the pending-field flags before approval.
-    PDF image reading (P3-S2-C4, two-model agreement, human verification pending):
-    Participants
-
-
-    Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with
-    chronic aphasia participated in this study (34 males and 14 females) Original
-    text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model
-    agreement, human verification pending): . They were recruited on the basis that
-    they
-
-    had a single left hemispheric stroke and were at least 12 months post-
-
-    stroke Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+  notes: 'Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun contrast belongs to
+    R017. Separate maps voxel p=.0005, cluster FWE p<.05. Atlas tract labels do not establish measured
+    tract damage. Lesion-volume sensitivity is R021. Sample: 48 people with chronic aphasia after a single
+    left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment, not treatment response.
+    Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -81,9 +62,7 @@ findings:
     flags:
     - core_profile_machine_prepared
     - human_approval_pending
-    - core_text_check_only
     - paper_completeness_pending
-    - pdf_visual_review_pending
     - not_transcribed:statistics
     - not_transcribed:confounders_controlled
     - not_transcribed:confounders_not_controlled
@@ -215,6 +194,15 @@ findings:
 
       ferior temporal gyrus.'
     supports: limitation
+  edits:
+  - by: agent:codex
+    date: '2026-12-04'
+    fields:
+    - claim
+    - outcome_measurement
+    - notes
+    via: source-review
+    record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 schema_version: '2.8'
 status: draft
 created_by: agent:relationship-converter
@@ -432,8 +420,7 @@ relationship_review:
     exposure:
       text: noun and verb comprehension
     outcome:
-      text: neural correlates (left angular gyrus, inferior lateral occipital cortex,
-        etc.)
+      text: neural correlates (left angular gyrus, inferior lateral occipital cortex, etc.)
     analysis_label: VBCM for noun and verb comprehension
     relation: association
     evidence_ids:
@@ -527,40 +514,31 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -587,8 +565,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness.
-          Figures are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
+          are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -602,8 +580,7 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish
-        semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -618,8 +595,7 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension
-        when matched.
+      reason: States no performance differences between noun and verb production/comprehension when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -876,14 +852,12 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal
-        gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex,
-        etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -893,8 +867,7 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower
-        threshold.
+      reason: Executive function factor associated with left frontal regions at lower threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1168,9 +1141,8 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains
-      pending, including model-labelled background and restatements; those labels
-      never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains pending, including
+      model-labelled background and restatements; those labels never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1183,8 +1155,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions
-      are model suggestions. No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
+      No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1264,47 +1236,37 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
+      reason: No validation-design cue; inspect the source rather than inferring a design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
-    policy: All slots and enums remain unverified. Held selections are not evidence
-      of absence. Original response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a design
+    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
+      response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete
-      PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1337,25 +1299,22 @@ relationship_review:
       - P8-S2-C14
       - P8-S2-C15
       - P8-S3-C2
-      source_result: Voxel-Based Correlational Methodology (VBCM) identified overlapping
-        neural correlates for noun and verb comprehension (left angular gyrus, inferior
-        lateral occipital cortex, temporal occipital fusiform cortex, inferior/middle
-        temporal gyri, posterior temporal fusiform cortex, precuneus, and associated
-        white matter tracts). A direct contrast analysis revealed that left parietal
-        regions (post-central gyrus, anterior supramarginal gyrus) and the anterior
-        segment of the arcuate fasciculus were significantly associated with verb
-        comprehension over-and-above noun comprehension. The source notes that when
-        lesion volume was added as a covariate, the verb comprehension clusters dropped
-        out of significance even at a liberal threshold.
+      source_result: Voxel-Based Correlational Methodology (VBCM) identified overlapping neural correlates
+        for noun and verb comprehension (left angular gyrus, inferior lateral occipital cortex, temporal
+        occipital fusiform cortex, inferior/middle temporal gyri, posterior temporal fusiform cortex,
+        precuneus, and associated white matter tracts). A direct contrast analysis revealed that left
+        parietal regions (post-central gyrus, anterior supramarginal gyrus) and the anterior segment of
+        the arcuate fasciculus were significantly associated with verb comprehension over-and-above noun
+        comprehension. The source notes that when lesion volume was added as a covariate, the verb comprehension
+        clusters dropped out of significance even at a liberal threshold.
       result_status: detected
       patient_measurement: template_lesion_overlap
       checks:
         analysis_identity:
           answer: fits
-          reason: The draft correctly identifies the analysis as VBCM for noun and
-            verb comprehension, matching the source description in P8-S2-C13 and P8-S2-C14.
-            The specific regions and the direct contrast result (verb > noun) are
-            accurately reflected from P8-S3-C2 and P9-S1-C1.
+          reason: The draft correctly identifies the analysis as VBCM for noun and verb comprehension,
+            matching the source description in P8-S2-C13 and P8-S2-C14. The specific regions and the direct
+            contrast result (verb > noun) are accurately reflected from P8-S3-C2 and P9-S1-C1.
           source_ids:
           - P8-S2-C13
           - P8-S2-C14
@@ -1363,44 +1322,40 @@ relationship_review:
           - P9-S1-C1
         direction:
           answer: fits
-          reason: The draft preserves the detected association for the shared network
-            and the specific direction of the direct contrast (verb comprehension
-            over-and-above noun comprehension). It correctly includes the limitation
-            that this specific association was not robust to lesion volume adjustment,
-            without misrepresenting the unadjusted finding as a null.
+          reason: The draft preserves the detected association for the shared network and the specific
+            direction of the direct contrast (verb comprehension over-and-above noun comprehension). It
+            correctly includes the limitation that this specific association was not robust to lesion
+            volume adjustment, without misrepresenting the unadjusted finding as a null.
           source_ids:
           - P8-S2-C14
           - P8-S3-C2
           - P11-S1-C4
         construct:
           answer: fits
-          reason: The exposure (noun/verb comprehension performance) and outcome (neural
-            correlates/lesion tissue concentration) are correctly identified. The
-            patient measurement is correctly classified as template_lesion_overlap
-            (VBCM on T1-weighted MRI), not patient_diffusion, as the diffusion data
-            was only used for atlas labeling of white matter tracts (P6-S2-C9), not
-            for the primary correlation analysis.
+          reason: The exposure (noun/verb comprehension performance) and outcome (neural correlates/lesion
+            tissue concentration) are correctly identified. The patient measurement is correctly classified
+            as template_lesion_overlap (VBCM on T1-weighted MRI), not patient_diffusion, as the diffusion
+            data was only used for atlas labeling of white matter tracts (P6-S2-C9), not for the primary
+            correlation analysis.
           source_ids:
           - P5-S3-C10
           - P6-S2-C9
           - P8-S2-C14
         qualifications:
           answer: fits
-          reason: The draft includes the critical qualification that the verb > noun
-            association was determined via direct contrast and that it was not robust
-            to lesion volume adjustment (P11-S1-C4). It also notes the high correlation
-            between noun and verb comprehension (P9-S1-C2). These qualifiers are faithful
-            to the source.
+          reason: The draft includes the critical qualification that the verb > noun association was determined
+            via direct contrast and that it was not robust to lesion volume adjustment (P11-S1-C4). It
+            also notes the high correlation between noun and verb comprehension (P9-S1-C2). These qualifiers
+            are faithful to the source.
           source_ids:
           - P9-S1-C1
           - P9-S1-C2
           - P11-S1-C4
         missing_material_caveat:
           answer: fits
-          reason: The draft includes the material caveat regarding the loss of significance
-            after adjusting for lesion volume. No other material caveats (such as
-            the specific threshold used or the population selection) are omitted that
-            would change the interpretation of the core relationship.
+          reason: The draft includes the material caveat regarding the loss of significance after adjusting
+            for lesion volume. No other material caveats (such as the specific threshold used or the population
+            selection) are omitted that would change the interpretation of the core relationship.
           source_ids:
           - P11-S1-C4
           - P13-S3-C9
@@ -1412,8 +1367,7 @@ relationship_review:
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata
-      not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     - Specific MNI coordinates for the identified clusters
@@ -1425,8 +1379,7 @@ relationship_review:
       exposure:
         text: noun and verb comprehension
       outcome:
-        text: neural correlates (left angular gyrus, inferior lateral occipital cortex,
-          etc.)
+        text: neural correlates (left angular gyrus, inferior lateral occipital cortex, etc.)
       analysis_label: VBCM for noun and verb comprehension
       relation: association
       evidence_ids:
@@ -1485,8 +1438,8 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
-          with chronic aphasia participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
+          participated in this study (34 males and 14 females)'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1535,12 +1488,36 @@ reviewer_marks:
     and temporal occipital fusiform cortex through the inferior and middle
 
     temporal gyri, and posterior temporal fusiform cortex.'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
+    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
+    verified.'
+  result: Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun contrast belongs to
+    R017. Separate maps voxel p=.0005, cluster FWE p<.05. Atlas tract labels do not establish measured
+    tract damage. Lesion-volume sensitivity is R021. Reviewed against the main PDF; specific unresolved
+    issues are separate marks. Not final approval.
+  resolved_by: agent:codex
+  resolved_on: '2026-12-04'
+- id: source-audit-20261204
+  page: 8
+  quote: 'The
+
+    results showed overlapping regions (Dice similarity coeﬃcient = 0.43),
+
+    extending from the left angular gyrus, inferior lateral occipital cortex
+
+    and temporal occipital fusiform cortex through the inferior and middle
+
+    temporal gyri, and posterior temporal fusiform cortex.'
+  by: agent:codex
+  date: '2026-12-04'
+  status: done
+  note: Retain overlap of separate comprehension maps (Dice=.43); verb-over-noun contrast belongs to R017.
+    Separate maps voxel p=.0005, cluster FWE p<.05. Atlas tract labels do not establish measured tract
+    damage. Lesion-volume sensitivity is R021. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  result: Source verified; revised finding remains subject to human approval.
 ---
 
 # Source review required

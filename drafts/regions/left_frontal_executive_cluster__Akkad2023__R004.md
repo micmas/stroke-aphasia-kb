@@ -121,12 +121,11 @@ findings:
       \ and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al., 1997). "
     section: Original source P3-S1-C8
     supports: method
-  - section: Original source P4-S1-C11
-    page: 4
-    quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as \n\
-      described above and correlated these with PCA factor scores using a \nvoxel-based correlational\
-      \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates\
-      \ et al., 2003)."
+  - page: 4
+    quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated\
+      \ these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et\
+      \ al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+    section: Original source P4-S1-C11
     supports: method
   - section: Original source P5-S1-C3
     page: 5
@@ -190,6 +189,29 @@ findings:
           \ 2001) and the Children’s \nSustained Attention to Response Task (cSART) (Robertson et al.,\
           \ 1997). "
         section: Original source P3-S1-C8
+        supports: method
+  - by: human:michele
+    date: '2026-12-04'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261204T015102Z-01_edit_m-massontrottier_regions-left-frontal-executive-cluster-a.json
+    passages:
+    - index: 4
+      old:
+        page: 4
+        quote: "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as\
+          \ \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational\
+          \ methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM)\
+          \ (Bates et al., 2003)."
+        section: Original source P4-S1-C11
+        supports: method
+      new:
+        page: 4
+        quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated\
+          \ these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler\
+          \ et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003)."
+        section: Original source P4-S1-C11
         supports: method
 schema_version: '2.8'
 status: draft
@@ -991,6 +1013,121 @@ portal_reviews:
   reviewed_digest: sha256:dd4960839de2a3503af5019cf2261cb4a283b1835f85abb1e16544f5d65648be
   stale: the draft was changed in this run by another record than the reviewer's own send
   record: 20261202T034640Z-03_verdict_m-massontrottier_regions-left-frontal-executive-cluster-a.json
+- by: human:michele
+  date: '2026-12-04'
+  verdict: approve
+  rationale: ''
+  approver: true
+  findings:
+  - id: f1
+    verdict: agree
+    passages:
+      '0': fine
+      '1': fine
+      '2': fine
+      '3': fine
+      '4': fine
+      '5': fine
+      '6': fine
+      '7': fine
+    passage_check_sources:
+      '0':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:32.779Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '0'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '1':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:46.603Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '1'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '2':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:49.005Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '2'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '3':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:53.277Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '3'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '4':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:50:43.765Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '4'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+        correction:
+          quote: "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and\
+            \ correlated these with PCA factor scores using a \nvoxel-based correlational methodology\
+            \ (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et\
+            \ al., 2003)."
+          page: 4
+      '5':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:50:51.680Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '5'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '6':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:47:38.829Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '6'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+      '7':
+        kind: shared_sample_check
+        mode: direct
+        checked_by: m.massontrottier@uq.edu.au
+        checked_at: '2026-12-04T01:50:55.065Z'
+        source:
+          draft: drafts/regions/left_frontal_executive_cluster__Akkad2023__R004.md
+          finding: f1
+          passage: '7'
+          draft_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+        pdf_fingerprint: 39f5b077194c3427
+  reviewed_digest: sha256:fe2e862d78ae7439faee90280da6e9dbe65bb606f29e3eeefb423bb427e5a078
+  stale: the draft changed after the reviewer opened it
+  record: 20261204T015102Z-02_verdict_m-massontrottier_regions-left-frontal-executive-cluster-a.json
 ---
 # Source review required
 

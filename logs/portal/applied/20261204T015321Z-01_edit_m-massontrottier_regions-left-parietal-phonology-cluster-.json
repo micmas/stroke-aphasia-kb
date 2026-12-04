@@ -1,0 +1,49 @@
+{
+ "kind": "edit",
+ "id": "drafts/regions/left_parietal_phonology_cluster__Akkad2023__R001.md",
+ "citation": "@Akkad2023",
+ "finding": "f1",
+ "fields": {},
+ "passages_added": [],
+ "passages_edited": [
+  {
+   "index": 6,
+   "old": {
+    "page": 4,
+    "quote": "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).",
+    "section": "Original source P4-S1-C11",
+    "supports": "method"
+   },
+   "new": {
+    "page": 4,
+    "quote": "For lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).",
+    "section": "Original source P4-S1-C11",
+    "supports": "method"
+   }
+  },
+  {
+   "index": 7,
+   "old": {
+    "page": 5,
+    "quote": "In order to ensure that the results were not merely attrib­\nutable to lesion size, each participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM.",
+    "section": "Original source P5-S1-C5",
+    "supports": "confounders"
+   },
+   "new": {
+    "page": 5,
+    "quote": "In order to ensure that the results were not merely attrib­utable to lesion size, each participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM.",
+    "section": "Original source P5-S1-C5",
+    "supports": "confounders"
+   }
+  }
+ ],
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-04T01:53:21.626Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "left_parietal_phonology_cluster__Akkad2023__R001.md f1: source_passages by michele",
+  "at": "2026-12-04T03:22:51+00:00"
+ }
+}

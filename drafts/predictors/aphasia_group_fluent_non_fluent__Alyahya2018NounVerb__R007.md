@@ -13,23 +13,25 @@ findings:
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Picture naming and picture-to-word matching tasks; distinct task scores retained
+    note: '25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24) versus 22.57 (SD20.34),
+      t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus 52.39 (SD8.77), t(46)=4.6; both p<.0001,
+      Bonferroni-corrected comparisons. These totals combine nouns and verbs (out of64), unlike R001/R002
+      scores out of32. No significant word-class effect or further interactions; subgroup associations
+      are not causal. Agent source verification; not human approval.'
   target: naming_and_comprehension_accuracy
   target_kind: impairment
-  claim: Fluent aphasia patients demonstrated higher naming and picture-to-word matching
-    accuracy compared to non-fluent aphasia patients; however, there was no significant
-    difference in accuracy between noun and verb processing across groups when using
-    matched stimuli.
+  claim: Fluent aphasia patients demonstrated higher naming and picture-to-word matching accuracy compared
+    to non-fluent aphasia patients; however, there was no significant difference in accuracy between noun
+    and verb processing across groups when using matched stimuli.
   direction: likely
   relationship: correlational
   method: behavioral_only
   sample:
     n: not_reported
-    population: patients with chronic post-stroke aphasia (single left hemispheric
-      stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -40,29 +42,15 @@ findings:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
   author_limitations:
-  - The finding of no word-class effect is specific to the use of a matched set of
-    noun-verb items
+  - The finding of no word-class effect is specific to the use of a matched set of noun-verb items
   evidence_quality: cohort
   strength: weak
-  notes: 'Exposure measurement: Classification of patients into fluent (anomic, conduction,
-    or transcortical sensory aphasia) or non-fluent (global, mixed non-fluent, Broca''s,
-    or transcortical mixed aphasia) groups based on BDAE criteria. Analysis used a
-    2x2x2 mixed ANOVA with word class (nouns/verbs) and task (production/comprehension)
-    as within-subject conditions and group as the between-subject condition; Results
-    were corrected for multiple comparisons using Bonferroni correction. Additional
-    metadata has not been transcribed; review the pending-field flags before approval.
-    PDF image reading (P6-S4-C8, two-model agreement, human verification pending):
-    . There were 25 participants in the fluent group and 23 in the
-
-    non-fluent group Original text-layer quotation is preserved below. PDF image reading
-    (P3-S2-C8, two-model agreement, human verification pending): . They were recruited
-    on the basis that they
-
-    had a single left hemispheric stroke and were at least 12 months post-
-
-    stroke Original text-layer quotation is preserved below. Reconcile this new analysis
-    with earlier drafts and source-review decisions for the paper; new candidate IDs
-    do not carry earlier decisions forward.'
+  notes: '25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24) versus 22.57 (SD20.34),
+    t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus 52.39 (SD8.77), t(46)=4.6; both p<.0001, Bonferroni-corrected
+    comparisons. These totals combine nouns and verbs (out of64), unlike R001/R002 scores out of32. No
+    significant word-class effect or further interactions; subgroup associations are not causal. Sample:
+    48 people with chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
+    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -75,9 +63,7 @@ findings:
     flags:
     - core_profile_machine_prepared
     - human_approval_pending
-    - core_text_check_only
     - paper_completeness_pending
-    - pdf_visual_review_pending
     - not_transcribed:statistics
     - not_transcribed:confounders_controlled
     - not_transcribed:confounders_not_controlled
@@ -262,10 +248,19 @@ findings:
 
       stroke.'
     supports: sample
+  edits:
+  - by: agent:codex
+    date: '2026-12-04'
+    fields:
+    - claim
+    - outcome_measurement
+    - notes
+    via: source-review
+    record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 predictor_type: clinical
-short_definition: Classification of patients into fluent (anomic, conduction, or transcortical
-  sensory aphasia) or non-fluent (global, mixed non-fluent, Broca's, or transcortical
-  mixed aphasia) groups based on BDAE criteria.
+short_definition: Classification of patients into fluent (anomic, conduction, or transcortical sensory
+  aphasia) or non-fluent (global, mixed non-fluent, Broca's, or transcortical mixed aphasia) groups based
+  on BDAE criteria.
 assessment:
 - Boston Diagnostic Aphasia Examination
 schema_version: '2.8'
@@ -579,40 +574,31 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for
-          inspection only
+        reason: Requires a Methods outcome definition; model selection retained for inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring
-          a design
+        reason: No validation-design cue; inspect the source rather than inferring a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -639,8 +625,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness.
-          Figures are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
+          are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -654,8 +640,7 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish
-        semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -670,8 +655,7 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension
-        when matched.
+      reason: States no performance differences between noun and verb production/comprehension when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -928,14 +912,12 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal
-        gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex,
-        etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -945,8 +927,7 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower
-        threshold.
+      reason: Executive function factor associated with left frontal regions at lower threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1220,9 +1201,8 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains
-      pending, including model-labelled background and restatements; those labels
-      never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains pending, including
+      model-labelled background and restatements; those labels never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1235,8 +1215,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions
-      are model suggestions. No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
+      No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1316,47 +1296,37 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for
-        inspection only
+      reason: Requires a Methods outcome definition; model selection retained for inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
+      reason: No validation-design cue; inspect the source rather than inferring a design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a
-        design
-    policy: All slots and enums remain unverified. Held selections are not evidence
-      of absence. Original response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a design
+    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
+      response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete
-      PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1390,32 +1360,29 @@ relationship_review:
       - P6-S4-C10
       - P6-S4-C11
       - P7-S1-C1
-      source_result: A 2x2x2 mixed ANOVA revealed a significant main effect of aphasia
-        group (fluent vs. non-fluent) and a significant interaction between group
-        and task. The fluent group demonstrated higher accuracy than the non-fluent
-        group on both naming and comprehension tasks. No significant main effect of
-        word class (noun vs. verb) was detected. The results were corrected for multiple
+      source_result: A 2x2x2 mixed ANOVA revealed a significant main effect of aphasia group (fluent vs.
+        non-fluent) and a significant interaction between group and task. The fluent group demonstrated
+        higher accuracy than the non-fluent group on both naming and comprehension tasks. No significant
+        main effect of word class (noun vs. verb) was detected. The results were corrected for multiple
         comparisons using Bonferroni correction.
       result_status: detected
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The source explicitly describes a 2x2x2 mixed ANOVA with accuracy
-            as the dependent variable, word class and task as within-subject factors,
-            and aphasia group as the between-subject factor (P6-S4-C6). The proposed
-            analysis label and evidence IDs correctly identify this specific statistical
-            test and its components.
+          reason: The source explicitly describes a 2x2x2 mixed ANOVA with accuracy as the dependent variable,
+            word class and task as within-subject factors, and aphasia group as the between-subject factor
+            (P6-S4-C6). The proposed analysis label and evidence IDs correctly identify this specific
+            statistical test and its components.
           source_ids:
           - P6-S4-C6
           - P6-S4-C9
         direction:
           answer: fits
-          reason: The source reports a significant group effect and interaction, with
-            the fluent group showing higher scores than the non-fluent group on both
-            tasks (P6-S4-C9, P6-S4-C11). The source also explicitly states there was
-            no significant effect of word class (P6-S4-C9, P7-S1-C4). The proposed
-            claim accurately reflects the detected association between group and accuracy,
+          reason: The source reports a significant group effect and interaction, with the fluent group
+            showing higher scores than the non-fluent group on both tasks (P6-S4-C9, P6-S4-C11). The source
+            also explicitly states there was no significant effect of word class (P6-S4-C9, P7-S1-C4).
+            The proposed claim accurately reflects the detected association between group and accuracy,
             and the null finding for word class, without conflating the two.
           source_ids:
           - P6-S4-C9
@@ -1423,54 +1390,49 @@ relationship_review:
           - P7-S1-C4
         construct:
           answer: fits
-          reason: The exposure is correctly identified as the aphasia group classification
-            (fluent vs. non-fluent) based on BDAE criteria (P6-S4-C7). The outcome
-            is correctly identified as naming and comprehension accuracy. The method
-            is correctly identified as a behavioral mixed ANOVA, distinct from the
-            neuroimaging VBCM analyses described elsewhere in the paper.
+          reason: The exposure is correctly identified as the aphasia group classification (fluent vs.
+            non-fluent) based on BDAE criteria (P6-S4-C7). The outcome is correctly identified as naming
+            and comprehension accuracy. The method is correctly identified as a behavioral mixed ANOVA,
+            distinct from the neuroimaging VBCM analyses described elsewhere in the paper.
           source_ids:
           - P6-S4-C7
           - P6-S4-C6
         qualifications:
           answer: fits
-          reason: The proposed draft includes the critical qualification that the
-            null word-class effect is specific to the use of matched stimuli. This
-            is supported by the source, which contrasts these results with a subsequent
-            analysis using unmatched items that did show a noun advantage (P7-S1-C6,
-            P7-S1-C7). The draft also correctly notes the use of Bonferroni correction
-            (P7-S1-C2).
+          reason: The proposed draft includes the critical qualification that the null word-class effect
+            is specific to the use of matched stimuli. This is supported by the source, which contrasts
+            these results with a subsequent analysis using unmatched items that did show a noun advantage
+            (P7-S1-C6, P7-S1-C7). The draft also correctly notes the use of Bonferroni correction (P7-S1-C2).
           source_ids:
           - P7-S1-C4
           - P7-S1-C6
           - P7-S1-C2
         missing_material_caveat:
           answer: fits
-          reason: The draft captures the essential methodological context (matched
-            items) and statistical corrections. No material caveats regarding the
-            interpretation of this specific behavioral analysis are omitted. The limitation
-            regarding lesion volume covariates applies to the neuroimaging analyses,
-            not this behavioral ANOVA.
+          reason: The draft captures the essential methodological context (matched items) and statistical
+            corrections. No material caveats regarding the interpretation of this specific behavioral
+            analysis are omitted. The limitation regarding lesion volume covariates applies to the neuroimaging
+            analyses, not this behavioral ANOVA.
           source_ids:
           - P6-S4-C6
           - P7-S1-C4
       optional_pending:
-      - Specific effect sizes (eta-squared) and F-statistics are not transcribed in
-        the draft but are present in the source (P6-S4-C9, P6-S4-C10).
-      - Exact sample sizes for the fluent (n=25) and non-fluent (n=23) groups are
-        not explicitly stated in the draft text but are available in P6-S4-C8.
+      - Specific effect sizes (eta-squared) and F-statistics are not transcribed in the draft but are
+        present in the source (P6-S4-C9, P6-S4-C10).
+      - Exact sample sizes for the fluent (n=25) and non-fluent (n=23) groups are not explicitly stated
+        in the draft text but are available in P6-S4-C8.
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
     - Sample size requires source confirmation; it has not been transcribed.
-    - Detailed statistics, atlas/reference-space and structured confounder metadata
-      not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    - Specific effect sizes (eta-squared) and F-statistics are not transcribed in
-      the draft but are present in the source (P6-S4-C9, P6-S4-C10).
-    - Exact sample sizes for the fluent (n=25) and non-fluent (n=23) groups are not
-      explicitly stated in the draft text but are available in P6-S4-C8.
+    - Specific effect sizes (eta-squared) and F-statistics are not transcribed in the draft but are present
+      in the source (P6-S4-C9, P6-S4-C10).
+    - Exact sample sizes for the fluent (n=25) and non-fluent (n=23) groups are not explicitly stated
+      in the draft text but are available in P6-S4-C8.
     normalizations:
     - field: sample.n
       original: 48
@@ -1529,8 +1491,7 @@ relationship_review:
           non-ﬂuent group.'
         excluded_fragments: []
         image_sha256: b6249cd48dda0b2d7f057ce3800a6fa689bbec38ee440e0cfd60fa46d51f9bde
-        transcription: '. There were 25 participants in the fluent group and 23 in
-          the
+        transcription: '. There were 25 participants in the fluent group and 23 in the
 
           non-fluent group'
       P3-S2-C8:
@@ -1581,12 +1542,38 @@ reviewer_marks:
     within-subject conditions, and group (ﬂuent and non-ﬂuent aphasia) as
 
     the between-subject condition.'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
-    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
-    missing results. This model proposal is not verified.'
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
+    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
+    verified.'
+  result: '25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24) versus 22.57 (SD20.34),
+    t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus 52.39 (SD8.77), t(46)=4.6; both p<.0001, Bonferroni-corrected
+    comparisons. These totals combine nouns and verbs (out of64), unlike R001/R002 scores out of32. No
+    significant word-class effect or further interactions; subgroup associations are not causal. Reviewed
+    against the main PDF; specific unresolved issues are separate marks. Not final approval.'
+  resolved_by: agent:codex
+  resolved_on: '2026-12-04'
+- id: source-audit-20261204
+  page: 6
+  quote: 'A 2 × 2 × 2 mixed ANOVA
+
+    was carried out with accuracy as the dependent variable and word class
+
+    (nouns and verbs) and task (production and comprehension) as the
+
+    within-subject conditions, and group (ﬂuent and non-ﬂuent aphasia) as
+
+    the between-subject condition.'
+  by: agent:codex
+  date: '2026-12-04'
+  status: done
+  note: '25 fluent versus 23 non-fluent participants. Naming totals: 48.2 (SD13.24) versus 22.57 (SD20.34),
+    t(46)=5.21; comprehension totals: 61.24 (SD3.8) versus 52.39 (SD8.77), t(46)=4.6; both p<.0001, Bonferroni-corrected
+    comparisons. These totals combine nouns and verbs (out of64), unlike R001/R002 scores out of32. No
+    significant word-class effect or further interactions; subgroup associations are not causal. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json'
+  result: Source verified; revised finding remains subject to human approval.
 ---
 
 # Source review required

@@ -40,5 +40,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-12-04T01:59:39.758Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "noun_verb_naming_accuracy__Alyahya2018NounVerb__R004.md f1: source_passages by michele",
+  "at": "2026-12-04T03:22:51+00:00"
+ }
 }
