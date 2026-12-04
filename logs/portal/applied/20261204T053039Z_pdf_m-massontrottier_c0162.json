@@ -1,0 +1,20 @@
+{
+ "citation": "@Pendlebury2009",
+ "name": "PIIS1474442209702364.pdf",
+ "bytes": 264467,
+ "sha256": "ed1e28534fbae0f177b6a49ac407522812091c6483813f002ac54092612d03a3",
+ "bucket": "stroke-aphasia-kb-uploads",
+ "object": "uploads/C0162_upload.pdf",
+ "replaced": false,
+ "kind": "pdf",
+ "id": "C0162",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-04T05:30:39.098Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "C0162_Pendlebury2009.pdf: already in papers/ — exact uploaded bytes verified at _originals/C0162_portal_20261204_ed1e2853.pdf; working PDF retained (stroke-aphasia-kb-uploads/uploads/C0162_upload.pdf)",
+  "at": "2026-12-04T05:36:10+00:00"
+ }
+}

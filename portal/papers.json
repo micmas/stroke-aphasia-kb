@@ -55,6 +55,12 @@
    "object": "pdf/C0159_fulltext.pdf",
    "sha256": "3f10b8323077805b1b142ba70865bc674ad2c3377da82ca8ab9439a559cb1672"
   },
+  "C0162": {
+   "bytes": 288244,
+   "file": "C0162_Pendlebury2009.pdf",
+   "object": "pdf/C0162_fulltext.pdf",
+   "sha256": "bebdd6b9671abd532e33c53a26ac50cc98921c48d6ec85cacaf6cb8735d72e8d"
+  },
   "C0164": {
    "bytes": 459259,
    "file": "C0164_Weaver2021.pdf",
@@ -109,12 +115,6 @@
    "object": "pdf/C0994_fulltext.pdf",
    "sha256": "6dbf400a356a1ad0078d9d36156ad9dbd70fbf223606aaa812f81fd7e2174cd8"
   },
-  "C1031": {
-   "bytes": 5613141,
-   "file": "C1031_Teghipco2023.pdf",
-   "object": "pdf/C1031_fulltext.pdf",
-   "sha256": "e173cb66daaad23ffb0ed2e92c0d9f1853c431a975ace27ceb55e205a05f8844"
-  },
   "C1104": {
    "bytes": 1999103,
    "file": "C1104_Sihvonen2023.pdf",
@@ -157,17 +157,17 @@
    "object": "pdf/C16575_fulltext.pdf",
    "sha256": "86eb7eedc3f32fc039330154e0a35491360523286fbf799a14293f92964fe93a"
   },
+  "C17210": {
+   "bytes": 2577737,
+   "file": "C17210_Valinejad2022.pdf",
+   "object": "pdf/C17210_fulltext.pdf",
+   "sha256": "bf421d20332fd719ceffc5c6832c82dbedac25f170f8edcf1563663c8cc0d0b3"
+  },
   "C1802": {
    "bytes": 2891686,
    "file": "C1802_Thye2021.pdf",
    "object": "pdf/C1802_fulltext.pdf",
    "sha256": "ad68c8b2ad667f4743d4ee38abf3d4398ed15769af423e150ab1d1a9d6761109"
-  },
-  "C21300": {
-   "bytes": 872254,
-   "file": "C21300_Nouwens2013.pdf",
-   "object": "pdf/C21300_fulltext.pdf",
-   "sha256": "cc9d78812f8402400dc03b03909abc400c80d567e392161c2286502c41d98cc2"
   },
   "C2140": {
    "bytes": 873189,
@@ -227,96 +227,72 @@
  "papers": {
   "@Adezati2022": {
    "annotated": "cc/C1336_Adezati2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ec5def65bc06385077b5c8043c6c1995385c60a76f6b83c931b1914142ebebfb",
-   "bytes": 2024420,
+   "bytes": 2180497,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "a1517779691d2c46fbfb665092b29c3662785ef643530ee5163dbc26bd14dced"
+   "sha256": "a5f01a041a28c06524c9b2c11f6da365308cfdd6d541516ab646fd0cb57b871f"
   },
   "@Akkad2023": {
    "annotated": "cc/C1050_Akkad2023_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "58036c2aeba26af4f3b1953584d66ae1ded8cb003ae605d1502869b9f7a8b571",
-   "bytes": 2885986,
+   "bytes": 3054567,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "39f5b077194c3427f399ec1f76b06bcb50f7914a417aa4ea5d9515262e633acf"
+   "sha256": "f72fc60a352f990d4720e9c4ba45f8d33425c231159ec10c26f1d3eda76dc704"
   },
   "@Ali2021": {
    "annotated": "cc/C7442_Ali2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "edf18d72ecd7530d94b744962935d8637f2f8cfeafe8564d54195388c55a1f30",
-   "bytes": 2766610,
+   "bytes": 2232633,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "e71282379a62620f41767182fcab2338465a2b0c5b33e400ba6261f53255ddcb"
+   "sha256": "57e3379af9e26919b103caf8f0d65f0a65520f61050a8bdff810cb0d6c95d477"
   },
   "@Alyahya2018NounVerb": {
    "annotated": "cc/C0007_Alyahya2018NounVerb_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "06a1b34eba86121fb484efd86bdbee9cf881459212067e3ed82831597106f33c",
-   "bytes": 2004821,
+   "bytes": 5331226,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "dbff95b162f0ce48293827e20d17e27d2d875a1a07ba196b3bca89f413616278"
+   "sha256": "71aa64cd13a536b4138ee95df7bddfdb901eeeb5394ffad4dd7de7e65a1b7558"
   },
   "@Alyahya2020": {
    "annotated": "cc/C0069_Alyahya2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "659f2ed341a2e2c029383a75f2c1c6c49384ded148b8bd89d45a981dcfed45eb",
-   "bytes": 1933810,
+   "bytes": 6852723,
    "category": "cc",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "8cad00d012f9f6ca7070d4333d0965c0a1c93c3585a353cbb06aec66fc487f7d"
+   "sha256": "af67afaaeeb4d1c8bf5e89dd7859229c2fd5e725321811ff61643ee86030f012"
   },
   "@Baldo2006": {
    "annotated": "pdf/C0001_Baldo2006_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d4fd5e2d5c44f956fcea2f74e0ff928100ddc651cc70060a3bb1abc27364a3f6",
-   "bytes": 224082,
+   "bytes": 172867,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "CC BY",
    "public": false,
-   "sha256": "57601bf873fd5e14da2a66e7d763194e5f19d9a3856e8795f06b652fa8bfde92"
+   "sha256": "e506a488321c538cdebe3e6ef9e7f35754c87edf0cc142635e838c3c38505419"
   },
   "@Baldo2011": {
    "annotated": "pdf/C0111_Baldo2011_annotated.pdf",
-   "annotation_passages_missed": 2,
-   "annotation_source_digest": "77eec176d5e129b401cf2fa2bc2336d69550b32d076f8d212fa0d34385d407fb",
-   "bytes": 1197180,
+   "bytes": 1095314,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "ddf538d7f990bf67d98a049ddc3afedf50ba35eb9ad63a163330738379ce7a1a"
+   "sha256": "fa26aadfa68142fdde6038066db0b131ce556c7db3503b271a81d62bc4f10054"
   },
   "@Baldo2013": {
    "annotated": "pdf/C0120_Baldo2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "86d15cee36825948fd2702c52b8300ad552e8a1de00d5e75db39bedb61a613e4",
-   "bytes": 928689,
+   "bytes": 892784,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "0669c021e47ea3c616d79586e155c67b74550085d1a4d38b0fd65a83a53b08f0"
+   "sha256": "f6c7edddfb64ebbea7311098edff3b6efd6014a49cda9c0a25906214f2ecc47e"
   },
   "@Barbieri2023": {
    "annotated": "pdf/C0017_Barbieri2023_annotated.pdf",
@@ -328,116 +304,86 @@
   },
   "@Basilakos2014": {
    "annotated": "cc/C2738_Basilakos2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "974e6c4ae6c6c98fd2486ac1a78c8a48c455808d9ed4fa96c918fdfe35b56559",
-   "bytes": 1601396,
+   "bytes": 1584582,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "293ba5fbf8ad72423622a23ac4c05ce70e629d5924dbc99d347ea12ba8f5e0d9"
+   "sha256": "bfc44a88f7d21d5168078be04ff4d91e1cbfb0207124dc6f9f79f0b2990690e5"
   },
   "@Basilakos2015": {
    "annotated": "pdf/C0049_Basilakos2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "087dff776ab09003d1d69a1eb37498413e71eadcc385c58dba4cdf5bfa023bcd",
-   "bytes": 940384,
+   "bytes": 556318,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "b4a84e17f1770fc405a7347722f08525ee4b24a4230c4573846436cdf46c195a"
+   "sha256": "a018c42c490b058582c74eca654cde4998d1cf5cea4b6fb888c2ffab43ba4388"
   },
   "@Basilakos2019": {
    "annotated": "pdf/C0035_Basilakos2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "f96507932806f329e1e933347ddd19fa464a1df49e089145b27c8b1a8ee3dc1b",
-   "bytes": 1164910,
+   "bytes": 545542,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "033e36d2c9dc51da63a715b1e7991bb02e5ac56c321d53935989c3966ecd2a87"
+   "sha256": "7fda741809a0e0fcd40fefe9d90f2a24aedb0295e3d31d1e6f4253732f142c8a"
   },
   "@Bates2003": {
    "annotated": "pdf/C0110_Bates2003_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6939043e80c8d5147b56f76e95611e4ae9083a19d09ba9e869ae15eb17db14d9",
-   "bytes": 426205,
+   "bytes": 372738,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "2bc32da38b490b71728b13c91f9a6848e328d776c81ab31e0c9c7f999d774177"
+   "sha256": "3b704b05fd79f8d631de7e04e9800649add6003950501077ee85d666feda0b23"
   },
   "@Benghanem2019": {
    "annotated": "pdf/C0090_Benghanem2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "41e241850c322d9773dba5089d81a7c33d8041b4e6852a184ba7e388ac1afe7f",
-   "bytes": 1166457,
+   "bytes": 912424,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "b7d1613597452e4598dd3bc221ea9f0a641ec709c77c8f8adc64c210c9d3cff8"
+   "sha256": "2a9564f3efbf453438c5b86ae4979a4f5fe46be54ce29e4a41fb877f0a635e67"
   },
   "@Benjamin2014": {
    "annotated": "pdf/C0102_Benjamin2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "f06527453b4b7f7f8b601606eda8c297bdcfde37a444c473716b1d965cf51c64",
-   "bytes": 1026161,
+   "bytes": 797849,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "5b9ae09c7dcd6ebd9fd943f97e22cf5d1f6c661a8f28561bcc67d53aa248ad9c"
+   "sha256": "ac6d7ae562dfb0825f0a2d29aa396cdc6df7eff554bf6ba7fc0b1e954aec7899"
   },
   "@Bhogal2003": {
    "annotated": "pdf/C0076_Bhogal2003_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "9bc8eb89273ee50d00541e7a66754ca80b42524cef42cb56ac633c90842c1bc3",
-   "bytes": 132326,
+   "bytes": 64442,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-20T04:46:04.095683+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "6b86242d5a44756dcd1a6edcdb2a6b4eb394b2b23398e2cefe755964374c862c"
+   "sha256": "7e3d9337510ca0850d6bf067ae13fe9c06060dc30c00e49b388aa5615918052f"
   },
   "@Bi2015": {
    "annotated": "cc/C6375_Bi2015_annotated.pdf",
-   "annotation_passages_missed": 7,
-   "annotation_source_digest": "8634d14719dc7d28e8ff8d418efbf15763aeb7667d978328f715c11eeadd7865",
-   "bytes": 3270220,
+   "bytes": 3165828,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "CC BY-NC-SA 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "8426f695a8856368b88e644b3b10fe5a15811aaacaab187603cc141f1dbe87c2"
+   "sha256": "e250c9f172197bc4d05e7e96e8cabe059a939f8885d6f61f811f4fd3841adb30"
   },
   "@Biesbroek2017": {
    "annotated": "pdf/C0155_Biesbroek2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "31e438a56f0f2be11eb4f8c4c721e4363efd243a54fbe40e425d1caa25ec0070",
-   "bytes": 772117,
+   "bytes": 669929,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "37919313ff28968ee57fd36e3c6409db4fca99726e9047c2b4a81fbe4e72e813"
+   "sha256": "52f5fcbea39235f79e0f4a61649606fa3664c850174ce88bc89c40654511454c"
   },
   "@Billot2022": {
    "annotated": "cc/C0093_Billot2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "da4d40843ed9239103ba0bf2247b0a50a78123ddefbe2a0fd2d113ad9cc3f268",
-   "bytes": 3054998,
+   "bytes": 2691676,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "CC BY-NC-ND",
    "public": true,
    "public_basis": "cc",
-   "sha256": "d4eeba98fef7cc3916694c14116cf3a98f5444d97a9847f123b16ccf1df775b8"
+   "sha256": "9ed7cd5b909b8d9cd404210ea776c1ea36441ce77099468554136b25998ffa63"
   },
   "@Binder2009": {
    "annotated": "pdf/C0101_Binder2009_annotated.pdf",
@@ -449,173 +395,128 @@
   },
   "@Biondo2024": {
    "annotated": "pdf/C0752_Biondo2024_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "43514c3be3eb82f17fb148b1c6b89f8adc828092e2ef291e635379f2b71c9e21",
-   "bytes": 4374112,
+   "bytes": 3509636,
    "category": "unknown",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": null,
    "public": false,
-   "sha256": "aec3b49c198e2840ffa04026b8d40039a834fe178511e86450c804609ec3f4f6"
+   "sha256": "0c7a130b97532524b15683aa6bfb7ff4082955bb0e87538d6e0acd38a932a44a"
   },
   "@BlomSmink2020": {
    "annotated": "pdf/C1777_BlomSmink2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d2cda406c796df0b3ca96f0dfe5726d7da4d29159dae9af615fe9278f6c9bac7",
-   "bytes": 946605,
+   "bytes": 894598,
    "category": "unknown",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": null,
    "public": false,
-   "sha256": "fadc7445d2e386fdc681ab0bbf2fdd2345b03623d1c12429df2419a049f5bf19"
+   "sha256": "fb651b651b23e9f269b9fb8f495e2dd5d6190890e0c07c440c4ab70e0aedb93a"
   },
   "@Bonilha2014": {
    "annotated": "pdf/C0004_Bonilha2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ae42d25b6626fd69e9fccfb51aa01a0c3fffbde28e12d8934acf48bdd6dcfb3b",
-   "bytes": 2463806,
+   "bytes": 2376554,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "668f88737863e80b072d928c437862fe0358645b5a233fde93a46bf8d3331613"
+   "sha256": "ba810c23fdb4a54f41eb89f62d65e8fbd1faa67adf480da2e733b1147eea8bbe"
   },
   "@Bonilha2016": {
    "annotated": "pdf/C0086_Bonilha2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "64110f8e0e396914757c69b1da8209505dbe56a39d4a39de515c91b0ef8025fa",
-   "bytes": 1097832,
+   "bytes": 587721,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "f47e222411730f62bc272f99d660cab71a11e85dc0d177bf383f3055d93bc983"
+   "sha256": "8cc4938e103fe7a2c97730eecbb0b806580fb61b3ac2da346e9ce05e16eededa"
   },
   "@Boyle2004": {
    "annotated": "pdf/C0024_Boyle2004_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "fd008c1b0d65a85a8ba58bffeff031735e39f8abf15ed31a901fc59c48704935",
-   "bytes": 16114227,
+   "bytes": 15928971,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "d77109a1f5a79d483842b5404bcdf87b80a0498469523ea41aa0f407c65f928c"
+   "sha256": "accd3fdf821c51b2cf3aca37f9cdb2800885cc6596a34ec5230237dfa118b73a"
   },
   "@Brady2022": {
    "annotated": "cc/C0127_Brady2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4831eefabde857e9058564b18604687c1ab3ebd846fbddf134afc0695cc239ef",
-   "bytes": 4415077,
+   "bytes": 2499515,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "9e474627d87bc2f55677214f5213e5e17b07d2b67e4bbb49023c32f733de6e84"
+   "sha256": "781ab3723f15153b10f89e1e1a2a6c979e8c8515e76bf4913fafee9c374a2291"
   },
   "@Brady2022Dosage": {
    "annotated": "pdf/C7373_Brady2022Dosage_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4d4b67b1a4d94be90233b7e2c8bdc665d3cd35d1269f00894dd3666e76702663",
-   "bytes": 3067643,
+   "bytes": 1914983,
    "category": "unknown",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": null,
    "public": false,
-   "sha256": "64fb572188d215fd5d30681a8ab38fa16379acaaf667799a9af67b69c5a9c46f"
+   "sha256": "19d3044a41f566fbe9c266c7349b0b87a37456ce8ddab27bfc9ab26a80ca566e"
   },
   "@Breier2008": {
    "annotated": "cc/C0025_Breier2008_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "3eb234059c32fd7b5f76be99984f5ea640ea9d90268b599c059cbc9c7f934d40",
-   "bytes": 481168,
+   "bytes": 344642,
    "category": "cc",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "a4c62ad25dd3dbe854dfb380f2ada9e5a7217e477e860d6a6615dafeb6060dd8"
+   "sha256": "f7036cdd706e296a4a20e0e4b5dc40377690569f33f2503af9ed9c397c240129"
   },
   "@Breining2022": {
    "annotated": "pdf/C0013_Breining2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "321072a221babb1ecdce989c36da9abeb6d6d3c487561cfe3e3d040c6da4ab2d",
-   "bytes": 2629829,
+   "bytes": 2612132,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "CC BY-NC",
    "public": false,
-   "sha256": "b625c7a634f2098fff44c3be05fd88364384e41bbfb85addc667aa5169d2f65a"
+   "sha256": "eed74413dcad8961bca754a69944fa4024b715090f6d8d2eb00b6cc32af11d91"
   },
   "@Breitenstein2017": {
    "annotated": "pdf/C0075_Breitenstein2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "79514dfd33f794e5fece5c4bd14339d921fc54cf6992ec7c8524c3e6656963bd",
-   "bytes": 1217077,
+   "bytes": 527962,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-20T10:49:25.138068+00:00",
    "label": "other oa",
    "public": false,
-   "sha256": "f277ce5ff980a7267f5383394b7d99c11c455c20d74c5bc94ce9e6d05d4308a1"
+   "sha256": "7f544cb78735840467c6d9c1769497d235349c299e5cced3bb9fbe7fcb72fae0"
   },
   "@Brookshire2014": {
    "annotated": "pdf/C0103_Brookshire2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "96c8082859ef4fbcdf35edccb8cf994f1e1f85e364dcff5687a4e4d16d6bef2f",
-   "bytes": 409787,
+   "bytes": 366920,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T05:06:13.346310+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "d61b56dc000c32df1dbd013d798f5a74eea5f38903220743c900f167a8431dd4"
+   "sha256": "2cb13a7ec2326adad7e772095bc2069d09a6976b40be245e565802369dd5e468"
   },
   "@Brownsett2014": {
    "annotated": "cc/C0152_Brownsett2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "a46aa2738e5bda96150fc79da88ac397354e0edcb07916f08dcfce85b50a966f",
-   "bytes": 1478574,
+   "bytes": 1110215,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T05:06:13.346310+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "022b631aa0ad0ec0f129d596400265a487632953af2bc3b5ebcabc7ddc8b4208"
+   "sha256": "020b5226f702e02d4dc4c4294e78347ecce1e5d5dd41f49cbc8da6dac6cd52b7"
   },
   "@Buchsbaum2011": {
    "annotated": "pdf/C0030_Buchsbaum2011_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "45d20656b8f5740172e85631231bd1428585659b8cb8a2faeec5b1de0859153f",
-   "bytes": 914548,
+   "bytes": 772378,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T05:06:13.346310+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "c196fa324b24cb4edfa36188d0417c53e07d9ac335231022ee7e6488a66a9d9a"
+   "sha256": "f6735a403b016c45c1a7df690401bcf039a7367396506e1b33936d0a4a423702"
   },
   "@Butler2014": {
    "annotated": "cc/C0067_Butler2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "7d39815e6b435918b50c1ac5434cf5eb8ad5bffb84315975a5e7cfc6b383d275",
-   "bytes": 2004561,
+   "bytes": 1841984,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T05:06:13.346310+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "5f6e4b3179a7ae9c16eb12696842108a64afdda327b444fe285486cbdf9d9709"
+   "sha256": "10a9b13de5318f469848201fd386de5beb22b4ee0d0097a577fbb93f074eff80"
   },
   "@Casilio2025": {
    "annotated": "cc/C0843_Casilio2025_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "c89a3cef1644695329f1f7ff008f6f24b6e05411e5343bd6a6a34186866528a1",
-   "bytes": 6042046,
+   "bytes": 2549895,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T05:06:13.346310+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "fad0286be09d831e88bfffa018d43fa3da4666e296cd79afc58e8d43ea994946"
+   "sha256": "d52fe8c6df0b18a6ad84d52916508779fc78b18fc072593176c1d8ab0ffeba3a"
   },
   "@Catani2008": {
    "annotated": "pdf/C0099_Catani2008_annotated.pdf",
@@ -627,36 +528,27 @@
   },
   "@Coppens2002": {
    "annotated": "pdf/C0161_Coppens2002_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4a5289070410484530ef126568d2f1b75b9b0e12562c175b3e9b2fbf237444e2",
-   "bytes": 461974,
+   "bytes": 302787,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "a93c3669f5da69a92db349945473a1bfb0df2c4aaedb789aea7072a42a3e8732"
+   "sha256": "da1261f38373e43ba8ab6911e6afa91eda40ef92c2d96b7becccb9415dbde230"
   },
   "@Corbetta2015": {
    "annotated": "pdf/C0129_Corbetta2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "cc78567adf3ed52e230efbb05e1b00059edec29e14f9ffe566ae23744cd2104e",
-   "bytes": 3831204,
+   "bytes": 3576113,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T05:06:13.346310+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "bffc0103b169917181c67619ff88b8b38f6387ff17de39e196817f0d77479e7e"
+   "sha256": "e1dac6e3e941a207308d2f6ab6ec743eea7ddd920cd80e40d5d8a0d8583ecf9a"
   },
   "@Cote2007": {
    "annotated": "pdf/C0151_Cote2007_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "14b05fa5903458f8f17473d2872a62d2b7a0a86d8fcc696e9e424fdbc054c051",
-   "bytes": 367935,
+   "bytes": 247440,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T06:19:01.902616+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "bc4d940a7225cc1c0502a0a696aaf928d3277c5f2e3830bcd70bcc0d10a33053"
+   "sha256": "d72bffc937a7aff3ba6ce53a129c93f444373dc17597f76ed9cab679c41651c2"
   },
   "@Crosson1999": {
    "annotated": "pdf/C0053_Crosson1999_annotated.pdf",
@@ -676,14 +568,11 @@
   },
   "@DenOuden2019": {
    "annotated": "pdf/C0040_DenOuden2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "77ecba7dbce7fbbb5f8ba6f7ecc29df20802f910b14e980d630dcc395dd6b3ae",
-   "bytes": 3158589,
+   "bytes": 2702709,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T08:49:00.758407+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "1f895c16b75c52190f626afa609178d04f0ec49cd0d7a6fe68254cc36b879a73"
+   "sha256": "2bca1940c15faef5a5b175232b934cf166be52f8a0e45ea2f366714cabe1830e"
   },
   "@Dick2012": {
    "annotated": "pdf/C0100_Dick2012_annotated.pdf",
@@ -695,160 +584,118 @@
   },
   "@Ding2023": {
    "annotated": "cc/C0953_Ding2023_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "2b75620d84fe1b135c4dbb2ce4f24ac05b3043b02aca3198b8283ecb16b1bca5",
-   "bytes": 2086809,
+   "bytes": 1402847,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T08:49:00.758407+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "a5e7eb0a535e910fd5f9d07d2b9f8e29d2f81b0b142141410882f8611fb21837"
+   "sha256": "07c5163f546801188094ed4fea1287cc3e8c7e02a0f548a748784654d5ac72e8"
   },
   "@Dresang2022": {
    "annotated": "pdf/C0014_Dresang2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "26112764fda800e055b4ca46e554dbe1a57d7c551831f98ea11b531ccb653691",
-   "bytes": 1041610,
+   "bytes": 749208,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T08:49:00.758407+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "ba7eb368738e84849a6e68447184d1c24e8f2311f0fbaed5664a7f62cb5454cd"
+   "sha256": "08eff28e3811c05b9780be11f23f23e46366a907a45ad3b5b924b5f953e113e1"
   },
   "@Dronkers1996": {
    "annotated": "pdf/C0047_Dronkers1996_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ef254205437b2906e1b65a838f440ce831f17947be11159d54ec5a6f67bf24c5",
-   "bytes": 4760072,
+   "bytes": 4633264,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T08:49:00.758407+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "141dd5fe202895d9b84fb653d422023248bdc0c2cd64dff9365c6c220188cc54"
+   "sha256": "d40673a0205c434ff21ba938b41cb1edf7868b3b82fe12171de2a9fb8640d688"
   },
   "@Dronkers2004": {
    "annotated": "pdf/C0062_Dronkers2004_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6afce23c8eee7cea7a4ee27da10225463c8728366761721100a8a88b845d3e72",
-   "bytes": 1096837,
+   "bytes": 831174,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T11:34:10.398535+00:00",
    "label": "other oa",
    "public": false,
-   "sha256": "9d35adbafa8db5fcd4ce6cf4091f0da144b2a70e7f669628de5a88d561037d01"
+   "sha256": "d254e1b35d301e1a9024a3f3a28f91c70e938455a5ea850b78eb997d85af41dd"
   },
   "@Durfee2021": {
    "annotated": "pdf/C0144_Durfee2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "0bd9bca898a73154db556c2a5c54b32be7afea660ebf62fba51fc07945a9fcf6",
-   "bytes": 2036805,
+   "bytes": 1333408,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "CC BY-NC-ND",
    "public": false,
-   "sha256": "37b4fce47d3efcb36c5bdbaacd11d4f571edd5aeae4c445ba27ebf6f5c511a1e"
+   "sha256": "328ef846b3876533013b016fdef6fbc824b7daf6142f6f70c9382a11559e891a"
   },
   "@Efstratiadou2018": {
    "annotated": "pdf/C0078_Efstratiadou2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "3b5698df07391b0f0ac6bc9373ba982d4802bbf165c406dd20b339eba2231ad6",
-   "bytes": 582580,
+   "bytes": 405277,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "173021d17b41a725edb806a8ee000c83d2740e8adc7893ba4521c6493c02518f"
+   "sha256": "838847d0cf9bf73a1e252bdff69e64e508a31ab8e50ee84e1aedc97efe6b9e34"
   },
   "@ElHachioui2013": {
    "annotated": "pdf/C0145_ElHachioui2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "63d6b9086089226cda12ebdee001d35302671103ce2ccf0c10d11386405efda5",
-   "bytes": 990828,
+   "bytes": 205374,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T11:34:10.398535+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "37d35347e35493bd6bd1a378cd5df6b3f121ec9cc29f0a3bcdfa183dadcce36c"
+   "sha256": "16aed524471dbc664d6d2b04bfa46e7bc7662149c823fba19ec336ea8bb13f72"
   },
   "@Fang2025": {
    "annotated": "pdf/C0516_Fang2025_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "2dea837291969af9c8a3065fefc9fde8ab1195138a57a0feeb8477ab1cef2cf4",
-   "bytes": 31322200,
+   "bytes": 31134344,
    "category": "unknown",
-   "draft_snapshot": "2026-11-23T11:34:10.398535+00:00",
    "label": null,
    "public": false,
-   "sha256": "261b116e9ce5837b6a60397475c6c24114799dc01272b6830d97f92cf91d4e20"
+   "sha256": "328992f44497fd6c9fda0ca0fa8bd16122d4cf5748d6ab56f922d4394e940b03"
   },
   "@Forkel2014": {
    "annotated": "pdf/C0087_Forkel2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "c0ea56cfaf58b25c5c2b6cc7c0f36464a1c3dfee6c5914a19f324ae7254b8cf0",
-   "bytes": 1263135,
+   "bytes": 1019108,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T13:19:15.235600+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "b1a19feef629ade241b44410d590c8cf42372158f5879fb0d29cb5ff52cfd5ae"
+   "sha256": "a7eece41e4f81a821abb91a73beec8dcb3c4348c6976d7bb8085b1c70eb3de52"
   },
   "@Fridriksson2010": {
    "annotated": "cc/C0029_Fridriksson2010_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e597dfbe4c1c5c0eaa71fea2ee58c77b0c3d362134853b80568e0a3d4dc3f4a2",
-   "bytes": 896027,
+   "bytes": 848154,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T13:19:15.235600+00:00",
    "label": "CC BY-NC-SA 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "df28d13ffbc34ae0a07db282165a7f8dcd506dbb7b3124d4af4ad4ed390d5f61"
+   "sha256": "ea033c3ea2332f925ba3856164207afff5abda50d273ece54312bb3fe8cbe667"
   },
   "@Fridriksson2010Anomia": {
    "annotated": "cc/C0115_Fridriksson2010Anomia_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e617e5797ab29745b7ebef8d9c44ff3e3647950f572305b7e94e14b6d8037ec0",
-   "bytes": 882616,
+   "bytes": 818334,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T13:19:15.235600+00:00",
    "label": "CC BY-NC-SA 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "7fdc133166b101af46082a348246bbf14fcf8906e488585eaa6fb177c0290e2b"
+   "sha256": "4d25fb9dd39036a32655a4002e340741d84fed0618fb92b5204577c6da8caefa"
   },
   "@Fridriksson2013": {
    "annotated": "pdf/C0065_Fridriksson2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "96fa8714d0b8a65e1233ce15cdbbb14bdc4fdf25575de7ee0c0d160224786917",
-   "bytes": 1365968,
+   "bytes": 908442,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T13:19:15.235600+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "084d8eddc5f5ed1e0e09aff6fe7cff95f0db56275d8fef0abd2a88db3e9ebd7f"
+   "sha256": "a5ced6c2f06b84f83417ad1eb6e3a43e0f1bd921992918d9022663265e7949ce"
   },
   "@Fridriksson2015": {
    "annotated": "pdf/C2780_Fridriksson2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "1d999a0a9a518965b6dac0b98914478237d92772201980915240e2c4b68118e0",
-   "bytes": 2818278,
+   "bytes": 0,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T13:19:15.235600+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "44cc07941d330b80d051ba5d7c0c9b25f37eb772e03cc5a7fff5fb2066870d1f"
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "@Fridriksson2018": {
    "annotated": "pdf/C0008_Fridriksson2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "0ffdf2340b8bbdecbc80c0628e8365cc8a6e508b4c503315ae634def00b8e062",
-   "bytes": 874640,
+   "bytes": 967403,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T15:34:10.494350+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "868d9d72d857f76dc7fb8d1b6ddec4f4b5126d509a5a76705267286a5f3b1631"
+   "sha256": "fce623f4cf73146f4063c5fb73e77ed2d414cc9cf153ad02beb92a8870370eab"
   },
   "@Fridriksson2018Anatomy": {
    "annotated": "pdf/C0009_Fridriksson2018Anatomy_annotated.pdf",
@@ -860,26 +707,20 @@
   },
   "@Fridriksson2018BDNF": {
    "annotated": "cc/C0010_Fridriksson2018BDNF_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "a1dbf6c40cb3359df56e71f6cd381e81f9f583a8e0e2ab0c1796d89bdd4d218e",
-   "bytes": 1525960,
+   "bytes": 498760,
    "category": "cc",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "CC BY-NC-ND 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "266c2db65090e7d515f7a84b71b4de907e11da31791f2cba400928c26a5db65b"
+   "sha256": "db9a382dae3c8138dc65a89675b5c11fe99b5abeada785ccdd1891889f3a33fc"
   },
   "@Fridriksson2018JAMA": {
    "annotated": "pdf/C0082_Fridriksson2018JAMA_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b8b4188330c29523cebb82f5305a769b1e01ba2324d8415d516e25c5f3ddafb4",
-   "bytes": 766954,
+   "bytes": 440501,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "a0b10a440145d9e63484f265f3dc4e27fe0e52c25de2421f32a32bda804f2673"
+   "sha256": "bd1f38e2225294b9f0192b1c31fdb96930eec519056d4320762c140fdbf37010"
   },
   "@Fritsch2022": {
    "annotated": "cc/C0126_Fritsch2022_annotated.pdf",
@@ -892,27 +733,21 @@
   },
   "@GajardoVidal2021": {
    "annotated": "cc/C0072_GajardoVidal2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "10a063fd4dbbcae85d07d71f724c1f15e9cc6ff0915315827c46ba85d56664e9",
-   "bytes": 1459798,
+   "bytes": 1018768,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T15:34:10.494350+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "2ab3941402b2c5a6ab3fbbade258d3027bee774e474767eabf2bd43be5589328"
+   "sha256": "650d6a7a2e44aeca71a78b21d678ed1cc444f351c05f46a380982a3b79ef933d"
   },
   "@Geranmayeh2017": {
    "annotated": "cc/C0153_Geranmayeh2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d64265a92e59f909d7f47928ae6686e671b48cb1dc4ad3ffe85741c6100dabd4",
-   "bytes": 1033684,
+   "bytes": 754250,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T15:34:10.494350+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "018b3b512f907646f635f70ed1c3fde26eb69b217782062dd8ffc5fa80d8bfbf"
+   "sha256": "c44b32a9b37725116d7682da1b1c8b6fee1043cb886f087493a3fa2e85625fe5"
   },
   "@Geschwind1965": {
    "annotated": "pdf/C0022_Geschwind1965_annotated.pdf",
@@ -924,14 +759,11 @@
   },
   "@Gilmore2019": {
    "annotated": "pdf/C0142_Gilmore2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6720d6267a67614d86031e057a5c7d343dea126f2084581042f36c544681bfc3",
-   "bytes": 901367,
+   "bytes": 610310,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T17:34:05.140616+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "5067849137a3808173261869dff0b9bf386c9d0fd5cfd8121bdfc2445be150f8"
+   "sha256": "8e0556ce17551926bf580a393d585a24ed689f55182b7c74db2db96ca68ad135"
   },
   "@Glascher2012": {
    "annotated": "pdf/C0146_Glascher2012_annotated.pdf",
@@ -943,84 +775,63 @@
   },
   "@Godecke2021": {
    "annotated": "cc/C0137_Godecke2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "74b19e9ed81aa3d49a99b20a4f5f1d7b54432ca1c99031cfbe29df948feebfd9",
-   "bytes": 7220280,
+   "bytes": 6458600,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T17:34:05.140616+00:00",
    "label": "CC BY-NC 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "00402c8ab20576d79ec053d9ab8b35c0563145e7632bc442c13ccea7ed3d2c82"
+   "sha256": "20572158aed8748a4e0f8387ad3f26b4b0a11f988a6fb84ddb52ad000fb7ce9b"
   },
   "@Griffis2017": {
    "annotated": "cc/C0070_Griffis2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "07dff0174dbe45261baaa572b825c9250132ada30141262ef2fbe2a2a4069aae",
-   "bytes": 2322887,
+   "bytes": 2013938,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T17:34:05.140616+00:00",
    "label": "CC BY-NC-ND 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "e54ecb05870279f8854f3276c7bdcac21d3e7b953bafc71568de74ac303df18a"
+   "sha256": "6a354fb38ce0d70d9ca9edbd630f17796773fccf8c2431c0a27380ef156654de"
   },
   "@Halai2017": {
    "annotated": "cc/C0068_Halai2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "111196695a401ffe4628259673d4ba4dfd430a9f54d807434be1dee66a79fe3c",
-   "bytes": 2333352,
+   "bytes": 2173586,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T20:04:12.177963+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "f3842722463f0f4c07e1b546a872dfe51515b4b0838ec4e79e6f79ba71cceff3"
+   "sha256": "2da1605fc45f13496aaf446d68adbe819896e1d557143ee5232f649a725b03ec"
   },
   "@Halai2018": {
    "annotated": "cc/C2234_Halai2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "41081e56f9dda8fc4e6244eae9bf105c047ffb50da40bd78d317871744aabe9b",
-   "bytes": 1173632,
+   "bytes": 647619,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T20:04:12.177963+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "cc87763337149b78ce68fca71f5ac809fd90e6b235be0539871b339fe643dcae"
+   "sha256": "f82e4188f53de39ea76e80576b269a2a0f1cae177d3330b07cc845a459a9e99d"
   },
   "@Haldin2026": {
    "annotated": "pdf/C0437_Haldin2026_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "97c4c7a96dfe11e2a245fa253a25afeca9f65ac5cf5d2a4bad2c4d8904acfabb",
-   "bytes": 4898489,
+   "bytes": 4498120,
    "category": "unknown",
-   "draft_snapshot": "2026-11-23T20:04:12.177963+00:00",
    "label": null,
    "public": false,
-   "sha256": "51bd076bb29b7adefe94053c81b76606ab719ea831f43a44e9b06856c18d19d9"
+   "sha256": "011d22b10f018a622a3df6889b609423a7d901ad57160eb5c8623df77e5fb7e2"
   },
   "@Han2013": {
    "annotated": "pdf/C0121_Han2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "a52ab95f2adef050df509d18d9672825cfe6e7a7987a597e2a5e4268cd39e015",
-   "bytes": 1144135,
+   "bytes": 1020605,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-23T20:04:12.177963+00:00",
    "label": "CC BY",
    "public": false,
-   "sha256": "7d3dc46104e18087bbb74f03a6cf33a20408ef6eed067edf150324136129ddd2"
+   "sha256": "a45194bc2079a103dd146bbbbe5d2f19aba78bb2d9dff171de480db755093a60"
   },
   "@Han2016": {
    "annotated": "pdf/C2739_Han2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "aacf45bd92a1e9d4150ac518d082db99775771d325d1ad0de91011ad46b509ca",
-   "bytes": 1759395,
+   "bytes": 1385845,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T20:04:12.177963+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "3585f9d459f2d3b902ae65cee4c2d5f74ecc8de1164e02fe5e66190acbb2ff59"
+   "sha256": "1d4100ac307376218894c519aa9418f239d33c30f57aa4daf45339576836770a"
   },
   "@Hartwigsen2019": {
    "annotated": "pdf/C0097_Hartwigsen2019_annotated.pdf",
@@ -1032,14 +843,11 @@
   },
   "@Harvey2022": {
    "annotated": "pdf/C0015_Harvey2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "780524c9fd1a2f4be2a61d251fd037fa5f7f7991b03dc2466ef5e700a21a9280",
-   "bytes": 1431400,
+   "bytes": 1190772,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-23T21:34:12.390125+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "236ee3a58bfa1ffc1c262b40bd77b6452f2f389ace82f0cbd5fe3b2b9398c0ca"
+   "sha256": "afabbf0037691d7fae45ec58d0d5fbfa38e9301b218e0ebe9092239a8312b682"
   },
   "@Hazelton2022": {
    "annotated": "cc/C0107_Hazelton2022_annotated.pdf",
@@ -1052,289 +860,214 @@
   },
   "@Henseler2014": {
    "annotated": "pdf/C0066_Henseler2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "1c03d229f5d32119908eec49befbcdfd480c19faf5ab9f1986b92999ea1ce61b",
-   "bytes": 2031621,
+   "bytes": 1544595,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T21:34:12.390125+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "557122b0a190dc42cce79fae68280bf0f48b1980aed7161a8ea7e870355ca7db"
+   "sha256": "5f0af0dad99f727ccd023a801809b6f6d968be5fcac33d668087b38c4d70d7c6"
   },
   "@Hickok2007": {
    "annotated": "pdf/C0098_Hickok2007_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ccd07f02abe4a5a6c8791f925eca65d51ddac98835c0d0ee5ebbe735fdea40cf",
-   "bytes": 1698007,
+   "bytes": 1699366,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "d4a7a2d31ea14124bc080c092f653070cc60edf19f6db010a78d55353d844219"
+   "sha256": "2d75aa7c183dbeb34f931a53d8d41095edb6e49ee293233cd4d9ca1f61f89914"
   },
   "@Hillis2001": {
    "annotated": "pdf/C0132_Hillis2001_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "3c282bd5a6faa319a64a6bac1251e1d794e81e6adce66e4cf2961ee859bb13bd",
-   "bytes": 2583715,
+   "bytes": 2539581,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T21:34:12.390125+00:00",
    "label": "publisher terms (onlinelibrary.wiley.com)",
    "public": false,
-   "sha256": "c566be0ccb30c95962ccbddba29190da3fb702d7a3f5556e273bdd7fce004448"
+   "sha256": "452cf6ead2750fbb056b92d16951484c11cd1e75b00658683ddf965a6fd189f0"
   },
   "@Hillis2004": {
    "annotated": "pdf/C0063_Hillis2004_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "8ef211bf284df94dd5b59feb797b28b836014841a4882e276a4d392100fe16db",
-   "bytes": 459065,
+   "bytes": 238003,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-23T22:49:16.174793+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "89c31d26d606c34b3578dc79a81a28b0e86370fe19ef9f261ebcf7834b56c620"
+   "sha256": "0ef44b7c63a76a27de86a800e0885e9c3261f4cb32c12e8871992f1e9886d855"
   },
   "@Hillis2006": {
    "annotated": "cc/C0131_Hillis2006_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "662004f5e049bf641ffe7df3c7e2dc0832da08c101863432c3454b28857106b3",
-   "bytes": 202173,
+   "bytes": 179415,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T22:49:16.174793+00:00",
    "label": "CC BY-NC-SA 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "af1e6c2d6f9a6a102b33122b173fe7cd1c86bce6b1b4af1f53232e975fc4b4a6"
+   "sha256": "049b7244b799e9c4e92b0c72d219a99a23b4af03dae7edd027a3466120bd9185"
   },
   "@Hope2013": {
    "annotated": "cc/C0088_Hope2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b58794ba11d1d1159105811aa7711b4af0d545ae3b840e34755f71d91b6a608b",
-   "bytes": 1091131,
+   "bytes": 777482,
    "category": "cc",
-   "draft_snapshot": "2026-11-23T22:49:16.174793+00:00",
    "label": "CC BY 3.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "1700838411f1f45eb7cba6e30a81f5a0f8898060cc6cc329d304952db8218daa"
+   "sha256": "6a017a47a1f531397d7ef288121f06ac4d20e110350ba0589c4c9464b1eed10a"
   },
   "@Hope2017": {
    "annotated": "cc/C0034_Hope2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "a83465414ca43df6591f65b047e0a6f02a76485d6eaae1099bdba62de60054e2",
-   "bytes": 914935,
+   "bytes": 638536,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T00:37:18.956481+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "d2e40eb6548633f3da7f9f34c339970931151c4f3e395545163aedcb95c26040"
+   "sha256": "ea4a944ddc2df466c04420e91a8b385e18a02e338bcf76fcefed38579af242f5"
   },
   "@Hope2018": {
    "annotated": "cc/C0089_Hope2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "58ac29d6a0edc866daea09e9f38631fe6fa31cec321d5ee127780cc3f9673e0c",
-   "bytes": 986399,
+   "bytes": 811577,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T00:37:18.956481+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "247510e001a1dd1e8b098c763cdef7ac715b5dca6af7a0794d398fcbc967d25a"
+   "sha256": "11c220d6c5f6fb0499ee1fcf0500f450c470527a3f62d354bbd94779b1a15189"
   },
   "@Hosomi2009": {
    "annotated": "pdf/C0027_Hosomi2009_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d868ef73ee1fcf49a642f951fa80f9db9cbe5bbf470bf8d1e5ad98a67a7ef882",
-   "bytes": 3523607,
+   "bytes": 3308144,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T00:37:18.956481+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "297c48cf0afa82ffe136542a3908285b18d20349513e05c77454f932f99f51ca"
+   "sha256": "f2e9924c8b3a39624495a87f14d934f1cda02fdcb689e6d93f556011b26892da"
   },
   "@Hu2025": {
    "annotated": "cc/C0020_Hu2025_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4b8e61465fbf73c0c2fd45412ba9e1e03e5a2fc3bd18d7e1a8078597f4dc3323",
-   "bytes": 8740653,
+   "bytes": 3582798,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T00:37:18.956481+00:00",
    "label": "CC BY-NC-ND 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "44bfdb145615d2f3f95cc5a7bf6d37eea152a96dbcd82a7931c2fa11b00edaaf"
+   "sha256": "d36ca584a8a0e52582ad4d051f171de88e97befc00ea7b75e5b9f66a58b01864"
   },
   "@Itabashi2015": {
    "annotated": "pdf/C0043_Itabashi2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "66bfcfbd8148c85129d85d05dcee5d53d9ece742168686a1382484c0788ee4c3",
-   "bytes": 1283987,
+   "bytes": 1149609,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T02:25:19.791321+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "c4f80f6e6b0f7d77205bdc360aec1f00c1c17cc1d47d6ab68dc8f2eb19acbe7b"
+   "sha256": "178d3d9fad9f22a7d0c2bbc0edf23cc74a1f7af0cc388023047e9259633461d6"
   },
   "@Ivanova2016": {
    "annotated": "pdf/C0074_Ivanova2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6cdd39b2bdad65c3ef6b25ab961dc7070016907750cbf5325fae9c3ca3a526c6",
-   "bytes": 1838421,
+   "bytes": 1704037,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T02:25:19.791321+00:00",
    "label": "other oa",
    "public": false,
-   "sha256": "83b22e8091b94a09c719eff3c613c49a2b1f596f916b40e9e15918fc9a335753"
+   "sha256": "15407edf290bba1fa828345fad26dc6f4e30600a6880f5f4230988cfe98db25c"
   },
   "@Ivanova2021": {
    "annotated": "cc/C1495_Ivanova2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "9d472b630fb2334e4d9fb3fb4595a0951d7d6cf8f1b5f86eac99a4b2f5e519ab",
-   "bytes": 1404319,
+   "bytes": 1191753,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T02:25:19.791321+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "94d35fa6f5152b6d717a1dcc0fb1ac620bc13426d1deb4881d0fd4ed0772f48d"
+   "sha256": "1c38b17bae1c70c96111389fad2360c6c810f57134c63f9b27c9d2a8076e11bf"
   },
   "@Jiang2025": {
    "annotated": "cc/C0707_Jiang2025_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b60a5b636d3eaec72155afd63c93f789ec605148113da8e1fba2e6576ecf4884",
-   "bytes": 1486504,
+   "bytes": 939138,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T02:25:19.791321+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "b5301bdbf58a60385e79d538ed68dd9e4e49f8e745ff01ddd8f488047813f1f8"
+   "sha256": "50769c474ff71e81d46dcabb2ee8db40c6815f6c3978c0a1124c3b5d951daa3e"
   },
   "@Johnson2019": {
    "annotated": "pdf/C0135_Johnson2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "f8852590856c544cdc0de5532f6151afbf6acf462ae7c06ed5b24a21e145b04c",
-   "bytes": 574876,
+   "bytes": 471103,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T02:25:19.791321+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "4aa6cafe2d0cd7f3de91a566dad984dcbbb0ab56d7a988f83d9e6c9a2e89f0b0"
+   "sha256": "8d5ebb7ddc62f0b0b6c4930274ccf11a9e368f044c2a85c542a148c50e3f8a52"
   },
   "@Johnson2022": {
    "annotated": "pdf/C1249_Johnson2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d383698e953294472a58c29c62077821b438683d6350ac11e79e136887de816e",
-   "bytes": 1908691,
+   "bytes": 1614238,
    "category": "unknown",
-   "draft_snapshot": "2026-11-24T05:15:26.475331+00:00",
    "label": null,
    "public": false,
-   "sha256": "af742a7d79dcd283337b56b562b2f11679ee79eb5b663f38eff5aab180b85f1d"
+   "sha256": "585f4e5c314ef913dd9c8b147acbdb1237925fb04233f4789dc366b988b56c5e"
   },
   "@Karnath2018": {
    "annotated": "pdf/C0116_Karnath2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "46eecd9cf68c777b5b1b539510df298a1817a8fe522fa2e7bf238104060f74f6",
-   "bytes": 1210448,
+   "bytes": 1126882,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "331a41b7c1856020be6cac4321feb83767c1ab0d8814b5ab75e03ef3fdd81769"
+   "sha256": "62693dbc00b0b4d25a4a3f66f49d2fe51067aa828ec10c9a448c5e0756336758"
   },
   "@Kasdan2025": {
    "annotated": "cc/C0118_Kasdan2025_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6d7f6d9c2c4cb1836235a1be84a5cf45f5952a0c3ec3d43714d58052318c885c",
-   "bytes": 1765128,
+   "bytes": 1533136,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T05:15:26.475331+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "b4cffdf87a6e82067ca267f5bf62f3598cc66a28f8c32a6ff4bc4ff1a283d7ac"
+   "sha256": "31846ea0754788c4bb4b313f8cf3b0453211c4464ff09bea8d80ead56230b69e"
   },
   "@Keser2020": {
    "annotated": "pdf/C1754_Keser2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ec3a0d5dfa3147745331adb264fefbb962cba9db6f5b96101ac491174ded2ec1",
-   "bytes": 1125454,
+   "bytes": 961532,
    "category": "unknown",
-   "draft_snapshot": "2026-11-24T05:15:26.475331+00:00",
    "label": null,
    "public": false,
-   "sha256": "60c2c1d988df5e8182538a3b61b65e333a2f8d5c824330e91806f0ada3e29ee7"
+   "sha256": "838ada4528ec779f2fb775649236a06fa7e992893c13b8efcbf60aadfe5da16d"
   },
   "@Kristinsson2020": {
    "annotated": "pdf/C1916_Kristinsson2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "218858bf32530354d25a4a315a237789f5870e2d0a75b85fd8922ee4673cab32",
-   "bytes": 672344,
+   "bytes": 446818,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "930f105a85e2b3885add449d2c43cf9ec257f4b283dc32d9684ec43a21d83908"
+   "sha256": "0bdb2a3f5132d34c1d4432cf907fb45eb2aa6d978956530d86dcd6454c4044e0"
   },
   "@Kristinsson2021": {
    "annotated": "cc/C0092_Kristinsson2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "5cf1c1450dc6879cee499552c573156709e00dfaa82c2935738f7f5fe5d63e02",
-   "bytes": 2398942,
+   "bytes": 1829844,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY-NC-ND 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "712d49890bef795f587e496b1ac96b9e4bad5243ee8e1349f1b61a616c795eb3"
+   "sha256": "0b7023825cdd8c39b88b67f1fbfe88902e031ed2c7f5a7dfa1d6cf27e627c1af"
   },
   "@Kristinsson2025": {
    "annotated": "cc/C0021_Kristinsson2025_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d3960093a98f9ed08309b524240880ed6a3770b6f64169602c42a4b9954e5659",
-   "bytes": 2240028,
+   "bytes": 1900943,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T07:50:31.761892+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "6571fad5fd01cea965b9099b3402f19a1e9def8e67dd4f1c6557ef9927189cab"
+   "sha256": "56a25323c72b0112e6c74c98ef3886b690f15a31b3f799097960ad79274eddc0"
   },
   "@Kummerer2013": {
    "annotated": "cc/C0064_Kummerer2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e4f92c9ea260efde8705dd249c2d935d230fa21d186959913a8429f78ad1b559",
-   "bytes": 1042496,
+   "bytes": 945743,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T07:50:31.761892+00:00",
    "label": "CC BY-NC",
    "public": true,
    "public_basis": "cc",
-   "sha256": "5ebbf7f6e91237c9cc15fdefd7ee49373a7c3a12b86277a963f5e9b3414f8b14"
+   "sha256": "d2e69f4ddac57aae4870ab665e1463af4e3ba78fd787bc7de4ae029a7801b541"
   },
   "@Lacey2017": {
    "annotated": "pdf/C0156_Lacey2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "a4354ad87dbee06f164a2cd6b8bccb40bfe670639c1d0c066b268328520b2bfd",
-   "bytes": 865889,
+   "bytes": 430696,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T07:50:31.761892+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "55a102d8aac7ce70bb42ef3e912427d7093fa3fbeaccde05700e2bfd70b4d68d"
+   "sha256": "e631da29c19bd65ab1685ce3a5127b5e425c5d7b97065fe8bdaeb1a72e4b382d"
   },
   "@Laska2001": {
    "annotated": "pdf/C0134_Laska2001_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "58bbadabd9085cd0d2e7439f14f0dfbd99f022935160f6c627f1fafa07758fb3",
-   "bytes": 614062,
+   "bytes": 411914,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T09:10:36.852576+00:00",
    "label": "publisher terms (onlinelibrary.wiley.com)",
    "public": false,
-   "sha256": "1895ad5e5e2cfc8c69dc1413e3ff8164a7e582ad1fc0101e2b7b9b5c5588199d"
+   "sha256": "a6364cfefb221a1f226a13d274302464f31749232abc824c1e19036d9ee91aee"
   },
   "@Laver2025": {
    "annotated": "cc/C0108_Laver2025_annotated.pdf",
@@ -1347,116 +1080,86 @@
   },
   "@Lazar2008": {
    "annotated": "pdf/C0130_Lazar2008_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "47fac94b7c82575ffe0cf85e13aa6bd80092402137420100a9c743d2fa8b5738",
-   "bytes": 418588,
+   "bytes": 181278,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T09:10:36.852576+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "10f15c8c0608060d487cd748a1d854f4ce05b8eeeacb7b4b50802e26edc8f964"
+   "sha256": "97232cc70d69284052c210419a7144ad11306181681addb6ed90e4c2daec776a"
   },
   "@Lazar2010": {
    "annotated": "pdf/C0048_Lazar2010_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "3053422c77563a69df8b9284ba5c2bece22e99d84ea22d088a1c292dfb08e3bc",
-   "bytes": 239945,
+   "bytes": 197022,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T09:10:36.852576+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "ea56df48fd6d1a76790e7966910e39df84b93777935f08eb553f48742f332fe5"
+   "sha256": "1e9963a32c660a6ee42400bc2d0d64c7eae52eded6bd143d0193c5b5a278611f"
   },
   "@Lee2018": {
    "annotated": "pdf/C2242_Lee2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "2e1710ada27804e0074e4c51146245b35400ce0f5140dbfe54fb69b581434095",
-   "bytes": 211993,
+   "bytes": 196167,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T09:10:36.852576+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "372d525a67863fd5c74ca81987375af5192ace6b5437293ea7033a3e10514e93"
+   "sha256": "a9fe90f05b61f5c77cbb8cb5af8e8656072691b2bba3c3edd53de7c2c4dc1f05"
   },
   "@Leff2009": {
    "annotated": "cc/C0044_Leff2009_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ed2984b726099393d5d51a62a7172a5901fdb0e81e37bcac13db9259558abf63",
-   "bytes": 716702,
+   "bytes": 548887,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T09:10:36.852576+00:00",
    "label": "CC BY-NC",
    "public": true,
    "public_basis": "cc",
-   "sha256": "d66f0373f697d10e9b2ef6de2df2b817f898a7305bd5e569c824630b88a6f1a8"
+   "sha256": "8e0770b7078d1127e5338303015029828ede3248fddbdef763c0cf6e1f6ecdb7"
   },
   "@Leonard2008": {
    "annotated": "pdf/C0079_Leonard2008_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d32d6597f1961fdb28f4601a6a453c64ffbab4336733c38995c55c67027f0cb3",
-   "bytes": 627180,
+   "bytes": 553179,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "15cafb4c70a41540b82bc9f4837102a8d9d15d2aa3926ffa26d0dc7403554eae"
+   "sha256": "f49afc8b849342410798989a09b1a687a13cb8522e9f71c541eba83886b8a167"
   },
   "@Li2017": {
    "annotated": "pdf/C0124_Li2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "26594adbd1bd070b2b9b881937543f7d744e67cda24573b520e8c2a87ac6a359",
-   "bytes": 1533674,
+   "bytes": 1427641,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T12:31:33.951501+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "367d6a3db7c76548cd0c3714883f4c3cef2e2e397d7e93c0ccff402e6387d38d"
+   "sha256": "2f0a5eed7f4de8fa90dd68cad44c5e3085995c005b1c2c2d5e4cb1b16ac3e29f"
   },
   "@Lo2019": {
    "annotated": "cc/C0163_Lo2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "5f51423efb436bd72938f650f9f83ec50a8d668e2844207cb55421528620a319",
-   "bytes": 2045342,
+   "bytes": 1697732,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T12:31:33.951501+00:00",
    "label": "CC BY-NC-ND",
    "public": true,
    "public_basis": "cc",
-   "sha256": "3a2605647adfc3ed8f0823f48a9882163e561419493eb3bb80a50128ac967848"
+   "sha256": "8127462d72a37b84a2004c0e551775d0c298728e814ff18e34f8182c4dbecb54"
   },
   "@Lukic2021": {
    "annotated": "cc/C1728_Lukic2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "064fab42747bb69fb17966244fc60f2bd9a9344c1824dc1952a665578a35f4b4",
-   "bytes": 4247790,
+   "bytes": 1904754,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T12:31:33.951501+00:00",
    "label": "CC BY-NC-ND 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "ac2b9255b4693ea20857535328446c4925533c1bb979fe0838e0e6f9472a63a3"
+   "sha256": "f5f42199603baf3c7a27d591525ffb356536d64a8084b7dcfdef90f139916fac"
   },
   "@Maher2006": {
    "annotated": "pdf/C0036_Maher2006_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d6dd0bc5b0b3d21319ee5c6d18cdc788906856ad3c00d1fb8ab5c5f20235dd0c",
-   "bytes": 294225,
+   "bytes": 152001,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "publisher terms (cambridge.org)",
    "public": false,
-   "sha256": "5c867a51a34ce5897687a8603c6697eb231bdeb134b010422ec0b86683304690"
+   "sha256": "d4127906e6a989831416630a5cf2f8fa1f997fc58bfd569715fb87dfd7bbd602"
   },
   "@Marchina2011": {
    "annotated": "pdf/C0003_Marchina2011_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "97513ce6bb23e80925881ee3016f897277bfe04c5220b8a96591d39f43dd6977",
-   "bytes": 1737765,
+   "bytes": 1614063,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "76da2427fe84c2b57e712de1ad61d0fa97d0a2703e816212c773f96856f2bfea"
+   "sha256": "4a46a5492f3afdada67e799c67ffdbeb14e5ec51fe0bda823021cea7858ffa21"
   },
   "@Marien2004": {
    "annotated": "pdf/C0160_Marien2004_annotated.pdf",
@@ -1468,94 +1171,70 @@
   },
   "@MartinezMolina2022": {
    "annotated": "cc/C1344_MartinezMolina2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "18a01f934185a175c897f447624891c192a3d8e49518c2a8c7926fe47d057a37",
-   "bytes": 1859112,
+   "bytes": 1238845,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T14:20:29.564657+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "37c81c65a50158cd4e37998d2f598bc478d598e052ea85adaf090e9f084e4243"
+   "sha256": "f617a319c30a300b3b8c44acfd56753d80503d38cc362201d2e449c9a7507fe8"
   },
   "@MassonTrottier2021": {
    "annotated": "cc/C0012_MassonTrottier2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "17684d6a7f5c262a0e7f5f878c254555107892e232338d977225ff8e640f8255",
-   "bytes": 1713812,
+   "bytes": 1442967,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T14:20:29.564657+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "3a5157e74a9bc5b2e973895e37b7cf160774b261c84487b396e9cc0269e33f35"
+   "sha256": "1a415e5833b730366ccb8b6b869ef07d09d7b58a4cad598c8176a043518b6cbb"
   },
   "@Matchin2020": {
    "annotated": "cc/C0113_Matchin2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "0a24d3c2d353ec7fa09ba5dd72278dc5eaaf92da1b8354cb4a50be3f2cddc24a",
-   "bytes": 977064,
+   "bytes": 793303,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T14:20:29.564657+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "cde62761e2eacb58bd6212554f3dc4d6bc126476fba36d9520a56dd3ecde9f0f"
+   "sha256": "221f85f8e01541a41d5e686e901664b82d649759734fb2a2b2b1e9bf40a0ff46"
   },
   "@McKinnon2018": {
    "annotated": "pdf/C2098_McKinnon2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d3ea305a774ea93200c489fb2049a7ab3a9ebb8aac23229fe2d131e8a266937b",
-   "bytes": 3094621,
+   "bytes": 2836339,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": null,
    "public": false,
-   "sha256": "f880e6975d0125a061946fe01272e23799537a572cf04c57c1543b993307bc7d"
+   "sha256": "e6d74814062291ff843dc14e3addc6fabb0e4f25ec58b23bb8842d5e1bc38b11"
   },
   "@Meier2019": {
    "annotated": "pdf/C1989_Meier2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "614aec174f2bb85abe69e077fb5fd7c7a414dfeafd2c5fa9c72996f06a0e26fc",
-   "bytes": 4796366,
+   "bytes": 4319241,
    "category": "unknown",
-   "draft_snapshot": "2026-11-24T16:24:24.465978+00:00",
    "label": null,
    "public": false,
-   "sha256": "a8a4c648b56fade8a7568c79916bf5a66f3b2d3ac795e53b5339500c9ade1939"
+   "sha256": "aa45d7d84a6ec62d665e8f216631d23aa51215d77aff1a2459ed19798deaff20"
   },
   "@Meinzer2010": {
    "annotated": "pdf/C0085_Meinzer2010_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b73a1a92c5ce369baebf62877967fde9e6d0eadbc5622450322849bd61597936",
-   "bytes": 1286571,
+   "bytes": 870384,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T16:24:24.465978+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "f358bd2ba06a3d763b20bf586179d04f87386aaad0b3127e8648fa923fbe290e"
+   "sha256": "56da0b34dc5b58733379f0f179b4eb69fab53f6f4b581a0162c36bdfc564f851"
   },
   "@Mirman2015": {
    "annotated": "pdf/C0005_Mirman2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "86c884d4672609e512eeb4a7d73211aa8652da1736cd8b9f2f8b719b45a5c11b",
-   "bytes": 1608538,
+   "bytes": 1507404,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T16:24:24.465978+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "7624d5b40a9c0b57cb051a1b2046adf04562b86159389c6f0709bdc3b4df61f5"
+   "sha256": "5cdf11298c65ab91a82e0dfcb982ee8dda189f1a92a2f32f88b69c2e1788c7ce"
   },
   "@MirmanThye2018": {
    "annotated": "pdf/C0054_MirmanThye2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "771ed69c91a9fbe8af5d49e697aafa9631b11dfc0766e7d3028787bbf96a498d",
-   "bytes": 601027,
+   "bytes": 463474,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T16:24:24.465978+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "20d6cda0ec43cb4e623cf1d043906e74b96f19deec59a861ae74c20c9548a694"
+   "sha256": "1b8f75212192b72b3de055058710e533b5568cc7c84e3138c5d88464f83f4dbb"
   },
   "@Mitchell2017": {
    "annotated": "pdf/C0106_Mitchell2017_annotated.pdf",
@@ -1576,271 +1255,199 @@
   },
   "@Munsch2016": {
    "annotated": "pdf/C0141_Munsch2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "894e51e5142252761721a925fe40d34bc261989f25023a5c21d9ed2b287fe2b0",
-   "bytes": 1390306,
+   "bytes": 1090263,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T18:11:22.242643+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "a175e9579112a74e4f336239a1f811172db929633d34377dd39e74af4744f925"
+   "sha256": "aab31857adbbf1225406db6c6509f4845adbc845375d37179515e89f0851c899"
   },
   "@NadeauCrosson1997": {
    "annotated": "pdf/C0051_NadeauCrosson1997_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "effbd8eeb2cd309fc5765bd92d72b22dd8879bcc43594434b29bcd78acc96a46",
-   "bytes": 495837,
+   "bytes": 474332,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": null,
    "public": false,
-   "sha256": "6096e22cff256535ac5be42205f17dc4f5a2d21c1c4bfa5d2ca93ee267a2eef9"
+   "sha256": "54defc12a65327530eef61627e017fe968173fcff5f1f849fec31cd0ee4955fb"
   },
   "@Naeser2005": {
    "annotated": "pdf/C0045_Naeser2005_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b98c78d4ebb1ca556b0d68ed4962d10fd2647ea8eb800ef1110d82c49b7fb28c",
-   "bytes": 780886,
+   "bytes": 672383,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T18:11:22.242643+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "8245df61ea34fc61c675bb762ba85125f21cd4013e4761b7bc7da21df5369d47"
+   "sha256": "28494f55ef4464bbc1fc660637dc8c7160138aeae7abcf4b63c750942d05c1e1"
   },
   "@Nouwens2017": {
    "annotated": "cc/C0138_Nouwens2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "448caab6a8cfe46d131669dde39657df155d8034aed35bf974e9136ac02f336f",
-   "bytes": 712990,
+   "bytes": 529955,
    "category": "cc",
-   "draft_snapshot": "2026-11-24T19:49:27.466386+00:00",
    "label": "CC BY-NC 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "c24aaf3b75767d93d25a90607121e8f629200ebc3b1e760ea424f5258f3ce7f0"
+   "sha256": "c293bcb643628b72210d5970032659008701ecee73f32c2d0d343c992ded1bed"
   },
   "@Ochfeld2010": {
    "annotated": "pdf/C0128_Ochfeld2010_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6e5ddc0f77ae7337ca31424dd339caa9f63ff70f2d1de0341ce902c6514cea7a",
-   "bytes": 797387,
+   "bytes": 752039,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T19:49:27.466386+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "81c620fe2be447bfa92e77f7363693dee515024c5e7f06e4bb445322930d0aec"
+   "sha256": "3f4796a35ae052382c71fe028df7028c8a4b162906bdfdc8ee1b683fd8ffb186"
   },
   "@Oeckel2021": {
    "annotated": "cc/C0125_Oeckel2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "ff713c804f57cc9d4fe97e32187fe0174be892a6e8e488165a736cde2ef4cb6a",
-   "bytes": 914359,
+   "bytes": 934850,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "50b6678cad96a8518039740bfade0acff882c7baf96567882a3f1b902bd5a65c"
+   "sha256": "74e5fc80735f73272d9674ac70001cbab87d4d22ec122a27c3036529edaa04e9"
   },
   "@OsaGarcia2020": {
    "annotated": "cc/C1829_OsaGarcia2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "2b08b74c51b251f1f9b140f4064917080f0e839e0e4a015e0bbfc963d7e1ff8f",
-   "bytes": 785662,
+   "bytes": 401534,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "7a27b4dbafbe3163e2e2c8439c9eb6e1bf93c1c238d1910dc39e646cf4b5c789"
+   "sha256": "3153122c23857c65c74dd933e60de93354827a945e5d7fee685eb2532a798cba"
   },
   "@Pedersen1995": {
    "annotated": "pdf/C0133_Pedersen1995_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "11f643d7078daaac28c1703b046defbe76796cfcc61fd593736c65b04ba7fd22",
-   "bytes": 1218991,
+   "bytes": 848421,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T21:44:59.412115+00:00",
    "label": "publisher terms (onlinelibrary.wiley.com)",
    "public": false,
-   "sha256": "f3b49954f584d1b5ad94db3f3e540c3cb80dd68dd6b6c23cd9a6e531535dcb40"
+   "sha256": "e767ee374ef224a68b1fc47261e3de56bcfc9804f324ce59a8abc7a9942dd8b6"
   },
   "@Pedersen2004": {
    "annotated": "pdf/C0041_Pedersen2004_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d81c736541544b275391f0547ac305978f897122118a1c40cba6c988d4c2bbb7",
-   "bytes": 327216,
+   "bytes": 133315,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-24T21:44:59.412115+00:00",
    "label": "publisher terms (karger.com)",
    "public": false,
-   "sha256": "4498d4c51b3752b5d7ca84333b3935e7ff0a252b1a921697bc17be867e1a8645"
+   "sha256": "54916db1c49b798e464429749ad20762c2ca5efd78ea2f426eb665b6f3fcdcfc"
   },
   "@Pflugshaupt2009": {
    "annotated": "pdf/C0109_Pflugshaupt2009_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "868798eed42801e12234e36ff39a12d98bb67ad503c568f6fd676b361fdee0ff",
-   "bytes": 1105002,
+   "bytes": 730918,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-24T21:44:59.412115+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "7db2183206c71e93c602bcc8fdbbb8d32c6218fe7309b5857adafc0a406ceb73"
+   "sha256": "86451aafc962af2c7bbc514a825e71fce65536223027eda86eb4a3d693c4eb14"
   },
   "@Pillay2017": {
    "annotated": "pdf/C2368_Pillay2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "03c7e8cfa457e3bedfa1df3d6f384f3aef68f90a13312f66446b206101948490",
-   "bytes": 641418,
+   "bytes": 475316,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "a8bc660eabec25df5e980556a604efaa52f48d96e8bee9db70c653f7d6920254"
+   "sha256": "0cc26a98b3fd9c07dfcc197ec8d379fcb4d526ff3d88b8fbfa4f6c36daea55bc"
   },
   "@Plowman2012": {
    "annotated": "pdf/C0091_Plowman2012_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "75ab19d1f21c3a415afa2c63b23fa8acb893bcaa77e1cfb721fa2ed3426e19aa",
-   "bytes": 307671,
+   "bytes": 128213,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "publisher terms (onlinelibrary.wiley.com)",
    "public": false,
-   "sha256": "a148310f8e6801c56aa33833ced7c63860b6c5adf060e45781b5c58bdc8a5bc9"
+   "sha256": "5e78024a889d7ca3ad8bf41700a38cc0cd247b491776afd6d1a7fe7348211bcb"
   },
   "@Pulvermuller2001": {
    "annotated": "pdf/C0023_Pulvermuller2001_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "cd658636dee4e6d7f47f9385a0afe90b9cb38f38d9190bac5ea184771c4e3ee6",
-   "bytes": 219836,
+   "bytes": 83175,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-25T00:23:09.379524+00:00",
    "label": "CC BY-NC-ND",
    "public": false,
-   "sha256": "48e49d2481b44548de9253e3f4eb54f8e079554dda5b82615cb22a9aef199a1d"
+   "sha256": "81ea6f300573b62bd58c6ab66f1dd9905b08d36c2ab51c1a066fab665f4c23d2"
   },
   "@Radanovic2017": {
    "annotated": "pdf/C0052_Radanovic2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "3d03c67868b250151570878297c336a608a2de37dbaeda3afea77a15a0dc7ba7",
-   "bytes": 687264,
+   "bytes": 547980,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": null,
    "public": false,
-   "sha256": "ad4de16983551d85714e5d79f90244ab7e0e74e9ad180d4cdbac45b26fd5e2c9"
+   "sha256": "68de6d3dff79dab12b758f918e282fa7d2eeaf9264eb9c10f4519500eb32e4e5"
   },
   "@Ramsey2017": {
    "annotated": "pdf/C0139_Ramsey2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "0747a7de87dc30277d5a9fdaabad69b3747b71aeaa3843027a5ff64a792d0b3a",
-   "bytes": 1825112,
+   "bytes": 1189152,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T00:23:09.379524+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "b3c66cd5d21d76ba945a4ae7d2eead282713e3875d332b74b44d1c622333f66e"
+   "sha256": "e49625cdb9ebf6f2d3532d12f816fe57e901d2a0c913b1b07ace2f8263ece95a"
   },
   "@Rapcsak2009": {
    "annotated": "pdf/C0114_Rapcsak2009_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b619b7ff0d718abcec92791dea1c181e187c6cf327ac5f7959f02c05a98d3e9e",
-   "bytes": 841471,
+   "bytes": 510315,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T00:23:09.379524+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "b9c1a09d9c57efd8ec5dd75dd859f12a0367f4078887df1e6129dab549b6375f"
+   "sha256": "f2b92d6b9f4bb05cf97f54a107881cafcc9fec3e7f3cdc0416478df17cb9aa9f"
   },
   "@Raymer": {
    "annotated": "pdf/C0039_Raymer_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "40bf60b0b7839254c3876701956ec38dcbdbe9c1472f2e9136b2b3c9ce103974",
-   "bytes": 342010,
+   "bytes": 167425,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "ddd9ca58e4963a85659277ac68c0acb21ff40930fc13c319e63a6236a4e62c72"
+   "sha256": "b58909d2f2b7bf7590c1dacfb68a156ff88f36b338cc434b37ff8307ada1412f"
   },
   "@Robson2014": {
    "annotated": "cc/C0042_Robson2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "c10e53d460ecb09b0f339242121d12033978c7875aa73bdaeb36c112c0f096d4",
-   "bytes": 1283982,
+   "bytes": 914642,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "fdb5f0f6f9a3553b4996663b9a9ed2b8d329981d3333611b83161729ad65037b"
+   "sha256": "3fd37c0c33f4869586ce637b6f457ca1527630f779e8b2e4ea71d77068c38184"
   },
   "@Robson2019": {
    "annotated": "pdf/C0011_Robson2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "5726aa8bb871a96bbc0f9d714172a818e36ef50b8a6b5515e75f5201387733ed",
-   "bytes": 988311,
+   "bytes": 519411,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T02:17:05.877253+00:00",
    "label": "other oa",
    "public": false,
-   "sha256": "82dd586812b76944dd287518da1ce9fc4d0aec7dfc7757f75db27c24d2896cd7"
+   "sha256": "a4d6cf58487b01c3d2c162118951e4a1e0ae8b57ec7218507a155c363cde1e38"
   },
   "@Rodrigues2014": {
    "annotated": "pdf/C0147_Rodrigues2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "c02af8c0ddc4af3929920118ee561bbda888dc1fd1ce3f683574ceba87871abc",
-   "bytes": 305881,
+   "bytes": 219401,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T02:17:05.877253+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "9037665bf660f9d4211e970fe349159b93513a1efdeac06da67f2de85aa7f2b5"
+   "sha256": "86e9424cf59dcf0d8103382c916840b54424ad920e0b50fb704f74ecc9bd1ab6"
   },
   "@Rogalsky2018": {
    "annotated": "pdf/C0073_Rogalsky2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d236d4c9a03f42a82f54a76274f2ae7f07be17e23b346cccfc725100262e1c9e",
-   "bytes": 8498215,
+   "bytes": 8111729,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-25T05:32:15.814807+00:00",
    "label": "CC BY-NC-ND",
    "public": false,
-   "sha256": "9be30e5077ce82f450812fbbba48c0316e83cd61662ccdd09c55b06f8f3a70ed"
+   "sha256": "7d369dfd0a372e16932dffe4aa1a420662925b0499f46f1f8a7e704697c09d39"
   },
   "@Ross2008": {
    "annotated": "pdf/C0143_Ross2008_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "c6cf6e8a840f53f20f7da49c30cc57557d4f1abe9f79bfd8da189f12b701339d",
-   "bytes": 2244153,
+   "bytes": 1495091,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T05:32:15.814807+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "5bffa06a7635e71505e804f9b1e0f6a4832efd6b777d4592be79a36b0f9dcef4"
+   "sha256": "79a0f0a18929bc1c5e1018d800edb0a5d206e101b3592c709d429713e1503182"
   },
   "@Rosso2015": {
    "annotated": "pdf/C2769_Rosso2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4114252f2740a94d5fd771304e33a2250df6bf10162008cfe53ff33a7cd12a9c",
-   "bytes": 692719,
+   "bytes": 421841,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T05:32:15.814807+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "cb106b18639e07fe64654a373627af49e853e8ba870de07b85e73ecdd88b228a"
+   "sha256": "2ceb21d7195366a42d02345e119ce3f027c47a3f103caed81fb7aa92fa60a526"
   },
   "@Saur2006": {
    "annotated": "pdf/C0094_Saur2006_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "367096ba1a7a3117c943bf9f12aadda3688d8d8defdf78dc0e4f12444e231b0f",
-   "bytes": 979868,
+   "bytes": 667446,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "d4ca1404d502266297456ba276fc3e910a5d88648a4e84812b2d929c26b60304"
+   "sha256": "2b1df5ede666edbdf2068076718ea09faf8f15149cbb5cc0d65c1e858384cdd7"
   },
   "@Saur2008": {
    "annotated": "pdf/C0002_Saur2008_annotated.pdf",
@@ -1852,115 +1459,85 @@
   },
   "@Schlaug2008": {
    "annotated": "pdf/C0026_Schlaug2008_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "7b85cdc615184a358c62f933e20fa2dc733650497eb18824403f820725696ee8",
-   "bytes": 892973,
+   "bytes": 326368,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T07:29:49.357852+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "6fe8987f7bc7c924b234c5b0e5b0c036c2908ec5e5ac34cf21c785390be17845"
+   "sha256": "814075e654c9f53a50abcacd4075f17753ce370c220f95fa39e3eeda7285603b"
   },
   "@Schlaug2010": {
    "annotated": "pdf/C3213_Schlaug2010_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6c13dab9c20a73881df00972e3331f505f06da120949cc491b5f99d9af2ba2f7",
-   "bytes": 795014,
+   "bytes": 651439,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "93231d03f3da21524c23bbc117e8f78a0f5cfc78938a0632f9f4661dd4517f5d"
+   "sha256": "092a922d711b8fd548d7d38f32f4b9bc4d1dc0893a6ffdfe14b182b84708f742"
   },
   "@Schumacher2019": {
    "annotated": "cc/C0154_Schumacher2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "f78d292a2fc730fe07fe05454db93907748f5c17fdd78172ee866fb3007ecab5",
-   "bytes": 1520960,
+   "bytes": 1286158,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T07:29:49.357852+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "445fa19dfb953a8622648a16183ea60e98b51de5d3c19472522f439991914f37"
+   "sha256": "8b3dbee856e3021ba54bdcd3a0d9fbbd5af43293f42d805075e97bf86005ab3d"
   },
   "@Schwartz2009": {
    "annotated": "pdf/C0028_Schwartz2009_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "20c3c58a89515191e152f926bc135f19d9bcf57b2537707238471ebba9148c86",
-   "bytes": 1487099,
+   "bytes": 1434367,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T07:29:49.357852+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "5904b3ca9c8fb89622945d005a549a4ae00fc5d70b3d9e07123b86041cb15dc0"
+   "sha256": "89c1f2fe46ca7c80be897beff20bec249c8267780eddd06edfaa661467f07cda"
   },
   "@Schwartz2012": {
    "annotated": "pdf/C0033_Schwartz2012_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "2d01913eaac93bfe79be469dd9ccf3e261195321cfbf626f1e70a2e4225b69ff",
-   "bytes": 1409082,
+   "bytes": 1323958,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "d7b61b9718f24e00ba887a374eba3df73a74a3d730102e3a72ee703291b06e4f"
+   "sha256": "441dd6f626f9a3d16c47680aae9a8cd3fb952a1606f32c8167e747823b58c2e2"
   },
   "@Sebastian2014": {
    "annotated": "cc/C0122_Sebastian2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "09e3ccc2aed40598a3c4ba049a1dccc38abf6bec2c4c40a5eb60abe05afae458",
-   "bytes": 1018001,
+   "bytes": 844222,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T09:07:42.731266+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "ef03525a59415f292d496f755f6e8fbecf3ee97cd7d88eeb47ba0201198b8705"
+   "sha256": "f8889d3e3c8bd8d2d9d25b61ba16a5449874c0c70d25be2b3ab77a96dd194cd7"
   },
   "@Shekari2022": {
    "annotated": "pdf/C0058_Shekari2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "8e64050dd0554aaf2b067100441d654a96ac1e3111f82b7fb3610db17f02d5e5",
-   "bytes": 2452691,
+   "bytes": 2251731,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "abd87c4d74dd0b88ed2a8682b17cd365eee24351fb443d1dc0ad36b9be4c0b57"
+   "sha256": "e33d41a8bd5fb2948905b87b98ba17ab43f427a00e46f7dace227646fb305b24"
   },
   "@Sheppard2020": {
    "annotated": "pdf/C0157_Sheppard2020_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "0637441327430b4296d586fac01c4187f438ec5dffdc3fc5e44cafd143eed332",
-   "bytes": 493557,
+   "bytes": 374288,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T09:07:42.731266+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "8b41bd79c0830f3e71170a12f8223dd191450e38d15f04dcec5788acd6812f39"
+   "sha256": "0bb36dc3acccb95f6d415e2c901536d9a6ea2b1a30b5761d21a791726321dda6"
   },
   "@Sheppard2022": {
    "annotated": "pdf/C4853_Sheppard2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "188b0ec9ec30c2118bb942aa5fa20be432b551a12f62c91737a98ca97d538882",
-   "bytes": 2047800,
+   "bytes": 1743889,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-25T09:07:42.731266+00:00",
    "label": "CC BY-NC-ND",
    "public": false,
-   "sha256": "94b918c2598e9cef131d8dcd3fdb3cfac8bfe8111129b6f4abf3ea8972870a1f"
+   "sha256": "be3d2334ba78d52584d2fe9a1e5a9fb5e5f03a02756c3d7aef58ee5e307df7b5"
   },
   "@Siegel2016": {
    "annotated": "pdf/C0140_Siegel2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "1025e559d3718aa0cfeffbae996e4e8a8d2979861ec4822273edf8628dfccc28",
-   "bytes": 2069119,
+   "bytes": 1913713,
    "category": "cc_manuscript",
-   "draft_snapshot": "2026-11-25T11:03:03.848436+00:00",
    "label": "CC BY-NC-ND",
    "public": false,
-   "sha256": "fdd0d09ed180bbc3e45eeafc0fe63927175bae4d6118816efb67ab84c62d34c3"
+   "sha256": "93a9c6ef067fffacdc5fa2a7eacb7c7c916ce438dba45d969dd98da35f21673a"
   },
   "@Simic2019": {
    "annotated": "pdf/C0148_Simic2019_annotated.pdf",
@@ -1980,84 +1557,63 @@
   },
   "@SkipperKallal2017": {
    "annotated": "cc/C0150_SkipperKallal2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "bad7f15f55f42f3fe90595b8b9ffda6717d49a39d8f173c9e253c01598fc47f1",
-   "bytes": 2118275,
+   "bytes": 1934549,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T11:03:03.848436+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "f2a5da1945aca6af0eb25ccf0318f1bb10f6fe5869d64713c3cb56d37e71c1ec"
+   "sha256": "98fa075b77c512eeea29d9ab736238a4d9efa0b50f055399caf66d0b0e9bea2a"
   },
   "@SkipperKallal2017Functional": {
    "annotated": "pdf/C2385_SkipperKallal2017Functional_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d16f4ce50b278dcc780e19da04169d670ff038b21d006a875b85fe92d4f3d83c",
-   "bytes": 992036,
+   "bytes": 768364,
    "category": "unknown",
-   "draft_snapshot": "2026-11-25T11:03:03.848436+00:00",
    "label": null,
    "public": false,
-   "sha256": "0c3d584cd2a7328fa63377ed8784f81d0c3ef1dbe091f94e9515ee60b49e9ffa"
+   "sha256": "60c1e999ea15c24a0d382b155d7101118df76ec3ea5ab03942f767c64c34ee41"
   },
   "@Soliman2023": {
    "annotated": "pdf/C1186_Soliman2023_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e67fc62b92c1a9b0cb0f25855379cce41fbead8c4e2aa520b43d271609364fc5",
-   "bytes": 1561859,
+   "bytes": 1492303,
    "category": "unknown",
-   "draft_snapshot": "2026-11-25T11:03:03.848436+00:00",
    "label": null,
    "public": false,
-   "sha256": "28ffb359a1a64dcbd1f62c9ed277e785d9ac25da1a14d7e89a993dbf36c29c98"
+   "sha256": "f94ab57d69bd7afc9e0cb0ce0dfa66e44bd92723884cb12db376da0664b37579"
   },
   "@Stahl2011": {
    "annotated": "cc/C3212_Stahl2011_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "55502001cf214300ee44d787b91d4eb7fcc2a0f36f7db5f88073627588576501",
-   "bytes": 624144,
+   "bytes": 406926,
    "category": "cc",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "CC BY-NC",
    "public": true,
    "public_basis": "cc",
-   "sha256": "db7dd9661228cd4dedc5f7c8830cb28419d9717bfa263d3745224d8d6ed3bd65"
+   "sha256": "9a7c34d0f050cf8fc77575442dc180837a3c7e5d2a88c737b50797a8750a7fe8"
   },
   "@Stahl2013": {
    "annotated": "cc/C0037_Stahl2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b082aadeefc4371abb7bb39444041d2eff603ff9f573ca4cb8867a62e064d67d",
-   "bytes": 1846994,
+   "bytes": 1710366,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "e560dda39df3a0133a5bf0a3cbabc392f02b4a3bb9fa236cc7895774cce6ff20"
+   "sha256": "3f24421526d6a99bcf50f5b9e793f1daf8c29e7620ee20f038f956205aa95f3f"
   },
   "@Stefaniak2022": {
    "annotated": "cc/C0016_Stefaniak2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "bfb0c9aa5c38daa94f5550d68c9bd2f1f89a2df5ef804a66df7edcbd62922b7f",
-   "bytes": 1595372,
+   "bytes": 1253257,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T12:58:51.054319+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "9e31cbd8eac0d4388d28eaeddef9ae20092129605db9c4f22b684cff712f91fb"
+   "sha256": "db876e20a6f73975ae9da2d27ed71583ed623e58907c6a352c1d19bc940af774"
   },
   "@Stockbridge2024": {
    "annotated": "pdf/C0832_Stockbridge2024_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e700a4564aa7bc85c34c23d54c306d9d54003b172f5dbeb687dd29caff35457e",
-   "bytes": 2853921,
+   "bytes": 1352915,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": null,
    "public": false,
-   "sha256": "575a2f811c0980cf6e5fcf935cdb8e6c6aff5f64d44d1b49ff62209f03cba089"
+   "sha256": "0fd591dc0cf5ec7b84877e6f50b41e9fe301f0075616fa5a164cae6194b8ea3e"
   },
   "@Stockert2020": {
    "annotated": "pdf/C0096_Stockert2020_annotated.pdf",
@@ -2069,117 +1625,87 @@
   },
   "@Teghipco2024": {
    "annotated": "cc/C0018_Teghipco2024_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "8c9707293fd210bc15f10fa0cb7cc66e7cad4299207704d0d9c61775c6b9baf3",
-   "bytes": 12359938,
+   "bytes": 11998441,
    "category": "cc",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "193feb215d57a03105b56be702a7862f55fc27a74620ff59b2338a917be3c9e2"
+   "sha256": "f878c04f7b431cee4cbfd0d451cfe5ba892ee127ab6d5dee0059b1454a916cb6"
   },
   "@Thiel2013": {
    "annotated": "pdf/C0084_Thiel2013_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "b880655c7462ef75736e73b7623f2797ff77b2f8065d7f76beb6b074ed2ccc95",
-   "bytes": 1546141,
+   "bytes": 1285819,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "no open copy known",
    "public": false,
-   "sha256": "d5f885dc2469df3b2a444d3f9044441130c747617d204cfc0f3c1f353e2a7f0a"
+   "sha256": "cb05e63d14b2702e46f08c4c953d2c29ca67351ea7f94325868ff07fdd236307"
   },
   "@Thompson2003": {
    "annotated": "pdf/C0081_Thompson2003_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "35710e8ba08a0e9f97cec1db981b2de2c42f7a3120d3b76959e8cce1c0e15801",
-   "bytes": 20564976,
+   "bytes": 19058940,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "6cda30887fd345a635bbb557055c7434a70a97e23677ff79b06ffd1712e4e430"
+   "sha256": "7aa05dda6d298694e4ce8d3d403ebc3c11af2301e031a274778bff7f2c77ff55"
   },
   "@Thye2018": {
    "annotated": "cc/C0071_Thye2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "d5528a150e9725293fffd642f011af3e6c4b8597cfe1d30ab7ab90905b474b47",
-   "bytes": 3059499,
+   "bytes": 2735895,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T14:39:53.656360+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "6c96734b51bbee4d2423f21cea468a129ce7ba73261f462f2298838ba2efb885"
+   "sha256": "37e00ac55e4c966d5dbd0faca0d30b2e72c8f36e1afb6c5f6ab67f077b30e6b8"
   },
   "@Turkeltaub2011": {
    "annotated": "pdf/C0095_Turkeltaub2011_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "bca571e458556b893b7f1417d810c63f1f0771f1af0894073159d5ba24b02470",
-   "bytes": 4394920,
+   "bytes": 4229034,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T15:49:36.021027+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "0739a83460c56cd6ead3dc921764d7e0904976c004e754196aec0a1d0fa31012"
+   "sha256": "4e822a70c004cbb73cc9c43c4cc8bb7d10f332f9eb4d06f6aa7c7bcf247cc2e1"
   },
   "@Wallentin2018": {
    "annotated": "cc/C0055_Wallentin2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "f13a967dd3c3c725a8e646710940faf5eb8bf3b882408507325ab13b45587e89",
-   "bytes": 1978657,
+   "bytes": 1923010,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "efb760a2a42502bcac861915f39c9059cc88856e508ef109dfa4ebf5e8ea85bf"
+   "sha256": "482104466404d1cb7d8c20dd88cd48cf20f36a119102977855288ae9e3995963"
   },
   "@Watila2015": {
    "annotated": "pdf/C0060_Watila2015_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4dc0d4502f9ae0f0a74876c85e78f15354f5e9fb458a089f0cad75ec155fa42d",
-   "bytes": 1303015,
+   "bytes": 629057,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": null,
    "public": false,
-   "sha256": "1e9c136cbd0246f178d1c8f42195b224576837e08b2e9a6078d34fb4578ba03b"
+   "sha256": "c8abbe396adf6fe5f2a90d6fcb14fbb26ec46f2a507633eae0ac7c3613539f2c"
   },
   "@White2024": {
    "annotated": "cc/C0019_White2024_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "de130af38153248d515f9665d0e152704df653ac4ddcd87bbef5a9a13d88118d",
-   "bytes": 4313207,
+   "bytes": 4009660,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY 4.0",
    "public": true,
    "public_basis": "cc",
-   "sha256": "4d68b7f7de7ac11c239b733de236794729690e76f4b8fc5782d89a2d77492c97"
+   "sha256": "713a4cad447e39b9a7d27929e4bc10ed80a931bddff297a0ae87fb0be60ccc3e"
   },
   "@Wilmskoetter2021": {
    "annotated": "pdf/C1596_Wilmskoetter2021_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "370b95f7d183e6c7e3961fd24ad4eec8e03a7f2ab5d46cfa64b46ea1c01f2dba",
-   "bytes": 1087881,
+   "bytes": 699468,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "4a36eb59e880576b6847b88b631a76b9f74f23cc1ac68979d1726319b374ff10"
+   "sha256": "accf0d7e8d64629c9149b6658ad2afbeb1dfbf75be0516783dee9200aacca116"
   },
   "@Wilson2019": {
    "annotated": "pdf/C0104_Wilson2019_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "055a574d59218dc8cbe943c086c6fbb48b00efa7e42b7a7d88f8c44d55981e96",
-   "bytes": 3781436,
+   "bytes": 3642354,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T20:19:47.673122+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "8b3152637fbe973b7601ffcf3bf9939d0be0598c9d08867a8cca2389a3cef903"
+   "sha256": "10baa5299eff146e75ecb32afd8e86bba4f4b4bcae89f90219f588771bad10a8"
   },
   "@Wilson2021": {
    "annotated": "cc/C0061_Wilson2021_annotated.pdf",
@@ -2208,171 +1734,126 @@
   },
   "@Woollams2018": {
    "annotated": "cc/C2117_Woollams2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "dad2fb960de5733dbb984d67b521dcea175d538b9d4abe5f2730f711ca102034",
-   "bytes": 8402200,
+   "bytes": 6434706,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "4ee69a65b3f7c569c6a02d888d3838cfe588b6facfca14d194544fa0acea52bd"
+   "sha256": "07de10045c1190285105df5383ed7a66448cb00888c5163b501ca624e50f528d"
   },
   "@Wright2018": {
    "annotated": "pdf/C2127_Wright2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "7f11eb800fb0a96f7291346ce12172d44a27058220082d9180114e26a14c8be0",
-   "bytes": 453699,
+   "bytes": 144218,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "1ae6fcee9f3777063a5b205852895927816c97ea4c0f5d01a0fd361cf9bfbb70"
+   "sha256": "616635361bac74825787c7dae2899007876b41ca070b28ef5cf1887b7da2512b"
   },
   "@Xing2016": {
    "annotated": "pdf/C0123_Xing2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "60f2f983a2278a1d96cf4efc5a6c89229b0d74e8a9e8bd19b678e9c6ba4947b3",
-   "bytes": 1970232,
+   "bytes": 1475293,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "7aae72e97ef68671c4e21064730ae133103b836585565c3aee4848c67e219317"
+   "sha256": "024344fd42d17cde12540b6e4621b43854b784e809fde20c53273148a6e5d70e"
   },
   "@Xing2017": {
    "annotated": "cc/C2356_Xing2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "153634b4c3f8988afe1334e2a4c942386706574ea5ee7ac14992b8f498eb9bc5",
-   "bytes": 2531691,
+   "bytes": 3102738,
    "category": "cc",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "ed4ca5d0776df1b6526b6fecc4c6b08b953bbde80bf3e789e2afeb12c74a7c02"
+   "sha256": "0dbe0f5f4edb93fe07e7a2e04cafb7dc1220045412216a32eb4188fb5a8db0d3"
   },
   "@Yang2017": {
    "annotated": "pdf/C2467_Yang2017_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6f27ce463240a54b1878f030999cdb4c6783990d7c20d2990cdbc5b2c81317a4",
-   "bytes": 835256,
+   "bytes": 800703,
    "category": "unknown",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": null,
    "public": false,
-   "sha256": "571779f4ae664de39a72e1e30166c33c0c4b751ff53f91d83376c2cbda5ed3c2"
+   "sha256": "b012cdbdee1d354069aa27ce2dfe0dfc5035fcd75d77375a0f6ce32ff38945a7"
   },
   "@Yourganov2015Predicting": {
    "annotated": "pdf/C0006_Yourganov2015Predicting_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "89d3dbe84333d7f6b6febe0955810b5fd71307faeabcae6b1c49c54f5065d7b3",
-   "bytes": 1896089,
+   "bytes": 1814739,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "fa55cc17c7f2d6e26da6b28d2ac93902539737527b7309cecb7075a1f675dcc2"
+   "sha256": "db346ae0867c44533cd2ad1056a7fc0725a8b562c2c06b7420c9c8e318b37fd6"
   },
   "@Yourganov2016": {
    "annotated": "pdf/C0112_Yourganov2016_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "7d5b24504c019d965b0945d90d74313b32729ba0cd86dfed2236b1f7699e8617",
-   "bytes": 3521975,
+   "bytes": 3050576,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "115a52a9db5f49e75a3cfcce774d01ce7ec1df50d170999d205ef732904f655a"
+   "sha256": "7c07af60ffa39da0f707fcc182f25134f787feea0a883851dde052222adba540"
   },
   "@Yu2022": {
    "annotated": "pdf/C1255_Yu2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e25bfbbfa29b78ea4ffc1b799fd5297ffefa4e720eb6320873d2bc0345be0d98",
-   "bytes": 3517773,
+   "bytes": 3378532,
    "category": "unknown",
-   "draft_snapshot": "2026-11-25T22:01:00.408564+00:00",
    "label": null,
    "public": false,
-   "sha256": "e2d1665de36de9107a0104d1dd44274b996a9af242ccabd0c969ee20fa42433d"
+   "sha256": "22bcad060ee0b4b52c0f9be065ffc95129fce91d0d79aaff3d7a1372b0e599ac"
   },
   "@Yu2024": {
    "annotated": "pdf/C0797_Yu2024_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "c0dd3b81c23c84c3706a428d949d64ae0464ba5ba1d755d35a3c234c327903d1",
-   "bytes": 8847821,
+   "bytes": 8109273,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": null,
    "public": false,
-   "sha256": "c2da2cb2314bb3e0224487a7028407fa0f1137b164c1d3ae37947d6c4a96ee18"
+   "sha256": "41335a05ab4e92859723b15b0175f0cc147b5c982cf2b4c073ec05594012dbf1"
   },
   "@Zavanone2018": {
    "annotated": "pdf/C2108_Zavanone2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "39789bc205517fd547709a0a677e30715a50ab600faef11d985eab43f631a76a",
-   "bytes": 1457054,
+   "bytes": 1384860,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": null,
    "public": false,
-   "sha256": "af36c75ad684910ec4ae817dfabf20dc9a6df1cc3f6c535bfbaa1dedf035e337"
+   "sha256": "1e93f7af569b0f8ed5addda8b78b7e55b88da7ccd27cb6501e8cd24118245394"
   },
   "@Zevgolatakou2022": {
    "annotated": "pdf/C1133_Zevgolatakou2022_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "1d61e5bd3d8f2520994e46d41129b042d58709daec5645729be703b0ee0e32d5",
-   "bytes": 1877427,
+   "bytes": 1114264,
    "category": "unknown",
-   "draft_snapshot": "2026-11-26T01:00:53.989770+00:00",
    "label": null,
    "public": false,
-   "sha256": "a4d334ba42fd2a7730c630d77f98f956cfcdae2eb57cd41b9754af90f756f5a9"
+   "sha256": "f6e45ba7187d9098d67c979e802330f19e74ddaac744bdd1d71382a49c350d24"
   },
   "@Zhao2018": {
    "annotated": "pdf/C0158_Zhao2018_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "6231c3b23c6ecd6a93c8da8240b4667c15c00f70de83d49f257e9b461fd3e4e3",
-   "bytes": 1675070,
+   "bytes": 1410721,
    "category": "free_to_read",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "free to read",
    "public": false,
-   "sha256": "12030a594009ecf403aac9a965c12405c942ed9a510b7683f41edbe59cc12605"
+   "sha256": "507dcf9e5e910198cffbe15d3ba8376bde3ffdeff458e654555391f4ee95652d"
   },
   "@Zumbansen2014": {
    "annotated": "cc/C0080_Zumbansen2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "e599e60df84521218012d51862fc160758510d272490c2031576004209d256cb",
-   "bytes": 6300729,
+   "bytes": 1162892,
    "category": "cc",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "CC BY",
    "public": true,
    "public_basis": "cc",
-   "sha256": "8e54c6b11cc0ea463fb05ed1573ebe1d2e43d52d950b4f92958fd32a41dc225c"
+   "sha256": "ba4cf0cbaa1d34acb82a72ee6652edaf594cc7099518221ba66c43aec7aff5b5"
   },
   "@vanderMeulen2012": {
    "annotated": "pdf/C0038_vanderMeulen2012_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "bec8dfba05b2cd3ffe0e2f4fa9f1c7356d32b93974c6105761635203f7220206",
-   "bytes": 8046820,
+   "bytes": 149571,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "2ceab5e7295f8a5d67727058efcb49297e48524515b0ac46a3ed0db36645bbfb"
+   "sha256": "854cd9f55fdcd7b411abfa717047d78b9dc9cab41694219dc6b5cd8b4dd59933"
   },
   "@vanderMeulen2014": {
    "annotated": "pdf/C0117_vanderMeulen2014_annotated.pdf",
-   "annotation_passages_missed": 0,
-   "annotation_source_digest": "4737d9aea407a5bbb9685e2c2b9ffa05e75857159b8b425cce072e6c86520bb3",
-   "bytes": 554282,
+   "bytes": 228762,
    "category": "rights_reserved",
-   "draft_snapshot": "2026-11-26T03:26:01.107459+00:00",
    "label": "publisher TDM licence (text mining only)",
    "public": false,
-   "sha256": "4986aaadf8fed9982f40565da7d84736a11922064730f80b9dcb9ca188cfeb53"
+   "sha256": "45f87b73ca3587a6996251349dfecd2b3e9df337cbbf8888791814299ba6e2e6"
   }
  },
  "pending_deletions": [],
@@ -2576,6 +2057,7 @@
    "@Kourtidou2021",
    "@Wilmskoetter2021",
    "@Thurston2026",
+   "@Valinejad2022",
    "@Lukic2021",
    "@Keser2020",
    "@BlomSmink2020",
@@ -2615,5 +2097,5 @@
    "@Ali2021"
   ]
  },
- "synced": "2026-11-17T19:18"
+ "synced": "2026-12-04T15:48"
 }

@@ -857,3 +857,6 @@ add an `EXTRACTED` line for every run.
 2026-12-04 | APPROVED | @Alyahya2018NounVerb | lesion_volume_covariate_noun_verb_processing | reviewer: human:michele | tier: B | operation: 955004220a559c1af1b8fea41ee79a6fdb732eb27e0c479c39e88b077b432124
 2026-12-04 | APPROVED | @Alyahya2018NounVerb | pca_language_factors | reviewer: human:michele | tier: B | operation: 7235d71392535ad7c1cf1aedbd94309711f2549d3689e8dc8cdd82a306b839b6
 2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | chapter_review 1 | by: michele
+2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
+2026-12-04 | PORTAL-APPLIED | — | 1 record(s) | pdf 1 | by: michele
+2026-12-04 | PDFS-PROCESSED | — | screening register | 0 linked, 1 renamed, 2 not matching their record
