@@ -10,7 +10,7 @@ export function workReporter({api,store,onStatus=()=>{}}){
  async function flush(){
   clearTimeout(timer);if(busy||!pending.size)return;busy=true;
   const batch=[...pending.values()].slice(0,50);
-  try{await api('work-progress',{method:'POST',body:JSON.stringify({client,work:batch})});for(const r of batch)if(pending.get(r.id)===r)pending.delete(r.id);onStatus('Progress synced to Coverage. Review text stays in this browser until you send.');}
+  try{await api('work-progress',{method:'POST',body:JSON.stringify({client,work:batch})});for(const r of batch)if(pending.get(r.id)===r)pending.delete(r.id);onStatus('Coverage updated. Use Save work to back up unfinished edits, or Submit review to send an assessment.');}
   catch{onStatus('Progress not synced yet. Your browser copy is retained; Coverage may undercount work in progress.');}
   finally{busy=false;if(pending.size)timer=setTimeout(flush,5000);}
  }

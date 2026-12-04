@@ -108,7 +108,8 @@ async function sendAll(records) {
 }
 
 let workSync;
-function startWorkSync(){
+async function startWorkSync(){
+ try{state.centralWork=(await api('saved-work')).work;state.centralWorkLoaded=true;}catch{state.centralWork={};state.centralWorkLoaded=false;}
  workSync=workReporter({api,store,onStatus:text=>{for(const n of document.querySelectorAll('.work-sync-status'))n.textContent=text;}});
  // Include retained work for retired versions, but never treat it as current approval.
  try{const prefix=storageKey('review:');for(let i=0;i<localStorage.length;i++){
@@ -457,8 +458,11 @@ function draftView(path) {
   // Decisions saved in this browser belong to the version of the draft they were made on: a
   // changed draft starts afresh, the earlier state kept as `previous` for reference (review-state.js).
   const remote=state.chapterReviews?.[path];
-  const { review: r, setAside } = carryOver(store.get(key, null) || remote?.review, bound?.digest);
-  const save = () => {store.set(key, r);workSync?.queue(path,r);};
+  const central=state.centralWork?.[path];
+  const local=store.get(key,null);
+  if(!local&&central&&!central.submitted)store.set(`central-revision:${path}`,central.revision);
+  const { review: r, setAside } = carryOver(local || (!central?.submitted&&central?.review) || remote?.review, bound?.digest);
+  const save = () => {store.set(key, r);workSync?.queue(path,r);for(const n of document.querySelectorAll('.central-save-status'))n.textContent='Changes saved in this browser. Save work to update your central copy.';};
   if (setAside) save();
   const pdf = paperPdf(d.citation);
   syncSampleChecks(d, r, save);
@@ -718,7 +722,7 @@ function verdictPanel(d, r, save) {
   const nPassages = d.findings.reduce((n, f) => n + (f.source_passages || []).length, 0);
   const checked = Object.values(r.findings).reduce((n, x) => n + Object.keys(x.passages).length, 0);
   const bar = h('div', { class: 'submitbar' });
-  const btn = h('button', { class: 'btn btn-primary', disabled: pending === 0 && edits === 0 && checked === 0 && r.marks.length === 0 ? '' : null, text: 'Send this review', onclick: async () => {
+  const btn = h('button', { class: 'btn btn-primary', disabled: pending === 0 && edits === 0 && checked === 0 && r.marks.length === 0 ? '' : null, text: 'Submit review', onclick: async () => {
     syncSampleChecks(d, r, save);
     const missing = d.findings.filter((f) => r.findings[f.id]?.verdict === 'disagree' && !r.findings[f.id]?.concern);
     if (missing.length) { toast(`Say why you disagree on ${missing.map((f) => f.id).join(', ')}`, true); return; }
@@ -756,14 +760,15 @@ function verdictPanel(d, r, save) {
         sent[d.path] = { id: d.path, draft_digest: bound.digest, verdict: r.verdict, per_finding: [...combined.values()], by: state.me.name || state.me.email };
         store.set('draft:sent', sent);
       }
+      try{const saved=state.centralWork?.[d.path];if(saved){const archived=await api('saved-work',{method:'POST',body:JSON.stringify({id:d.path,review:r,revision:saved.revision,submitted:true})});state.centralWork[d.path]=archived;store.set(`central-revision:${d.path}`,archived.revision);}}catch{toast('Review submitted, but the unfinished central copy could not be marked submitted. It is retained.',true);}
       store.del(`review:${d.path}`);workSync?.queue(d.path,{digest:bound.digest});
       const next = nextPaperDraft(draftsIndex(state.kb), d, x => draftProgress(x).complete);
       state.queue = { ...(state.queue || {}), topic: state.queue?.topic || 'all', paper: d.citation, query: '', filter: 'all', page: 0 };
       toast(next ? 'Review submitted. Opening the next draft from this paper.' : 'Review submitted. Returning to this paper’s list.');
       location.hash = next ? draftHref(next.path) : '#/drafts';
-    } catch (e) { toast(`Not sent: ${e.message}`, true); btn.disabled = false; btn.classList.remove('working'); btn.textContent = 'Send this review'; }
+    } catch (e) { toast(`Not sent: ${e.message}`, true); btn.disabled = false; btn.classList.remove('working'); btn.textContent = 'Submit review'; }
   } });
-  bar.append(btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted work-sync-status', text: 'Review text is saved in this browser until you send. Only progress is synced to Coverage.' }));
+  bar.append(centralSaveControls(d,r), btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted work-sync-status', text: 'Save work backs up unfinished edits privately. Submit review sends an assessment; it does not publish it automatically.' }));
   return frag(h('div', { class: 'verdict' }, h('h4', { text: 'Overall' }),
     h('div', { class: 'row' }, h('span', { class: 'muted', text: 'This draft should be' }), ['approve', 'agree_defer', 'reject'].map((v) => {
       const disabled = v === 'approve' && approvalBlocked;
@@ -775,6 +780,36 @@ function verdictPanel(d, r, save) {
     h('p', { class: 'small muted', text: '“Kept for more review” submits your assessment and leaves this draft unapproved. It does not refer to other drafts in the queue.' }),
     h('textarea', { rows: 2, placeholder: 'rationale, 1–3 sentences', onchange: (e) => { r.rationale = e.target.value.trim(); save(); } }, esc(r.rationale)),
     h('p', { class: 'small muted', text: DYSPHAGIA ? 'Only a registered approver can approve. Saving an assessment does not publish this finding; publication is a separate step.' : 'Only someone marked approver in the Reviewer team (portal/reviewers.yaml) approves; if that is not you, your verdict is recorded as an opinion the maintainer reads before promoting.' })), bar);
+}
+
+// Save unfinished work centrally without creating a submitted assessment.
+function centralSaveControls(d,r){
+ const area=h('div',{class:'central-save-controls'}),status=h('span',{class:'small central-save-status',role:'status'});
+ const revisionKey=`central-revision:${d.path}`;
+ function refresh(){
+  const saved=state.centralWork?.[d.path];
+  status.textContent=saved?`Central copy saved ${new Date(saved.saved_at).toLocaleString()}${saved.submitted?' (submitted)':''}. Changes since then need Save work.`:state.centralWorkLoaded?'No central copy yet. Changes are saved in this browser.':'Central copies could not be loaded. Your browser copy is retained.';
+  area.replaceChildren(h('button',{class:'btn',text:'Save work',onclick:()=>saveCentral(false)}),status);
+  if(saved&&!saved.submitted)area.append(h('button',{class:'btn',text:'Load saved work',onclick:()=>{
+   store.set(`review-backup:${d.path}:${Date.now()}`,r);store.set(`review:${d.path}`,saved.review);store.set(revisionKey,saved.revision);render();toast('Central copy loaded. The previous browser copy is retained as a backup.');
+  }}));
+ }
+ async function saveCentral(replace){
+  const snapshot=JSON.parse(JSON.stringify(r));store.set(`review:${d.path}`,snapshot);
+  status.textContent='Saving full review to the private workspace…';
+  try{
+   const latest=(await api('saved-work')).work;state.centralWork=latest;state.centralWorkLoaded=true;
+   const current=latest[d.path],known=store.get(revisionKey,null);
+   if(current&&known!==current.revision&&!replace){
+    refresh();status.textContent='A central copy from another session exists. Load saved work, or explicitly replace it with this browser copy.';
+    area.append(h('button',{class:'btn',text:'Save browser copy instead',onclick:()=>saveCentral(true)}));return;
+   }
+   const saved=await api('saved-work',{method:'POST',body:JSON.stringify({id:d.path,review:snapshot,revision:current?.revision||null})});
+   state.centralWork[d.path]=saved;store.set(revisionKey,saved.revision);refresh();
+   status.textContent=JSON.stringify(r)===JSON.stringify(snapshot)?`Saved centrally ${new Date(saved.saved_at).toLocaleTimeString()}. Not submitted or approved.`:'Central copy saved. Newer browser changes still need Save work.';
+  }catch(e){status.textContent=`Not saved centrally: ${e.message}. Your browser copy is retained.`;}
+ }
+ refresh();return area;
 }
 
 // ---- screening ----
@@ -1345,7 +1380,7 @@ async function init() {
       const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
-      startWorkSync();window.addEventListener('hashchange',render);render();
+      await startWorkSync();window.addEventListener('hashchange',render);render();
       setInterval(async()=>{if(!['#/drafts','#/',''].includes(location.hash))return;try{const next=await api('review-aids');if(next.updated_at!==state.reviewAids?.updated_at){await refreshChapterDrafts(next);render();}}catch{}},30000);return;
     }
     const [me, manifest, kbText, bindings] = await Promise.all([api('me'), fetch('manifest.json', fresh).then((r) => r.json()),
@@ -1374,7 +1409,7 @@ async function init() {
     document.getElementById('who').textContent = me.email;
     document.getElementById('footerVersion').textContent = `KB ${manifest.kbCommit || '?'} · ${kb.findings?.length ?? 0} findings in the drafts export · portal built ${manifest.built || '?'}`;
     if (manifest.config?.explorerUrl) document.getElementById('explorerLink').href = manifest.config.explorerUrl;
-    startWorkSync();window.addEventListener('hashchange', render);
+    await startWorkSync();window.addEventListener('hashchange', render);
     render();
   } catch (e) {
     main.replaceChildren(h('div', { class: 'error' }, h('p', {}, h('b', { text: 'The portal could not start.' })), h('p', { text: e.message }), h('p', { class: 'small', text: 'If you reached this page without the Cloudflare Access sign-in, open the portal address again and sign in with the email the maintainer allow-listed.' })));
