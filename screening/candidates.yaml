@@ -275119,6 +275119,7 @@ candidates:
       synthesis criteria. Earlier exclusion preserved; this is not an inclusion or approval.
   doc_type: journal
   doc_type_raw: JOUR/Review
+  pdf_file: C17210_1-s2.0-S0911604421000610-main.pdf
 - id: C17211
   doi: 10.1007/s13760-021-01784-1
   pmid: '34611842'
