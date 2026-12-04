@@ -34,6 +34,8 @@ def packet(paper, directory, prefix):
            'claim':unit['clinical_statement']['text'] if valid_statement(unit,passages) else '',
            'clinical_statement_status':'unverified' if valid_statement(unit,passages) else 'not_written',
            'clinical_statement_sources':unit.get('clinical_statement',{}),
+           'draft_writing_provenance':unit.get('statement_provenance',{}),
+           'source_check':{'checked_by':'Draft writer; not approval','scope':'Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.','remaining':unit.get('statement_source_concerns',[]),'corrections':unit.get('source_corrections',[])},
            'clinical_holds':[x for x in issues(unit,source_records) if x['id'] in BLOCKING_CODES],
            'relationship':unit.get('relation',''),'direction':unit.get('direction',''),'strength':'',
            'source_passages':source,'outcome_measurement':{'status':'needs_source_review','instruments':[]},

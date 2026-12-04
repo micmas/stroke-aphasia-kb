@@ -2,7 +2,7 @@
 import re
 import copy
 
-VERSION = 'dysphagia-clinical-result-v2'
+VERSION = 'dysphagia-clinical-result-v3'
 STATEMENT_FIELDS = ('result_ids', 'population_ids', 'comparison_ids', 'timing_ids', 'qualification_ids')
 BLOCKING_CODES = {'secondary_result', 'outcome_separation', 'methodological_endpoint', 'candidate_structure', 'comparison_separation', 'result_attribution', 'statement_scope', 'study_characteristics', 'predictor_list'}
 
@@ -77,7 +77,12 @@ def issues(unit, sources):
         found.append({'id': code, 'note': note})
     if not valid_statement(unit, sources):
         add('clinical_statement', 'Write a source-supported result sentence: population, one measured outcome, direction or null result, actual comparison and timing. State material missing details explicitly. A pair of labels is not a finding.')
+    if unit.get('statement_scope_status') in {'needs_split','not_current_result','unresolved'}:
+        add('statement_scope','The draft writer could not establish one current-study result: '+unit['statement_scope_status']+'. '+' '.join(unit.get('statement_source_concerns',[])))
     statement_details = unit.get('clinical_statement') or {}
+    from clinical_statistics import statistical_conflicts
+    for note in statistical_conflicts(statement_details.get('text','')):
+        add('statistical_conflict',note)
     if valid_statement(unit, sources):
         missing = statement_details.get('missing_details', [])
         for detail, field in [('population', 'population_ids'), ('timing', 'timing_ids')]:
@@ -95,6 +100,8 @@ def issues(unit, sources):
     outcome = unit.get('outcome', {}).get('text', '').lower()
     statement = (unit.get('clinical_statement') or {}).get('text', '').lower()
     exposure = unit.get('exposure', {}).get('text', '').lower()
+    if unit.get('relation')=='incremental_added_set' and statement and not re.search(r'differ|compar|versus|\bvs\b|than|adding|added|increment',statement):
+        add('statement_scope','This proposal is a comparison or incremental analysis, but the rewritten sentence only describes a standalone result. Preserve the actual comparison, including its null result, instead of substituting a model performance estimate.')
     if re.search(r'(?:several|multiple|various|following|key|independent) (?:independent )?risk factors|risk factors (?:included|include|were)', statement) and unit.get('relation') != 'prediction_performance':
         add('predictor_list', 'This sentence bundles separate predictors. Extract each tested coefficient as its own result with its estimate, uncertainty and adjustment, or retain the explicitly tested joint model as one model result.')
     if not outcome.strip() or outcome == 'outcome requires source review':

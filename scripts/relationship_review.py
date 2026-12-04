@@ -18,7 +18,7 @@ from paper_paths import resolve_paper
 from relationship_evidence import main_text_units, pair_evidence, normalized
 from strict_data import load_json
 
-VERSION = 'relationship-review-v8'
+VERSION = 'relationship-review-v9'
 
 
 def read(path):
@@ -116,7 +116,7 @@ def encode_json_string_controls(text):
     return ''.join(result), positions
 
 
-def _call_once(prompt, schema, directory, model, host, budget, retry=False):
+def _call_once(prompt, schema, directory, model, host, budget, retry=False, images=None):
     prompt += '\nREQUIRED RESPONSE SCHEMA:\n' + json.dumps(schema, separators=(',', ':'))
     directory.mkdir(parents=True)
     write(directory / 'schema.json', schema)
@@ -125,12 +125,13 @@ def _call_once(prompt, schema, directory, model, host, budget, retry=False):
     meta = {'model': model, 'approved': False, 'status': 'failed',
             'prompt_sha256': digest(directory / 'prompt.txt'),
             'schema_sha256': digest(directory / 'schema.json'),
+            'image_sha256': [hashlib.sha256(image).hexdigest() for image in (images or [])],
             'temperature': 0.1 if retry else 0, 'seed': 17 if retry else 7, 'think': False,
             'format': 'json' if retry else 'schema', 'max_output_tokens': budget}
     try:
         response = chat(prompt, model=model, host=host, temperature=meta['temperature'], seed=meta['seed'],
                         think=False, fmt='json' if retry else schema, max_tokens=budget,
-                        num_ctx=32768, timeout=1200)
+                        num_ctx=65536 if images else 32768, timeout=1200, **({'images':images} if images else {}))
         (directory / 'raw.json').write_text(response['text'])
         meta['inference'] = {k: v for k, v in response.items() if k != 'text'}
         if response.get('truncated_input') or response.get('truncated_output'):
@@ -161,13 +162,13 @@ def _call_once(prompt, schema, directory, model, host, budget, retry=False):
         write(directory / 'meta.json', meta)
 
 
-def call(prompt, schema, directory, model, host, budget):
+def call(prompt, schema, directory, model, host, budget, images=None):
     """Two bounded attempts; preserve failures and validate both formats equally."""
     for attempt in range(2):
         folder = directory / f'attempt-{attempt + 1}'
         try:
             result = _call_once(prompt, schema, folder, model, host,
-                                min(10000, budget * (attempt + 1)), retry=bool(attempt))
+                                min(10000, budget * (attempt + 1)), retry=bool(attempt), **({'images':images} if images else {}))
             for name in ('raw.json', 'meta.json', 'prompt.txt', 'schema.json'):
                 (directory / name).write_bytes((folder / name).read_bytes())
             if (folder / 'encoding-repaired.json').exists():
@@ -251,10 +252,6 @@ def proposal_schema(target_ids, supplied_ids, table_ids=(), chapter=None):
     unit = copy.deepcopy(UNIT_SCHEMA)
     for field in ['evidence_ids', 'qualifier_ids', 'context_ids']:
         unit['properties'][field]['items'] = enum(sorted(target_ids if field=='evidence_ids' else supplied_ids))
-    if chapter == 'dysphagia':
-        from dysphagia_quality import statement_schema
-        unit['properties']['clinical_statement'] = statement_schema(supplied_ids)
-        unit['required'].append('clinical_statement')
     context_only = supplied_ids - target_ids
     unit['properties']['context_ids'] = array(enum(sorted(context_only)), 80) if context_only else {'type':'array','maxItems':0,'items':{'type':'string'}}
     unit['properties']['evidence_ids']['minItems'] = 1
@@ -267,11 +264,7 @@ def proposal_schema(target_ids, supplied_ids, table_ids=(), chapter=None):
 def proposal_prompt(chapter=None):
     if chapter != 'dysphagia':
         return PROPOSAL_PROMPT
-    from dysphagia_quality import STATEMENT_PROMPT
-    # Selection fields stay literal; only the explicitly sourced statement is prose.
-    return PROPOSAL_PROMPT.replace('for a neuroimaging clinical KB', 'for a swallowing clinical KB').replace(
-        'NO summaries, quotes or numeric values.',
-        'Keep selection fields literal. Only clinical_statement may contain a source-supported result sentence and reported numbers.') + STATEMENT_PROMPT
+    return PROPOSAL_PROMPT.replace('for a neuroimaging clinical KB', 'for a swallowing clinical KB')
 
 
 def chapter_candidates(data, sources, chapter=None):
@@ -561,7 +554,7 @@ def review_one(run_dir, row, output, model, host, budget, tags):
         raise ValueError('Review requires a recorded model digest different from both extractors')
     code = {p.name: digest(p) for p in [Path(__file__), Path(__file__).with_name('relationship_evidence.py'),
             Path(__file__).with_name('ollama_client.py'), Path(__file__).with_name('strict_data.py'),
-            Path(__file__).with_name('dysphagia_quality.py')]}
+            Path(__file__).with_name('dysphagia_quality.py'),Path(__file__).with_name('dysphagia_draft_writer.py'),Path(__file__).with_name('draft_table_context.py'),Path(__file__).with_name('clinical_statistics.py')]}
     binding = {'version': VERSION, 'chapter': chapter, 'input_hashes': hashes, 'code': code,
                'model': model, 'model_digest': reviewer_digest,
                'host': normalize_host(host), 'max_output_tokens': budget}
@@ -701,6 +694,10 @@ def review_one(run_dir, row, output, model, host, budget, tags):
                 issues.append('Unaccounted source passage ' + sid)
             if len(data['units']) == 24:
                 issues.append(f'Window {number} reached the unit cap; completeness requires inspection')
+        if chapter=='dysphagia':
+            from dysphagia_draft_writer import write_statement
+            pdf=resolve_paper(Path(row['pdf']).parent,Path(row['pdf']).name)
+            units=[write_statement(unit,sources,frame,tables,pdf,output/'clinical-statements'/unit['id'],model,host,min(budget,6000)) for unit in units]
         for unit in units:
             label = normalized(unit['exposure']['text']); outcome = normalized(unit['outcome']['text'])
             unit['conditional_or_conflicting_unit_ids'] = [other['id'] for other in units if other is not unit and label and
