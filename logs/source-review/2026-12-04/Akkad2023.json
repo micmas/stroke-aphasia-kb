@@ -81,6 +81,6 @@
   "approval_status": "Existing human source checks and approval requests preserved. No new human approval recorded by this audit.",
   "application": {
     "phonology": "Existing human approval applied via promote.py after exact replay verification of the submitted passage-only changes.",
-    "executive": "Duplicate of canonical lifc_executive_cluster f1; held."
+    "executive": "Superseded duplicate, marked rejected via promote.py by model:gpt-6. Existing human-approved lifc_executive_cluster f1 remains unchanged; draft and approval-request history preserved."
   }
 }

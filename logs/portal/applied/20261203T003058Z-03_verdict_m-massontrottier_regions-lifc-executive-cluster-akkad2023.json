@@ -139,5 +139,10 @@
  "reviewer": "m.massontrottier@uq.edu.au",
  "reviewer_name": null,
  "submitted": "2026-12-03T00:30:58.179Z",
- "portal": 1
+ "portal": 1,
+ "_outcome": {
+  "status": "recorded",
+  "message": "Recorded repeat submission for an already-promoted draft. Existing canonical regions/lifc_executive_cluster.md is approved and already contains the exact requested corrected passage. No additional finding or approval created.",
+  "at": "2026-12-04T03:35:41.466677+00:00"
+ }
 }

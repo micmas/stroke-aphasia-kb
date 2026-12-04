@@ -376,7 +376,7 @@
       "proposal": "R008",
       "path": "drafts/ingredients/word_class_effect__Alyahya2018NounVerb__R008.md",
       "original_sha256": "798d22bbde495aa2911bbf6d31097dfa8b088618271882b9db53f4cf20b61b47",
-      "reviewed_sha256": "bdf930c9f746ee91aa557188d0904e4bbe6a0c4f69c4423212c19109c9ddfbae",
+      "reviewed_sha256": "372040839542191e5d9937b5e612dd62d55aa4aeabd9134ca37164c9c168491e",
       "verdict": "duplicate_hold",
       "checked_pages": [
         6,
@@ -441,7 +441,8 @@
           "normalized_text_match": true
         }
       ],
-      "approved": false
+      "approved": false,
+      "disposition": "Superseded duplicate, marked rejected via promote.py by model:gpt-6; original file and review history retained, no study excluded."
     },
     {
       "proposal": "R009",
@@ -651,7 +652,7 @@
       "proposal": "R013",
       "path": "drafts/predictors/noun_verb_processing_pca__Alyahya2018NounVerb__R013.md",
       "original_sha256": "78911b331c8283590ff94ce1ae88ad83ac62a003c48051ccf0d9302bbf4faf3c",
-      "reviewed_sha256": "893438530aacb9dbc2a5a0f385cc29d119fbabc3fdeef62423524e2da15d0f51",
+      "reviewed_sha256": "c46e6e6b914275ca7ae79202e9304daa8b65054ce820a3f7995ac09909b67c4f",
       "verdict": "duplicate_hold",
       "checked_pages": [
         8,
@@ -705,7 +706,8 @@
           "normalized_text_match": true
         }
       ],
-      "approved": false
+      "approved": false,
+      "disposition": "Superseded duplicate, marked rejected via promote.py by model:gpt-6; original file and review history retained, no study excluded."
     },
     {
       "proposal": "R014",
@@ -954,7 +956,7 @@
       "proposal": "R018",
       "path": "drafts/regions/naming_vs_comprehension_cluster__Alyahya2018NounVerb__R018.md",
       "original_sha256": "73175da7fb9dfd07d7588336351ab6b2b837e842461f5931f07fa0f42c5b6e76",
-      "reviewed_sha256": "ea5d8437ef9b8bd9aea0c80e75d81d092425418e375a8e1191a801e863b176ec",
+      "reviewed_sha256": "c68d33c9af09b71ec2f1c31969ee49e5311b5af69b5cd76dd545f986b74e06c4",
       "verdict": "supported_multiple_contrasts",
       "checked_pages": [
         6,
@@ -962,7 +964,7 @@
         10,
         11
       ],
-      "assessment": "Naming and comprehension each sum noun/verb scores. Direct contrast voxel p=.001, cluster FWE p<.05. Naming>comprehension and reverse-null are distinct contrasts; Figures4/Table5 support the direction. Regional association is not proof of a causal task-specific module.",
+      "assessment": "Naming and comprehension each sum noun/verb scores. Direct contrast voxel p=.001, cluster FWE p<.05. Naming>comprehension and reverse-null are distinct contrasts; Figures4/Table5 support the direction. Regional association is not proof of a causal task-specific module. Table5 supports the listed peaks and contrast direction; planum polare and anterior arcuate labels in this claim are from Results prose on PDF page9, not separate peaks in that table.",
       "before": {
         "claim": "The left angular gyrus, posterior supramarginal gyrus, parietal operculum cortex, planum temporale, planum polare, anterior middle temporal gyrus, frontal pole, and orbito-frontal cortex, and the white matter tracts corresponding to the anterior segment of the arcuate fasciculus were related to naming over-and-above comprehension, whereas no regions were associated with comprehension over-and-above naming.",
         "outcome_measurement": {
@@ -1016,7 +1018,7 @@
       "proposal": "R020",
       "path": "drafts/predictors/pca_language_cognitive_factors__Alyahya2018NounVerb__R020.md",
       "original_sha256": "030e510a3db8032bb61554956385bb5608856e96464e07ce4ade830559314396",
-      "reviewed_sha256": "594e1a55ab0298d38edd79c92b4dd3362f5fe2d6a303935191413adf578ca01b",
+      "reviewed_sha256": "9d8bc56168d9f80927358d0d932f92a8edc40caa57e31d7210a5bdc7360377b6",
       "verdict": "supported_with_threshold_qualification",
       "checked_pages": [
         5,
@@ -1026,7 +1028,7 @@
         11,
         12
       ],
-      "assessment": "Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for four factors; executive factor only at relaxed voxel p=.005 with cluster FWE p<.05 (Table6 footnote). Table6/Results use overlapping but not identical anatomy labels. Do not read every named region as a separate independently tested effect. Volume-adjusted results belong to R022.",
+      "assessment": "Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for four factors; executive factor only at relaxed voxel p=.005 with cluster FWE p<.05 (Table6 footnote). Table6/Results use overlapping but not identical anatomy labels. Do not read every named region as a separate independently tested effect. Volume-adjusted results belong to R022. Statistical adjustment does not imply anatomically exclusive regions: several named regions occur across factors, including parietal operculum in phonological production and fluency.",
       "before": {
         "claim": "Voxel-based correlational mapping of PCA factor scores identified unique neural correlates for phonological production (parietal operculum cortex), phonological recognition (left posterior superior temporal gyrus, Heschl's gyrus, posterior superior and inferior temporal gyri), semantics (left superior lateral occipital cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole, and precuneus), and fluency (left frontal and parietal regions including anterior supramarginal gyrus, central opercular cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal tract, and internal capsule). No significant clusters were identified for the executive function factor at the standard threshold, although it correlated with left frontal regions (left superior frontal gyrus, paracingulate gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.",
         "outcome_measurement": {
@@ -1036,7 +1038,7 @@
         },
         "notes": "Exposure measurement: Factor scores derived from a principal component analysis (PCA) of a neuropsychological battery including noun/verb production and comprehension tests, PALPA subtests, Cambridge Semantic Battery, Boston Naming Test, synonym judgment tests, Comprehensive Aphasia Test, and cognitive tests (Brixton Spatial Rule Anticipation Task, digit span, Raven's Coloured Progressive Matrices), and 'Cookie theft' fluency measures. Factors were orthogonalized using varimax rotation; VBCM analysis entered all factors simultaneously to identify unique correlations; Standard threshold for PCA-VBCM was p = 0.001 voxel-level, cluster-level corrected using FWE p < 0.05; Executive function factor results were obtained at a relaxed threshold of p = 0.005 voxel-level, cluster corrected using FWE p < 0.05. Additional metadata has not been transcribed; review the pending-field flags before approval. PDF image reading (P3-S2-C4, two-model agreement, human verification pending): Participants\n\nForty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia participated in this study (34 males and 14 females) Original text-layer quotation is preserved below. PDF image reading (P3-S2-C8, two-model agreement, human verification pending): . They were recruited on the basis that they\nhad a single left hemispheric stroke and were at least 12 months post-\nstroke Original text-layer quotation is preserved below. Reconcile this new analysis with earlier drafts and source-review decisions for the paper; new candidate IDs do not carry earlier decisions forward."
       },
-      "after_claim": "Voxel-based correlational mapping of PCA factor scores identified unique neural correlates for phonological production (parietal operculum cortex), phonological recognition (left posterior superior temporal gyrus, Heschl's gyrus, posterior superior and inferior temporal gyri), semantics (left superior lateral occipital cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole, and precuneus), and fluency (left frontal and parietal regions including anterior supramarginal gyrus, central opercular cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal tract, and internal capsule). No significant clusters were identified for the executive function factor at the standard threshold, although it correlated with left frontal regions (left superior frontal gyrus, paracingulate gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.",
+      "after_claim": "Voxel-based correlational mapping of PCA factor scores identified tissue correlates associated with each factor after accounting for the other factors in the same model: phonological production (parietal operculum cortex), phonological recognition (left posterior superior temporal gyrus, Heschl's gyrus, posterior superior and inferior temporal gyri), semantics (left superior lateral occipital cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole, and precuneus), and fluency (left frontal and parietal regions including anterior supramarginal gyrus, central opercular cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal tract, and internal capsule). No significant clusters were identified for the executive function factor at the standard threshold, although it correlated with left frontal regions (left superior frontal gyrus, paracingulate gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.",
       "passage_checks": [
         {
           "index": 0,
@@ -1298,5 +1300,17 @@
     "Several drafts bundle multiple outcomes or contrasts; these remain explicitly labelled and cannot be counted as independent studies.",
     "Shared cohort across related publications must be reconciled before evidence synthesis.",
     "Existing human decisions are retained as history; scientific revisions do not inherit approval."
-  ]
+  ],
+  "independent_check": {
+    "reviewer": "Claude Code",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "scope": "Independent textual comparison of all21 revised claims/assessments against supplied main-paper pages3-14; no independent visual review or human approval.",
+    "findings": [
+      "R020: distinguish adjusted associations from anatomical exclusivity; clarified.",
+      "R018: distinguish prose-only anatomy labels from table peaks; clarified."
+    ],
+    "other_findings": "No additional confirmed substantive issues; known source ambiguities remain held."
+  }
 }

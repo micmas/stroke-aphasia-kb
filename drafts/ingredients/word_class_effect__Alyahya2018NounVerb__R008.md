@@ -8,27 +8,31 @@ findings:
     status: behaviour_label_present
     category: behaviour_or_language_construct
     original_target: naming_and_comprehension_accuracy
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
     status: identified
     instruments:
-    - name: Picture naming and picture-to-word matching tasks; distinct task scores retained
-    note: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do not publish this as
-      additional independent evidence. Agent source verification; not human approval.
+    - name: Picture naming and picture-to-word matching tasks; distinct task scores
+        retained
+    note: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+      not publish this as additional independent evidence. Agent source verification;
+      not human approval.
   target: naming_and_comprehension_accuracy
   target_kind: impairment
-  claim: There was no significant difference between noun and verb performance on naming or comprehension
-    tests for the group as a whole when using matched materials, and no significant association was found
-    between word class processing and aphasia group (fluent vs non-fluent).
+  claim: There was no significant difference between noun and verb performance on
+    naming or comprehension tests for the group as a whole when using matched materials,
+    and no significant association was found between word class processing and aphasia
+    group (fluent vs non-fluent).
   direction: no_effect
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric stroke)
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -39,14 +43,14 @@ findings:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
   author_limitations:
-  - The lack of word class effect was confirmed after controlling for imageability and other factors in
-    a regression model
+  - The lack of word class effect was confirmed after controlling for imageability
+    and other factors in a regression model
   evidence_quality: cohort
   strength: weak
-  notes: 'Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do not publish this as
-    additional independent evidence. Sample: 48 people with chronic aphasia after a single left-hemisphere
-    stroke, at least12 months post-stroke. Concurrent assessment, not treatment response. Source review:
-    logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+    not publish this as additional independent evidence. Sample: 48 people with chronic
+    aphasia after a single left-hemisphere stroke, at least12 months post-stroke.
+    Concurrent assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -187,7 +191,7 @@ findings:
     via: source-review
     record: logs/source-review/2026-12-04/Alyahya2018NounVerb.json
 schema_version: '2.8'
-status: draft
+status: rejected
 created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
@@ -495,31 +499,40 @@ relationship_review:
       held_frame_selections:
       - slot: dependent_variable_statement
         source_id: P6-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S1-C13
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C4
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P6-S2-C5
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C9
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: dependent_variable_statement
         source_id: P7-S1-C11
-        reason: Requires a Methods outcome definition; model selection retained for inspection only
+        reason: Requires a Methods outcome definition; model selection retained for
+          inspection only
       - slot: validation
         source_id: P3-S4-C10
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       - slot: validation
         source_id: P4-S1-C1
-        reason: No validation-design cue; inspect the source rather than inferring a design
+        reason: No validation-design cue; inspect the source rather than inferring
+          a design
       empty_frame_slots_require_confirmation:
       - validation
       - explicitly_not_adjusted
@@ -546,8 +559,8 @@ relationship_review:
       source_anomalies: []
       visual_review_required:
         scope: All main-paper figures and table crops
-        note: Automatic crops and matching transcriptions do not certify visual completeness. Figures
-          are not automatically interpreted.
+        note: Automatic crops and matching transcriptions do not certify visual completeness.
+          Figures are not automatically interpreted.
         caption_candidate_units:
         - P5-S3
         - P5-S4
@@ -561,7 +574,8 @@ relationship_review:
         - P9-S3
         - P11-S2
         - P12-S1
-      approval: Not performed. Structural checks and model selections do not establish semantic correctness.
+      approval: Not performed. Structural checks and model selections do not establish
+        semantic correctness.
     candidate_discovery:
       model: gemma4:31b
       model_digest: 92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49
@@ -576,7 +590,8 @@ relationship_review:
       result_indexes:
       - 0
       - 1
-      reason: States no performance differences between noun and verb production/comprehension when matched.
+      reason: States no performance differences between noun and verb production/comprehension
+        when matched.
     - source_id: P1-S1-C11
       disposition: represented
       result_indexes:
@@ -833,12 +848,14 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Phonological recognition associated with left posterior superior temporal gyrus, etc.
+      reason: Phonological recognition associated with left posterior superior temporal
+        gyrus, etc.
     - source_id: P9-S2-C7
       disposition: represented
       result_indexes:
       - 20
-      reason: Semantic factor associated with left superior lateral occipital cortex, etc.
+      reason: Semantic factor associated with left superior lateral occipital cortex,
+        etc.
     - source_id: P9-S2-C8
       disposition: represented
       result_indexes:
@@ -848,7 +865,8 @@ relationship_review:
       disposition: represented
       result_indexes:
       - 20
-      reason: Executive function factor associated with left frontal regions at lower threshold.
+      reason: Executive function factor associated with left frontal regions at lower
+        threshold.
     - source_id: P9-S3-C2
       disposition: represented
       result_indexes:
@@ -1122,8 +1140,9 @@ relationship_review:
     - P14-S2-C8
     - P14-S2-C9
     - P14-S2-C10
-    pending_policy: Every result passage without direct candidate evidence remains pending, including
-      model-labelled background and restatements; those labels never certify completeness.
+    pending_policy: Every result passage without direct candidate evidence remains
+      pending, including model-labelled background and restatements; those labels
+      never certify completeness.
     tables_requiring_review:
     - TABLE-1-page-4-2
     - TABLE-2-page-3-1
@@ -1136,8 +1155,8 @@ relationship_review:
     - TABLE-6-page-9-6
     paper_complete: false
     approved: false
-    policy: New candidates require independent source checks; coverage dispositions are model suggestions.
-      No original outputs changed.
+    policy: New candidates require independent source checks; coverage dispositions
+      are model suggestions. No original outputs changed.
   study_frame:
     slots:
       analysed_sample:
@@ -1217,37 +1236,47 @@ relationship_review:
     held_selections:
     - slot: dependent_variable_statement
       source_id: P6-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S1-C13
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C4
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P6-S2-C5
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C9
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: dependent_variable_statement
       source_id: P7-S1-C11
-      reason: Requires a Methods outcome definition; model selection retained for inspection only
+      reason: Requires a Methods outcome definition; model selection retained for
+        inspection only
     - slot: validation
       source_id: P3-S4-C10
-      reason: No validation-design cue; inspect the source rather than inferring a design
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
     - slot: validation
       source_id: P4-S1-C1
-      reason: No validation-design cue; inspect the source rather than inferring a design
-    policy: All slots and enums remain unverified. Held selections are not evidence of absence. Original
-      response is preserved in frame/raw.json.
+      reason: No validation-design cue; inspect the source rather than inferring a
+        design
+    policy: All slots and enums remain unverified. Held selections are not evidence
+      of absence. Original response is preserved in frame/raw.json.
   approved: false
   source_check:
     profile: core
-    scope: Independent model text review of core meaning; not human approval or complete PDF verification
+    scope: Independent model text review of core meaning; not human approval or complete
+      PDF verification
     binding:
       profile: core
       version: core-source-check-v3
@@ -1279,43 +1308,47 @@ relationship_review:
       own_result_source_ids:
       - P6-S4-C9
       - P7-S1-C4
-      source_result: A 2x2x2 mixed ANOVA on accuracy with word class (nouns vs verbs), task (production
-        vs comprehension), and aphasia group (fluent vs non-fluent) found no significant main effect of
-        word class. This null result was confirmed in the discussion as an absence of association between
-        word class processing and aphasia groups when using matched materials.
+      source_result: A 2x2x2 mixed ANOVA on accuracy with word class (nouns vs verbs),
+        task (production vs comprehension), and aphasia group (fluent vs non-fluent)
+        found no significant main effect of word class. This null result was confirmed
+        in the discussion as an absence of association between word class processing
+        and aphasia groups when using matched materials.
       result_status: not_detected
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis is the mixed ANOVA on word class. The source (P6-S4-C6, P6-S4-C9)
-            describes a 2x2x2 mixed ANOVA with word class as a within-subject factor. The draft correctly
-            identifies this as the analysis in question.
+          reason: The selected analysis is the mixed ANOVA on word class. The source
+            (P6-S4-C6, P6-S4-C9) describes a 2x2x2 mixed ANOVA with word class as
+            a within-subject factor. The draft correctly identifies this as the analysis
+            in question.
           source_ids:
           - P6-S4-C6
           - P6-S4-C9
         direction:
           answer: fits
-          reason: The source explicitly states 'no significant effect of word class' (P6-S4-C9) and 'lack
-            of word class effect' (P7-S1-C4). The draft's 'no_effect' direction accurately reflects this
-            null finding for the matched materials.
+          reason: The source explicitly states 'no significant effect of word class'
+            (P6-S4-C9) and 'lack of word class effect' (P7-S1-C4). The draft's 'no_effect'
+            direction accurately reflects this null finding for the matched materials.
           source_ids:
           - P6-S4-C9
           - P7-S1-C4
         construct:
           answer: fits
-          reason: The exposure is word class (nouns vs verbs) and the outcome is accuracy on naming and
-            comprehension tasks. The source confirms these variables in the ANOVA (P6-S4-C6). The patient
-            measurement is behavioral accuracy (non_imaging), not imaging data, which is correct for this
-            specific behavioral analysis.
+          reason: The exposure is word class (nouns vs verbs) and the outcome is accuracy
+            on naming and comprehension tasks. The source confirms these variables
+            in the ANOVA (P6-S4-C6). The patient measurement is behavioral accuracy
+            (non_imaging), not imaging data, which is correct for this specific behavioral
+            analysis.
           source_ids:
           - P6-S4-C6
           - P6-S4-C9
         qualifications:
           answer: fits
-          reason: The draft includes the critical qualification that a noun advantage emerged with unmatched
-            items (P7-S1-C7) and notes individual patient exceptions (P6-S3-C2, P6-S3-C4). It also notes
-            the regression confirmation (P7-S1-C12). These qualifiers are present and accurate.
+          reason: The draft includes the critical qualification that a noun advantage
+            emerged with unmatched items (P7-S1-C7) and notes individual patient exceptions
+            (P6-S3-C2, P6-S3-C4). It also notes the regression confirmation (P7-S1-C12).
+            These qualifiers are present and accurate.
           source_ids:
           - P7-S1-C7
           - P6-S3-C2
@@ -1323,9 +1356,10 @@ relationship_review:
           - P7-S1-C12
         missing_material_caveat:
           answer: fits
-          reason: 'The draft captures the main caveats: the null is specific to matched materials, and
-            the effect appears with unmatched items. It does not omit material caveats that would change
-            the interpretation of the null result for the matched set.'
+          reason: 'The draft captures the main caveats: the null is specific to matched
+            materials, and the effect appears with unmatched items. It does not omit
+            material caveats that would change the interpretation of the null result
+            for the matched set.'
           source_ids:
           - P7-S1-C7
           - P7-S1-C12
@@ -1334,7 +1368,8 @@ relationship_review:
       reason: All five core checks fit the source.
       material_issues: []
     pending_details:
-    - Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.
+    - Detailed statistics, atlas/reference-space and structured confounder metadata
+      not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
     normalizations:
@@ -1404,8 +1439,8 @@ relationship_review:
         transcription: 'Participants
 
 
-          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke) with chronic aphasia
-          participated in this study (34 males and 14 females)'
+          Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
+          with chronic aphasia participated in this study (34 males and 14 females)'
       P3-S2-C8:
         binding:
           version: prose-images-v14
@@ -1455,12 +1490,12 @@ reviewer_marks:
   status: done
   by: agent:relationship-converter
   date: '2026-11-20'
-  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor roles, all qualifiers,
-    source audit issues and main-PDF tables/figures; check missing results. This model proposal is not
-    verified.'
-  result: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do not publish this as
-    additional independent evidence. Reviewed against the main PDF; specific unresolved issues are separate
-    marks. Not final approval.
+  note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
+    roles, all qualifiers, source audit issues and main-PDF tables/figures; check
+    missing results. This model proposal is not verified.'
+  result: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+    not publish this as additional independent evidence. Reviewed against the main
+    PDF; specific unresolved issues are separate marks. Not final approval.
   resolved_by: agent:codex
   resolved_on: '2026-12-04'
 - id: source-audit-20261204
@@ -1475,11 +1510,18 @@ reviewer_marks:
   by: agent:codex
   date: '2026-12-04'
   status: pending
-  note: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do not publish this as
-    additional independent evidence. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+  note: Summary repeats R001/R002 group nulls and R007 aphasia-group analysis. Do
+    not publish this as additional independent evidence. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
   result: Reconcile duplicate before promotion.
----
+reviewer: model:gpt-6
+reviewed_on: '2026-12-04'
+notes: '
 
+
+  Rejected 2026-12-04 by model:gpt-6: Duplicate summary of R001, R002 and R007, verified
+  against Results pages 6–7. Superseded for review purposes, not rejection of the
+  study. Source audit: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+---
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

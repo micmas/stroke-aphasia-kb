@@ -16,24 +16,27 @@ findings:
     status: identified
     instruments:
     - name: Varimax-rotated PCA of language and cognitive assessments; factor loadings in Table4
-    note: Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for
+    note: 'Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for
       four factors; executive factor only at relaxed voxel p=.005 with cluster FWE p<.05 (Table6 footnote).
       Table6/Results use overlapping but not identical anatomy labels. Do not read every named region
       as a separate independently tested effect. Volume-adjusted results belong to R022. Agent source
-      verification; not human approval.
+      verification; not human approval. Statistical adjustment does not imply anatomically exclusive regions:
+      several named regions occur across factors, including parietal operculum in phonological production
+      and fluency.'
   target: neural_correlates
   target_kind: region
-  claim: Voxel-based correlational mapping of PCA factor scores identified unique neural correlates for
-    phonological production (parietal operculum cortex), phonological recognition (left posterior superior
-    temporal gyrus, Heschl's gyrus, posterior superior and inferior temporal gyri), semantics (left superior
-    lateral occipital cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior
-    temporal gyrus, anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole,
-    and precuneus), and fluency (left frontal and parietal regions including anterior supramarginal gyrus,
-    central opercular cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare,
-    parietal operculum cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal
-    tract, and internal capsule). No significant clusters were identified for the executive function factor
-    at the standard threshold, although it correlated with left frontal regions (left superior frontal
-    gyrus, paracingulate gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.
+  claim: 'Voxel-based correlational mapping of PCA factor scores identified tissue correlates associated
+    with each factor after accounting for the other factors in the same model: phonological production
+    (parietal operculum cortex), phonological recognition (left posterior superior temporal gyrus, Heschl''s
+    gyrus, posterior superior and inferior temporal gyri), semantics (left superior lateral occipital
+    cortex, occipital fusiform gyrus, temporal occipital fusiform cortex, anterior inferior temporal gyrus,
+    anterior temporal fusiform cortex, anterior middle temporal gyrus, temporal pole, and precuneus),
+    and fluency (left frontal and parietal regions including anterior supramarginal gyrus, central opercular
+    cortex, pre- and post-central gyri, posterior para-hippocampal gyrus, planum polare, parietal operculum
+    cortex, and white matter tracts corresponding to frontal aslant tract, cortico-spinal tract, and internal
+    capsule). No significant clusters were identified for the executive function factor at the standard
+    threshold, although it correlated with left frontal regions (left superior frontal gyrus, paracingulate
+    gyrus, supplementary motor cortex, and pre-central gyrus) at a relaxed threshold.'
   direction: likely
   relationship: correlational
   method: VBCM
@@ -58,7 +61,9 @@ findings:
     Table6/Results use overlapping but not identical anatomy labels. Do not read every named region as
     a separate independently tested effect. Volume-adjusted results belong to R022. Sample: 48 people
     with chronic aphasia after a single left-hemisphere stroke, at least12 months post-stroke. Concurrent
-    assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+    assessment, not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.
+    Statistical adjustment does not imply anatomically exclusive regions: several named regions occur
+    across factors, including parietal operculum in phonological production and fluency.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -1621,10 +1626,12 @@ reviewer_marks:
   by: agent:codex
   date: '2026-12-04'
   status: done
-  note: Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for
+  note: 'Five separate PCA associations bundled together. Standard voxel p=.001, cluster FWE p<.05 for
     four factors; executive factor only at relaxed voxel p=.005 with cluster FWE p<.05 (Table6 footnote).
     Table6/Results use overlapping but not identical anatomy labels. Do not read every named region as
     a separate independently tested effect. Volume-adjusted results belong to R022. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+    Statistical adjustment does not imply anatomically exclusive regions: several named regions occur
+    across factors, including parietal operculum in phonological production and fluency.'
   result: Source verified; revised finding remains subject to human approval.
 ---
 

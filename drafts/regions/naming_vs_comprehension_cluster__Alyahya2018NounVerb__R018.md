@@ -19,7 +19,8 @@ findings:
     note: Naming and comprehension each sum noun/verb scores. Direct contrast voxel p=.001, cluster FWE
       p<.05. Naming>comprehension and reverse-null are distinct contrasts; Figures4/Table5 support the
       direction. Regional association is not proof of a causal task-specific module. Agent source verification;
-      not human approval.
+      not human approval. Table5 supports the listed peaks and contrast direction; planum polare and anterior
+      arcuate labels in this claim are from Results prose on PDF page9, not separate peaks in that table.
   target: naming_performance
   target_kind: impairment
   claim: The left angular gyrus, posterior supramarginal gyrus, parietal operculum cortex, planum temporale,
@@ -51,7 +52,9 @@ findings:
     p<.05. Naming>comprehension and reverse-null are distinct contrasts; Figures4/Table5 support the direction.
     Regional association is not proof of a causal task-specific module. Sample: 48 people with chronic
     aphasia after a single left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
-    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json. Table5
+    supports the listed peaks and contrast direction; planum polare and anterior arcuate labels in this
+    claim are from Results prose on PDF page9, not separate peaks in that table.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -1480,6 +1483,8 @@ reviewer_marks:
   note: Naming and comprehension each sum noun/verb scores. Direct contrast voxel p=.001, cluster FWE
     p<.05. Naming>comprehension and reverse-null are distinct contrasts; Figures4/Table5 support the direction.
     Regional association is not proof of a causal task-specific module. See logs/source-review/2026-12-04/Alyahya2018NounVerb.json
+    Table5 supports the listed peaks and contrast direction; planum polare and anterior arcuate labels
+    in this claim are from Results prose on PDF page9, not separate peaks in that table.
   result: Source verified; revised finding remains subject to human approval.
 ---
 
