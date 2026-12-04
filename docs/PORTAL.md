@@ -616,3 +616,29 @@ a current result. These are correction holds, not evidence exclusions; the origi
 passages and model attempts remain available. Resolve them in a corrected candidate
 version, then review that version. A source-note checkbox alone does not split a
 combined result or turn background prose into a study finding.
+
+### Dysphagia annotated sources
+
+Private review packets name `annotated_pdf` and use it as the default `pdf`, retaining
+`original_pdf` and the original source SHA-256. The shared viewer opens the annotated copy and
+reports unlocated passages. Source PDFs are never edited. Annotation caches retain
+placed/missed passage reports and use a content hash of the source, passages and
+annotation code. Highlights locate selected evidence; they do not verify a claim
+or establish extraction completeness.
+
+For already reviewed packets, use `scripts/sync_dysphagia_annotations.py BATCH`
+with the existing Cloudflare authentication. It reads the live packet, publishes
+an annotated copy and updates only its PDF metadata, preserving finding content
+and review bindings. The normal review-aid publisher also generates annotated
+copies for new packets. Do not regenerate scientific findings just to add highlights.
+
+Both supported publishers acquire the same D1 `review_publication_lock` before
+reading or changing live publication metadata. This serializes publication across
+machines; browser review saves use separate storage and remain available. The lock
+does not expire automatically: if a publisher is killed, confirm it has stopped
+before clearing its `review-aids` lock row. Do not write packets or the index with
+ad hoc upload commands that bypass this lock. The annotation-only publisher does
+not rewrite the paper index. The normal publisher refuses to overwrite a packet
+whose source, findings or review bindings differ; use a new versioned batch for
+new scientific evidence. Cached annotations are staged from a source snapshot and
+checked for unchanged page count and text before being committed to the cache.

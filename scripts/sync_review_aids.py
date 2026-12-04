@@ -1,9 +1,22 @@
 """Upload completed local Dysphagia review aids privately; never approve findings."""
+import contextlib
 import argparse, datetime, gzip, hashlib, html, json, mimetypes, os, re, subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from collect_open_access import R2
+from review_publish_lock import publication_lock
 from build_review_packet import packet
+from annotate_review_packet import annotated_packet
+
+def check_existing_packets(store,objects):
+    # Reusing a batch name must never silently replace evidence that someone reviewed.
+    for key,(data,_,_) in objects.items():
+        if not key.endswith('/reviewer.json'):continue
+        previous=store.call('GET',key+'.gz')
+        if previous is None:continue
+        old=json.loads(gzip.decompress(previous));new=json.loads(data)
+        if any(old.get(field)!=new.get(field) for field in ('findings','bindings')) or old['paper']['sha256']!=new['paper']['sha256']:
+            raise ValueError('Existing review evidence differs; publish a new versioned batch instead of overwriting '+key)
 
 def prepare(batch):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+',batch.name): raise ValueError('Invalid batch name')
@@ -40,7 +53,15 @@ def prepare(batch):
         for name in ('audit.json','evidence.json','study-frame.json','proposals.json','status.json','worklist.json','measurement-audit.json','measurement-sources.json'):
             p=directory/name
             if p.exists(): objects[prefix+name]=(p.read_bytes(),'application/json',True)
-        objects[prefix+'reviewer.json']=(json.dumps(packet(paper,directory,prefix),ensure_ascii=False).encode(),'application/json',True)
+        reviewer=packet(paper,directory,prefix)
+        annotated,annotation=annotated_packet(reviewer,paper['pdf'],batch/'annotations'/key)
+        if annotated:
+            data=annotated.read_bytes();name='assets/'+hashlib.sha256(data).hexdigest()+'.pdf'
+            objects[prefix+name]=(data,'application/pdf',False)
+            reviewer['paper'].update({'original_pdf':reviewer['paper']['pdf'],'pdf':'/'+prefix+name,'annotated_pdf':'/'+prefix+name,
+                'annotation_passages_placed':len(annotation['placed']),'annotation_passages_missed':len(annotation['missed'])})
+        objects[prefix+'annotation-audit.json']=(json.dumps(annotation).encode(),'application/json',True)
+        objects[prefix+'reviewer.json']=(json.dumps(reviewer,ensure_ascii=False).encode(),'application/json',True)
         entries.append({'packet':'/'+prefix+'reviewer.json','id':paper['record_id'],'title':paper.get('title') or key,'batch':batch.name,'status':'requires_source_review','approved':False,'review':'/'+prefix+'review.html','audit':'/'+prefix+'audit.json','source_sha256':paper['pdf_sha256']})
     if not entries: raise ValueError('No completed review aids found')
     return objects,entries
@@ -55,16 +76,18 @@ def main():
     if wrangler and Path(wrangler).is_file(): os.environ['STROKE_KB_WRANGLER']=wrangler
     objects,entries=prepare(args.batch.resolve()); raw=stored=0
     r2=R2('dysphagia-kb-private') if args.upload else None
-    for key,(data,kind,compress) in objects.items():
-        payload=gzip.compress(data,mtime=0) if compress else data; raw+=len(data);stored+=len(payload)
+    with publication_lock(r2) if r2 else contextlib.nullcontext():
+        if r2:check_existing_packets(r2,objects)
+        for key,(data,kind,compress) in objects.items():
+            payload=gzip.compress(data,mtime=0) if compress else data; raw+=len(data);stored+=len(payload)
+            if r2:
+                remote=key+('.gz' if compress else '')
+                r2.call('PUT',remote,payload,content_type='application/gzip' if compress else kind)
+                check=r2.call('GET',remote)
+                if check!=payload:raise RuntimeError('Upload verification failed: '+key)
         if r2:
-            remote=key+('.gz' if compress else '')
-            r2.call('PUT',remote,payload,content_type='application/gzip' if compress else kind)
-            check=r2.call('GET',remote)
-            if check!=payload:raise RuntimeError('Upload verification failed: '+key)
-    if r2:
-        index=r2.get('review-aids/index.json',{'papers':[]})
-        merged={p['id']:p for p in index['papers']};merged.update({p['id']:p for p in entries})
-        r2.put('review-aids/index.json',{'updated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'papers':list(merged.values()),'approved':False})
+            index=r2.get('review-aids/index.json',{'papers':[]})
+            merged={p['id']:p for p in index['papers']};merged.update({p['id']:p for p in entries})
+            r2.put('review-aids/index.json',{'updated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'papers':list(merged.values()),'approved':False})
     print(json.dumps({'uploaded':args.upload,'papers':len(entries),'objects':len(objects),'original_bytes':raw,'stored_bytes':stored}))
 if __name__=='__main__': main()
