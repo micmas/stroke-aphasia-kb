@@ -2413,3 +2413,11 @@ Poststroke Executive Function in Relation to White Matter Damage on Clinically A
 doi:10.1097/wnn.0000000000000355
 
 > Registered automatically from the PDF's DOI via Crossref on 2026-11-16 (file: screening C22222). Included by the screening register (C22222; docs/SCREENING.md). Check the entry.
+
+## @Valinejad2022  [seed]
+Valinejad V, Mehri A, Khatoonabadi A, Shekari E.
+Treatment of verb tense morphology in agrammatic aphasia: A systematic review.
+*Journal of Neurolinguistics*. 2022;62:101045.
+doi:10.1016/j.jneuroling.2021.101045
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-04 (file: screening C17210). Included by the screening register (C17210; docs/SCREENING.md). Check the entry.
