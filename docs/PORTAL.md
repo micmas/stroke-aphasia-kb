@@ -615,10 +615,13 @@ remain unapproved until checked against their cited Methods and Results.
 The old production title/abstract browser backup is copied once into the new
 reviewer's local state, preserving notes and reasons; the original backup remains.
 Saved decisions are read from the existing tables, without reimporting or resetting
-records. The full-text tables are provisioned additively before first deployment; review deployment applies only additive review-table migrations. For a fresh
+records. The full-text tables are provisioned additively before first deployment; routine
+website publishing does not require database administration permission. For a fresh
 installation, run `wrangler d1 execute dysphagia-screening-staging --remote --file
 staging/dysphagia/schema.sql --config deployment/dysphagia-review/wrangler.toml`
-using an authorised setup session before deploying the Worker.
+using an authorised setup session before deploying the Worker. Also apply
+`deployment/dysphagia-review/draft-reviews.sql` once to provision versioned finding
+assessments and the durable submission outbox; all statements are additive.
 The shared frontend fixes mouse-click Include advancement in Aphasia as well.
 
 The candidate audit also identifies missing endpoints, separately described

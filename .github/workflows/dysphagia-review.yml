@@ -39,7 +39,6 @@ jobs:
       - run: npm ci
         working-directory: portal
       - run: python3 scripts/build_dysphagia_review.py
-      - run: portal/node_modules/.bin/wrangler d1 execute dysphagia-screening-staging --remote --file deployment/dysphagia-review/draft-reviews.sql --config deployment/dysphagia-review/wrangler.toml
       - name: Configure the existing repository submission credential
         env:
           REVIEW_SUBMISSION_TOKEN: ${{ secrets.PORTAL_PUSH_TOKEN }}
