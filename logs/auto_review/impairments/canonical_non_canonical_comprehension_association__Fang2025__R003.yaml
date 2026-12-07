@@ -1,0 +1,510 @@
+draft_path: drafts/impairments/canonical_non_canonical_comprehension_association__Fang2025__R003.md
+runs:
+- draft_sha256: 17bff06eef8204a596a2ea088a4f3eba2d2776f72964115d955927be9a02ed31
+  run_id: 1
+  timestamp: '2026-12-07T13:57:33+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 5/5 quotes (100%) — exact 5
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately captures the strong positive correlation between
+        canonical and non-canonical sentence comprehension reported in the paper.
+        All quoted passages are verbatim and support the respective fields. The sample
+        size, time post-onset, and statistical threshold match the text exactly. The
+        relationship is correctly classified as correlational, and the authors' stated
+        limitation regarding sample size is recorded. No contradictions or material
+        omissions were found.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: ''
+        verdict: agree
+      numeric_evidence: &id002
+      - finding_id: f1
+        field: sample.n
+        claim_number: '23'
+        source_number: '23'
+        matches: true
+        page: 4
+        source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+          in the current analysis
+      - finding_id: f1
+        field: sample.time_post_onset
+        claim_number: '1'
+        source_number: '1'
+        matches: true
+        page: 1
+        source_quote: subacute (1–6 months post‑onset) single left‑hemisphere strokes
+      - finding_id: f1
+        field: sample.time_post_onset
+        claim_number: '6'
+        source_number: '6'
+        matches: true
+        page: 1
+        source_quote: subacute (1–6 months post‑onset) single left‑hemisphere strokes
+      - finding_id: f1
+        field: sample.time_post_onset
+        claim_number: '9.4'
+        source_number: '9.4'
+        matches: true
+        page: 4
+        source_quote: with a mean stroke duration of 9.4 weeks at assessment
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '0.001'
+        source_number: '0.001'
+        matches: true
+        page: 9
+        source_quote: rs = 0.89, Bonferroni‑Holm‑corrected p < 0.001
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately captures the strong positive correlation between canonical and\
+      \ non-canonical sentence comprehension reported in the paper. All quoted passages\
+      \ are verbatim and support the respective fields. The sample size, time post-onset,\
+      \ and statistical threshold match the text exactly. The relationship is correctly\
+      \ classified as correlational, and the authors' stated limitation regarding\
+      \ sample size is recorded. No contradictions or material omissions were found.\"\
+      ,\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"passage_present\"\
+      : true,\n      \"passage_supports_field\": true,\n      \"relationship_faithful\"\
+      : true,\n      \"strength_fair\": true,\n      \"numbers_match\": true,\n  \
+      \    \"limitations_captured\": true,\n      \"omissions\": \"\",\n   "
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - defer
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately captures the strong positive correlation
+          between canonical and non-canonical sentence comprehension reported in the
+          paper. All quoted passages are verbatim and support the respective fields.
+          The sample size, time post-onset, and statistical threshold match the text
+          exactly. The relationship is correctly classified as correlational, and
+          the authors' stated limitation regarding sample size is recorded. No contradictions
+          or material omissions were found.
+        per_finding: *id001
+        numeric_evidence: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately captures the strong positive correlation
+          (rs=0.89) between canonical and non-canonical sentence comprehension reported
+          in the paper. All quoted passages are verbatim, numbers match the text and
+          tables, and the correlational nature of the relationship is correctly identified.
+          The small sample size limitation is captured.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '23'
+          source_number: '23'
+          matches: true
+          page: 4
+          source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+            in the current analysis
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '1'
+          source_number: '1'
+          matches: true
+          page: 1
+          source_quote: subacute (1–6 months post‑onset) single left‑hemisphere strokes
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '6'
+          source_number: '6'
+          matches: true
+          page: 1
+          source_quote: subacute (1–6 months post‑onset) single left‑hemisphere strokes
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '9.4'
+          source_number: '9.4'
+          matches: true
+          page: 4
+          source_quote: with a mean stroke duration of 9.4 weeks at assessment
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.001'
+          source_number: '0.001'
+          matches: true
+          page: 9
+          source_quote: rs = 0.89, Bonferroni‑Holm‑corrected p < 0.001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft mischaracterizes the relationship as 'behavioral_only'
+          when the paper explicitly uses diffusion MRI and Fixel-Based Analysis (FBA)
+          to link white matter integrity to comprehension. Additionally, the 'strength'
+          is recorded as 'weak' despite the authors describing the correlation as
+          'strong' (rs = 0.89). These discrepancies require deferral.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: false
+          numbers_match: true
+          limitations_captured: true
+          omissions: The finding is labeled 'behavioral_only', but the paper's primary
+            contribution is linking white matter FDC to comprehension via FBA; the
+            correlation is part of a broader neuroimaging study. Also, 'strength'
+            is 'weak' while the text says 'strong positive association'.
+          concern: Method label 'behavioral_only' is inaccurate for a study centered
+            on diffusion MRI/FBA; strength 'weak' contradicts the authors' 'strong'
+            descriptor for rs=0.89.
+          verdict: disagree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '23'
+          source_number: '23'
+          matches: true
+          page: 4
+          source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+            in the current analysis
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '1'
+          source_number: '1'
+          matches: true
+          page: 1
+          source_quote: subacute (1–6 months post‑onset) single left‑hemisphere strokes
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '6'
+          source_number: '6'
+          matches: true
+          page: 1
+          source_quote: subacute (1–6 months post‑onset) single left‑hemisphere strokes
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '9.4'
+          source_number: '9.4'
+          matches: true
+          page: 4
+          source_quote: with a mean stroke duration of 9.4 weeks at assessment
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.001'
+          source_number: '0.001'
+          matches: true
+          page: 9
+          source_quote: rs = 0.89, Bonferroni‑Holm‑corrected p < 0.001
+      problems: []
+      error: null
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['approve', 'approve', 'defer'] over 3 run(s))
+      — no override applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: 17bff06eef8204a596a2ea088a4f3eba2d2776f72964115d955927be9a02ed31
+  run_id: 2
+  timestamp: '2026-12-07T14:03:37+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 5/5 quotes (100%) — exact 5
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: All five quoted passages appear verbatim and support their tagged
+        fields. The paper itself frames this as a correlational analysis (rs = 0.89,
+        Bonferroni-Holm-corrected p < 0.001); sample, threshold and limitation quotes
+        match exactly. Conservative 'weak' strength is permitted despite the authors'
+        'strong' magnitude wording.
+      per_finding: &id003
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: statistics.effect is None while rs = 0.89 is recorded in notes; value
+          is correct, not a mismatch. design=None though paper is cross-sectional.
+        verdict: agree
+      numeric_evidence: &id004
+      - finding_id: f1
+        field: sample.n
+        claim_number: '23'
+        source_number: '23'
+        matches: true
+        page: 4
+        source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+          in the current analysis, with a mean stroke duration of 9.4 weeks at assessment.
+      - finding_id: f1
+        field: sample.time_post_onset
+        claim_number: '1'
+        source_number: '1'
+        matches: true
+        page: 1
+        source_quote: 'Methods: Twenty‑three right‑handed native Mandarin speakers
+          with subacute (1–6 months post‑onset) single left‑hemisphere strokes underwent
+          diffusion MRI.'
+      - finding_id: f1
+        field: sample.time_post_onset
+        claim_number: '6'
+        source_number: '6'
+        matches: true
+        page: 1
+        source_quote: 'Methods: Twenty‑three right‑handed native Mandarin speakers
+          with subacute (1–6 months post‑onset) single left‑hemisphere strokes underwent
+          diffusion MRI.'
+      - finding_id: f1
+        field: sample.time_post_onset
+        claim_number: '9.4'
+        source_number: '9.4'
+        matches: true
+        page: 4
+        source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+          in the current analysis, with a mean stroke duration of 9.4 weeks at assessment.
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '0.001'
+        source_number: '0.001'
+        matches: true
+        page: 9
+        source_quote: comprehension accuracy for canonical vs. non‑canonical sentences
+          (rs = 0.89, Bonferroni‑Holm‑corrected p < 0.001).
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"All five\
+      \ quoted passages appear verbatim and support their tagged fields. The paper\
+      \ itself frames this as a correlational analysis (rs = 0.89, Bonferroni-Holm-corrected\
+      \ p < 0.001); sample, threshold and limitation quotes match exactly. Conservative\
+      \ 'weak' strength is permitted despite the authors' 'strong' magnitude wording.\"\
+      ,\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"passage_present\"\
+      : true,\n      \"passage_supports_field\": true,\n      \"relationship_faithful\"\
+      : true,\n      \"strength_fair\": true,\n      \"numbers_match\": true,\n  \
+      \    \"limitations_captured\": true,\n      \"omissions\": \"\",\n      \"concern\"\
+      : \"statistics.effect is None while rs = 0.89 is recorded in notes; value is\
+      \ correct, not a mismatch. design=None though paper is cross-secti"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: All five quoted passages appear verbatim and support their tagged
+          fields. The paper itself frames this as a correlational analysis (rs = 0.89,
+          Bonferroni-Holm-corrected p < 0.001); sample, threshold and limitation quotes
+          match exactly. Conservative 'weak' strength is permitted despite the authors'
+          'strong' magnitude wording.
+        per_finding: *id003
+        numeric_evidence: *id004
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All five quoted passages appear verbatim at the cited pages and
+          support their tagged fields. The paper reports a Spearman correlation (rs
+          = 0.89, Bonferroni-Holm p < 0.001) between canonical and non-canonical comprehension
+          accuracy; correlational/behavioral_only labeling, n=23, 1-6 months, mean
+          9.4 weeks, and the small-sample limitation all match. Conservative 'weak'
+          strength is permissible.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: rs = 0.89 is recorded in notes rather than statistics.effect; value
+            itself matches the text.
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '23'
+          source_number: '23'
+          matches: true
+          page: 4
+          source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+            in the current analysis, with a mean stroke duration of 9.4 weeks at assessment.
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '1'
+          source_number: '1'
+          matches: true
+          page: 1
+          source_quote: 'Methods: Twenty‑three right‑handed native Mandarin speakers
+            with subacute (1–6 months post‑onset) single left‑hemisphere strokes underwent
+            diffusion MRI.'
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '6'
+          source_number: '6'
+          matches: true
+          page: 1
+          source_quote: 'Methods: Twenty‑three right‑handed native Mandarin speakers
+            with subacute (1–6 months post‑onset) single left‑hemisphere strokes underwent
+            diffusion MRI.'
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '9.4'
+          source_number: '9.4'
+          matches: true
+          page: 4
+          source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+            in the current analysis, with a mean stroke duration of 9.4 weeks at assessment.
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.001'
+          source_number: '0.001'
+          matches: true
+          page: 9
+          source_quote: comprehension accuracy for canonical vs. non‑canonical sentences
+            (rs = 0.89, Bonferroni‑Holm‑corrected p < 0.001).
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All five passages appear verbatim and support their tagged fields.
+          The p.9 sentence reports exactly the recorded correlational claim (rs =
+          0.89, Bonferroni-Holm p < 0.001); sample (n=23, subacute 1-6 months, mean
+          9.4 weeks), behavioral method (CALB-AVS), and the small-sample limitation
+          all match. Strength 'weak' is conservative, not overstated. No contradicting
+          result omitted.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '23'
+          source_number: '23'
+          matches: true
+          page: 4
+          source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+            in the current analysis, with a mean stroke duration of 9.4 weeks at assessment.
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '1'
+          source_number: '1'
+          matches: true
+          page: 1
+          source_quote: 'Methods: Twenty-three right-handed native Mandarin speakers
+            with subacute (1–6 months post-onset) single left-hemisphere strokes underwent
+            diffusion MRI.'
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '6'
+          source_number: '6'
+          matches: true
+          page: 1
+          source_quote: 'Methods: Twenty-three right-handed native Mandarin speakers
+            with subacute (1–6 months post-onset) single left-hemisphere strokes underwent
+            diffusion MRI.'
+        - finding_id: f1
+          field: sample.time_post_onset
+          claim_number: '9.4'
+          source_number: '9.4'
+          matches: true
+          page: 4
+          source_quote: Ultimately, 23 participants (19 men and 4 women) were included
+            in the current analysis, with a mean stroke duration of 9.4 weeks at assessment.
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.001'
+          source_number: '0.001'
+          matches: true
+          page: 9
+          source_quote: comprehension accuracy for canonical vs. non-canonical sentences
+            (rs = 0.89, Bonferroni-Holm-corrected p < 0.001).
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T14:03:37+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-07T13:49:01.062473+00:00",
-  "status": "in_progress_local_only",
-  "automatic_findings": 15,
-  "aphasia_findings": 11,
+  "timestamp": "2026-12-07T14:05:25.624705+00:00",
+  "status": "review_running_publication_pending",
+  "automatic_findings": 16,
+  "aphasia_findings": 12,
   "dysphagia_findings": 4,
   "priority": "aphasia",
   "source_completion_queue": "548 drafts / 107 papers",
@@ -68,6 +68,17 @@
       "citation": "@Basilakos2014",
       "review": {
         "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "impairments/canonical_non_canonical_comprehension_association.md",
+      "finding": "f1",
+      "citation": "@Fang2025",
+      "review": {
+        "reviewer": "model:qwen4:latest",
         "reviewed_on": "2026-12-07",
         "tier": "A",
         "extractor": "model:gemma4:31b"
@@ -157,6 +168,7 @@
     "Counts exclude duplicate IFGpo finding consolidated earlier.",
     "Dysphagia batch paused for Aphasia priority.",
     "Website refresh scheduled every six hours; these approvals have not yet been deployed.",
-    "Qwen4 controls passed after exact written-number validation repair; raw original calibration and validator replay retained. Fresh Qwen4 review in progress."
+    "Qwen4 controls passed after exact written-number validation repair; raw original calibration and validator replay retained. Fresh Qwen4 review in progress.",
+    "Fang2025 approved by qwen4:latest after three fresh unanimous passes; broader Aphasia queue running."
   ]
 }

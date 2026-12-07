@@ -43,3 +43,16 @@ def test_spelled_sample_size_still_requires_correct_page_and_value():
     assert validate(dict(overall_verdict='approve',numeric_evidence=[dict(item,page=1)]),fm,text)
     wrong=copy.deepcopy(fm);wrong['findings'][0]['sample']['n']=3600
     assert validate(dict(overall_verdict='approve',numeric_evidence=[dict(item,claim_number='3600',source_number='3600')]),wrong,text)
+
+
+def test_cardinal_components_are_not_separate_reported_values():
+    from review_numeric_evidence import source_contains_number
+    assert not source_contains_number('Thirty-six participants', '6')
+    assert not source_contains_number('Thirty-six participants', '30')
+    assert not source_contains_number('One hundred and thirty-six participants', '36')
+    assert not source_contains_number('One hundred participants', '1')
+    assert not source_contains_number('Thirty-six point five', '36')
+    assert not source_contains_number('Thirty-six point five', '5')
+    assert not source_contains_number('Negative thirty-six', '36')
+    assert not source_contains_number('Thirty-six and a half', '36')
+    assert source_contains_number('Thirty-six patients and six controls', '6')

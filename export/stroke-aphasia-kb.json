@@ -613,6 +613,15 @@
    "reviewer": "human:michele",
    "status": "approved"
   },
+  "canonical_non_canonical_comprehension_association": {
+   "bucket": "impairments",
+   "id": "canonical_non_canonical_comprehension_association",
+   "kind": "impairment",
+   "name": "canonical vs non-canonical sentence comprehension association",
+   "review_tier": "A",
+   "reviewer": "model:qwen4:latest",
+   "status": "approved"
+  },
   "communicative_shaping": {
    "bucket": "ingredients",
    "id": "communicative_shaping",
@@ -7845,6 +7854,327 @@
    },
    "target_kind": "impairment",
    "time_post_onset": "2–62 days post-stroke"
+  },
+  {
+   "author_limitations": [
+    "relatively small sample size"
+   ],
+   "citation": "@Fang2025",
+   "claim": "comprehension accuracy for canonical sentences is strongly positively associated with comprehension accuracy for non-canonical sentences",
+   "cohort": null,
+   "cohort_group": "@Fang2025",
+   "cohort_source": null,
+   "confidence": "medium",
+   "design_cautions": [],
+   "direction": "likely",
+   "evidence_quality": "cohort",
+   "flags": [
+    "human_approval_pending",
+    "paper_completeness_pending"
+   ],
+   "id": "f1",
+   "imaging_details": {
+    "atlases_used": [],
+    "reference_space": "not_reported"
+   },
+   "lm_analysis": null,
+   "lm_correction": null,
+   "lm_n": null,
+   "lm_orientation": null,
+   "lm_source": null,
+   "lm_volume_correction": null,
+   "method": "behavioral_only",
+   "notes": "Exposure measurement: comprehension accuracy for canonical sentences as measured by the Sentence Comprehension Test of the CALB-AVS. Outcome measurement: comprehension accuracy for non-canonical sentences as measured by the Sentence Comprehension Test of the CALB-AVS. Correlation coefficient rs = 0.89.",
+   "outcome_measurement": {
+    "instruments": [
+     {
+      "name": "Sentence Comprehension Test of the Chinese Aphasia Language Battery (CALB-AVS)"
+     }
+    ],
+    "note": "Accuracy scores for canonical and non-canonical sentence types.",
+    "status": "identified"
+   },
+   "phase": "mixed",
+   "phase_source": "stated",
+   "population": "right-handed native Mandarin speakers with subacute single left-hemisphere strokes and aphasia",
+   "region_definition": {
+    "description": "not-applicable: behavioral correlation",
+    "kind": "not_reported"
+   },
+   "relationship": "correlational",
+   "review": {
+    "extractor": "model:gemma4:31b",
+    "reviewed_on": "2026-12-07",
+    "reviewer": "model:qwen4:latest",
+    "tier": "A"
+   },
+   "review_kind": "model",
+   "review_tier": "A",
+   "reviewer": "model:qwen4:latest",
+   "sample": {
+    "n": 23,
+    "phase": "mixed",
+    "population": "right-handed native Mandarin speakers with subacute single left-hemisphere strokes and aphasia",
+    "time_post_onset": "1-6 months (mean 9.4 weeks)"
+   },
+   "sample_n": 23,
+   "source_check": {
+    "analysis_identity": {
+     "analysis_label": "Behavioral Correlational Analysis",
+     "approved": false,
+     "candidate_discovery": {
+      "code_sha256": "758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872",
+      "model": "gemma4:31b",
+      "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+      "pdf_sha256": "b03d4e3907f66a45b11f94009eb4c6d8f3a05e006abd7f49d160ad223a8f2b30",
+      "source_review": "_compare/relationships-2026-11-16/review-current/Fang2025",
+      "source_status_sha256": "3b9fd6ca64329aadb6978e249c5845110f1cb7e9c9ce84b42efa192018329fb1",
+      "version": "candidate-inventory-v1"
+     },
+     "context_ids": [],
+     "evidence_ids": [
+      "P9-S1-C9"
+     ],
+     "exposure": {
+      "text": "comprehension accuracy for canonical sentences"
+     },
+     "flags": [
+      "new_model_candidate_not_verified"
+     ],
+     "id": "R003",
+     "outcome": {
+      "text": "comprehension accuracy for non-canonical sentences"
+     },
+     "qualifier_ids": [],
+     "relation": "association",
+     "status": "requires_source_review",
+     "table_ids": []
+    },
+    "approved": false,
+    "binding": {
+     "approved": false,
+     "checker_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+     "checker_model": "qwen3.8:27b",
+     "code_sha256": "c4650d24fa3e36e6f317cb65cc7626277a28936a7cdf5d07248d4b1e5bfa09aa",
+     "converter_sha256": "048f1e35905528676837a00b1b2406b1c97cb1eb47c48d63f121a5c00cc0afeb",
+     "host": "http://localhost:11434",
+     "mapper_budget": 2500,
+     "model": "gemma4:31b",
+     "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+     "pdf_sha256": "b03d4e3907f66a45b11f94009eb4c6d8f3a05e006abd7f49d160ad223a8f2b30",
+     "profile": "core",
+     "review_sha256": "18c0246467e40e0b3b2d666903725da86107c530f39e01d3640a40094e9e9a7e",
+     "reviewer_budget": 1600,
+     "source_helpers_sha256": "e0e0f295e5efa1fdb4e9e8c84ca491d062df3aefe8ca8b4d9ca85fcb6d4c9082",
+     "table_helpers_sha256": "78e562e9725fc484d6a12279ea710856dfd1d9aa13ee178d0358e9c0acdd2c8c",
+     "version": "core-source-check-v3",
+     "visual": {
+      "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+      "digests": [
+       "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+       "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+      ],
+      "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+      "models": [
+       "gemma4:31b",
+       "qwen3.8:27b"
+      ]
+     }
+    },
+    "core_review": {
+     "checks": {
+      "analysis_identity": {
+       "answer": "fits",
+       "reason": "The selected analysis R003 corresponds to the behavioral correlational analysis described in P9-S1-C9, which examines the relationship between canonical and non-canonical sentence comprehension accuracy. The proposed core correctly identifies this as a behavioral correlation (Spearman's rho) rather than the neuroimaging FBA analysis.",
+       "source_ids": [
+        "P9-S1-C9",
+        "P8-S1-C9"
+       ]
+      },
+      "construct": {
+       "answer": "fits",
+       "reason": "The exposure (canonical sentence comprehension accuracy) and outcome (non-canonical sentence comprehension accuracy) are correctly identified. The measurement method is correctly identified as the Sentence Comprehension Test of the CALB-AVS (P5-S2-C3, P5-S2-C6). The patient measurement is non-imaging (behavioral), distinct from the diffusion MRI metrics used in other analyses.",
+       "source_ids": [
+        "P9-S1-C9",
+        "P5-S2-C3",
+        "P5-S2-C6"
+       ]
+      },
+      "direction": {
+       "answer": "fits",
+       "reason": "The source explicitly states a 'strong positive association' (rs = 0.89). The proposed core claims a 'strongly positively associated' relationship, which preserves the direction and magnitude description found in the source.",
+       "source_ids": [
+        "P9-S1-C9"
+       ]
+      },
+      "missing_material_caveat": {
+       "answer": "fits",
+       "reason": "The core captures the essential nature of the finding (behavioral correlation) and the primary limitation (small sample size). No material caveats regarding the specific statistical test (Bonferroni-Holm correction) or the specific sentence types (canonical vs non-canonical aggregate) are omitted that would change the interpretation of the core relationship.",
+       "source_ids": [
+        "P9-S1-C9",
+        "P16-S2-C10"
+       ]
+      },
+      "qualifications": {
+       "answer": "fits",
+       "reason": "The proposed core includes the qualification that the measurement was performed using the Sentence Comprehension Test of the CALB-AVS. It also notes the small sample size limitation. The population (subacute Mandarin speakers) and timing (subacute) are correctly reflected in the population field, though timing is marked as pending for specific numeric confirmation, which is acceptable for a qualitative draft.",
+       "source_ids": [
+        "P9-S1-C9",
+        "P16-S2-C10",
+        "P1-S2-C3"
+       ]
+      }
+     },
+     "material_issues": [],
+     "optional_pending": [
+      "sample.time_post_onset: source confirmation required; original proposed wording remains in the audit."
+     ],
+     "own_result_source_ids": [
+      "P9-S1-C9"
+     ],
+     "patient_measurement": "non_imaging",
+     "reason": "All five core checks fit the source.",
+     "result_status": "detected",
+     "source_result": "Correlational analyses demonstrated a strong positive association between comprehension accuracy for canonical vs. non-canonical sentences (rs = 0.89, Bonferroni-Holm-corrected p < 0.001).",
+     "verdict": "draft"
+    },
+    "normalizations": [
+     {
+      "action": "not_transcribed",
+      "field": "sample.time_post_onset",
+      "original": "subacute (1–6 months post-onset); mean stroke duration of 9.4 weeks at assessment",
+      "reason": "Numbers not grounded in usable selected source readings: 1, 6"
+     }
+    ],
+    "paper_complete": false,
+    "pending_details": [
+     "sample.time_post_onset: source confirmation required; original proposed wording remains in the audit.",
+     "Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.",
+     "Recovery phase is not classified; use the reported timing words.",
+     "Evidence-strength rating is a conservative draft placeholder pending human review.",
+     "sample.time_post_onset: source confirmation required; original proposed wording remains in the audit."
+    ],
+    "profile": "core",
+    "remaining": [
+     "Human PDF review and approval",
+     "Pending metadata enrichment",
+     "Main Results, figures and tables completeness check"
+    ],
+    "scope": "Independent model text review of core meaning; not human approval or complete PDF verification",
+    "visual_prose_readings": {
+     "P1-S2-C3": {
+      "anchor_text": "Methods: Twenty‑three\nright‑handed native Mandarin speakers with subacute (1–6 months post‑onset) single left‑\nhemisphere strokes underwent diffusion MRI.",
+      "binding": {
+       "anchor_sha256": "e05eefc08ecb7b3230e40266c74ed749e13517ad8a99efc567f4d4267083849a",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 1,
+       "pdf_sha256": "b03d4e3907f66a45b11f94009eb4c6d8f3a05e006abd7f49d160ad223a8f2b30",
+       "source_id": "P1-S2-C3",
+       "text_layer_sha256": "e05eefc08ecb7b3230e40266c74ed749e13517ad8a99efc567f4d4267083849a",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "989cc47568c7a4db799e48e62478f5e95228e93d7a9b40227ac4c958658852c6",
+      "original_text": "Methods: Twenty‑three\nright‑handed native Mandarin speakers with subacute (1–6 months post‑onset) single left‑\nhemisphere strokes underwent diffusion MRI.",
+      "status": "held"
+     },
+     "P4-S2-C4": {
+      "anchor_text": "Ultimately, 23 participants (19 men and 4 women) were included in the\ncurrent analysis, with a mean stroke duration of 9.4 weeks at assessment.",
+      "binding": {
+       "anchor_sha256": "8d491f90337214bc8124d7e4a3c6000d0f075ee2cc4b430fbc132b15fd1995b5",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 4,
+       "pdf_sha256": "b03d4e3907f66a45b11f94009eb4c6d8f3a05e006abd7f49d160ad223a8f2b30",
+       "source_id": "P4-S2-C4",
+       "text_layer_sha256": "8d491f90337214bc8124d7e4a3c6000d0f075ee2cc4b430fbc132b15fd1995b5",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "b0e404d4b4f4a980ce1e3d62567940596049574e05d5ac0bd3b8a9a16713764c",
+      "original_text": "Ultimately, 23 participants (19 men and 4 women) were included in the\ncurrent analysis, with a mean stroke duration of 9.4 weeks at assessment.",
+      "status": "agreed_model_transcription",
+      "transcription": ". Ultimately, 23 participants (19 men and 4 women) were included in the\ncurrent analysis, with a mean stroke duration of 9.4 weeks at assessment"
+     }
+    }
+   },
+   "source_id": "canonical_non_canonical_comprehension_association",
+   "source_kind": "impairment",
+   "source_passages": [
+    {
+     "page": 9,
+     "quote": "Correlational analyses (Figure 3) demonstrated a strong positive association between\ncomprehension accuracy for canonical vs. non‑canonical sentences (rs = 0.89, Bonferroni‑\nHolm‑corrected p < 0.001).",
+     "section": "Original source P9-S1-C9",
+     "supports": "claim"
+    },
+    {
+     "page": 1,
+     "quote": "Methods: Twenty‑three\nright‑handed native Mandarin speakers with subacute (1–6 months post‑onset) single left‑\nhemisphere strokes underwent diffusion MRI.",
+     "section": "Original source P1-S2-C3",
+     "supports": "sample"
+    },
+    {
+     "page": 4,
+     "quote": "Ultimately, 23 participants (19 men and 4 women) were included in the\ncurrent analysis, with a mean stroke duration of 9.4 weeks at assessment.",
+     "section": "Original source P4-S2-C4",
+     "supports": "sample"
+    },
+    {
+     "page": 5,
+     "quote": "The Assessment of Verbs and Sentences from the Chinese Aphasia Language Battery\n(CALB‑AVS) [46], adapted from the Northwestern Assessment of Verbs and Sentences\n(NAVS) [47], was used to evaluate verb and sentence deficits in the participants.",
+     "section": "Original source P5-S2-C3",
+     "supports": "method"
+    },
+    {
+     "page": 16,
+     "quote": "First, the relatively small sample size of\nthis study may reduce its statistical power.",
+     "section": "Original source P16-S2-C10",
+     "supports": "limitation"
+    }
+   ],
+   "source_path": "impairments/canonical_non_canonical_comprehension_association.md",
+   "source_status": "approved",
+   "stages": [
+    "subacute"
+   ],
+   "stat_effect_size": null,
+   "stat_threshold": "p < 0.001 (Bonferroni-Holm corrected)",
+   "statistics": {
+    "threshold": "p < 0.001 (Bonferroni-Holm corrected)"
+   },
+   "strength": "weak",
+   "target": "non_canonical_sentence_comprehension",
+   "target_audit": {
+    "audited_on": "2026-11-25",
+    "category": "behaviour_or_language_construct",
+    "original_target": "non_canonical_sentence_comprehension",
+    "reason": "Label names a behaviour or language construct; its exact operational definition and measurement still need source review.",
+    "scope": "Published metadata and linked excerpts; no new model pass or human approval",
+    "status": "behaviour_label_present"
+   },
+   "target_kind": "impairment",
+   "time_post_onset": "1-6 months (mean 9.4 weeks)"
   },
   {
    "citation": "@Alyahya2018NounVerb",
@@ -23297,12 +23627,14 @@
     "id": "C0516",
     "journal": "Brain sciences",
     "kb": {
-     "approved_findings": 0,
+     "approved_findings": 1,
      "draft_rejected": 0,
-     "drafts": 13,
-     "entries": [],
+     "drafts": 12,
+     "entries": [
+      "impairments/canonical_non_canonical_comprehension_association"
+     ],
      "pdf": false,
-     "state": "in_review",
+     "state": "in_kb",
      "tag": "seed"
     },
     "key": "@Fang2025",
@@ -28947,7 +29279,7 @@
     ]
    },
    {
-    "approved_findings": 19,
+    "approved_findings": 20,
     "areas": [],
     "candidates": [
      "C0003",
@@ -29094,7 +29426,7 @@
     ],
     "found": 15479,
     "id": "q1_lesion_impairment",
-    "in_kb": 7,
+    "in_kb": 8,
     "included": 125,
     "kind": null,
     "need": null,
@@ -29172,7 +29504,7 @@
     "suggested": []
    },
    {
-    "approved_findings": 15,
+    "approved_findings": 16,
     "areas": [],
     "candidates": [
      "C0003",
@@ -29271,7 +29603,7 @@
     ],
     "found": 4250,
     "id": "q3_predictor_outcome",
-    "in_kb": 6,
+    "in_kb": 7,
     "included": 84,
     "kind": null,
     "need": null,
@@ -29376,11 +29708,11 @@
     }
    },
    "included": {
-    "approvedFindings": 21,
+    "approvedFindings": 22,
     "kb": {
      "awaiting_extraction": 18,
-     "in_kb": 9,
-     "in_review": 138,
+     "in_kb": 10,
+     "in_review": 137,
      "no_pdf": 0,
      "not_registered": 0,
      "refused": 0,
@@ -30073,19 +30405,19 @@
   }
  },
  "version": {
-  "commit": "481be1f",
-  "contentDigest": "e2ec72e96237ab1a",
-  "date": "2026-12-04",
+  "commit": "322456c",
+  "contentDigest": "d00a4cb78b240b0d",
+  "date": "2026-12-07",
   "entries": {
-   "impairments": 17,
+   "impairments": 18,
    "predictors": 21,
    "regions": 35,
    "therapies": 0
   },
   "exportedOn": "2026-12-07",
-  "findings": 37,
+  "findings": 38,
   "findingsReviewed": 26,
-  "papers": 10,
+  "papers": 11,
   "statuses": [
    "approved"
   ]

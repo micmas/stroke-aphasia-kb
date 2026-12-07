@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/impairments/canonical_non_canonical_comprehension_association__Fang2025__R003.md",
+  "canonical": "impairments/canonical_non_canonical_comprehension_association.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "17bff06eef8204a596a2ea088a4f3eba2d2776f72964115d955927be9a02ed31",
+  "before": null,
+  "after": "46a74dfe02c92e6d150219770ccab707abc79e99dfffe552497af94c5680b62e",
+  "line": "2026-12-07 | MODEL-APPROVED | @Fang2025 | canonical_non_canonical_comprehension_association | reviewer: model:qwen4:latest | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

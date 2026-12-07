@@ -18,10 +18,23 @@ def source_contains_number(quote, value):
     units=['zero','one','two','three','four','five','six','seven','eight','nine','ten',
            'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen']
     tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety']
-    n=int(value)
-    words=units[n] if n<20 else tens[n//10]+(' '+units[n%10] if n%10 else '')
     normalized=re.sub(r'[-–—\s]+',' ',str(quote).casefold())
-    return re.search(r'\b'+re.escape(words)+r'\b',normalized) is not None
+    unit_words='|'.join(units[:10])
+    tens_words='|'.join(tens[2:])
+    pattern=r'\b(?:(?:'+tens_words+r')(?: (?:'+unit_words+r'))?|'+ '|'.join(units)+r')\b'
+    for match in re.finditer(pattern,normalized):
+        before=normalized[:match.start()];after=normalized[match.end():]
+        # Do not treat part of a larger or fractional written number as the value.
+        if re.search(r'\b(?:hundred|thousand|million|billion|point|minus|negative)(?: and)? $',before):continue
+        if re.match(r' (?:hundred|thousand|million|billion|point)\b',after):continue
+        if re.match(r' and (?:a )?(?:half|quarter)\b',after):continue
+        words=match.group(0).split()
+        if words[0] in tens:
+            number=10*tens.index(words[0])+(units.index(words[1]) if len(words)>1 else 0)
+        else:number=units.index(words[0])
+        if number==int(value):return True
+    return False
+
 
 
 def requirements(fm):
