@@ -1,4 +1,4 @@
-const chapter=location.pathname.startsWith('/practice/')?'practice':location.pathname.startsWith('/aphasia/')?'aphasia':location.pathname.startsWith('/dysphagia/')?'dysphagia':null;
+const chapter=window.STROKE_ROOT_CHAPTER || (location.pathname.startsWith('/practice/')?'practice':location.pathname.startsWith('/aphasia/')?'aphasia':location.pathname.startsWith('/dysphagia/')?'dysphagia':null);
 window.STROKE_CHAPTER=chapter;
 document.addEventListener('DOMContentLoaded',()=>{
  const bar=document.createElement('div');bar.className='staging-bar';const label=document.createElement('strong');label.textContent='STAGING · Stroke KB';bar.append(label);

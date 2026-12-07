@@ -420,6 +420,12 @@ a.chip:hover { border-color: var(--blue); text-decoration: none; }
 .search-query { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; padding: 1rem; background: var(--panel); border: 1px solid var(--line); font-size: .85rem; line-height: 1.6; }
 
 .search-count-summary { margin: 2rem 0; }
+.search-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--ink-2) var(--panel); }
+.search-table-scroll:focus-visible { outline: 2px solid var(--grape); outline-offset: 3px; }
+.search-counts-wide { min-width: 72rem; }
+.search-counts-wide th[scope="row"] { min-width: 20rem; }
+.search-counts-wide th[scope="col"] { white-space: nowrap; }
+.search-run .small { overflow-wrap: anywhere; }
 .search-counts th { text-transform: none; letter-spacing: normal; }
 .search-counts caption { text-align: left; padding: .6rem 0; color: var(--ink-2); }
 .search-counts th[scope="row"] { font-weight: 500; max-width: 46ch; white-space: normal; }

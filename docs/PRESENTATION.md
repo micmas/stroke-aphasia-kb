@@ -105,3 +105,21 @@ full-text decisions remain separate. A missing PDF or an unfinished assessment
 alone does not establish non-retrieval. Dysphagia offers the same full-text-only
 not-retrieved reason. Counts deduplicate reviewer records per paper and refresh
 with saved screening decisions.
+
+## Search pages
+
+`searchPage` in `explorer/chapter-presentation.js` supplies the shared question,
+count-table, expandable database-record and download layout. Aphasia adapts its
+executed-search register in `explorer/app.js`; Dysphagia adapts its import manifest
+and prepared queries in `staging/stroke/web/dysphagia-search.js`. Imported counts
+must never be labelled database hits, and prepared queries must not be presented
+as verified executed queries. Missing counts remain unreported.
+
+Dysphagia's preferred address is `https://dysphagia-kb.app/#/search/`. The public
+worker serves the Dysphagia chapter at that domain's root; Stroke KB retains its
+landing page at `https://stroke-kb.app/`. Existing `/dysphagia/search/` links forward
+to the search view, and `#/searches` remains an alias. The original query generator,
+export instructions, RIS converter and browser-local log are retained at
+`/dysphagia/search-tools/`; the local storage key is unchanged. Old worksheet
+section anchors forward to the corresponding tools section. Aphasia's existing
+`https://aphasia-kb.app/#/searches` address remains unchanged.

@@ -1,7 +1,11 @@
 import {aphasiaProgress,chapterReviewProgress} from '../../portal/lib/review-progress.js';
 import {chapterProgress} from '../../portal/lib/chapter-progress.js';
 export default {async fetch(request,env){
- const path=new URL(request.url).pathname;
+ const url=new URL(request.url),path=url.pathname;
+ if(url.hostname==='dysphagia-kb.app' && path==='/'){
+  url.pathname='/dysphagia-home';
+  return env.ASSETS.fetch(new Request(url,request));
+ }
  const review=path.match(/^\/api\/review-progress\/(aphasia|dysphagia|practice)$/);
  if(review){
   const headers={'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'};

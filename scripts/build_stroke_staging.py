@@ -38,24 +38,30 @@ def build(exports=None, public=False, reuse_exports=False, presentation_only=Fal
         page=(screening/'index.html').read_text().replace('</head>','<link rel="stylesheet" href="/chapter.css"><script src="/chapter-bar.js"></script></head>')
         (screening/'index.html').write_text(page)
         shutil.copy2(DEST/'project-shell.js',screening/'project-shell.js')
-    search=DEST/'dysphagia/search';shutil.copytree(ROOT/'explorer/dysphagia-search',search,dirs_exist_ok=True)
-    # Search page uses parent-relative shared assets.
-    for name in ['project-shell.css','project-shell.js','styles.css']:shutil.copy2(DEST/name,DEST/'dysphagia'/name)
+    search=DEST/'dysphagia/search-tools';shutil.copytree(ROOT/'explorer/dysphagia-search',search,dirs_exist_ok=True)
     page=(search/'index.html').read_text().replace('</head>','<link rel="stylesheet" href="/chapter.css"><script src="/chapter-bar.js"></script></head>')
     (search/'index.html').write_text(page)
+    # Keep the old address (including worksheet anchors) without duplicating the page.
+    legacy=DEST/'dysphagia/search';legacy.mkdir(parents=True,exist_ok=True)
+    (legacy/'index.html').write_text("""<!doctype html><meta charset="utf-8"><title>Dysphagia searches</title>
+<script>const tools=['#prepare','#databases','#screen','#record'];location.replace(tools.includes(location.hash)?'/dysphagia/search-tools/'+location.hash:(location.hostname==='dysphagia-kb.app'?'/':'/dysphagia/')+'#/search/'+location.search);</script>
+<a href="/dysphagia/#/search/">Open Dysphagia searches</a>""")
     summary=json.loads((ROOT/'screening/dysphagia/import-manifest.json').read_text())
     nav=[('Overview',''),('Findings','findings'),('Matrix','matrix'),('Papers','papers'),('Coverage','coverage'),('Searches','searches'),('Paper licences','licences'),('Methods','models'),('Get involved','involve'),('Review','review')]
     for chapter in ['aphasia','dysphagia','practice']:
         dest=DEST/chapter;dest.mkdir(exist_ok=True)
         for path in (ROOT/'explorer').iterdir():
             if path.is_file():shutil.copy2(path,dest/path.name)
-        for name in ['chapter-empty.js', 'dysphagia-coverage.js', 'chapter-coverage.js']:
+        for name in ['chapter-empty.js', 'dysphagia-coverage.js', 'chapter-coverage.js', 'dysphagia-search.js']:
             shutil.copy2(WEB/name,dest/name)
+        adapter=(dest/'dysphagia-search.js').read_text().replace('../../../explorer/chapter-presentation.js','./chapter-presentation.js').replace('../../../explorer/dysphagia-search/data.js','/dysphagia/search-tools/data.js')
+        (dest/'dysphagia-search.js').write_text(adapter)
         shutil.copy2(DEST/'project-shell.js',dest/'project-shell.js')
         html=(dest/'index.html').read_text()
         html=html.replace('Stroke aphasia KB',f'{chapter.capitalize()} KB')
         html=re.sub(r'<meta name="description"[^>]*>',f'<meta name="description" content="Stroke KB staging: {chapter.capitalize()} chapter.">',html)
         html=re.sub(r'<nav class="nav".*?</nav>','<nav class="nav" aria-label="Views">'+''.join(f'<a href="#/{route}">{label}</a>' for label,route in nav)+'</nav>',html,flags=re.S)
+        if chapter=='dysphagia':html=html.replace('href="#/searches"','href="#/search/"')
         if chapter in ('dysphagia','practice'):html=re.sub(r'<aside.*?</aside>','',html,flags=re.S)
         else:html=html.replace('https://review.aphasia-kb.app/#/drafts','?kb=drafts#/findings')
         html=html.replace('</head>','<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/chapter.css"><script src="/chapter-bar.js"></script></head>')
@@ -105,8 +111,11 @@ def prepare_public(dest):
         if p.name=='project-shell.js':text=text.replace("link('Stroke KB', '/')","link('Review portal', 'https://review.aphasia-kb.app/welcome/')")
         if p.name=='chapter-bar.js':
             text=text.replace("['Stroke KB home','/',null]", "['Stroke KB home','https://stroke-kb.app/',null]").replace("['Aphasia','/aphasia/','aphasia']","['Aphasia','https://stroke-kb.app/aphasia/','aphasia']").replace("['Dysphagia','/dysphagia/','dysphagia']","['Dysphagia','https://dysphagia-kb.app/','dysphagia']")
-            text=text.replace("window.STROKE_CHAPTER=chapter;", "window.STROKE_CHAPTER=chapter;\nif(location.hostname==='dysphagia-kb.app' && location.pathname==='/') location.replace('/dysphagia/'+location.search+location.hash);")
         p.write_text(text)
+    if (dest/'dysphagia/index.html').exists():
+        home=(dest/'dysphagia/index.html').read_text().replace('<head>', '<head><script>window.STROKE_ROOT_CHAPTER="dysphagia";</script>')
+        home=re.sub(r'(src|href)="([^"/:#?]+\.(?:js|css))"', r'\1="/dysphagia/\2"', home)
+        (dest/'dysphagia-home.html').write_text(home)
     (dest/'_headers').write_text('/*\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n')
     (dest/'_redirects').write_text('/dysphagia/screening/* https://review.dysphagia-kb.app/:splat 302\n')
 

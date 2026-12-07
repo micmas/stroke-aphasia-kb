@@ -6,7 +6,7 @@ const DATABASES = {
 export function renderDysphagiaCoverage(manifest, prismaDiagram) {
   return renderImportCoverage(manifest, prismaDiagram, {
     databases: DATABASES,
-    searchHref: '/dysphagia/search/',
+    searchHref: '#/search/',
     reviewHref: '/dysphagia/screening/',
     collectionName: 'Dysphagia',
     gapText: 'Coverage by brain region, swallowing impairment, treatment and recovery predictor will appear after included studies have been extracted and reviewed.',
