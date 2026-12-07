@@ -305,7 +305,8 @@ preserving the previous review packet. It adds processing time and still does
 not certify completeness. The core profile includes independent readings of numeric population/timing
 passages and flagged PDF text by default. Disputed numbers become explicitly
 pending rather than being copied as facts; a dispute about the core finding
-still holds the finding. All drafts require human PDF review.
+still holds the finding. All drafts require independent PDF review. Routine Tier A findings may be
+approved automatically under docs/GOVERNANCE.md; complex Tier B findings require a person.
 
 The older detailed checker remains available as `--profile full` for existing
 runs. Its repair, consolidation and alternative context options are separate
@@ -502,3 +503,36 @@ before telling reviewers the new queue is online. Saved reviews, submitted revie
 and approved published findings are separate states. Source corrections are not
 human approvals; only an explicit authorized approval that passes the shared checks
 publishes a finding. Existing review histories are retained when a packet changes.
+
+### Bounded automatic review
+
+Use `scripts/auto_review.py --all --eligible-only --limit 10 --llm-review
+--require-pdf-match --model <installed-independent-model>` for a bounded batch.
+The model re-reads the source, must agree on every required check, and promotions
+retain model identity and version-bound review evidence. Pending workflow labels
+do not block eligibility; substantive flags do. New anatomical mappings, therapies
+and strong claims still require a person. Audit model approvals under GOVERNANCE.md
+section 4 before scaling batches. An approved finding does not certify paper completeness.
+
+For incomplete core drafts, use `scripts/repair_for_auto_review.py --inventory
+<candidate-inventory.json> --out <checkpoint.json> --limit 1 --execute` for a pilot.
+The inventory is an array of objects with repository-relative `path` values.
+The default Gemma correction model reads the whole PDF and must explain every
+resolved preparation flag; Qwen then independently reviews the corrected draft.
+The checkpoint makes repeat runs skip completed attempts. Inspect deferred reasons
+before preparing a new repair attempt; do not retry unchanged failures indefinitely.
+
+For registered Dysphagia packets, use `scripts/chapter_auto_review.py --batch
+<source-batch> --out <checkpoint.json> --limit 1 --execute`. This reads original
+PDF pages and the detailed source audit locally. Only routine current-paper
+predictor associations without unresolved concerns qualify. Successful approvals
+pass the shared chapter validator and retain `model:<tag>` attribution.
+
+Numerical approvals include the compared draft value, original-source value,
+physical PDF page and a quotation containing that value. A yes/no model judgment
+alone is insufficient. The review retains all three votes. Quotation normalization
+may remove a literally duplicated fragment or expand an incomplete quotation to
+an already-reviewed, same-page source passage; it preserves the original quotation
+and never changes the claim, number or scientific verdict. Source-completion keeps
+the existing conservative evidence strength and validates the KB metadata schema
+before the independent review. Policy holds and scientific uncertainty remain held.

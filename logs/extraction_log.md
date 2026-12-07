@@ -862,3 +862,17 @@ add an `EXTRACTED` line for every run.
 2026-12-04 | PDFS-PROCESSED | — | screening register | 0 linked, 1 renamed, 2 not matching their record
 2026-12-04 | PORTAL-APPLIED | — | 21 record(s) | screen 21 | by: michele
 2026-12-04 | REGISTERED | — | screening → citations.md | 1 entries appended, 0 linked to existing keys
+2026-12-07 | MODEL-APPROVED | @Akkad2023 | semantic_component | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: b72cc50ec27b670486c36066b4bca930a6f4505e2347700fc417ac4826459564
+2026-12-07 | MODEL-APPROVED | @Basilakos2015 | left_ifg_pars_opercularis | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 6e71afe6bac7a9522b5161224976bba9bade3807b8eda5e7eef5713cc5737f61
+2026-12-07 | MODEL-APPROVED | @Basilakos2015 | left_ifg_pars_opercularis | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 1711df37936e20bf33a7f7a918ce88b03c1ad8988469d8248d054ad19e7487ef
+2026-12-07 | DUPLICATE-CONSOLIDATED | @Basilakos2015 | left_ifg_pars_opercularis | kept: f1 | removed: f2 | operator: agent:codex | operation: 6962cbc665bc98380254bb68af7ed77356e81b2045f1fc0eaf40aac253c9ac9a
+2026-12-07 | MODEL-APPROVED | @Akkad2023 | phonology_pca_factor | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: a5c125014d1703ab2712cebd4196c11d5e43bb4011007853408df6a8211f509b
+2026-12-07 | MODEL-APPROVED | @Basilakos2014 | words_per_minute | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 45d95ab2e4b91136ec4dca75cca974941ba15503eb64903acf577f9da51a3b65
+2026-12-07 | MODEL-APPROVED | @Biondo2024 | left_angular_gyrus | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 50196ffd417698e7fc3770ac273bb25b9dedc61cffe8efa45d8ca9d445a26539
+2026-12-07 | MODEL-APPROVED | @Biondo2024 | left_arcuate_fasciculus_slf | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 4ebecc4db80b0d19b83539cc36c3c68766e1e014a61f6e32d7aaa992d5d92482
+2026-12-07 | MODEL-APPROVED | @Akkad2023 | age_time_post_stroke_vbcm | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 61811a358d8faa71cd08ea5cfee9035ca16a9da68c21fc8480615a9b5f590dc0
+2026-12-07 | MODEL-APPROVED | @Ali2021 | time_post_onset | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: e4f3303f37261fee382411c2c83d950a0e334e7b5c6b702c28b0d39818283795
+2026-12-07 | MODEL-APPROVED | @BlomSmink2020 | subacute_naming_recovery | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: f3e6ca5555c0b0c6ec64d1a70696ef88bb69fd1bca19c9e6dd920146264dbbf2
+2026-12-07 | MODEL-APPROVED | @Benghanem2019 | initial_aphasia_severity | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 24745bd683c51b0d6ebfbbb4b60c652b6befcc71db1a0cdba4d1747ded1b12ac
+2026-12-07 | MODEL-APPROVED | @Gilbert2025 | acute_pm_deficit | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 408236cc2a6f55b2fa3a83364216748f6c969c34885b71c3b552e47feceb64ff
+2026-12-07 | MODEL-APPROVED | @Fang2025 | canonical_non_canonical_comprehension_association | reviewer: model:qwen4:latest | extractor: model:gemma4:31b | tier: A | operation: c9ec57e2e3ff4496a48d7d10572782e4bd023e2e4f4729416bcf7308c5578e1a

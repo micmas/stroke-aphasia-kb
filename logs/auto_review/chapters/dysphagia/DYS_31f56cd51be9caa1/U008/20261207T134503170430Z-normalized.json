@@ -1,0 +1,286 @@
+{
+  "reviewer": "model:qwen3.8:27b",
+  "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+  "packet_sha256": "329e2ea81da8d72531c4b2fe4682fab3d0d2f11271f7679cd71c2c3a15410fbc",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U008",
+  "pdf": "/Users/uqmmasso/Library/CloudStorage/OneDrive-TheUniversityofQueensland/Documents/calmar-papers/_incoming/open-access/dysphagia/DYS-31f56cd51be9caa1_Yang2022.pdf",
+  "pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+  "timestamp": "20261207T134503170430Z",
+  "votes": [
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": {
+        "0.40": {
+          "claim_number": "0.40",
+          "source_number": "0.40",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "0.91": {
+          "claim_number": "0.91",
+          "source_number": "0.91",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "1.07": {
+          "claim_number": "1.07",
+          "source_number": "1.07",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "1.27": {
+          "claim_number": "1.27",
+          "source_number": "1.27",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "95": {
+          "claim_number": "95",
+          "source_number": "95",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        }
+      },
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+        "verdict": "approve",
+        "rationale": "The claim accurately reports the null finding for gender as a risk factor for dysphagia. The numerical values (OR 1.07, 95% CI 0.91-1.27, P=0.40) match the text on page 6 and the abstract on page 1. The claim correctly characterizes the study as a systematic review of ischemic stroke and notes the observational nature of the associations. The statement that assessment tools and timing varied is supported by Table 1 on page 5, which lists different tools (BDST, WST, SSA, etc.) and timepoints (24 hours, 48 hours, during stay, etc.) for the included studies.",
+        "marks": [],
+        "findings": {
+          "U008": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine",
+              "1": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the null result and the observational nature of the study."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes the variation in assessment tools and timing, which is a key limitation of the meta-analysis."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim is a complete and accurate summary of the gender finding."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim have been verified against the source text."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": {
+        "0.40": {
+          "claim_number": "0.40",
+          "source_number": "0.40",
+          "matches": true,
+          "page": 6,
+          "source_quote": "There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "original_source_quote": "P = 0.40, Fig 3). There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "evidence_normalization": "removed duplicated suffix at start of quotation"
+        },
+        "0.91": {
+          "claim_number": "0.91",
+          "source_number": "0.91",
+          "matches": true,
+          "page": 6,
+          "source_quote": "There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "original_source_quote": "P = 0.40, Fig 3). There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "evidence_normalization": "removed duplicated suffix at start of quotation"
+        },
+        "1.07": {
+          "claim_number": "1.07",
+          "source_number": "1.07",
+          "matches": true,
+          "page": 6,
+          "source_quote": "There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "original_source_quote": "P = 0.40, Fig 3). There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "evidence_normalization": "removed duplicated suffix at start of quotation"
+        },
+        "1.27": {
+          "claim_number": "1.27",
+          "source_number": "1.27",
+          "matches": true,
+          "page": 6,
+          "source_quote": "There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "original_source_quote": "P = 0.40, Fig 3). There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "evidence_normalization": "removed duplicated suffix at start of quotation"
+        },
+        "95": {
+          "claim_number": "95",
+          "source_number": "95",
+          "matches": true,
+          "page": 6,
+          "source_quote": "There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "original_source_quote": "P = 0.40, Fig 3). There was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "evidence_normalization": "removed duplicated suffix at start of quotation"
+        }
+      },
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+        "verdict": "approve",
+        "rationale": "The claim accurately reflects the findings of the meta-analysis regarding gender. The numerical values (OR 1.07, 95% CI 0.91–1.27, P=0.40) are verified against the text on page 6 and the forest plot in Figure 3. The interpretation that these are observational associations is correct, as the study is a meta-analysis of observational studies. The statement that assessment tools and timing varied is supported by Table 1 on page 5, which lists different tools (BDST, WST, SSA, etc.) and timepoints (24 hours, admission, 14 days, etc.) for the included studies.",
+        "marks": [],
+        "findings": {
+          "U008": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine",
+              "1": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the null finding for gender as a non-significant association, not a causal effect."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes that assessment tools and timing varied, which is a limitation acknowledged in the paper (Table 1, page 5)."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main result for gender and relevant context without omitting conflicting evidence."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text and figures."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": {
+        "0.40": {
+          "claim_number": "0.40",
+          "source_number": "0.40",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "0.91": {
+          "claim_number": "0.91",
+          "source_number": "0.91",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "1.07": {
+          "claim_number": "1.07",
+          "source_number": "1.07",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "1.27": {
+          "claim_number": "1.27",
+          "source_number": "1.27",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        },
+        "95": {
+          "claim_number": "95",
+          "source_number": "95",
+          "matches": true,
+          "page": 6,
+          "source_quote": "there was no significant difference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3)."
+        }
+      },
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+        "verdict": "approve",
+        "rationale": "The claim accurately reflects the findings of the meta-analysis regarding gender. The numerical values (OR 1.07, 95% CI 0.91-1.27, P=0.40) are verified against the text on page 6 and Figure 3. The interpretation as a pooled observational association is correct, as the study is a meta-analysis of observational studies. The statement that assessment tools and timing varied is supported by Table 1 on page 5, which lists different tools (BDST, WST, etc.) and timepoints (24 hours, admission, etc.) for the included studies.",
+        "marks": [],
+        "findings": {
+          "U008": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine",
+              "1": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the null finding for gender as a non-significant association."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes the heterogeneity in assessment tools and timing, which is a limitation of the pooled analysis."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim covers the main result and relevant limitations for the gender analysis."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text and figures."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    }
+  ],
+  "screening_manifest": "/Users/uqmmasso/Documents/agent-work/stroke-aphasia-kb/dysphagia-source-checked-20261204-v2/manifest.json",
+  "screening_sha256": "7f9a9b25ef66c2efad7290043126869b447b695f6705f1f6f138d1c0778ab8d5",
+  "parent_audit": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U008/20261207T133546536855Z.json",
+  "mode": "source_evidence_normalization"
+}

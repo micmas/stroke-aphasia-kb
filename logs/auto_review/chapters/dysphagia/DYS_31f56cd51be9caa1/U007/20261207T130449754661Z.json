@@ -1,0 +1,167 @@
+{
+  "reviewer": "model:qwen3.8:27b",
+  "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+  "packet_sha256": "329e2ea81da8d72531c4b2fe4682fab3d0d2f11271f7679cd71c2c3a15410fbc",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+  "pdf": "/Users/uqmmasso/Library/CloudStorage/OneDrive-TheUniversityofQueensland/Documents/calmar-papers/_incoming/open-access/dysphagia/DYS-31f56cd51be9caa1_Yang2022.pdf",
+  "pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+  "timestamp": "20261207T130449754661Z",
+  "votes": [
+    {
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "approve",
+        "rationale": "The finding accurately reports the pooled standardized mean difference (SMD) of 0.42 (95% CI 0.34–0.50) for the association between elder age and dysphagia, as stated in the Abstract (Page 1) and Results (Page 5) and visualized in Figure 2 (Page 6). The finding correctly identifies the population as ischemic stroke patients and appropriately qualifies the result as a pooled observational association rather than a causal effect, noting the heterogeneity in assessment tools and timing (Table 1, Page 5). No conflicting evidence was found in the full text.",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result corresponds to the 'Age and dysphagia after stroke' section on Page 5 and Figure 2 on Page 6."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The finding correctly interprets the SMD as an association and acknowledges the observational nature of the data."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The finding correctly notes that assessment tools and timing varied across the included studies, as detailed in Table 1."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The finding is consistent with the paper's conclusions and does not omit material conflicting evidence."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "The numerical values and context match the source text."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "approve",
+        "rationale": "The finding accurately reports the pooled standardized mean difference (SMD) of 0.42 (95% CI 0.34–0.50) for the association between elder age and dysphagia, as stated in the Abstract (Page 1) and Results (Page 5) and visualized in Figure 2 (Page 6). The finding correctly identifies the population as ischemic stroke patients and appropriately qualifies the result as a pooled observational association rather than a causal effect. It also correctly notes the heterogeneity in assessment tools and timing, which is a limitation acknowledged in the Discussion (Page 10) and detailed in Table 1 (Page 5).",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The finding correctly cites the pooled result from the meta-analysis of 6 studies regarding age and dysphagia, consistent with the text on Page 5 and Figure 2 on Page 6."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The finding correctly interprets the SMD as an association and explicitly avoids claiming independent causality, which aligns with the observational nature of the included studies."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The finding correctly notes that assessment tools and timing varied across studies, a limitation explicitly stated in the Discussion on Page 10 and evidenced in Table 1 on Page 5."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The finding captures the primary result for age without omitting conflicting evidence; the null result for gender is correctly excluded as it pertains to a different predictor."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "The numerical values (SMD 0.42, CI 0.34-0.50) match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "approve",
+        "rationale": "The finding accurately reports the pooled standardized mean difference (SMD) for the association between elder age and dysphagia in ischemic stroke patients (SMD 0.42, 95% CI 0.34–0.50), as stated in the Abstract (Page 1) and Results (Page 5) and visualized in Figure 2 (Page 6). The finding correctly characterizes the result as a pooled observational association rather than a causal effect, which is appropriate for a meta-analysis of observational studies. It also correctly notes the heterogeneity in assessment tools and timing, which is a limitation acknowledged in the Discussion (Page 10) and detailed in Table 1 (Page 5).",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result is a pooled estimate from 6 studies, not a single table row. The finding correctly cites the meta-analysis result."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The finding correctly interprets the SMD as an association, not a causal effect, and notes the observational nature of the data."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The finding correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The finding captures the main result regarding age and dysphagia. Other risk factors (hypertension, diabetes, brainstem stroke) are reported in other findings."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "The numbers in the finding match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    }
+  ]
+}

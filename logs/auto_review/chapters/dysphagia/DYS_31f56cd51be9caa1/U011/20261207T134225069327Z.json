@@ -1,0 +1,259 @@
+{
+  "reviewer": "model:qwen3.8:27b",
+  "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+  "packet_sha256": "329e2ea81da8d72531c4b2fe4682fab3d0d2f11271f7679cd71c2c3a15410fbc",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+  "pdf": "/Users/uqmmasso/Library/CloudStorage/OneDrive-TheUniversityofQueensland/Documents/calmar-papers/_incoming/open-access/dysphagia/DYS-31f56cd51be9caa1_Yang2022.pdf",
+  "pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+  "timestamp": "20261207T134225069327Z",
+  "votes": [
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": {
+        "1.47": {
+          "claim_number": "1.47",
+          "source_number": "1.47",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "1.83": {
+          "claim_number": "1.83",
+          "source_number": "1.83",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "2.28": {
+          "claim_number": "2.28",
+          "source_number": "2.28",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "95": {
+          "claim_number": "95",
+          "source_number": "95",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        }
+      },
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+        "verdict": "approve",
+        "rationale": "The claim accurately reflects the findings of the meta-analysis regarding diabetes as a risk factor for dysphagia. The odds ratio (1.83) and confidence interval (1.47–2.28) are correctly cited from the Results section (page 6) and the Abstract (page 1). The claim appropriately qualifies the findings as observational associations and notes the variability in assessment tools and timing, which is supported by Table 1 (page 5) and the Limitations section (page 10).",
+        "marks": [],
+        "findings": {
+          "U011": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine",
+              "1": "fine",
+              "2": "fine",
+              "3": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the statistical association as non-causal and observational."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main finding regarding diabetes without omitting relevant context or conflicting evidence."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": {
+        "1.47": {
+          "claim_number": "1.47",
+          "source_number": "1.47",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "1.83": {
+          "claim_number": "1.83",
+          "source_number": "1.83",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "2.28": {
+          "claim_number": "2.28",
+          "source_number": "2.28",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "95": {
+          "claim_number": "95",
+          "source_number": "95",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        }
+      },
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+        "verdict": "approve",
+        "rationale": "The claim accurately reflects the findings of the meta-analysis regarding diabetes as a risk factor for dysphagia. The Odds Ratio (1.83) and Confidence Interval (1.47–2.28) are verified against the text on page 6 and Figure 5 on page 7. The claim correctly characterizes the evidence as observational associations and notes the heterogeneity in assessment tools and timing, which is supported by Table 1 (page 5) and the limitations section (page 10).",
+        "marks": [],
+        "findings": {
+          "U011": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine",
+              "1": "fine",
+              "2": "fine",
+              "3": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the statistical association as non-causal and observational."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes that assessment tools and timing varied, which is a key limitation of the pooled estimate."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main result for diabetes without omitting relevant context."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": {
+        "1.47": {
+          "claim_number": "1.47",
+          "source_number": "1.47",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "1.83": {
+          "claim_number": "1.83",
+          "source_number": "1.83",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "2.28": {
+          "claim_number": "2.28",
+          "source_number": "2.28",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        },
+        "95": {
+          "claim_number": "95",
+          "source_number": "95",
+          "matches": true,
+          "page": 6,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–2.28, P<0.001, Fig 5)."
+        }
+      },
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+        "verdict": "approve",
+        "rationale": "The claim accurately reports the meta-analysis results for diabetes as a risk factor for dysphagia. The Odds Ratio (1.83) and 95% Confidence Interval (1.47–2.28) match the values reported in the Abstract (page 1), Results (page 6), and Figure 5 (page 7). The claim correctly characterizes the findings as pooled observational associations and notes the variation in assessment tools and timing, which is supported by Table 1 (page 5) and the limitations section (page 10).",
+        "marks": [],
+        "findings": {
+          "U011": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine",
+              "1": "fine",
+              "2": "fine",
+              "3": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the statistical association as non-causal and observational."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes that assessment tools and timing varied across studies, consistent with Table 1 and the limitations section."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main finding regarding diabetes without omitting conflicting evidence."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text and figures."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    }
+  ],
+  "screening_manifest": "/Users/uqmmasso/Documents/agent-work/stroke-aphasia-kb/dysphagia-source-checked-20261204-v2/manifest.json",
+  "screening_sha256": "7f9a9b25ef66c2efad7290043126869b447b695f6705f1f6f138d1c0778ab8d5"
+}

@@ -1,0 +1,79 @@
+draft_path: drafts/predictors/semantic_component__Akkad2023__U015.md
+runs:
+- draft_sha256: 0357954949c554d763ce7ee4296f861e8a3169f6fb86140de1a57d38d58124b4
+  run_id: 1
+  timestamp: '2026-12-07T08:46:27+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 6/6 quotes (100%) — exact 6
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The draft accurately reflects the paper's findings. The claim that
+        the semantic component explained the least variance is explicitly stated in
+        the text (p.6) and supported by the PCA results (F4=7.1% vs F1=28.6%, F2=10.6%,
+        F3=8.3%). The sample size (n=36), chronicity (>12 months), and limitation
+        (small sample) are correctly identified. All quoted passages are verbatim
+        and support their respective fields.
+      per_finding:
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: agree
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The draft\
+      \ accurately reflects the paper's findings. The claim that the semantic component\
+      \ explained the least variance is explicitly stated in the text (p.6) and supported\
+      \ by the PCA results (F4=7.1% vs F1=28.6%, F2=10.6%, F3=8.3%). The sample size\
+      \ (n=36), chronicity (>12 months), and limitation (small sample) are correctly\
+      \ identified. All quoted passages are verbatim and support their respective\
+      \ fields.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"passage_present\"\
+      : true,\n      \"passage_supports_field\": true,\n      \"relationship_faithful\"\
+      : true,\n      \"strength_fair\": true,\n      \"numbers_match\": true,\n  \
+      \    \"limitations_captured\": true,\n      \"omissions\": \"\",\n      \"concern\"\
+      : \"agree\"\n    ,\n      \"verdict\": \"agree\"\n    }\n  ]\n}"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T08:46:27+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/time_post_onset__Ali2021__U011.md",
+  "canonical": "predictors/time_post_onset.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "bbc07328e9bd9176c6e9b6164107de14ded65dba7e2dbec6439d8bbc6b51e58c",
+  "before": "b703effb6fabc4d7b6dee39c80ed5a3d47a341632c6ce1f53dd98179f8044f3f",
+  "after": "0372b4d22e26e6bf8967c54ba8fb71ba0e3e4b67aab06dff411cb90e70aa0458",
+  "line": "2026-12-07 | MODEL-APPROVED | @Ali2021 | time_post_onset | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

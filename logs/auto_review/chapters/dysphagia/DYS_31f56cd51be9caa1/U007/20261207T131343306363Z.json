@@ -1,0 +1,239 @@
+{
+  "reviewer": "model:qwen3.8:27b",
+  "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+  "packet_sha256": "79c7b15925d6c4fcf02de26e55e3222069f5af4b72cd21fe6c393f361a67f4f1",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+  "pdf": "/Users/uqmmasso/Library/CloudStorage/OneDrive-TheUniversityofQueensland/Documents/calmar-papers/_incoming/open-access/dysphagia/DYS-31f56cd51be9caa1_Yang2022.pdf",
+  "pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+  "timestamp": "20261207T131343306363Z",
+  "votes": [
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD 4.2, 95% CI 3.4–5.0). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": [
+        {
+          "claim_number": "4.2",
+          "source_number": "0.42",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "3.4",
+          "source_number": "0.34",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "5.0",
+          "source_number": "0.50",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        }
+      ],
+      "checks": {
+        "claim_supported": false,
+        "numbers_match": false,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "agree_defer",
+        "rationale": "The claim contains a critical numerical error. The Standardized Mean Difference (SMD) for age is reported as 4.2 with a 95% CI of 3.4–5.0, whereas the source text on page 5 (and the abstract on page 1) clearly states the SMD is 0.42 with a 95% CI of 0.34–0.50. This is a 10-fold overstatement of the effect size. While the qualitative conclusion (older age is associated with dysphagia) and the caveats regarding observational nature and measurement variability are correct, the quantitative evidence is misrepresented. The claim must be corrected to reflect the actual values.",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "unsure",
+            "concern": "The SMD and CI values are incorrect (10x too large).",
+            "passages": {
+              "0": "unsure"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result is correctly identified as coming from the meta-analysis of age and dysphagia (Fig 2, page 5)."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The interpretation as an observational association is correct."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The measurement (SMD) is correctly identified, but the value is wrong."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "No other results are omitted or conflicting."
+          },
+          "extraction_checks": {
+            "confirmed": false,
+            "note": "The extraction of the SMD value is incorrect. It should be 0.42, not 4.2."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD 4.2, 95% CI 3.4–5.0). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": [
+        {
+          "claim_number": "4.2",
+          "source_number": "0.42",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "3.4",
+          "source_number": "0.34",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "5.0",
+          "source_number": "0.50",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        }
+      ],
+      "checks": {
+        "claim_supported": false,
+        "numbers_match": false,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "agree_defer",
+        "rationale": "The claim contains a significant numerical error. It reports the pooled age SMD as 4.2 with a 95% CI of 3.4–5.0. The source text on page 5 (and the abstract on page 1) clearly states the SMD is 0.42 with a 95% CI of 0.34–0.50. The claim has erroneously omitted the leading zeros, inflating the effect size by a factor of 10. While the qualitative association and the caveats regarding observational nature and varied assessment tools are correct, the quantitative error is material and misleading.",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "unsure",
+            "concern": "The reported SMD and CI values are incorrect by a factor of 10 (4.2 vs 0.42).",
+            "passages": {
+              "0": "unsure"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result corresponds to the 'Age and dysphagia after stroke' section on page 5."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The interpretation as an observational association is correct."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The measurement is SMD for age, which is correct, but the values are wrong."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "No other results were omitted that would change the finding."
+          },
+          "extraction_checks": {
+            "confirmed": false,
+            "note": "The extraction of the numerical values failed, resulting in a 10x error."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD 4.2, 95% CI 3.4–5.0). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": [
+        {
+          "claim_number": "4.2",
+          "source_number": "0.42",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "3.4",
+          "source_number": "0.34",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "5.0",
+          "source_number": "0.50",
+          "matches": false,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        }
+      ],
+      "checks": {
+        "claim_supported": false,
+        "numbers_match": false,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "agree_defer",
+        "rationale": "The claim contains a critical numerical error. It reports the pooled age SMD as 4.2 with a 95% CI of 3.4–5.0. The source text on page 5 (and the abstract on page 1) explicitly states the SMD is 0.42 with a 95% CI of 0.34–0.50. The claim appears to have dropped the leading zeros, inflating the effect size by a factor of 10. While the qualitative conclusion (elder age is associated with dysphagia) and the caveats regarding observational nature and varied assessment tools are correct, the quantitative evidence is misrepresented. Therefore, the claim cannot be approved.",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "unsure",
+            "concern": "The numerical values for the SMD and its confidence interval are incorrect in the claim (4.2, 3.4-5.0 vs 0.42, 0.34-0.50 in source).",
+            "passages": {
+              "0": "unsure"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result is correctly identified as coming from the meta-analysis of age and dysphagia (Fig 2, page 5)."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The interpretation of the association and the caveats are correct, but the numbers are wrong."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The measurement (SMD) is correctly identified, but the value is transcribed incorrectly."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "No other results were omitted that would change the finding."
+          },
+          "extraction_checks": {
+            "confirmed": false,
+            "note": "The extraction of the numerical values failed. The claim must be corrected to SMD 0.42, 95% CI 0.34–0.50."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    }
+  ]
+}

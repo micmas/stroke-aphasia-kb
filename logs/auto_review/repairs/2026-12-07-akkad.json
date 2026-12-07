@@ -1,0 +1,46 @@
+{
+  "operator": "agent:codex",
+  "source_pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+  "licence": "CC BY 4.0, confirmed on PDF page 1",
+  "edits": [
+    {
+      "path": "drafts/predictors/age_time_post_stroke_vbcm__Akkad2023__U008.md",
+      "before_sha256": "0bf45f406ec76d6fa912679f639bfce9b5afa760c6d28334723e09e5a23eb466",
+      "after_sha256": "dae45d1aa95e1d0fba3f82034df0e2ac84edeee40320bdd7ed2217a29b151982",
+      "fields": [
+        "notes",
+        "source_passages"
+      ],
+      "tier": "A",
+      "reasons": [],
+      "failed_checks": []
+    },
+    {
+      "path": "drafts/predictors/phonology_pca_factor__Akkad2023__U013.md",
+      "before_sha256": "36d51d10f5da2d85cdf15add6043d15187beffb102cc4e566ec293fa58e821b6",
+      "after_sha256": "80a72688330257233dad596beb35e05766e77785640bc3fe96a9b4e81067c6aa",
+      "fields": [
+        "notes",
+        "sample.population",
+        "source_passages"
+      ],
+      "tier": "A",
+      "reasons": [],
+      "failed_checks": []
+    },
+    {
+      "path": "drafts/predictors/lesion_volume__Akkad2023__U010.md",
+      "before_sha256": "a7ba3d297dc2a16f9c6af1c67fcc5ba2d356b86e70e55f956c9868bc2812af99",
+      "after_sha256": "e8455b8fdeb0c68fa028219f83a017629ac307940f9db210d33ad0045313f17e",
+      "fields": [
+        "notes",
+        "provenance.flags"
+      ],
+      "tier": "B",
+      "reasons": [
+        "f1: has substantive provenance.flags"
+      ],
+      "failed_checks": []
+    }
+  ]
+}

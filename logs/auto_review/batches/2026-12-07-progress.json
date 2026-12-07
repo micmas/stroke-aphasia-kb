@@ -1,0 +1,174 @@
+{
+  "timestamp": "2026-12-07T14:05:25.624705+00:00",
+  "status": "review_running_publication_pending",
+  "automatic_findings": 16,
+  "aphasia_findings": 12,
+  "dysphagia_findings": 4,
+  "priority": "aphasia",
+  "source_completion_queue": "548 drafts / 107 papers",
+  "approvals": [
+    {
+      "path": "predictors/time_post_onset.md",
+      "finding": "f1",
+      "citation": "@Ali2021",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "predictors/phonology_pca_factor.md",
+      "finding": "f1",
+      "citation": "@Akkad2023",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "predictors/semantic_component.md",
+      "finding": "f1",
+      "citation": "@Akkad2023",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "predictors/initial_aphasia_severity.md",
+      "finding": "f1",
+      "citation": "@Benghanem2019",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "predictors/age_time_post_stroke_vbcm.md",
+      "finding": "f1",
+      "citation": "@Akkad2023",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "predictors/words_per_minute.md",
+      "finding": "f1",
+      "citation": "@Basilakos2014",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "impairments/canonical_non_canonical_comprehension_association.md",
+      "finding": "f1",
+      "citation": "@Fang2025",
+      "review": {
+        "reviewer": "model:qwen4:latest",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "impairments/acute_pm_deficit.md",
+      "finding": "f1",
+      "citation": "@Gilbert2025",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "impairments/subacute_naming_recovery.md",
+      "finding": "f1",
+      "citation": "@BlomSmink2020",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "regions/left_ifg_pars_opercularis.md",
+      "finding": "f1",
+      "citation": "@Basilakos2015",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "regions/left_arcuate_fasciculus_slf.md",
+      "finding": "f1",
+      "citation": "@Biondo2024",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "regions/left_angular_gyrus.md",
+      "finding": "f1",
+      "citation": "@Biondo2024",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U009.json",
+      "finding": "U009",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "reviewer": "model:qwen3.8:27b"
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U008.json",
+      "finding": "U008",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "reviewer": "model:qwen3.8:27b"
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U007.json",
+      "finding": "U007",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "reviewer": "model:qwen3.8:27b"
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U011.json",
+      "finding": "U011",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "reviewer": "model:qwen3.8:27b"
+    }
+  ],
+  "notes": [
+    "Counts exclude duplicate IFGpo finding consolidated earlier.",
+    "Dysphagia batch paused for Aphasia priority.",
+    "Website refresh scheduled every six hours; these approvals have not yet been deployed.",
+    "Qwen4 controls passed after exact written-number validation repair; raw original calibration and validator replay retained. Fresh Qwen4 review in progress.",
+    "Fang2025 approved by qwen4:latest after three fresh unanimous passes; broader Aphasia queue running."
+  ]
+}

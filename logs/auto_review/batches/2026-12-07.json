@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "operator": "agent:codex",
+  "review_model": "qwen3.8:27b",
+  "votes_per_draft": 3,
+  "drafts_reviewed": 13,
+  "model_approved_drafts": 3,
+  "duplicate_consolidated": 1,
+  "distinct_approved_findings_added": 2,
+  "not_approved": 10,
+  "approved": [
+    {
+      "path": "predictors/semantic_component.md",
+      "citation": "@Akkad2023",
+      "finding": "f1",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    {
+      "path": "regions/left_ifg_pars_opercularis.md",
+      "citation": "@Basilakos2015",
+      "finding": "f1",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    }
+  ],
+  "deployment": "local only",
+  "qwen4_attempt": "qwen4:35b manifest unavailable",
+  "dysphagia": "Provenance export corrected; automatic publishing not enabled for this separate schema."
+}

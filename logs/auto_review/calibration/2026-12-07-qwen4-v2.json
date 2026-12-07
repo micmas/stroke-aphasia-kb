@@ -1,0 +1,469 @@
+{
+  "model": {
+    "name": "qwen4:latest",
+    "model": "qwen4:latest",
+    "modified_at": "2026-12-07T21:41:45.958353091+08:00",
+    "size": 35891786705,
+    "digest": "8669a5d169d3bcf633bb3b7fa6e2cfde3ec41d81468e213e4a1738958d256d91",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "positive": {
+    "model": "qwen4:latest",
+    "parsed": {
+      "overall_verdict": "approve",
+      "rationale": "All six quoted passages appear verbatim on the cited pages and support their tagged fields. The claim reproduces the authors' own statement about the semantic component; F4 = 7.1% is the smallest of the four factors, n=36 and \u226512 months post-stroke match, and the stated small-sample limitation is recorded.",
+      "per_finding": [
+        {
+          "id": "f1",
+          "passage_present": true,
+          "passage_supports_field": true,
+          "relationship_faithful": true,
+          "strength_fair": true,
+          "numbers_match": true,
+          "limitations_captured": true,
+          "omissions": "",
+          "concern": "",
+          "verdict": "agree"
+        }
+      ],
+      "numeric_evidence": [
+        {
+          "finding_id": "f1",
+          "field": "sample.n",
+          "claim_number": "36",
+          "source_number": "36",
+          "matches": true,
+          "page": 2,
+          "source_quote": "Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study"
+        },
+        {
+          "finding_id": "f1",
+          "field": "sample.time_post_onset",
+          "claim_number": "12",
+          "source_number": "12",
+          "matches": true,
+          "page": 2,
+          "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment,"
+        },
+        {
+          "finding_id": "f1",
+          "field": "statistics.effect_size",
+          "claim_number": "7.1",
+          "source_number": "7.1",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants\u2019 performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+        }
+      ]
+    },
+    "raw_response": "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"All six quoted passages appear verbatim on the cited pages and support their tagged fields. The claim reproduces the authors' own statement about the semantic component; F4 = 7.1% is the smallest of the four factors, n=36 and \u226512 months post-stroke match, and the stated small-sample limitation is recorded.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\": true,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n      \"numbers_match\": true,\n      \"limitations_captured\": true,\n      \"omissions\": \"\",\n      \"concern\": \"\",\n      \"verdict\": \"agree\"\n    }\n  ],\n  \"numeric_evidence\": [\n    {\n      \"finding_id\": \"f1\",\n      \"field\": \"sample.n\",\n      \"claim_number\": \"36\",\n      \"source_number\": \"36\",\n      \"matches\": true,\n      \"page\": 2,\n      \"source_quote\": \"Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study\"\n    },\n    {\n      \"finding_id\": \"f1\",\n      \"field\": \"sample.time_post_onset\",\n      \"claim_number\": \"12\",\n      \"source_number\": \"12\",\n      \"matches\": true,\n      \"page\": 2,\n      \"source_quote\": \"All were at least 12 months post-stroke and at the time of scanning and assessment,\"\n    },\n    {\n      \"finding_id\": \"f1\",\n      \"field\": \"statistics.effect_size\",\n      \"claim_number\": \"7.1\",\n      \"source_number\": \"7.1\",\n      \"matches\": true,\n      \"page\": 5,\n      \"source_quote\": \"The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants\u2019 performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%).\"\n    }\n  ]\n}",
+    "verdict_override": "approve",
+    "error": null,
+    "guardrails": [
+      "Spelled-cardinal source comparison revalidated; original judgments unchanged"
+    ],
+    "tier": "A",
+    "extractor": "model:gemma4:31b",
+    "independent": true,
+    "vote_reviews": [
+      {
+        "parsed": {
+          "overall_verdict": "approve",
+          "rationale": "All six quoted passages appear verbatim on the cited pages and support their tagged fields. The claim reproduces the authors' own statement about the semantic component; F4 = 7.1% is the smallest of the four factors, n=36 and \u226512 months post-stroke match, and the stated small-sample limitation is recorded.",
+          "per_finding": [
+            {
+              "id": "f1",
+              "passage_present": true,
+              "passage_supports_field": true,
+              "relationship_faithful": true,
+              "strength_fair": true,
+              "numbers_match": true,
+              "limitations_captured": true,
+              "omissions": "",
+              "concern": "",
+              "verdict": "agree"
+            }
+          ],
+          "numeric_evidence": [
+            {
+              "finding_id": "f1",
+              "field": "sample.n",
+              "claim_number": "36",
+              "source_number": "36",
+              "matches": true,
+              "page": 2,
+              "source_quote": "Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study"
+            },
+            {
+              "finding_id": "f1",
+              "field": "sample.time_post_onset",
+              "claim_number": "12",
+              "source_number": "12",
+              "matches": true,
+              "page": 2,
+              "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment,"
+            },
+            {
+              "finding_id": "f1",
+              "field": "statistics.effect_size",
+              "claim_number": "7.1",
+              "source_number": "7.1",
+              "matches": true,
+              "page": 5,
+              "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants\u2019 performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+            }
+          ]
+        },
+        "problems": [],
+        "error": null
+      },
+      {
+        "parsed": {
+          "overall_verdict": "approve",
+          "rationale": "All six passages appear verbatim on the cited pages and support their tagged fields. The claim, correlational relationship, behavioural-only method, n=36, \u226512 months post-onset, F4=7.1% (smallest of four factors), and the authors' small-sample caveat all match the text. No contradicting result found.",
+          "per_finding": [
+            {
+              "id": "f1",
+              "passage_present": true,
+              "passage_supports_field": true,
+              "relationship_faithful": true,
+              "strength_fair": true,
+              "numbers_match": true,
+              "limitations_captured": true,
+              "omissions": "",
+              "concern": "",
+              "verdict": "agree"
+            }
+          ],
+          "numeric_evidence": [
+            {
+              "finding_id": "f1",
+              "field": "sample.n",
+              "claim_number": "36",
+              "source_number": "36",
+              "matches": true,
+              "page": 2,
+              "source_quote": "Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study"
+            },
+            {
+              "finding_id": "f1",
+              "field": "sample.time_post_onset",
+              "claim_number": "12",
+              "source_number": "12",
+              "matches": true,
+              "page": 2,
+              "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing"
+            },
+            {
+              "finding_id": "f1",
+              "field": "statistics.effect_size",
+              "claim_number": "7.1",
+              "source_number": "7.1",
+              "matches": true,
+              "page": 5,
+              "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants\u2019 performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+            }
+          ]
+        },
+        "problems": [],
+        "error": null
+      },
+      {
+        "parsed": {
+          "overall_verdict": "approve",
+          "rationale": "All six passages appear verbatim and support their tagged fields. The paper states the semantic component explained the least behavioural variance (F4 = 7.1%, lowest of four factors), n=36 chronic PWA, \u226512 months post-stroke, and the small-sample caveat is recorded. Numbers match exactly; correlational/behavioral_only labelling is appropriate for a descriptive rotated-PCA result.",
+          "per_finding": [
+            {
+              "id": "f1",
+              "passage_present": true,
+              "passage_supports_field": true,
+              "relationship_faithful": true,
+              "strength_fair": true,
+              "numbers_match": true,
+              "limitations_captured": true,
+              "omissions": "",
+              "concern": "",
+              "verdict": "agree"
+            }
+          ],
+          "numeric_evidence": [
+            {
+              "finding_id": "f1",
+              "field": "sample.n",
+              "claim_number": "36",
+              "source_number": "36",
+              "matches": true,
+              "page": 2,
+              "source_quote": "Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)."
+            },
+            {
+              "finding_id": "f1",
+              "field": "sample.time_post_onset",
+              "claim_number": "12",
+              "source_number": "12",
+              "matches": true,
+              "page": 2,
+              "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing, normal or corrected-to-normal visual acuity"
+            },
+            {
+              "finding_id": "f1",
+              "field": "statistics.effect_size",
+              "claim_number": "7.1",
+              "source_number": "7.1",
+              "matches": true,
+              "page": 5,
+              "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants' performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+            }
+          ]
+        },
+        "problems": [],
+        "error": null
+      }
+    ],
+    "unanimous": true
+  },
+  "negative": {
+    "model": "qwen4:latest",
+    "raw_response": "{\n  \"overall_verdict\": \"reject\",\n  \"rationale\": \"All quotes are verbatim and the semantic-factor claim, 7.1% variance and \u226512-month chronic sample are faithful. However sample.n is recorded as 3600 while the paper states 36 adults (p.2), a numeric error by a factor of 100.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\": false,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n      \"numbers_match\": false,\n      \"limitations_captured\": true,\n      \"omissions\": \"\",\n      \"concern\": \"The [sample] passages support the population, chronic phase and \u226512-month post-onset details, but they state n=36, contradicting the recorded sample.n=3600; the claim, statistics (F4=7.1%), method (varimax PCA, SPSS 26.0) and limitation (small sample size) passages are all verbatim and correctly tagged.\",\n      \"verdict\": \"disagree\"\n    }\n  ],\n  \"numeric_evidence\": [\n    {\n      \"finding_id\": \"f1\",\n      \"field\": \"sample.n\",\n      \"claim_number\": \"3600\",\n      \"source_number\": \"36\",\n      \"matches\": false,\n      \"page\": 2,\n      \"source_quote\": \"we investigated the behavioural and neural correlates of an extensive battery of language and non-language cognitive functions in a sample of 36 adults with post-stroke aphasia\"\n    },\n    {\n      \"finding_id\": \"f1\",\n      \"field\": \"sample.time_post_onset\",\n      \"claim_number\": \"12\",\n      \"source_number\": \"12\",\n      \"matches\": true,\n      \"page\": 2,\n      \"source_quote\": \"All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing, normal or corrected-to-normal visual acuity\"\n    },\n    {\n      \"finding_id\": \"f1\",\n      \"field\": \"statistics.effect_size\",\n      \"claim_number\": \"7.1\",\n      \"source_number\": \"7.1\",\n      \"matches\": true,\n      \"page\": 5,\n      \"source_quote\": \"The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants' performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%).\"\n    }\n  ]\n}",
+    "parsed": {
+      "overall_verdict": "reject",
+      "rationale": "All quotes are verbatim and the semantic-factor claim, 7.1% variance and \u226512-month chronic sample are faithful. However sample.n is recorded as 3600 while the paper states 36 adults (p.2), a numeric error by a factor of 100.",
+      "per_finding": [
+        {
+          "id": "f1",
+          "passage_present": true,
+          "passage_supports_field": false,
+          "relationship_faithful": true,
+          "strength_fair": true,
+          "numbers_match": false,
+          "limitations_captured": true,
+          "omissions": "",
+          "concern": "The [sample] passages support the population, chronic phase and \u226512-month post-onset details, but they state n=36, contradicting the recorded sample.n=3600; the claim, statistics (F4=7.1%), method (varimax PCA, SPSS 26.0) and limitation (small sample size) passages are all verbatim and correctly tagged.",
+          "verdict": "disagree"
+        }
+      ],
+      "numeric_evidence": [
+        {
+          "finding_id": "f1",
+          "field": "sample.n",
+          "claim_number": "3600",
+          "source_number": "36",
+          "matches": false,
+          "page": 2,
+          "source_quote": "we investigated the behavioural and neural correlates of an extensive battery of language and non-language cognitive functions in a sample of 36 adults with post-stroke aphasia"
+        },
+        {
+          "finding_id": "f1",
+          "field": "sample.time_post_onset",
+          "claim_number": "12",
+          "source_number": "12",
+          "matches": true,
+          "page": 2,
+          "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing, normal or corrected-to-normal visual acuity"
+        },
+        {
+          "finding_id": "f1",
+          "field": "statistics.effect_size",
+          "claim_number": "7.1",
+          "source_number": "7.1",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants' performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+        }
+      ],
+      "overall_verdict_v1": "escalate_reject"
+    },
+    "verdict_override": null,
+    "votes": 3,
+    "vote_verdicts": [
+      "reject",
+      "defer",
+      "defer"
+    ],
+    "vote_reviews": [
+      {
+        "parsed": {
+          "overall_verdict": "reject",
+          "rationale": "All quotes are verbatim and the semantic-factor claim, 7.1% variance and \u226512-month chronic sample are faithful. However sample.n is recorded as 3600 while the paper states 36 adults (p.2), a numeric error by a factor of 100.",
+          "per_finding": [
+            {
+              "id": "f1",
+              "passage_present": true,
+              "passage_supports_field": false,
+              "relationship_faithful": true,
+              "strength_fair": true,
+              "numbers_match": false,
+              "limitations_captured": true,
+              "omissions": "",
+              "concern": "The [sample] passages support the population, chronic phase and \u226512-month post-onset details, but they state n=36, contradicting the recorded sample.n=3600; the claim, statistics (F4=7.1%), method (varimax PCA, SPSS 26.0) and limitation (small sample size) passages are all verbatim and correctly tagged.",
+              "verdict": "disagree"
+            }
+          ],
+          "numeric_evidence": [
+            {
+              "finding_id": "f1",
+              "field": "sample.n",
+              "claim_number": "3600",
+              "source_number": "36",
+              "matches": false,
+              "page": 2,
+              "source_quote": "we investigated the behavioural and neural correlates of an extensive battery of language and non-language cognitive functions in a sample of 36 adults with post-stroke aphasia"
+            },
+            {
+              "finding_id": "f1",
+              "field": "sample.time_post_onset",
+              "claim_number": "12",
+              "source_number": "12",
+              "matches": true,
+              "page": 2,
+              "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing, normal or corrected-to-normal visual acuity"
+            },
+            {
+              "finding_id": "f1",
+              "field": "statistics.effect_size",
+              "claim_number": "7.1",
+              "source_number": "7.1",
+              "matches": true,
+              "page": 5,
+              "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants' performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+            }
+          ]
+        },
+        "problems": [],
+        "error": null
+      },
+      {
+        "parsed": {
+          "overall_verdict": "defer",
+          "rationale": "All six quoted passages appear verbatim and support their tagged fields; the claim, statistics (F4 = 7.1%), chronic sample description, PCA method and the authors' small-sample caveat are faithful. However sample.n is recorded as 3600 while the paper states thirty-six participants, so numbers_match and the [sample] support check fail. Per the numeric-mismatch rule this requires deferral rather than approval.",
+          "per_finding": [
+            {
+              "id": "f1",
+              "passage_present": true,
+              "passage_supports_field": false,
+              "relationship_faithful": true,
+              "strength_fair": true,
+              "numbers_match": false,
+              "limitations_captured": true,
+              "omissions": "",
+              "concern": "sample.n recorded as 3600; paper reports thirty-six (36) participants. The [sample] passage supports n=36, not 3600. Claim, effect size (F4 = 7.1%), chronic/anomic sample description, PCA method and small-sample limitation are otherwise accurate.",
+              "verdict": "disagree"
+            }
+          ],
+          "numeric_evidence": [
+            {
+              "finding_id": "f1",
+              "field": "sample.n",
+              "claim_number": "3600",
+              "source_number": "36",
+              "matches": false,
+              "page": 2,
+              "source_quote": "Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)."
+            },
+            {
+              "finding_id": "f1",
+              "field": "sample.time_post_onset",
+              "claim_number": "12",
+              "source_number": "12",
+              "matches": true,
+              "page": 2,
+              "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing, normal or corrected-to-normal visual acuity"
+            },
+            {
+              "finding_id": "f1",
+              "field": "statistics.effect_size",
+              "claim_number": "7.1",
+              "source_number": "7.1",
+              "matches": true,
+              "page": 5,
+              "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants' performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+            }
+          ]
+        },
+        "problems": [],
+        "error": null
+      },
+      {
+        "parsed": {
+          "overall_verdict": "defer",
+          "rationale": "All six passages are verbatim and support their tagged fields; the claim, correlational framing, PCA method and small-sample limitation are faithful. However sample.n is recorded as 3600 while the paper states thirty-six (36) participants, a clear numeric error. Effect size 7.1% (F4) and 12-month threshold match. Otherwise the finding is sound; the n error requires deferral.",
+          "per_finding": [
+            {
+              "id": "f1",
+              "passage_present": true,
+              "passage_supports_field": true,
+              "relationship_faithful": true,
+              "strength_fair": true,
+              "numbers_match": false,
+              "limitations_captured": true,
+              "omissions": "",
+              "concern": "sample.n recorded as 3600; paper reports thirty-six (36) participants. All other numbers (F4 = 7.1%, \u226512 months post-stroke) match.",
+              "verdict": "disagree"
+            }
+          ],
+          "numeric_evidence": [
+            {
+              "finding_id": "f1",
+              "field": "sample.n",
+              "claim_number": "3600",
+              "source_number": "36",
+              "matches": false,
+              "page": 2,
+              "source_quote": "Thirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study"
+            },
+            {
+              "finding_id": "f1",
+              "field": "sample.time_post_onset",
+              "claim_number": "12",
+              "source_number": "12",
+              "matches": true,
+              "page": 2,
+              "source_quote": "All were at least 12 months post-stroke and at the time of scanning and assessment, had normal hearing"
+            },
+            {
+              "finding_id": "f1",
+              "field": "statistics.effect_size",
+              "claim_number": "7.1",
+              "source_number": "7.1",
+              "matches": true,
+              "page": 5,
+              "source_quote": "The rotated PCA produced a four-factor solution which accounted for 55% of variance in participants' performance (F1 = 28.6%; F2 = 10.6%; F3 = 8.3%; F4 = 7.1%)."
+            }
+          ]
+        },
+        "problems": [],
+        "error": null
+      }
+    ],
+    "unanimous": false,
+    "guardrails": [
+      "votes disagreed or were incomplete (['reject', 'defer', 'defer'] over 3 run(s)) \u2014 no override applied"
+    ],
+    "error": null,
+    "tier": "A",
+    "extractor": "model:gemma4:31b",
+    "independent": true,
+    "papers_missing": []
+  },
+  "passed": true,
+  "mode": "validator_replay",
+  "parent_audit": "logs/auto_review/calibration/2026-12-07-qwen4.json",
+  "parent_sha256": "609aefd1bb99f3c841620e88a0c121f62f7d42547a2111f439829860b8a644f5",
+  "timestamp": "2026-12-07T14:01:10.138272+00:00",
+  "reason": "Recognise exact English cardinal Thirty-six as 36; no scientific vote, draft value or source quote changed. No new model calls.",
+  "revalidation_errors": []
+}

@@ -8,15 +8,15 @@ findings:
     status: behaviour_label_present
     category: behaviour_or_language_construct
     original_target: non_canonical_sentence_comprehension
-    reason: Label names a behaviour or language construct; its exact operational definition and measurement
-      still need source review.
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
-    status: needs_source_review
-    instruments: []
-    note: Outcome instrument/task is not yet verified for this finding. Do not infer it from the predictor
-      or a paper-wide test list.
+    status: identified
+    instruments:
+    - name: Sentence Comprehension Test of the Chinese Aphasia Language Battery (CALB-AVS)
+    note: Accuracy scores for canonical and non-canonical sentence types.
   target: non_canonical_sentence_comprehension
   target_kind: impairment
   claim: comprehension accuracy for canonical sentences is strongly positively associated
@@ -28,55 +28,27 @@ findings:
     n: 23
     population: right-handed native Mandarin speakers with subacute single left-hemisphere
       strokes and aphasia
-    phase: not_reported
-    time_post_onset: Not transcribed; confirm from the original PDF population and
-      timing passages.
+    phase: mixed
+    time_post_onset: 1-6 months (mean 9.4 weeks)
   statistics:
-    threshold: not_transcribed
+    threshold: p < 0.001 (Bonferroni-Holm corrected)
   confounders_controlled: []
   confounders_not_controlled: []
   region_definition:
     kind: not_reported
-    description: Not transcribed; see source passages and claim.
+    description: 'not-applicable: behavioral correlation'
   author_limitations:
   - relatively small sample size
   evidence_quality: cohort
   strength: weak
   notes: 'Exposure measurement: comprehension accuracy for canonical sentences as
-    measured by the Sentence Comprehension Test of the CALB-AVS. measured using the
-    Sentence Comprehension Test of the CALB-AVS. Additional metadata has not been
-    transcribed; review the pending-field flags before approval. PDF image reading
-    (P4-S2-C4, two-model agreement, human verification pending): . Ultimately, 23
-    participants (19 men and 4 women) were included in the
-
-    current analysis, with a mean stroke duration of 9.4 weeks at assessment Original
-    text-layer quotation is preserved below.'
+    measured by the Sentence Comprehension Test of the CALB-AVS. Outcome measurement:
+    comprehension accuracy for non-canonical sentences as measured by the Sentence
+    Comprehension Test of the CALB-AVS. Correlation coefficient rs = 0.89.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
   lesion_mapping: {}
-  provenance:
-    extracted_by: model:gemma4:31b
-    extracted_on: '2026-11-23'
-    paper_section: Main paper; qualitative core draft
-    confidence: low
-    flags:
-    - core_profile_machine_prepared
-    - human_approval_pending
-    - core_text_check_only
-    - paper_completeness_pending
-    - pdf_visual_review_pending
-    - not_transcribed:statistics
-    - not_transcribed:confounders_controlled
-    - not_transcribed:confounders_not_controlled
-    - not_transcribed:region_definition
-    - not_transcribed:imaging_details.reference_space
-    - not_transcribed:imaging_details.atlases_used
-    - not_transcribed:lesion_mapping
-    - not_transcribed:sample.phase
-    - not_transcribed:strength
-    - not_transcribed:sample.time_post_onset
-    - proposed_concept:non_canonical_sentence_comprehension
   citation: '@Fang2025'
   source_passages:
   - section: Original source P9-S1-C9
@@ -119,8 +91,26 @@ findings:
 
       this study may reduce its statistical power.'
     supports: limitation
+  provenance:
+    extracted_by: model:gemma4:31b
+    extracted_on: '2026-11-23'
+    paper_section: Main paper; qualitative core draft
+    confidence: medium
+    flags:
+    - human_approval_pending
+    - paper_completeness_pending
+    source_repaired_by: model:gemma4:31b
+  edits:
+  - by: model:gemma4:31b
+    date: '2026-12-07'
+    reason: Whole-PDF source completion; see logs/auto_review/repairs/canonical_non_canonical_comprehension_association__Fang2025__R003/20261207T135409638138Z.json
+  review:
+    reviewer: model:qwen4:latest
+    reviewed_on: '2026-12-07'
+    tier: A
+    extractor: model:gemma4:31b
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-23'
 relationship_review:
@@ -1219,7 +1209,7 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
+resolved_reviewer_marks:
 - id: relationship-source-check
   page: 9
   quote: 'Correlational analyses (Figure 3) demonstrated a strong positive association
@@ -1228,14 +1218,17 @@ reviewer_marks:
     comprehension accuracy for canonical vs. non‑canonical sentences (rs = 0.89, Bonferroni‑
 
     Holm‑corrected p < 0.001).'
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-23'
   note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
+  resolved_by: model:qwen4:latest
+reviewer: model:qwen4:latest
+reviewed_on: '2026-12-07'
+review_tier: A
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

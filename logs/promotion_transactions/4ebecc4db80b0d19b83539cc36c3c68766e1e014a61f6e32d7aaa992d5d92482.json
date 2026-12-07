@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/regions/left_arcuate_fasciculus_slf__Biondo2024__U009.md",
+  "canonical": "regions/left_arcuate_fasciculus_slf.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "b794a0c581c3fda52f00a9efeb73aa40e1b490d49dca87ed397d364c87dba3a9",
+  "before": "7c7e1ff97d3b1deaba834dfe2fb5551317d26468bd3ad94be456b928d6a7cf65",
+  "after": "126f827265d2bf3209187b4ed0f176d1400a224de83722c90ea9a792b0b9e337",
+  "line": "2026-12-07 | MODEL-APPROVED | @Biondo2024 | left_arcuate_fasciculus_slf | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

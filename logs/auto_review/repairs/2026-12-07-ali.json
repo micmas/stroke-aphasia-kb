@@ -1,0 +1,19 @@
+{
+  "operator": "agent:codex",
+  "path": "drafts/predictors/time_post_onset__Ali2021__U011.md",
+  "before_sha256": "a860cdef7d4f5783875360f330dd5c511c02315c4da5562af564653fad703be9",
+  "after_sha256": "e478ee02d5e20e335e77572d7299f600bb6146358a32adddf94482422810c0e0",
+  "fields": [
+    "claim",
+    "sample",
+    "outcome_timing",
+    "notes",
+    "confounders_controlled",
+    "author_limitations",
+    "source_passages"
+  ],
+  "licence": "CC BY, confirmed on PDF page 1",
+  "tier": "A",
+  "reasons": [],
+  "failed_checks": []
+}

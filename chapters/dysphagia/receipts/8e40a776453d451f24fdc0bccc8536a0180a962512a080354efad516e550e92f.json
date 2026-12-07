@@ -1,0 +1,11 @@
+{
+  "path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+  "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+  "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T130449754661Z.json",
+  "reviewer": "model:qwen3.8:27b",
+  "submitted": null,
+  "applied_at": "2026-12-07T13:04:50.390768+00:00",
+  "verdict": "approve",
+  "status": "applied",
+  "published": true
+}

@@ -1,0 +1,272 @@
+draft_path: drafts/predictors/words_per_minute__Basilakos2014__U026.md
+runs:
+- draft_sha256: 886301c9fab2036cf9219124339ad01d457add118aae02d3e30180fb292793af
+  run_id: 1
+  timestamp: '2026-12-07T08:49:00+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 5/5 quotes (100%) — exact 5
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: The draft correctly identifies the correlation between WPM and WAB-R
+        fluency scores (r=0.546, p<0.01, n=247) found in the discussion section. However,
+        the sample description is incomplete. The text specifies that the 247 individuals
+        were drawn from the AphasiaBank database, not the study's primary cohort of
+        76 patients. This distinction is crucial for understanding the generalizability
+        and source of the data, and its omission makes the sample field misleading.
+        Therefore, I defer approval to allow for correction of the sample description
+        to explicitly mention the AphasiaBank database.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: The sample description fails to specify that the 247 individuals
+          were obtained from the AphasiaBank database, distinct from the study's primary
+          cohort of 76 patients.
+        concern: The sample field is misleading as it does not distinguish between
+          the study's primary cohort (n=76) and the secondary sample (n=247) from
+          AphasiaBank used for the WPM correlation.
+        verdict: disagree
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"The draft\
+      \ correctly identifies the correlation between WPM and WAB-R fluency scores\
+      \ (r=0.546, p<0.01, n=247) found in the discussion section. However, the sample\
+      \ description is incomplete. The text specifies that the 247 individuals were\
+      \ drawn from the AphasiaBank database, not the study's primary cohort of 76\
+      \ patients. This distinction is crucial for understanding the generalizability\
+      \ and source of the data, and its omission makes the sample field misleading.\
+      \ Therefore, I defer approval to allow for correction of the sample description\
+      \ to explicitly mention the AphasiaBank database.\",\n  \"per_finding\": [\n\
+      \    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,\n      \"str"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - defer
+    - defer
+    vote_reviews:
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft correctly identifies the correlation between WPM and
+          WAB-R fluency scores (r=0.546, p<0.01, n=247) found in the discussion section.
+          However, the sample description is incomplete. The text specifies that the
+          247 individuals were drawn from the AphasiaBank database, not the study's
+          primary cohort of 76 patients. This distinction is crucial for understanding
+          the generalizability and source of the data, and its omission makes the
+          sample field misleading. Therefore, I defer approval to allow for correction
+          of the sample description to explicitly mention the AphasiaBank database.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft mischaracterizes the sample as 'individuals with aphasia'
+          (n=247), whereas the text specifies individuals with both transcribed speech
+          samples and WAB-R scores, without explicitly confirming all had aphasia.
+          Additionally, the direction 'likely' is unsupported; the paper states a
+          definite positive correlation (r=0.546, p<0.01).
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: The sample description is inaccurate; the text does not state
+            all 247 individuals had aphasia, only that they had both speech samples
+            and WAB-R scores.
+          concern: The sample field incorrectly labels the 247 individuals as 'individuals
+            with aphasia' without textual support. The direction 'likely' is also
+            unsupported by the paper's definitive correlation statement.
+          verdict: disagree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft mischaracterizes the sample. The text explicitly states
+          the 247 individuals were obtained from the AphasiaBank database, whereas
+          the draft claims they are the study's participants (n=247). Additionally,
+          the draft omits the authors' stated limitation that WPM does not completely
+          account for other factors influencing fluent speech production.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: false
+          omissions: The sample of 247 individuals is from the AphasiaBank database,
+            not the study's primary cohort of 76 patients. The authors also note that
+            WPM does not completely account for other factors influencing fluent speech
+            production.
+          concern: The sample field incorrectly attributes the 247 individuals to
+            the study's participants rather than the external database. The limitation
+            regarding WPM's incompleteness is missing.
+          verdict: disagree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: 508ea226f0f654ec223bb985c7de0e855401b91bf8487a4508d343e0b6bf5d07
+  run_id: 2
+  timestamp: '2026-12-07T09:54:03+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 6/6 quotes (100%) — exact 6
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately reflects the supplementary analysis described
+        on page 5. All quoted passages are verbatim. The statistics (r=0.546, p<0.01,
+        n=247) match the text exactly. The relationship is correctly identified as
+        correlational, and the authors' limitations regarding the non-redundancy of
+        fluency measures are captured.
+      per_finding: &id002
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: agree
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately reflects the supplementary analysis described on page 5. All quoted\
+      \ passages are verbatim. The statistics (r=0.546, p<0.01, n=247) match the text\
+      \ exactly. The relationship is correctly identified as correlational, and the\
+      \ authors' limitations regarding the non-redundancy of fluency measures are\
+      \ captured.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"\
+      passage_present\": true,\n      \"passage_supports_field\": true,\n      \"\
+      relationship_faithful\": true,\n      \"strength_fair\": true,\n      \"numbers_match\"\
+      : true,\n      \"limitations_captured\": true,\n      \"omissions\": \"\",\n\
+      \      \"concern\": \"agree\"\n    ,\n      \"verdict\": \"agree\"\n    }\n\
+      \  ]\n}"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the supplementary analysis described
+          on page 5. All quoted passages are verbatim. The statistics (r=0.546, p<0.01,
+          n=247) match the text exactly. The relationship is correctly identified
+          as correlational, and the authors' limitations regarding the non-redundancy
+          of fluency measures are captured.
+        per_finding: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the supplementary analysis described
+          on page 5. All quoted passages are verbatim. The statistics (n=247, r=0.546,
+          p<0.01) match the text exactly. The relationship is correctly identified
+          as correlational, and the authors' limitations regarding the non-redundancy
+          of fluency measures are captured. No contradictions or omissions were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately extracts the supplementary analysis from page
+          5. All quoted passages are verbatim. The statistics (r=0.546, p<0.01, n=247)
+          match the text exactly. The relationship is correctly identified as correlational,
+          and the authors' limitations regarding the non-redundancy of fluency measures
+          are captured. No contradictions or omissions were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T09:54:03+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

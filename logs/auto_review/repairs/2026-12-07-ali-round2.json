@@ -1,0 +1,16 @@
+{
+  "operator": "agent:codex",
+  "path": "drafts/predictors/time_post_onset__Ali2021__U011.md",
+  "before_sha256": "e478ee02d5e20e335e77572d7299f600bb6146358a32adddf94482422810c0e0",
+  "after_sha256": "bbc07328e9bd9176c6e9b6164107de14ded65dba7e2dbec6439d8bbc6b51e58c",
+  "fields": [
+    "claim",
+    "direction",
+    "notes"
+  ],
+  "source_pages": [
+    3,
+    4,
+    7
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/age_time_post_stroke_vbcm__Akkad2023__U008.md",
+  "canonical": "predictors/age_time_post_stroke_vbcm.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "ddec5fec3bc98cd375361b436d9fd54da6d063758a9e9ebfbe6a34bc0e569c26",
+  "before": null,
+  "after": "00e6ac8e668b55e16d6ceaadd1bbca1e10861040cb73f84053d235e9fa077baa",
+  "line": "2026-12-07 | MODEL-APPROVED | @Akkad2023 | age_time_post_stroke_vbcm | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

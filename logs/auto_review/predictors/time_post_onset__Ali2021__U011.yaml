@@ -1,0 +1,375 @@
+draft_path: drafts/predictors/time_post_onset__Ali2021__U011.md
+runs:
+- draft_sha256: a860cdef7d4f5783875360f330dd5c511c02315c4da5562af564653fad703be9
+  run_id: 1
+  timestamp: '2026-12-07T08:47:39+00:00'
+  mode: with_llm_review
+  verdict: checks_passed
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 8/8 quotes (100%) — exact 8
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: The draft misinterprets the paper's claim. The paper states gains
+        were 'evident' for >6 months (CI [-1.9, 4.7]), contrasting with the 'greatest'
+        gains for <1 month. It does not explicitly state that the >6 month gains were
+        'not statistically significant' (the CI includes 0, but the text does not
+        make this statistical inference explicitly in the quoted passage). Additionally,
+        the sample size n=243 refers to the IPD count for the >6 month subgroup, not
+        the total sample of people with aphasia, which is misleadingly presented in
+        the 'sample' field. The relationship is also described as correlational, but
+        the paper uses regression models to identify predictors, which implies a stronger
+        association than simple correlation, though 'predictor' is the correct kind.
+        The main issue is the misinterpretation of the statistical significance claim
+        and the sample description.
+      per_finding:
+      - id: f1
+        passage_present: true
+        passage_supports_field: false
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: The paper does not explicitly state that the >6 month gains were
+          'not statistically significant'; it states they were 'evident'. The sample
+          field incorrectly describes n=243 as the total sample of people with aphasia,
+          when it is the IPD count for the >6 month subgroup.
+        concern: The claim that gains were 'not statistically significant' is an inference
+          not explicitly made in the paper's text for the >6 month group. The sample
+          description is misleading.
+        verdict: disagree
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"The draft\
+      \ misinterprets the paper's claim. The paper states gains were 'evident' for\
+      \ >6 months (CI [-1.9, 4.7]), contrasting with the 'greatest' gains for <1 month.\
+      \ It does not explicitly state that the >6 month gains were 'not statistically\
+      \ significant' (the CI includes 0, but the text does not make this statistical\
+      \ inference explicitly in the quoted passage). Additionally, the sample size\
+      \ n=243 refers to the IPD count for the >6 month subgroup, not the total sample\
+      \ of people with aphasia, which is misleadingly presented in the 'sample' field.\
+      \ The relationship is also described as correlational, but the paper uses regression\
+      \ models to identify predictors, which implies a stronger association than simple\
+      \ correlation, though 'predictor' is the"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - defer
+    - defer
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: e478ee02d5e20e335e77572d7299f600bb6146358a32adddf94482422810c0e0
+  run_id: 2
+  timestamp: '2026-12-07T09:53:27+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 11/11 quotes (100%) — exact 11
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: The draft correctly extracts the statistics for the >6 months subgroup
+        (n=243, +1.4, CI -1.9 to 4.7) from page 4. However, the claim that this estimate
+        is 'based on 243 participants' is potentially misleading without explicitly
+        stating that this is a subset of the total auditory comprehension sample (n=1056)
+        and specifically from RCTs. While the sample field notes this, the main claim
+        text could be clearer. More importantly, the 'no_effect' direction is a reasonable
+        interpretation of a CI crossing zero, but the authors describe it as 'gains
+        were also evident', which might imply a positive trend even if not statistically
+        significant. The relationship is correctly identified as correlational. The
+        main issue is the potential ambiguity in the claim regarding the sample size
+        context, warranting a defer for human clarification.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: The claim states the estimate is 'based on 243 participants', which
+          is true for the subgroup, but does not explicitly clarify in the claim text
+          that this is a subset of the larger auditory comprehension sample (n=1056)
+          and specifically from RCTs, which could lead to misinterpretation of the
+          total sample size.
+        concern: The claim text could be clearer about the subset nature of the n=243.
+        verdict: disagree
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"The draft\
+      \ correctly extracts the statistics for the >6 months subgroup (n=243, +1.4,\
+      \ CI -1.9 to 4.7) from page 4. However, the claim that this estimate is 'based\
+      \ on 243 participants' is potentially misleading without explicitly stating\
+      \ that this is a subset of the total auditory comprehension sample (n=1056)\
+      \ and specifically from RCTs. While the sample field notes this, the main claim\
+      \ text could be clearer. More importantly, the 'no_effect' direction is a reasonable\
+      \ interpretation of a CI crossing zero, but the authors describe it as 'gains\
+      \ were also evident', which might imply a positive trend even if not statistically\
+      \ significant. The relationship is correctly identified as correlational. The\
+      \ main issue is the potential ambiguity in the cla"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - approve
+    - defer
+    vote_reviews:
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft correctly extracts the statistics for the >6 months subgroup
+          (n=243, +1.4, CI -1.9 to 4.7) from page 4. However, the claim that this
+          estimate is 'based on 243 participants' is potentially misleading without
+          explicitly stating that this is a subset of the total auditory comprehension
+          sample (n=1056) and specifically from RCTs. While the sample field notes
+          this, the main claim text could be clearer. More importantly, the 'no_effect'
+          direction is a reasonable interpretation of a CI crossing zero, but the
+          authors describe it as 'gains were also evident', which might imply a positive
+          trend even if not statistically significant. The relationship is correctly
+          identified as correlational. The main issue is the potential ambiguity in
+          the claim regarding the sample size context, warranting a defer for human
+          clarification.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately extracts the specific statistical finding
+          for the >6 months post-onset subgroup in auditory comprehension. All numbers
+          (+1.4, CI -1.9 to 4.7, n=243, 9 RCTs) match the text on page 4 exactly.
+          The direction 'no_effect' is justified by the CI crossing zero, and the
+          notes correctly clarify that this does not prove absence of recovery. Passages
+          are verbatim and support their tagged fields.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft misrepresents the authors' interpretation. While the
+          95% CI for the >6-month auditory comprehension subgroup includes zero, the
+          authors explicitly state that 'gains were also evident' and the paper's
+          conclusion asserts that 'recovery continued to be observed' beyond 6 months.
+          Labeling this as 'no_effect' contradicts the authors' own claims of observed
+          recovery, even if statistically non-significant for this specific subgroup.
+          Additionally, the sample description omits that the analysis was restricted
+          to the SLT group.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: false
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: The draft labels the direction as 'no_effect' because the CI
+            includes zero. However, the paper explicitly states 'gains were also evident
+            >6 months' and concludes that 'recovery continued to be observed to a
+            lesser extent beyond 6 months'. The authors interpret the result as evidence
+            of recovery, not a null effect. Furthermore, the sample description omits
+            that data were presented only for those with access to SLT, excluding
+            the No SLT and historical SLT groups due to insufficient data.
+          concern: The direction 'no_effect' is not faithful to the authors' interpretation,
+            who explicitly claim gains were evident and recovery continued. The sample
+            description is incomplete regarding the SLT restriction.
+          verdict: disagree
+      problems: []
+      error: null
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['defer', 'approve', 'defer'] over 3 run(s))
+      — no override applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: bbc07328e9bd9176c6e9b6164107de14ded65dba7e2dbec6439d8bbc6b51e58c
+  run_id: 3
+  timestamp: '2026-12-07T12:51:44+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 11/11 quotes (100%) — exact 11
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately extracts the auditory comprehension results
+        for the >6 months subgroup (n=243, +1.4, 95% CI -1.9 to 4.7) from the RELEASE
+        IPD meta-analysis. The direction 'mixed' is appropriate as the CI includes
+        zero. Limitations regarding spontaneous recovery and missing covariates are
+        correctly captured. Passages are verbatim and support the fields.
+      per_finding: &id002
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: agree
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately extracts the auditory comprehension results for the >6 months subgroup\
+      \ (n=243, +1.4, 95% CI -1.9 to 4.7) from the RELEASE IPD meta-analysis. The\
+      \ direction 'mixed' is appropriate as the CI includes zero. Limitations regarding\
+      \ spontaneous recovery and missing covariates are correctly captured. Passages\
+      \ are verbatim and support the fields.\",\n  \"per_finding\": [\n    {\n   \
+      \   \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n\
+      \      \"numbers_match\": true,\n      \"limitations_captured\": true,\n   \
+      \   \"omissions\": \"\",\n      \"concern\": \"agree\"\n    ,\n      \"verdict\"\
+      : \"agree\"\n    }\n  ]\n}"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately extracts the auditory comprehension results
+          for the >6 months subgroup (n=243, +1.4, 95% CI -1.9 to 4.7) from the RELEASE
+          IPD meta-analysis. The direction 'mixed' is appropriate as the CI includes
+          zero. Limitations regarding spontaneous recovery and missing covariates
+          are correctly captured. Passages are verbatim and support the fields.
+        per_finding: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately extracts the specific finding regarding auditory
+          comprehension recovery for participants enrolled >6 months post-stroke.
+          The statistics (+1.4, 95% CI -1.9 to 4.7, n=243, 9 RCTs) match the text
+          on page 4 exactly. The direction is correctly recorded as 'mixed' because
+          the confidence interval includes zero, and the relationship is correctly
+          identified as correlational (observational regression within a meta-analysis).
+          The sample description correctly identifies the SLT-exposed subgroup and
+          the broader auditory comprehension dataset context. Limitations regarding
+          spontaneous recovery and inconsistent covariates are captured. All quoted
+          passages are verbatim and support the tagged fields.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results for the >6
+          months subgroup in auditory comprehension. The numbers (+1.4, CI -1.9 to
+          4.7, n=243, 9 RCTs) match the text on page 4 exactly. The direction 'mixed'
+          is appropriate given the CI includes zero. Limitations regarding spontaneous
+          recovery and inconsistent covariates are correctly captured. Passages are
+          verbatim and support the fields.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T12:51:44+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

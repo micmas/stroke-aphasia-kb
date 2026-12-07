@@ -1,0 +1,282 @@
+draft_path: drafts/regions/left_arcuate_fasciculus_slf__Biondo2024__U009.md
+runs:
+- draft_sha256: d721312161401cf758800ddd2b16bfe3264876bf94fa2d5297786754dbe2847d
+  run_id: 1
+  timestamp: '2026-12-07T08:51:39+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 6/6 quotes (100%) — exact 6
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: The draft contains a significant omission. While the claim focuses
+        on object extraction, the paper explicitly states that SLF disconnection also
+        impacts subject extraction comprehension (Page 10). The draft's claim implies
+        a specific association with object extraction that ignores the broader finding
+        regarding subject extraction, potentially misrepresenting the scope of the
+        SLF's role. Additionally, the relationship is correlational, but the draft's
+        phrasing 'was associated' is acceptable, yet the omission of the subject extraction
+        result for SLF is a material gap in capturing the full finding.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: The paper states that SLF disconnection impacted comprehension
+          of sentences with subject extraction, not just object extraction. The draft
+          claim focuses on object extraction for both SLF and AF, omitting the specific
+          finding that SLF disconnection also affects subject extraction.
+        concern: The claim is incomplete. It states that disconnection of both SLF
+          and AF was associated with impaired comprehension of object extraction.
+          While true, it omits that SLF disconnection was also associated with subject
+          extraction impairment. This omission could mislead readers into thinking
+          SLF is only relevant for object extraction.
+        verdict: disagree
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"The draft\
+      \ contains a significant omission. While the claim focuses on object extraction,\
+      \ the paper explicitly states that SLF disconnection also impacts subject extraction\
+      \ comprehension (Page 10). The draft's claim implies a specific association\
+      \ with object extraction that ignores the broader finding regarding subject\
+      \ extraction, potentially misrepresenting the scope of the SLF's role. Additionally,\
+      \ the relationship is correlational, but the draft's phrasing 'was associated'\
+      \ is acceptable, yet the omission of the subject extraction result for SLF is\
+      \ a material gap in capturing the full finding.\",\n  \"per_finding\": [\n \
+      \   {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft contains a significant omission. While the claim focuses
+          on object extraction, the paper explicitly states that SLF disconnection
+          also impacts subject extraction comprehension (Page 10). The draft's claim
+          implies a specific association with object extraction that ignores the broader
+          finding regarding subject extraction, potentially misrepresenting the scope
+          of the SLF's role. Additionally, the relationship is correlational, but
+          the draft's phrasing 'was associated' is acceptable, yet the omission of
+          the subject extraction result for SLF is a material gap in capturing the
+          full finding.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results regarding the
+          left SLF and AF. The claim that disconnection of both tracts affects object
+          extraction comprehension is supported by the text on page 10. The sample
+          size (n=131), threshold (P < 0.0038), and limitations (indirect measures)
+          are correctly cited. The relationship is appropriately labeled correlational.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings regarding the
+          left SLF and AF. The sample size (n=131), threshold (P < 0.0038), and the
+          specific claim that disconnection of both tracts affects object extraction
+          comprehension are verbatim or correctly paraphrased from the text. The relationship
+          is correctly identified as correlational (Pearson correlations), and the
+          limitation regarding indirect disconnection measures is captured. No contradictions
+          or fabrications were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['defer', 'approve', 'approve'] over 3 run(s))
+      — no override applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: b794a0c581c3fda52f00a9efeb73aa40e1b490d49dca87ed397d364c87dba3a9
+  run_id: 2
+  timestamp: '2026-12-07T09:55:52+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 10/10 quotes (100%) — exact 10
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately reflects the paper's results regarding the
+        association between left SLF/AF disconnection and object extraction comprehension.
+        All quoted passages are verbatim. The sample size (n=129 for this specific
+        analysis, derived from 131 minus 2 missing) and statistical threshold (P <
+        0.0038) match the text. The relationship is correctly identified as correlational,
+        and author limitations are fully captured.
+      per_finding: &id002
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: The claim that 'disconnection of both... was associated' is a faithful
+          summary of the text stating 'disconnection of both the SLF and the AF affected
+          the comprehension of sentences containing object extraction'. The sample
+          size of 129 is correctly derived from the text (131 total - 2 missing scores
+          for extraction groups).
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately reflects the paper's results regarding the association between\
+      \ left SLF/AF disconnection and object extraction comprehension. All quoted\
+      \ passages are verbatim. The sample size (n=129 for this specific analysis,\
+      \ derived from 131 minus 2 missing) and statistical threshold (P < 0.0038) match\
+      \ the text. The relationship is correctly identified as correlational, and author\
+      \ limitations are fully captured.\",\n  \"per_finding\": [\n    {\n      \"\
+      id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n\
+      \      \"numbers_match\": true,\n      \"limitations_captured\": true,\n   \
+      \   \"omissions\": \"\",\n      \"concern\": \"The claim that 'disconnection\
+      \ of both.."
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results regarding the
+          association between left SLF/AF disconnection and object extraction comprehension.
+          All quoted passages are verbatim. The sample size (n=129 for this specific
+          analysis, derived from 131 minus 2 missing) and statistical threshold (P
+          < 0.0038) match the text. The relationship is correctly identified as correlational,
+          and author limitations are fully captured.
+        per_finding: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim regarding
+          the association between left SLF/AF disconnection and object extraction
+          comprehension is supported by the text (p.10). The sample size (n=129 for
+          these analyses, derived from 131) and statistical threshold (P < 0.0038)
+          are correct. Limitations regarding indirect disconnection measures and test
+          properties are captured. The relationship is correctly identified as correlational.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results regarding the
+          left SLF and AF. The claim that disconnection of both tracts is associated
+          with impaired object extraction comprehension is supported by the text (p.
+          10) and correctly characterized as correlational (Pearson correlations).
+          The sample size (n=129 after pairwise deletion of 2 from 131), statistical
+          threshold (P < 0.0038), and limitations (indirect mapping, small item counts)
+          are all correctly captured and verified against the source text. No fabrications
+          or errors found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T09:55:52+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

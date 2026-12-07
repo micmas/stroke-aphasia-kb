@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/_review/left_ifg_pars_opercularis-f2-2026-12-07.json",
+  "canonical": "regions/left_ifg_pars_opercularis.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "8deef66421169f56193b85ecc77b52dc48b528ceb1e11c92f72336d0e30cd80f",
+  "before": "9e6ab941dc44625dfc4cbbcc312583c5aa28b0e80a3296d6a878241de5f18eba",
+  "after": "260dd764fa19151ed4d21ab824ea74840d1543c21de551e8f67cc3baa0d35869",
+  "line": "2026-12-07 | DUPLICATE-CONSOLIDATED | @Basilakos2015 | left_ifg_pars_opercularis | kept: f1 | removed: f2 | operator: agent:codex\n",
+  "record_ids": [],
+  "done": true
+}

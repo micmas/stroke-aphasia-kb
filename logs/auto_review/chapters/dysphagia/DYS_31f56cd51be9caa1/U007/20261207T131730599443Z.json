@@ -1,0 +1,239 @@
+{
+  "reviewer": "model:qwen3.8:27b",
+  "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+  "packet_sha256": "329e2ea81da8d72531c4b2fe4682fab3d0d2f11271f7679cd71c2c3a15410fbc",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+  "pdf": "/Users/uqmmasso/Library/CloudStorage/OneDrive-TheUniversityofQueensland/Documents/calmar-papers/_incoming/open-access/dysphagia/DYS-31f56cd51be9caa1_Yang2022.pdf",
+  "pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+  "timestamp": "20261207T131730599443Z",
+  "votes": [
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": [
+        {
+          "claim_number": "0.42",
+          "source_number": "0.42",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "0.34",
+          "source_number": "0.34",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "0.50",
+          "source_number": "0.50",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        }
+      ],
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "approve",
+        "rationale": "The claim accurately reflects the findings of the meta-analysis regarding age as a risk factor for dysphagia. The numerical values (SMD 0.42, 95% CI 0.34–0.50) are verified against the text on page 5 and the abstract on page 1. The claim correctly characterizes the evidence as observational associations and notes the heterogeneity in assessment tools and timing, which is supported by Table 1 (page 5) and the limitations section (page 10).",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result is derived from the synthesis of 6 studies, not a single table row, and is correctly attributed to the meta-analysis."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the SMD as an association and explicitly avoids causal language, consistent with the observational nature of the included studies."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim acknowledges that assessment tools and timing varied, which is a key limitation noted in the paper (Table 1, page 5; Limitations, page 10)."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main finding regarding age without omitting conflicting evidence; other risk factors are not part of this specific claim."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": [
+        {
+          "claim_number": "0.42",
+          "source_number": "0.42",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "0.34",
+          "source_number": "0.34",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "0.50",
+          "source_number": "0.50",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        }
+      ],
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "approve",
+        "rationale": "The claim accurately reports the pooled standardized mean difference (SMD) of 0.42 (95% CI 0.34–0.50) for the association between elder age and dysphagia, as found on page 5 and in the abstract on page 1. The claim correctly characterizes the study as a systematic review of ischemic stroke patients. It appropriately qualifies the findings as observational associations rather than causal effects, which is consistent with the study design. The statement that assessment tools and timing varied is supported by Table 1 on page 5, which lists diverse tools (BDST, WST, SSA, etc.) and timepoints (24 hours, 48 hours, during stay, etc.).",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result is a pooled estimate from the meta-analysis section, not a single table row. The claim correctly reflects the synthesis."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the SMD as an association and explicitly avoids causal language, aligning with the observational nature of the included studies."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim notes that assessment tools and timing varied, which is a key limitation acknowledged in the paper (Table 1, page 5; Limitations, page 10)."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main finding regarding age and appropriately contextualizes it within the study's limitations."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    },
+    {
+      "claim_reviewed": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "numeric_checks": [
+        {
+          "claim_number": "0.42",
+          "source_number": "0.42",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "0.34",
+          "source_number": "0.34",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        },
+        {
+          "claim_number": "0.50",
+          "source_number": "0.50",
+          "matches": true,
+          "page": 5,
+          "source_quote": "The results showed that the risk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50, P<0.001, Fig 2)."
+        }
+      ],
+      "checks": {
+        "claim_supported": true,
+        "numbers_match": true,
+        "population_timing_match": true,
+        "measurement_scope_match": true,
+        "noncausal_interpretation": true,
+        "limitations_preserved": true,
+        "all_pages_reviewed": true,
+        "tables_figures_reviewed": true,
+        "no_material_conflict_or_omission": true
+      },
+      "review": {
+        "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "verdict": "approve",
+        "rationale": "The claim accurately reflects the findings of the meta-analysis regarding age. The SMD of 0.42 (95% CI 0.34–0.50) is explicitly stated in the Results section on page 5 and the Abstract on page 1. The claim correctly interprets the data as observational associations rather than causal effects, which is appropriate for a meta-analysis of observational studies. It also correctly notes the heterogeneity in assessment tools and timing, which is a limitation acknowledged in the paper (page 10) and visible in Table 1 (page 5).",
+        "marks": [],
+        "findings": {
+          "U007": {
+            "verdict": "agree",
+            "concern": "",
+            "passages": {
+              "0": "fine"
+            }
+          }
+        },
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result is a pooled estimate from 6 studies, not a single table row. The claim correctly represents the synthesis."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The interpretation as an observational association is correct and avoids causal language."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes that assessment tools and timing varied, which is a key limitation of the pooled estimate."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main finding regarding age without omitting relevant context."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text exactly."
+          }
+        }
+      },
+      "truncated_input": false,
+      "truncated_output": false
+    }
+  ]
+}

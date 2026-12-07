@@ -1,0 +1,31 @@
+{
+  "passed": false,
+  "controls": {
+    "negative": {
+      "result": {
+        "path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+        "status": "deferred",
+        "reasons": [
+          "Source checks did not all pass",
+          "Source checks did not all pass",
+          "Source checks did not all pass"
+        ],
+        "audit": "/Users/uqmmasso/GITHUB/stroke-aphasia-kb/logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T131343306363Z.json"
+      },
+      "all_votes_pass": false
+    },
+    "positive": {
+      "result": {
+        "path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+        "status": "deferred",
+        "reasons": [
+          "Not every claimed number was independently checked",
+          "Not every claimed number was independently checked",
+          "Not every claimed number was independently checked"
+        ],
+        "audit": "/Users/uqmmasso/GITHUB/stroke-aphasia-kb/logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T131730599443Z.json"
+      },
+      "all_votes_pass": false
+    }
+  }
+}

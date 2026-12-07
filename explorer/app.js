@@ -94,7 +94,7 @@ const LEVELS = [
     gives: 'Verified findings: every claim read by a person against the paper before it enters the KB.', link: 'portal', linkText: 'Review portal → Drafts' },
   { n: 4, name: 'Approve', verb: 'Take responsibility', who: 'Named approvers (senior researchers, clinician-scientists)', time: 'a review + the verdict', needs: 'to be listed in the Reviewer team', colour: 'var(--pink)',
     does: ['Give the overall verdict that moves a draft into the knowledge base — or rejects it — under your name.', 'Take part in the 20 % quote audit and the re-review of pre-policy entries.'],
-    gives: 'Accountability: nothing enters the KB without a named person.', link: 'reviewers', linkText: 'The Reviewer team (portal/reviewers.yaml)' },
+    gives: 'Accountability: people review complex findings and oversee automatic approvals of routine findings.', link: 'reviewers', linkText: 'The Reviewer team (portal/reviewers.yaml)' },
   { n: 5, name: 'Build', verb: 'Extend the system', who: 'Developers, students with a laptop and a local model', time: 'hours to weeks', needs: 'a copy of the repository', colour: 'var(--ink-2)',
     does: ['Run independent extraction and source review on screened papers with local models; add atlas mappings so lesions can reach new regions; improve the schema.', 'Work on this explorer, the review portal, the screening tools or the CALMaR / Neurodesk integration.'],
     gives: 'New papers, new regions, new tools — and the pipeline that keeps the KB honest.', link: 'contributing', linkText: 'CONTRIBUTING.md' },
@@ -336,7 +336,7 @@ function reviewBadge(f) {
   const kind = f.review_kind || 'none';
   const who = f.reviewer ? String(f.reviewer).replace(/^(human|model|agent):/, '') : '';
   const text = kind === 'human' ? `Approved · ${who || 'named person'}`
-    : kind === 'model' ? `Model-approved${who ? ` · ${who}` : ''}`
+    : kind === 'model' ? 'Automatic'
       : kind === 'legacy' ? 'Legacy approval' : 'No named reviewer';
   return h('span', { class: `badge badge-${kind}`, title: REVIEW_LABEL[kind], text });
 }

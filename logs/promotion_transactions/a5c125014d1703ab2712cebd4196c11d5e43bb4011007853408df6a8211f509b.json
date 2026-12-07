@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/phonology_pca_factor__Akkad2023__U013.md",
+  "canonical": "predictors/phonology_pca_factor.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "80a72688330257233dad596beb35e05766e77785640bc3fe96a9b4e81067c6aa",
+  "before": null,
+  "after": "0b72e22dd9c606decf1aeff7ca8edb41b3e8d3b846d7cc2058c6a5796f7efe64",
+  "line": "2026-12-07 | MODEL-APPROVED | @Akkad2023 | phonology_pca_factor | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

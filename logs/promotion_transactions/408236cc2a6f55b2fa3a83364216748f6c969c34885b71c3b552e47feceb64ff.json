@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/impairments/acute_pm_deficit__Gilbert2025__R001.md",
+  "canonical": "impairments/acute_pm_deficit.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "cf314b285c631d77840a0d6b4cab8d6718e4ffbd6fef0679f3ca47787dd19bd6",
+  "before": null,
+  "after": "b1c839aacbfee1c8dea6904fa0137395afffcd0da3ce9935cd81a8fd64aacd47",
+  "line": "2026-12-07 | MODEL-APPROVED | @Gilbert2025 | acute_pm_deficit | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

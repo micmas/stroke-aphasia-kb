@@ -1,0 +1,181 @@
+{
+  "id": "U007",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+  "source_status": "approved",
+  "source_id": "elder age",
+  "source_kind": "predictor",
+  "citation": "@DYS_31f56cd51be9caa1",
+  "target": "risk of dysphagia",
+  "target_kind": "impairment",
+  "clinical_source_kind": "predictor",
+  "proposal_label": "elder age → risk of dysphagia",
+  "claim": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+  "clinical_statement_status": "unverified",
+  "clinical_statement_sources": {
+    "text": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+    "result_ids": [
+      "P5-S1-C3"
+    ],
+    "population_ids": [],
+    "timing_ids": [],
+    "comparison_ids": [
+      "P5-S1-C3"
+    ],
+    "qualification_ids": [],
+    "missing_details": [
+      "population",
+      "timing"
+    ]
+  },
+  "draft_writing_provenance": {
+    "version": "dysphagia-draft-writing-v1",
+    "model": "gemma4:26b",
+    "source_unit_sha256": "f8d667aa9f4499599b431ba1e89a4991b78eb52ed8842823c305edf6b2400889",
+    "image_sources": [
+      {
+        "pdf_page": 5,
+        "sha256": "327e7013c5220452fc80453cf1c7dc8720b80f7d6efb27917e813fb59dcc89a4"
+      }
+    ],
+    "source_correction": {
+      "reviewer": "agent:codex",
+      "date": "2026-12-04",
+      "source_unit": "U007",
+      "approved": false
+    }
+  },
+  "source_check": {
+    "checked_by": "agent:codex source correction; not approval",
+    "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
+    "remaining": [],
+    "corrections": [
+      "agent:codex, 2026-12-04: Results pooled estimates and Figures 2–6 checked; abstract and repeated Results sentences consolidated. Retain null sex comparison. Assessment timing and instruments differ; no adjusted causality claimed. Publication bias belongs in quality context."
+    ]
+  },
+  "clinical_holds": [],
+  "relationship": "association",
+  "direction": "positive",
+  "strength": "",
+  "source_passages": [
+    {
+      "quote": "The results showed that the\nrisk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50,\nP<0.001, Fig 2).",
+      "page": 5,
+      "supports": "claim",
+      "source_id": "P5-S1-C3"
+    }
+  ],
+  "outcome_measurement": {
+    "status": "needs_source_review",
+    "instruments": []
+  },
+  "measurement_details": [
+    {
+      "label": "Swallowing assessment: assessment method",
+      "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+      "page": 3,
+      "source_id": "P3-S2-C12"
+    },
+    {
+      "label": "Swallowing assessment: construct",
+      "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+      "page": 1,
+      "source_id": "P1-S1-C6"
+    },
+    {
+      "label": "Swallowing assessment: scale version",
+      "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+      "page": 2,
+      "source_id": "P2-S2-C9"
+    },
+    {
+      "label": "Swallowing assessment: metric",
+      "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+      "page": 1,
+      "source_id": "P1-S1-C6"
+    },
+    {
+      "label": "Swallowing assessment: unit of analysis",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Swallowing assessment: denominator",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Swallowing assessment: stroke population",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Predictor or grouping measurement: construct",
+      "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+      "page": 1,
+      "source_id": "P1-S1-C7"
+    },
+    {
+      "label": "Predictor or grouping measurement: metric",
+      "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+      "page": 1,
+      "source_id": "P1-S1-C7"
+    },
+    {
+      "label": "Predictor or grouping measurement: stroke population",
+      "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+      "page": 1,
+      "source_id": "P1-S1-C7"
+    }
+  ],
+  "proposal_origin": "current_study",
+  "proposal_result": "reported_detected",
+  "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+  "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+  "review": {
+    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-07",
+    "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T130449754661Z.json",
+    "source_digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+    "resolutions": {
+      "table_result_scope": {
+        "confirmed": true,
+        "note": "The result corresponds to the 'Age and dysphagia after stroke' section on Page 5 and Figure 2 on Page 6."
+      },
+      "interpretation": {
+        "confirmed": true,
+        "note": "The finding correctly interprets the SMD as an association and acknowledges the observational nature of the data."
+      },
+      "measurement": {
+        "confirmed": true,
+        "note": "The finding correctly notes that assessment tools and timing varied across the included studies, as detailed in Table 1."
+      },
+      "completeness": {
+        "confirmed": true,
+        "note": "The finding is consistent with the paper's conclusions and does not omit material conflicting evidence."
+      },
+      "extraction_checks": {
+        "confirmed": true,
+        "note": "The numerical values and context match the source text."
+      }
+    }
+  },
+  "paper": {
+    "citation": "@DYS_31f56cd51be9caa1",
+    "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+    "id": "DYS-31f56cd51be9caa1",
+    "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+    "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+    "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+    "annotation_passages_placed": 14,
+    "annotation_passages_missed": 0
+  },
+  "publication": {
+    "chapter": "dysphagia",
+    "approved_at": "2026-12-07T13:04:50.390768+00:00",
+    "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+  }
+}
