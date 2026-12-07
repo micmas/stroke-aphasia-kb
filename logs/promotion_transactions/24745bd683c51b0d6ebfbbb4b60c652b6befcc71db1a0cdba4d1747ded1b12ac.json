@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/initial_aphasia_severity__Benghanem2019__U022.md",
+  "canonical": "predictors/initial_aphasia_severity.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "8d6512cd2cba1280b4b04a07cc1f4800d244884c6d57745bbecba101372c0bc3",
+  "before": "24f8572b147dd7ab1106653ec21668711e995ce4fac7d137f9d741d4cf827cb0",
+  "after": "3d018f8b295e076ca46b895c34ea68c564ed5885a872a5e8a3891afe6c2e569f",
+  "line": "2026-12-07 | MODEL-APPROVED | @Benghanem2019 | initial_aphasia_severity | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

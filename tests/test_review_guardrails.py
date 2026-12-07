@@ -211,9 +211,21 @@ def test_guardrails():
         tier, why = ar.classify_tier(FM, good, draft, root=root)
         expect(tier == "B" and any("new entry" in w for w in why),
                "new entry id is Tier B")
-        (root / "regions" / "left_ifg.md").write_text("")
+        (root / "regions" / "left_ifg.md").write_text("---\nfindings: []\n---\n")
         tier, why = ar.classify_tier(FM, good, draft, root=root)
         expect(tier == "A", f"appending clean findings is Tier A ({why})")
+        workflow = json.loads(json.dumps(FM))
+        for finding in workflow["findings"]:
+            finding["provenance"]["flags"] = sorted(ar.WORKFLOW_FLAGS)
+        tier, why = ar.classify_tier(workflow, good, draft, root=root)
+        expect(tier == "A", "pending workflow labels do not block source review")
+        workflow["findings"][0]["provenance"]["flags"].append("uncertain table")
+        tier, why = ar.classify_tier(workflow, good, draft, root=root)
+        expect(tier == "B", "substantive concern alongside workflow labels still blocks")
+        for bucket in ("predictors", "impairments"):
+            new_draft = root / "drafts" / bucket / "routine.md"
+            tier, why = ar.classify_tier(FM, good, new_draft, root=root)
+            expect(tier == "A", f"routine new {bucket} entry can receive independent review")
         partial = [ar.Check("schema_valid", True, True),
                    ar.Check("pdf_quote_match", True, True,
                             details=["matched 9/10 quotes (90%)"])]

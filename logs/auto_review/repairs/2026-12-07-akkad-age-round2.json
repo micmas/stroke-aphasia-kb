@@ -1,0 +1,15 @@
+{
+  "operator": "agent:codex",
+  "path": "drafts/predictors/age_time_post_stroke_vbcm__Akkad2023__U008.md",
+  "before_sha256": "dae45d1aa95e1d0fba3f82034df0e2ac84edeee40320bdd7ed2217a29b151982",
+  "after_sha256": "ddec5fec3bc98cd375361b436d9fd54da6d063758a9e9ebfbe6a34bc0e569c26",
+  "fields": [
+    "claim",
+    "author_limitations",
+    "notes"
+  ],
+  "source_pages": [
+    4,
+    6
+  ]
+}

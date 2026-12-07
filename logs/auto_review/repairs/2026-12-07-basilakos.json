@@ -1,0 +1,17 @@
+{
+  "operator": "agent:codex",
+  "path": "drafts/predictors/words_per_minute__Basilakos2014__U026.md",
+  "before_sha256": "886301c9fab2036cf9219124339ad01d457add118aae02d3e30180fb292793af",
+  "after_sha256": "508ea226f0f654ec223bb985c7de0e855401b91bf8487a4508d343e0b6bf5d07",
+  "fields": [
+    "sample.population",
+    "claim",
+    "notes",
+    "author_limitations",
+    "source_passages"
+  ],
+  "licence": "CC BY, confirmed on PDF page 9",
+  "tier": "A",
+  "reasons": [],
+  "failed_checks": []
+}

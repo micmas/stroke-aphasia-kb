@@ -1,0 +1,149 @@
+draft_path: drafts/regions/left_ifg_pars_opercularis__Basilakos2015__U012.md
+runs:
+- draft_sha256: 77d42690e77dc1d093283275ae63b8083b6bacbdaf87f99c2ce107c557441036
+  run_id: 1
+  timestamp: '2026-12-07T08:52:33+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 9/9 quotes (100%) — exact 9
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The draft accurately reflects the paper's findings. The claim that
+        IFGpo did not predict AOS severity is supported by the text stating it accounted
+        for <1% (0.05%) of the cluster and 0.14% damage. Sample size (n=43), time
+        post-onset, and statistical thresholds match the text. The relationship is
+        correctly identified as correlational (LSM).
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: The draft correctly identifies that IFGpo damage was not a significant
+          predictor of AOS severity, contrasting it with its role in aphasia. All
+          quoted passages are verbatim and support the respective fields. The numbers
+          (0.05%, 0.14%) match the text on page 5. The relationship is correlational
+          as per the LSM method.
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The draft\
+      \ accurately reflects the paper's findings. The claim that IFGpo did not predict\
+      \ AOS severity is supported by the text stating it accounted for <1% (0.05%)\
+      \ of the cluster and 0.14% damage. Sample size (n=43), time post-onset, and\
+      \ statistical thresholds match the text. The relationship is correctly identified\
+      \ as correlational (LSM).\",\n  \"per_finding\": [\n    {\n      \"id\": \"\
+      f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\": true,\n\
+      \      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n  \
+      \    \"numbers_match\": true,\n      \"limitations_captured\": true,\n     \
+      \ \"omissions\": \"\",\n      \"concern\": \"The draft correctly identifies\
+      \ that IFGpo damage was not a significant predictor of AOS severity, contrasting\
+      \ it with its "
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim that
+          IFGpo did not predict AOS severity is supported by the text stating it accounted
+          for <1% (0.05%) of the cluster and 0.14% damage. Sample size (n=43), time
+          post-onset, and statistical thresholds match the text. The relationship
+          is correctly identified as correlational (LSM).
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim that
+          IFGpo did not predict AOS severity is supported by the text stating it accounted
+          for <1% (0.05%) of the cluster. Statistics match Table 2 and the discussion.
+          The relationship is correctly identified as correlational (LSM), and the
+          sample details (n=43, chronic phase) are verbatim from the text. No contradictions
+          or omissions were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: The draft correctly identifies that IFGpo damage did not predict
+            AOS severity. The statistics (0.05% of cluster, 0.14% ROI damage) match
+            the text on page 5. The sample description (n=43, mean 52.5 months) matches
+            page 2. The relationship is correlational (LSM), which is faithful to
+            the study design. The claim is a null finding (no effect), which is accurately
+            represented.
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim that
+          IFGpo did not predict AOS severity is supported by the text (p.5) and statistics
+          (0.05% cluster, 0.14% damage). Sample details (n=43, mean 52.5 months) and
+          methods (LSM, TFCE, P<0.05) match the text. The relationship is correctly
+          identified as correlational (voxel-based mapping). No fabricated passages
+          or reversed claims were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: The draft correctly identifies that the study did not find IFGpo
+            damage to be a predictor of AOS severity, contrasting it with aphasia.
+            The statistics provided (0.05% of AOS cluster, 0.14% ROI damage) are verbatim
+            from page 5. The sample size and time post-onset match page 2. The method
+            is correctly identified as Lesion Symptom Mapping (LSM). The relationship
+            is correlational, as the study uses regression to find associations between
+            lesion intensity and behavior, not causal inference in the experimental
+            sense, though the authors discuss implications for localization. The strength
+            'moderate' is appropriate for a single cohort study with n=43.
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T08:52:33+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

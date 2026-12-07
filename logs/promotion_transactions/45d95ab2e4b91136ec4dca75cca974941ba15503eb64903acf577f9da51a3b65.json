@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/words_per_minute__Basilakos2014__U026.md",
+  "canonical": "predictors/words_per_minute.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "508ea226f0f654ec223bb985c7de0e855401b91bf8487a4508d343e0b6bf5d07",
+  "before": null,
+  "after": "a68fcb7dd1b0185ada6fc11ac2cc2329619fcb83dae124c24d8b7777e311370d",
+  "line": "2026-12-07 | MODEL-APPROVED | @Basilakos2014 | words_per_minute | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

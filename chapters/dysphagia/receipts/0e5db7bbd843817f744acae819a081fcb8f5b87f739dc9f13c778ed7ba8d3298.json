@@ -1,0 +1,11 @@
+{
+  "path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+  "digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+  "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U011/20261207-whitespace-normalized.json",
+  "reviewer": "model:qwen3.8:27b",
+  "submitted": null,
+  "applied_at": "2026-12-07T13:45:42.127731+00:00",
+  "verdict": "approve",
+  "status": "applied",
+  "published": true
+}

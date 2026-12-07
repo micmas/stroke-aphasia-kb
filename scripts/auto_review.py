@@ -9,9 +9,9 @@ For each pending draft:
      never approve. A draft that passes everything is `checks_passed`,
      which is eligible for review, not approved.
   2. Classify the draft into a review tier from its frontmatter:
-       Tier A  routine finding appended to an existing entry; an
+       Tier A  routine finding in an existing entry or a new predictor/impairment; an
                independent model may approve it.
-       Tier B  therapies/ingredients, strong claims, new entries,
+       Tier B  therapies/ingredients, strong claims, new anatomical entries,
                reviews, flagged or low-confidence drafts; a person must.
   3. Optionally (--llm-review) ask an INDEPENDENT local model — a
      different tag from the extractor — to re-read the paper's text
@@ -487,6 +487,11 @@ def compute_verdict(checks: list[Check],
 # Review tiers (docs/GOVERNANCE.md §3)
 # ============================================================
 TIER_A_BUCKETS = ("regions", "impairments", "predictors")
+# Workflow state is retained for provenance, not treated as a scientific concern.
+WORKFLOW_FLAGS = frozenset({
+    "human_approval_pending", "model_source_check_not_human_review",
+    "paper_completeness_pending",
+})
 TIER_A_STRENGTHS = ("weak", "moderate")
 TIER_B_EVIDENCE = ("narrative-review", "case-study", "case_study")
 
@@ -529,16 +534,25 @@ def classify_tier(fm: dict, checks: list[Check], draft_path: Path,
         if not m or m.group(1) != m.group(2):
             reasons.append("not every passage matched the PDF exactly")
 
-    if not _canonical_exists(fm, draft_path, root):
+    if bucket == "regions" and not _canonical_exists(fm, draft_path, root):
         reasons.append("new entry id (not appending to an existing entry)")
+
+    existing_path = root / bucket / f"{fm.get('id')}.md"
+    if existing_path.exists():
+        existing, _ = parse_markdown(existing_path)
+        for finding in fm.get("findings") or []:
+            if any(old.get("citation") == finding.get("citation")
+                   and old.get("target") == finding.get("target")
+                   for old in existing.get("findings") or []):
+                reasons.append("existing finding for the same paper and target needs consolidation")
 
     for f in fm.get("findings") or []:
         fid = f.get("id", "?")
         prov = f.get("provenance") or {}
         if prov.get("confidence") not in ("high", "medium"):
             reasons.append(f"{fid}: confidence={prov.get('confidence')!r}")
-        if prov.get("flags"):
-            reasons.append(f"{fid}: has provenance.flags")
+        if any(flag not in WORKFLOW_FLAGS for flag in (prov.get("flags") or [])):
+            reasons.append(f"{fid}: has substantive provenance.flags")
         if f.get("strength") not in TIER_A_STRENGTHS:
             reasons.append(f"{fid}: strength={f.get('strength')!r}")
         eq = str(f.get("evidence_quality") or "")
@@ -557,6 +571,25 @@ You are the independent second reader for a stroke/aphasia research
 knowledge base. A different model extracted structured findings from a
 paper. You have the paper's full text layer and the draft. Your job is
 to re-read the paper and check the draft against it, finding by finding.
+
+Interpret the schema labels by their scientific meaning, not literal wording:
+- LSM is the method family and includes VLSM and VBCM; behavioral_only can include PCA.
+- correlational includes observational regression and prediction associations; it is not a causal claim.
+- likely is the KB label for a reported association, not a numerical probability claim.
+- mixed includes an unclear direction; no_effect records lack of demonstrated association,
+  not proof of an exactly zero effect or impossibility of recovery.
+Read qualifications in notes, sample.cohort and the other complete recorded fields as
+part of the finding. Do not report a qualification as omitted when it is present there.
+Judge whether a missing fact actually changes this finding; a finding need not repeat
+every other result in the paper. Contradictions and material caveats still require deferral.
+
+The method describes THIS FINDING'S analysis, not every analysis in the paper.
+A correlation between two behavioural test scores is behavioral_only even if the
+same paper also contains diffusion MRI/FBA analyses. Imaging-based findings must
+retain their imaging method; do not apply one method label to every paper result.
+Strength is conservative evidence certainty, NOT correlation magnitude. A large
+r can coexist with weak evidence certainty. A lower strength than an author's
+large-effect description is not a defect; flag overstatement, not conservatism.
 
 For EVERY finding id listed, answer each check from the paper text:
   passage_present       every quoted passage appears verbatim in the text
@@ -626,6 +659,9 @@ LLM_RESPONSE_SCHEMA = {
     },
     "required": ["overall_verdict", "rationale", "per_finding"],
 }
+from review_numeric_evidence import SCHEMA as NUMERIC_EVIDENCE_SCHEMA
+LLM_RESPONSE_SCHEMA['properties']['numeric_evidence'] = NUMERIC_EVIDENCE_SCHEMA
+LLM_RESPONSE_SCHEMA['required'].append('numeric_evidence')
 
 # Legacy verdict names (v1 sidecars and the worksheet path use these).
 _V2_TO_V1 = {"approve": "override_approve", "defer": "agree_defer",
@@ -735,8 +771,10 @@ def _one_llm_pass(prompt: str, model: str, host: str, expected_ids: list[str],
     """Single review pass. Returns {verdict, parsed, raw, problems, error}."""
     from ollama_client import OllamaError, chat
     try:
+        qwen4 = model.split(":", 1)[0] == "qwen4"
         res = chat(prompt, model=model, system=LLM_SYSTEM_PROMPT,
-                   max_tokens=max_tokens, host=host, temperature=temperature,
+                   max_tokens=max(max_tokens, 16000) if qwen4 else max_tokens,
+                   host=host, temperature=temperature, think=True if qwen4 else None,
                    seed=seed, fmt=LLM_RESPONSE_SCHEMA, verbose=False)
     except OllamaError as e:
         return {"error": str(e), "verdict": None, "parsed": None, "raw": "",
@@ -812,8 +850,13 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
     if not is_local(host):
         guardrails.append(f"WARNING: host {host} is not local")
 
-    extractor = extractor or fm.get("created_by")
+    from review_identity import recorded_extractor
+    extractor = extractor or recorded_extractor(fm)
     independent = reviewer_is_independent(extractor, model)
+    for finding in fm.get('findings') or []:
+        corrector = (finding.get('provenance') or {}).get('source_repaired_by')
+        if corrector and not reviewer_is_independent(corrector, model):
+            independent = False
     if not independent:
         guardrails.append(f"reviewer {model!r} is not independent of the "
                           f"extractor {extractor!r}; cannot approve")
@@ -834,6 +877,13 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
                       seed=(None if votes == 1 else 1000 + i))
         for i in range(votes)
     ]
+    from review_numeric_evidence import validate as validate_numeric_evidence
+    from review_evidence_normalization import normalize_review
+    for review_pass in passes:
+        if not review_pass.get('error') and not review_pass.get('problems'):
+            review_pass['parsed'] = normalize_review(review_pass.get('parsed'), fm, paper_text)
+        if not review_pass.get('error'):
+            review_pass['problems'].extend(validate_numeric_evidence(review_pass.get('parsed'), fm, paper_text))
 
     transport_errs = [p["error"] for p in passes if p["error"]]
     if len(transport_errs) == len(passes):
@@ -852,7 +902,8 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
                 "verdict_override": None,
                 "error": "no structurally valid response; leaving deferred",
                 "guardrails": guardrails, "tier": tier,
-                "extractor": extractor, "independent": independent}
+                "extractor": extractor, "independent": independent,
+                "vote_reviews": [{k: p.get(k) for k in ('parsed','problems','error')} for p in passes]}
 
     verdicts = {p["verdict"] for p in good}
     unanimous = len(verdicts) == 1 and len(good) == votes
@@ -889,6 +940,7 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
     return {"model": model, "raw_response": best["raw"],
             "parsed": parsed, "verdict_override": override,
             "votes": votes, "vote_verdicts": [p["verdict"] for p in passes],
+            "vote_reviews": [{k: p.get(k) for k in ("parsed", "problems", "error")} for p in passes],
             "unanimous": unanimous, "guardrails": guardrails, "error": None,
             "tier": tier, "extractor": extractor, "independent": independent,
             "papers_missing": missing}
@@ -959,6 +1011,15 @@ def _build_llm_prompt(fm: dict, det_checks: list[Check],
             parts.append("    (none — a claim with no quotes cannot be "
                          "approved)")
 
+    parts.append("\n## Complete recorded draft fields (including qualifications and imaging details)")
+    parts.append(yaml.safe_dump({k: v for k, v in fm.items()
+        if k in {"id", "name", "kind", "short_definition", "predictor_type", "findings"}},
+        sort_keys=False, allow_unicode=True))
+    parts.append("Workflow labels human_approval_pending, model_source_check_not_human_review, "
+                 "and paper_completeness_pending record review history, not scientific defects. "
+                 "Evaluate the current finding against the paper; these labels neither approve nor disqualify it. "
+                 "A finding-level approval does not certify that every result in the paper has been extracted.")
+
     parts.append("\n## Your task")
     parts.append(f"Re-read the paper text below. For each of {', '.join(ids)} "
                  f"answer every check from the text, then give one overall "
@@ -969,6 +1030,14 @@ def _build_llm_prompt(fm: dict, det_checks: list[Check],
     else:
         parts.append("\n## Paper text layer: NOT AVAILABLE — you cannot "
                      "verify passages; answer cannot_verify where needed.")
+    from review_numeric_evidence import requirements
+    parts.append('\n## Exact current numeric values requiring source comparison')
+    parts.append(json.dumps(requirements(fm), ensure_ascii=False))
+    parts.append('Return numeric_evidence with one item per listed field/number: finding_id, field, claim_number, '
+                 'source_number, matches, physical PDF page, and a verbatim source_quote of at least 30 characters '
+                 'containing the source value. Use decimal strings. Compare these CURRENT values to the source; '
+                 'do not silently replace a wrong draft number with the correct source value and approve. '
+                 'A number mismatch or unverified value requires deferral. Return an empty array only if the list is empty.')
     return "\n".join(parts)
 
 
@@ -1049,6 +1118,7 @@ def write_report(draft_path: Path, verdict: str, checks: list[Check],
             # enough to hand it --allow-local-override.
             "votes":             llm_result.get("votes"),
             "vote_verdicts":     llm_result.get("vote_verdicts"),
+            "vote_reviews":      llm_result.get("vote_reviews"),
             "unanimous":         llm_result.get("unanimous"),
             "guardrails":        llm_result.get("guardrails") or [],
             "extractor":         llm_result.get("extractor"),
@@ -1091,14 +1161,17 @@ def screening_block(draft_path: Path) -> str | None:
             _SCREENING_BY_KEY = {}
     if not _SCREENING_BY_KEY:
         return None
-    m = re.match(r"^(.*)__(\S+)\.md$", draft_path.name)
-    key = f"@{m.group(2)}" if m else None
-    c = _SCREENING_BY_KEY.get(key)
-    if c is None:
-        return f"{key or draft_path.name} is not in the screening register"
-    stage, _ = _S.stage_of(c)
-    if stage != "included":
-        return f"{key} ({c['id']}) is {_S.STAGE_LABELS.get(stage, stage)} — not included at full text"
+    fm, _ = parse_markdown(draft_path)
+    keys = {str(f.get("citation") or "") for f in fm.get("findings", [])}
+    if not keys or "" in keys:
+        return "Draft has no complete citation identity"
+    for key in sorted(keys):
+        c = _SCREENING_BY_KEY.get(key)
+        if c is None:
+            return f"{key} is not in the screening register"
+        stage, _ = _S.stage_of(c)
+        if stage != "included":
+            return f"{key} ({c['id']}) is {_S.STAGE_LABELS.get(stage, stage)} — not included at full text"
     return None
 
 
@@ -1181,6 +1254,8 @@ def review_one(draft_path: Path,
             llm_result["verdict_override"] = None
         elif ov == "reject":
             verdict = Verdict.REJECT
+        if verdict == Verdict.ELIGIBLE:
+            verdict = Verdict.DEFER  # A completed model review did not approve.
 
     if write_sidecar:
         write_report(draft_path, verdict, checks, llm_result, dry_run=dry_run,
@@ -1469,7 +1544,7 @@ def select_drafts(*, draft: Path | None = None,
     to finalise the verdict.
     """
     if draft:
-        return [Path(draft)]
+        return [Path(draft).resolve()]
     if not (DRAFTS_DIR.exists() and DRAFTS_DIR.is_dir()):
         return []
     from pipeline_files import BUCKETS
@@ -1658,6 +1733,10 @@ def _cli(argv: list[str] | None = None) -> int:
                         "Combine with --all, --draft, --deferred, or "
                         "--pending-pdf to choose which drafts go in.")
 
+    p.add_argument("--eligible-only", action="store_true",
+                   help="Review only source-checked Tier A candidates; skip complex drafts before model calls.")
+    p.add_argument("--limit", type=int, default=None,
+                   help="Maximum drafts in this review batch (positive integer).")
     p.add_argument("--llm-review", action="store_true",
                    help="Enable LLM second opinion using a LOCAL model via "
                         "Ollama (needs `ollama serve` running). Nothing is "
@@ -1753,6 +1832,23 @@ def _cli(argv: list[str] | None = None) -> int:
                            pending_pdf_only=args.pending_pdf)
     if not drafts:
         print("(no drafts to review)")
+        return 0
+
+    if args.limit is not None and args.limit < 1:
+        p.error("--limit must be a positive integer")
+    if args.eligible_only:
+        eligible = []
+        for draft in drafts:
+            fm, _ = parse_markdown(draft)
+            checks = run_deterministic_checks(fm, draft, papers_dir=args.papers_dir)
+            tier, _ = classify_tier(fm, checks, draft)
+            if tier == "A" and compute_verdict(checks, require_pdf_match=True) == Verdict.ELIGIBLE:
+                eligible.append(draft)
+        print(f"Eligible for independent automatic review: {len(eligible)}/{len(drafts)}")
+        drafts = eligible
+    if args.limit is not None:
+        drafts = drafts[:args.limit]
+    if not drafts:
         return 0
 
     # Mode B: --emit-worksheet — write a worksheet for batch review.

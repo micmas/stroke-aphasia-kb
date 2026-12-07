@@ -1,0 +1,19 @@
+{
+  "operator": "agent:codex",
+  "draft": "drafts/impairments/acute_pm_deficit__Gilbert2025__R001.md",
+  "before_sha256": "046632d8a8ee944171a0860b0b6aa077a090730b71d1665491ef31cad7c3c767",
+  "after_sha256": "de0a257dbebcfdc15cb4425e6625f37c8264aaf1255c2a1252e10af9c6a93ada",
+  "source": "C22220_Gilbert2025.pdf",
+  "licence": "CC BY 4.0 verified on page 1",
+  "pages": [
+    4,
+    5,
+    6
+  ],
+  "changes": [
+    "Observed timing and mixed phase",
+    "Outcome-specific denominators",
+    "Unadjusted group comparison rather than age-adjusted model"
+  ],
+  "approved": false
+}

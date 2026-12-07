@@ -28,7 +28,7 @@ def validate(review, finding, binding, approver, root):
     return json.loads(result.stdout)['error']
 
 
-def apply_record(root, record, by, approver, execute, promote):
+def apply_record(root, record, by, approver, execute, promote, *, automatic_audit=None):
     root = Path(root)
     match = PATH.fullmatch(str(record.get('id', '')))
     if not match or record.get('chapter') != 'dysphagia':
@@ -46,6 +46,12 @@ def apply_record(root, record, by, approver, execute, promote):
     review = record.get('review', {})
     if review.get('digest') != binding['digest']:
         return 'stale', 'The source or finding changed; the assessment is preserved but needs a new review'
+    if by.startswith('model:'):
+        from chapter_auto_review import validate_automatic_audit
+        error = validate_automatic_audit(root, packet, finding, binding, record, by, automatic_audit)
+        if error:
+            return 'blocked', error
+    reviewer = by if by.startswith('model:') else 'human:'+by.removeprefix('human:')
     error = validate(review, finding, binding, approver, root)
     if error:
         return 'blocked', error
@@ -65,7 +71,7 @@ def apply_record(root, record, by, approver, execute, promote):
         return 'blocked', 'A published finding already uses this identity; reconcile the existing finding before replacing it'
     now = dt.datetime.now(dt.timezone.utc).isoformat()
     receipt = dict(path=record['id'], digest=binding['digest'], record=record_id,
-        reviewer='human:'+by.removeprefix('human:'), submitted=record.get('submitted'), applied_at=now,
+        reviewer=reviewer, submitted=record.get('submitted'), applied_at=now,
         verdict=review.get('verdict') or '', status='recorded', published=False)
     if review.get('verdict') == 'approve' and approver and promote:
         result = copy.deepcopy(finding)
@@ -77,7 +83,7 @@ def apply_record(root, record, by, approver, execute, promote):
         result['source_status'] = 'approved'
         if result.get('clinical_source_kind') in {'region','predictor','therapy','review'}:
             result['source_kind']=result['clinical_source_kind']
-        result['review'] = dict(reviewer='human:'+by.removeprefix('human:'), reviewed_on=now[:10], record=record_id,
+        result['review'] = dict(reviewer=reviewer, reviewed_on=now[:10], record=record_id,
             source_digest=binding['digest'], resolutions=review.get('resolutions', {}))
         result['paper'] = copy.deepcopy(packet['paper'])
         result['publication'] = dict(chapter='dysphagia', approved_at=now,
@@ -128,7 +134,8 @@ def public_export(root, include_drafts=False):
     for f in findings:
         for key in ('audit_url', 'original_record_url', 'paper', 'clinical_statement_sources'):
             f.pop(key, None)
-        f['review_kind'] = 'human' if f.get('source_status') == 'approved' else 'none'
+        reviewer = str((f.get('review') or {}).get('reviewer') or '')
+        f['review_kind'] = ('model' if reviewer.startswith('model:') else 'human') if f.get('source_status') == 'approved' else 'none'
     return dict(schemaVersion=1, chapter='dysphagia', entries={}, findings=findings,
         citations={p['paper']['citation']:p['paper']['title'] for p in data['packets']},
         portal={'url':'https://review.dysphagia-kb.app/'},

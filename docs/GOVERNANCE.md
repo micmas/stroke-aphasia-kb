@@ -1,5 +1,9 @@
 # Governance of the aphasia knowledge base
 
+Updated 2026-12-07: maintainer-authorized automatic review of routine new
+predictor/impairment entries; workflow flags are separate from evidence concerns.
+Verified CC BY and public-domain PDFs may also be reviewed by a cloud model.
+
 Who decides what goes into the knowledge base, and how we know. In
 short: a model reads each paper and drafts findings; a person (or, for
 routine findings, a second, independent model) re-reads the paper and
@@ -44,8 +48,11 @@ findings to imply completion.
    maintainer who enabled it owns those approvals and audits them (§4).
 4. **Paper text and patient data stay under the project's control.**
    Extraction and lesion decoding run locally, on this machine's model;
-   no paper text or patient data is ever sent to a third-party model or
-   API. Source PDFs are never committed: the repository ships findings,
+   restricted paper text and patient data are not sent to a third-party model or
+   API. Exception: verified CC BY or public-domain papers may be supplied for
+   cloud-assisted source review, with licence, source and model provenance retained.
+   Free-to-read status alone does not qualify; excluded third-party material and
+   other licences require separate assessment. Source PDFs are never committed: the repository ships findings,
    quotations and DOIs. Paper text leaves this machine in exactly three
    ways, all into infrastructure the maintainer administers: the
    annotated PDFs are published to the project's Cloudflare Pages site,
@@ -79,7 +86,7 @@ The short version: the extractor model writes drafts and nothing else;
 the automatic checks can only reject or defer; an independent model may
 approve routine (Tier A) findings; a person may approve anything, and
 is the only one who may approve therapies, strong claims and new
-entries (Tier B). Through the portal, the Reviewer team does the same
+anatomical entries (Tier B). Through the portal, the Reviewer team does the same
 under the same names.
 
 | Actor | Identifier in `reviewer:` / log | May | May not |
@@ -107,6 +114,30 @@ file is the record of who could approve when.
 family at a different size counts (`gemma4:31b` reviewing `gemma4:26b`
 drafts); the same tag does not. The log line records both.
 
+Machine-prepared drafts may undergo source completion before independent review.
+`repair_for_auto_review.py` supplies the entire original PDF text and page images
+to the extraction model. Every cleared preparation or untranscribed-field flag
+requires a recorded, page-specific resolution; substantive concerns remain held.
+The original draft, source hash and correction are retained in the audit. This
+step is not approval: the revised draft must pass the normal deterministic checks
+and three unanimous reviews by a different model before promotion.
+
+For Dysphagia, `chapter_auto_review.py` applies the same delegated-review principle
+to routine current-paper predictor associations and group differences, including
+explicitly qualified pooled observational associations. Therapies,
+new anatomical proposals, complex prediction claims and unresolved source concerns
+remain with people. Three full-paper text-and-image reviews must each resolve every
+packet obligation and passage check. The canonical chapter boundary verifies the
+current packet digest, original PDF hash, model independence and saved votes; model
+identity is preserved in the published finding. An edited finding requires a new
+packet and review, rather than an approval that silently incorporates corrections.
+
+Automatic numerical verification must record the current draft value, the source
+value, a verbatim quotation and its PDF page. A boolean assertion that numbers
+match is insufficient. Missing comparisons, fabricated quotations and disagreement
+with the current claim prevent approval. Calibration uses both a valid finding
+and a deliberately incorrect numerical copy; calibration copies are never published.
+
 ---
 
 ## 3. The two review tiers
@@ -123,9 +154,12 @@ All of the following must hold:
   (`--require-pdf-match`; near-matches are Tier B);
 - schema valid with no warnings;
 - `provenance.confidence` is `high` or `medium`, and `provenance.flags`
-  is empty;
-- the draft **appends findings to an existing canonical entry** (a new
-  entry id is Tier B);
+  contains no substantive evidence concerns; the exact workflow labels
+  `human_approval_pending`, `model_source_check_not_human_review` and
+  `paper_completeness_pending` do not disqualify a finding. These labels remain
+  in provenance and do not certify paper completeness;
+- the draft appends to an existing entry, or creates a routine predictor or
+  impairment entry; new anatomical entries remain Tier B;
 - `strength` is `weak` or `moderate`;
 - `evidence_quality` is a primary quantitative class (not
   `narrative-review`, not `case-study`);
@@ -138,12 +172,18 @@ Anything not Tier A, and always:
 - any `therapies/` or `ingredients/` entry — these become
   recommendations downstream;
 - `strength: strong` or `definitive`;
-- any new entry id, region consolidation, or alias change;
+- any new anatomical entry, region consolidation, or alias change;
+- a finding whose paper and target already occur in the canonical entry, until
+  possible duplicate evidence is consolidated;
 - `reviews/` entries (narrative synthesis);
 - any draft the model reviewer did not fully agree with, on any field;
 - any draft where the model reviewer and the deterministic checks
   disagree;
 - single-case extractions, and anything with `provenance.flags`.
+
+The converter's generic `relationship-source-check` task may be resolved by a
+current unanimous independent Tier A review, with its resolution retained in the
+approved record. Human-authored marks and other source tasks remain blocking.
 
 ### What the reviewer model must actually do
 
@@ -236,7 +276,8 @@ from the approved export.
   licence the passages are reused under that licence's terms (attribution
   is the citation and DOI); for `rights_reserved` and `free_to_read`
   papers they stay short quotations for verification, nothing more.
-- Extraction of copyrighted PDFs runs on the local model only. The
+- Extraction of copyrighted PDFs runs on the local model only; the verified
+  open-licence exception above permits cloud source review. The
   cloud-API path is retired; `OLLAMA_HOST` pointing off-machine is a
   configuration error, and the scripts warn.
 - Lesion masks used with `aphasia_kb_rag.py` are patient-derived data

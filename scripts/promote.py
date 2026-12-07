@@ -120,12 +120,14 @@ def validate_review_args(reviewer: str, tier: str | None,
         if tier != "A":
             problems.append("a model reviewer may only approve Tier A "
                             "drafts (--tier A); anything else needs a person")
-        ext = extractor or fm.get("created_by")
+        from review_identity import recorded_extractor
+        recorded = recorded_extractor(fm)
+        ext = extractor or recorded
         if not _bare_tag(ext) or not _bare_tag(reviewer):
             problems.append("a model approval must name the extractor "
                             "(--extractor agent:<tag>) so independence "
                             "can be checked")
-        elif extractor and fm.get("created_by") and _bare_tag(extractor) != _bare_tag(fm["created_by"]):
+        elif extractor and _bare_tag(extractor) != _bare_tag(recorded):
             problems.append("--extractor disagrees with recorded created_by")
         elif _bare_tag(ext) == _bare_tag(reviewer):
             problems.append(f"reviewer {reviewer!r} is the same model as the "
@@ -210,6 +212,43 @@ def cmd_approve(args):
         return _approve_locked(args)
 
 
+def consolidate_duplicate(canonical, keep_id, duplicate_id, actor, reason):
+    """Retain one finding and archive a reviewed duplicate with an explicit audit trail."""
+    import fcntl, json
+    from pipeline_files import atomic_write
+    from promotion_transaction import commit
+    canonical = Path(canonical).resolve()
+    if not actor.startswith("agent:") or keep_id == duplicate_id:
+        raise ValueError("Name the actual agent and two distinct findings")
+    with (ROOT / ".promotion.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        fm, body, _ = _read(canonical)
+        kept = next(f for f in fm["findings"] if f["id"] == keep_id)
+        duplicate = next(f for f in fm["findings"] if f["id"] == duplicate_id)
+        if any(kept.get(k) != duplicate.get(k) for k in ("citation", "target", "relationship", "direction")):
+            raise ValueError("Duplicate must concern the same paper, target and relationship")
+        record = {"operator": actor, "date": dt.date.today().isoformat(),
+                  "canonical": str(canonical.relative_to(ROOT)), "kept": keep_id,
+                  "removed_duplicate": duplicate,
+                  "reason": reason}
+        audit = ROOT / "logs/auto_review/consolidations" / f"{fm['id']}-{duplicate_id}-{record['date']}.json"
+        atomic_write(audit, json.dumps(record, indent=2) + "\n")
+        stage = ROOT / "drafts/_review" / (audit.stem + ".json")
+        atomic_write(stage, json.dumps(record, sort_keys=True))
+        fm["findings"] = [f for f in fm["findings"] if f["id"] != duplicate_id]
+        text = "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True) + "---\n" + body
+        line = f"{record['date']} | DUPLICATE-CONSOLIDATED | {kept['citation']} | {fm['id']} | kept: {keep_id} | removed: {duplicate_id} | operator: {actor}\n"
+        commit(ROOT, stage, canonical, text, LOG, line)
+        return audit
+
+
+def automatic_source_mark(mark, reviewer):
+    """Only the converter's generic source-review task can be satisfied by Tier A review."""
+    return (reviewer.startswith("model:") and isinstance(mark, dict)
+            and mark.get("id") == "relationship-source-check"
+            and mark.get("by") == "agent:relationship-converter")
+
+
 def _approve_locked(args):
     draft = Path(args.approve).resolve()
     fm, body, _ = _read(draft)
@@ -227,8 +266,10 @@ def _approve_locked(args):
     # 1a. Reviewer marks (review_app.py): passages the reviewer flagged for
     # re-extraction must be resolved first — refocus.py turns them into
     # findings, or the reviewer removes them in the workbench.
+    source_marks = [m for m in fm.get("reviewer_marks") or [] if automatic_source_mark(m, getattr(args, 'reviewer', ''))]
     pending = [m.get("id") for m in fm.get("reviewer_marks") or []
-               if isinstance(m, dict) and m.get("status", "pending") not in ("done", "dismissed")]
+               if isinstance(m, dict) and m.get("status", "pending") not in ("done", "dismissed")
+               and not automatic_source_mark(m, getattr(args, 'reviewer', ''))]
     if pending:
         print(f"❌ Cannot approve — {len(pending)} reviewer mark(s) still pending "
               f"({', '.join(map(str, pending))}): run scripts/refocus.py on the draft, or remove "
@@ -269,10 +310,16 @@ def _approve_locked(args):
                 or not llm.get("independent") or not llm.get("unanimous")):
             raise ValueError("Model approval requires a current, unanimous independent review report")
         for finding in fm.get("findings") or []:
-            author = (finding.get("provenance") or {}).get("extracted_by")
-            if author and not AR.reviewer_is_independent(author, args.reviewer):
-                raise ValueError("Cannot establish independence from every finding's extractor")
+            for role in ('extracted_by','source_repaired_by'):
+                author = (finding.get("provenance") or {}).get(role)
+                if author and not AR.reviewer_is_independent(author, args.reviewer):
+                    raise ValueError("Cannot establish independence from every finding's extractor and source corrector")
     args.tier = actual_tier
+
+    # This happens only after the current unanimous Tier A report is verified.
+    if source_marks:
+        fm["resolved_reviewer_marks"] = [dict(m, status="done", resolved_by=args.reviewer)
+                                         for m in source_marks]
 
     # 2. Stamp approval
     today = dt.date.today().isoformat()

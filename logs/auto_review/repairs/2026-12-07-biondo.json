@@ -1,0 +1,36 @@
+{
+  "operator": "agent:codex",
+  "licence": "CC BY 4.0, confirmed on page 1",
+  "edits": [
+    {
+      "path": "drafts/regions/left_angular_gyrus__Biondo2024__U007.md",
+      "before_sha256": "e78a7bed28fe28fb13d47146a51d9ce8e7a4fa275fafceb5ab411fbd8d853d5e",
+      "after_sha256": "2d4f8e2d5426ae2954bbf0cbe30b97bf1debf17e0ff676e806de8ff38bf77396",
+      "fields": [
+        "author_limitations",
+        "source_passages",
+        "region_definition",
+        "imaging_details.atlases_used",
+        "notes"
+      ],
+      "tier": "A",
+      "reasons": [],
+      "failed_checks": []
+    },
+    {
+      "path": "drafts/regions/left_arcuate_fasciculus_slf__Biondo2024__U009.md",
+      "before_sha256": "d721312161401cf758800ddd2b16bfe3264876bf94fa2d5297786754dbe2847d",
+      "after_sha256": "b794a0c581c3fda52f00a9efeb73aa40e1b490d49dca87ed397d364c87dba3a9",
+      "fields": [
+        "author_limitations",
+        "source_passages",
+        "sample",
+        "lesion_mapping.n_analysed",
+        "notes"
+      ],
+      "tier": "A",
+      "reasons": [],
+      "failed_checks": []
+    }
+  ]
+}

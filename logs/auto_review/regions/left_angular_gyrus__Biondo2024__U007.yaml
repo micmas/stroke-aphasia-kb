@@ -1,0 +1,296 @@
+draft_path: drafts/regions/left_angular_gyrus__Biondo2024__U007.md
+runs:
+- draft_sha256: e78a7bed28fe28fb13d47146a51d9ce8e7a4fa275fafceb5ab411fbd8d853d5e
+  run_id: 1
+  timestamp: '2026-12-07T08:50:33+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 7/7 quotes (100%) — exact 7
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: The finding misidentifies the relationship as 'correlational' and
+        the method as 'LSM' for the angular gyrus result. The paper explicitly states
+        that the angular gyrus was found relevant for passive sentence comprehension,
+        but this was not a significant result of the lesion-symptom mapping (LSM)
+        analysis; rather, it was an observation from the tract disconnection analysis
+        (correlation between white matter tract disconnection and behavior). Therefore,
+        the relationship is correlational, but the method is not LSM. Additionally,
+        the sample size is correct, but the time post-onset is not specified as 'at
+        least 6 months' in the sample description; it is mentioned in the context
+        of the imaging data acquisition. The limitations are captured, but the relationship
+        and method are incorrect.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: false
+        relationship_faithful: false
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: The paper does not state that the angular gyrus was found relevant
+          for passive sentence comprehension via LSM; it was an observation from the
+          tract disconnection analysis.
+        concern: The finding misidentifies the relationship as 'correlational' and
+          the method as 'LSM' for the angular gyrus result. The paper explicitly states
+          that the angular gyrus was found relevant for passive sentence comprehension,
+          but this was not a significant result of the lesion-symptom mapping (LSM)
+          analysis; rather, it was an observation from the tract disconnection analysis
+          (correlation between white matter tract disconnection and behavior). Therefore,
+          the relationship is correlational, but the method is not LSM. Additionally,
+          the sample size is correct, but the time post-onset is not specified as
+          'at least 6 months' in the sample description; it is mentioned in the context
+          of the imaging data acquisition. The limitations are captured, but the relationship
+          and method are incorrect.
+        verdict: disagree
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"The finding\
+      \ misidentifies the relationship as 'correlational' and the method as 'LSM'\
+      \ for the angular gyrus result. The paper explicitly states that the angular\
+      \ gyrus was found relevant for passive sentence comprehension, but this was\
+      \ not a significant result of the lesion-symptom mapping (LSM) analysis; rather,\
+      \ it was an observation from the tract disconnection analysis (correlation between\
+      \ white matter tract disconnection and behavior). Therefore, the relationship\
+      \ is correlational, but the method is not LSM. Additionally, the sample size\
+      \ is correct, but the time post-onset is not specified as 'at least 6 months'\
+      \ in the sample description; it is mentioned in the context of the imaging data\
+      \ acquisition. The limitations are captured, but the r"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - approve
+    - defer
+    vote_reviews:
+    - parsed:
+        overall_verdict: defer
+        rationale: The finding misidentifies the relationship as 'correlational' and
+          the method as 'LSM' for the angular gyrus result. The paper explicitly states
+          that the angular gyrus was found relevant for passive sentence comprehension,
+          but this was not a significant result of the lesion-symptom mapping (LSM)
+          analysis; rather, it was an observation from the tract disconnection analysis
+          (correlation between white matter tract disconnection and behavior). Therefore,
+          the relationship is correlational, but the method is not LSM. Additionally,
+          the sample size is correct, but the time post-onset is not specified as
+          'at least 6 months' in the sample description; it is mentioned in the context
+          of the imaging data acquisition. The limitations are captured, but the relationship
+          and method are incorrect.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results regarding the
+          left angular gyrus and passive sentence comprehension. All quoted passages
+          are verbatim and support their respective fields. The sample size (n=131),
+          statistical threshold (P=0.05), and limitations are correctly captured.
+          The relationship is appropriately characterized as correlational (LSM),
+          and the strength is fair given the authors' discussion of the finding as
+          part of a broader network.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft accurately captures the specific finding regarding the
+          left angular gyrus and passive sentence comprehension (p.10). However, the
+          'limitations_captured' field is incomplete; it omits the authors' stated
+          limitations regarding the lack of diffusion tensor imaging data for the
+          full cohort and the absence of error-type analysis, which are relevant to
+          the generalizability and specificity of the lesion-symptom mapping results.
+          Additionally, the 'omissions' check fails because the paper notes that dorsal
+          tract disconnection (SLF/AF) did *not* affect passive comprehension, a nuance
+          that qualifies the neural profile of passives but was not explicitly recorded
+          in the finding's metadata.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: false
+          omissions: The paper explicitly states that disconnection of dorsal tracts
+            (SLF, AF) did not significantly affect passive sentence comprehension,
+            a key qualification of the neural profile for passives that is not reflected
+            in the finding's metadata or limitations.
+          concern: The finding correctly identifies the angular gyrus association
+            with passives. However, the recorded limitations are incomplete, missing
+            the lack of DTI data and error analysis. Furthermore, the finding does
+            not capture the negative result regarding dorsal tracts, which is crucial
+            for interpreting the specificity of the angular gyrus/temporal findings
+            for passives.
+          verdict: disagree
+      problems: []
+      error: null
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['defer', 'approve', 'defer'] over 3 run(s))
+      — no override applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: 2d4f8e2d5426ae2954bbf0cbe30b97bf1debf17e0ff676e806de8ff38bf77396
+  run_id: 2
+  timestamp: '2026-12-07T09:54:52+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 10/10 quotes (100%) — exact 10
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately reflects the paper's results. The claim that
+        left angular gyrus lesions are associated with impaired passive sentence comprehension
+        is supported by the text on page 10. The sample size (n=131), methodology
+        (LSM), and statistical thresholds (P=0.05) match the text. Limitations regarding
+        CYCLE-R item counts, sentence length, and generalizability are correctly captured.
+        The relationship is appropriately labeled as correlational.
+      per_finding: &id002
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: ''
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately reflects the paper's results. The claim that left angular gyrus\
+      \ lesions are associated with impaired passive sentence comprehension is supported\
+      \ by the text on page 10. The sample size (n=131), methodology (LSM), and statistical\
+      \ thresholds (P=0.05) match the text. Limitations regarding CYCLE-R item counts,\
+      \ sentence length, and generalizability are correctly captured. The relationship\
+      \ is appropriately labeled as correlational.\",\n  \"per_finding\": [\n    {\n\
+      \      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n\
+      \      \"numbers_match\": true,\n      \"limitations_captured\": true,\n   \
+      \   \"omissions\": \"\",\n      \"concern\": \"\",\n      \"v"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results. The claim
+          that left angular gyrus lesions are associated with impaired passive sentence
+          comprehension is supported by the text on page 10. The sample size (n=131),
+          methodology (LSM), and statistical thresholds (P=0.05) match the text. Limitations
+          regarding CYCLE-R item counts, sentence length, and generalizability are
+          correctly captured. The relationship is appropriately labeled as correlational.
+        per_finding: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's results regarding the
+          left angular gyrus and passive sentence comprehension. All quoted passages
+          are verbatim. The sample size (n=131), statistical threshold (P=0.05), and
+          limitations are correctly captured. The relationship is appropriately labeled
+          as correlational (LSM).
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim regarding
+          the left angular gyrus and passive sentence comprehension is supported by
+          the text on page 10. Sample size (n=131), methodology (LSM), and limitations
+          are correctly identified and quoted. No contradictions or fabricated data
+          were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T09:54:52+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

@@ -1,0 +1,199 @@
+{
+  "id": "U011",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+  "source_status": "approved",
+  "source_id": "diabetes",
+  "source_kind": "predictor",
+  "citation": "@DYS_31f56cd51be9caa1",
+  "target": "dysphagia",
+  "target_kind": "impairment",
+  "clinical_source_kind": "predictor",
+  "proposal_label": "diabetes → dysphagia",
+  "claim": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+  "clinical_statement_status": "unverified",
+  "clinical_statement_sources": {
+    "text": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+    "result_ids": [
+      "P6-S1-C5",
+      "P6-S1-C7"
+    ],
+    "population_ids": [],
+    "timing_ids": [],
+    "comparison_ids": [
+      "P6-S1-C5",
+      "P6-S1-C7"
+    ],
+    "qualification_ids": [],
+    "missing_details": [
+      "population",
+      "timing"
+    ]
+  },
+  "draft_writing_provenance": {
+    "version": "dysphagia-draft-writing-v1",
+    "model": "gemma4:26b",
+    "source_unit_sha256": "427045f6583f25e9cef7f1299efb1ca8ba65b8163aa1e56ccb559d774818f9c5",
+    "image_sources": [
+      {
+        "pdf_page": 2,
+        "sha256": "170647ae312b799ea11d403b88f06ee79d44ba83fc86a978c8eaf4073c9e5121"
+      },
+      {
+        "pdf_page": 6,
+        "sha256": "abd882d67346e26726d20b38dcd2342fcb5ad5c444191dd14a9e98bc7dfbfb42"
+      },
+      {
+        "pdf_page": 8,
+        "sha256": "f83f9b5c3b88dc23473d114bcb1831cd55f9f7a05ed3a9e053e4ae0a9e1779e7"
+      }
+    ],
+    "source_correction": {
+      "reviewer": "agent:codex",
+      "date": "2026-12-04",
+      "source_unit": "U011",
+      "approved": false
+    }
+  },
+  "source_check": {
+    "checked_by": "agent:codex source correction; not approval",
+    "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
+    "remaining": [],
+    "corrections": [
+      "agent:codex, 2026-12-04: Results pooled estimates and Figures 2–6 checked; abstract and repeated Results sentences consolidated. Retain null sex comparison. Assessment timing and instruments differ; no adjusted causality claimed. Publication bias belongs in quality context."
+    ]
+  },
+  "clinical_holds": [],
+  "relationship": "association",
+  "direction": "not_stated",
+  "strength": "",
+  "source_passages": [
+    {
+      "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+      "page": 6,
+      "supports": "claim",
+      "source_id": "P6-S1-C5"
+    },
+    {
+      "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+      "page": 6,
+      "supports": "claim",
+      "source_id": "P6-S1-C7"
+    },
+    {
+      "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+      "page": 8,
+      "supports": "method",
+      "source_id": "P8-S2-C4"
+    },
+    {
+      "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+      "page": 2,
+      "supports": "method",
+      "source_id": "P2-S1-C10"
+    }
+  ],
+  "outcome_measurement": {
+    "status": "needs_source_review",
+    "instruments": []
+  },
+  "measurement_details": [
+    {
+      "label": "Swallowing assessment: assessment method",
+      "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+      "page": 3,
+      "source_id": "P3-S2-C12"
+    },
+    {
+      "label": "Swallowing assessment: construct",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Swallowing assessment: scale version",
+      "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+      "page": 2,
+      "source_id": "P2-S2-C9"
+    },
+    {
+      "label": "Swallowing assessment: metric",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Swallowing assessment: unit of analysis",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Swallowing assessment: denominator",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Swallowing assessment: stroke population",
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
+    },
+    {
+      "label": "Predictor or grouping measurement: construct",
+      "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+      "page": 6,
+      "source_id": "P6-S1-C7"
+    },
+    {
+      "label": "Predictor or grouping measurement: metric",
+      "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+      "page": 6,
+      "source_id": "P6-S1-C7"
+    }
+  ],
+  "proposal_origin": "current_study",
+  "proposal_result": "reported_not_detected",
+  "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+  "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+  "review": {
+    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-07",
+    "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U011/20261207-whitespace-normalized.json",
+    "source_digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+    "resolutions": {
+      "interpretation": {
+        "confirmed": true,
+        "note": "The claim correctly interprets the statistical association as non-causal and observational."
+      },
+      "measurement": {
+        "confirmed": true,
+        "note": "The claim correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis."
+      },
+      "completeness": {
+        "confirmed": true,
+        "note": "The claim captures the main finding regarding diabetes without omitting relevant context or conflicting evidence."
+      },
+      "extraction_checks": {
+        "confirmed": true,
+        "note": "All numbers in the claim match the source text exactly."
+      }
+    }
+  },
+  "paper": {
+    "citation": "@DYS_31f56cd51be9caa1",
+    "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+    "id": "DYS-31f56cd51be9caa1",
+    "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+    "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+    "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+    "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+    "annotation_passages_placed": 14,
+    "annotation_passages_missed": 0
+  },
+  "publication": {
+    "chapter": "dysphagia",
+    "approved_at": "2026-12-07T13:45:42.127731+00:00",
+    "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+  }
+}

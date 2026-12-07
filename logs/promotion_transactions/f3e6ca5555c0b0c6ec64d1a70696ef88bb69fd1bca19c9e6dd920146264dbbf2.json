@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/impairments/subacute_naming_recovery__BlomSmink2020__U012.md",
+  "canonical": "impairments/subacute_naming_recovery.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "a29b596a8745502e6a878e6f44a07ac6d32a65cd46c113df3c9728361f6a0b4b",
+  "before": null,
+  "after": "211997c3419f8325dc30a68eb5197a27c0a0c401b15e2fc541d8ec4dd74d4ad0",
+  "line": "2026-12-07 | MODEL-APPROVED | @BlomSmink2020 | subacute_naming_recovery | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

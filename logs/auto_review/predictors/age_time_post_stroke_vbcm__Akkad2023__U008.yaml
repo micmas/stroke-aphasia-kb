@@ -1,0 +1,360 @@
+draft_path: drafts/predictors/age_time_post_stroke_vbcm__Akkad2023__U008.md
+runs:
+- draft_sha256: 0bf45f406ec76d6fa912679f639bfce9b5afa760c6d28334723e09e5a23eb466
+  run_id: 1
+  timestamp: '2026-12-07T08:42:29+00:00'
+  mode: with_llm_review
+  verdict: checks_passed
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 9/9 quotes (100%) — exact 9
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: The draft mischaracterizes the finding. The paper states that controlling
+        for lesion volume reduced the significance of the executive functions measure
+        (making it suprathreshold), whereas age and time post-stroke did not alter
+        results. The draft claims 'did not alter the pattern' for all covariates,
+        ignoring the specific impact of lesion volume on the executive functions target.
+        Additionally, the 'confounders' passage supports lesion volume control, not
+        age/time, and the 'imaging_details' passages are not tagged for a field in
+        the finding structure, causing a mismatch.
+      per_finding:
+      - id: f1
+        passage_present: true
+        passage_supports_field: false
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: The paper explicitly states that including lesion volume reduced
+          the significance of the executive functions measure, which is a key qualification
+          omitted from the claim that covariates did not alter results.
+        concern: The claim that including age and time post-stroke did not alter results
+          is accurate, but the draft groups this with the general VBCM analysis without
+          noting that lesion volume *did* alter the executive functions result. The
+          'confounders' passage supports lesion volume control, not age/time. The
+          'imaging_details' passages are not relevant to the specific claim about
+          age/time covariates.
+        verdict: disagree
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"The draft\
+      \ mischaracterizes the finding. The paper states that controlling for lesion\
+      \ volume reduced the significance of the executive functions measure (making\
+      \ it suprathreshold), whereas age and time post-stroke did not alter results.\
+      \ The draft claims 'did not alter the pattern' for all covariates, ignoring\
+      \ the specific impact of lesion volume on the executive functions target. Additionally,\
+      \ the 'confounders' passage supports lesion volume control, not age/time, and\
+      \ the 'imaging_details' passages are not tagged for a field in the finding structure,\
+      \ causing a mismatch.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\"\
+      ,\n      \"passage_present\": true,\n      \"passage_supports_field\": false,\n\
+      \      \"relationship_faithful\": true,\n      \"strength_fair\": t"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - defer
+    - defer
+    unanimous: true
+    guardrails:
+    - reviewer 'qwen3.8:27b' is not independent of the extractor 'agent:relationship-converter';
+      cannot approve
+    extractor: agent:relationship-converter
+    independent: false
+    papers_missing: []
+- draft_sha256: dae45d1aa95e1d0fba3f82034df0e2ac84edeee40320bdd7ed2217a29b151982
+  run_id: 2
+  timestamp: '2026-12-07T09:51:46+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 10/10 quotes (100%) — exact 10
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: approve
+      rationale: The draft accurately reflects the paper's findings regarding the
+        covariate analysis. All quoted passages are verbatim and support their respective
+        fields. The claim that age and time post-stroke did not alter results is faithful
+        to the text (p.6). The sample description (n=36, chronic aphasia) and limitations
+        (small sample size) are correctly captured. No contradictions or omissions
+        were found.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: The draft correctly identifies that age and time post-stroke had
+          no effect on the VBCM results, while noting the specific impact of lesion
+          volume on executive functions. The distinction between the covariates is
+          handled accurately in the notes.
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The draft\
+      \ accurately reflects the paper's findings regarding the covariate analysis.\
+      \ All quoted passages are verbatim and support their respective fields. The\
+      \ claim that age and time post-stroke did not alter results is faithful to the\
+      \ text (p.6). The sample description (n=36, chronic aphasia) and limitations\
+      \ (small sample size) are correctly captured. No contradictions or omissions\
+      \ were found.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\",\n     \
+      \ \"passage_present\": true,\n      \"passage_supports_field\": true,\n    \
+      \  \"relationship_faithful\": true,\n      \"strength_fair\": true,\n      \"\
+      numbers_match\": true,\n      \"limitations_captured\": true,\n      \"omissions\"\
+      : \"\",\n      \"concern\": \"The draft correctly identifies that age and time\
+      \ post-stroke had n"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - defer
+    - defer
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings regarding the
+          covariate analysis. All quoted passages are verbatim and support their respective
+          fields. The claim that age and time post-stroke did not alter results is
+          faithful to the text (p.6). The sample description (n=36, chronic aphasia)
+          and limitations (small sample size) are correctly captured. No contradictions
+          or omissions were found.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft misidentifies the study design as 'LSM' (Lesion-Symptom
+          Mapping) when the paper explicitly uses VBCM (Voxel-Based Correlational
+          Morphology). Additionally, the claim that age/time had 'no effect' is qualified
+          by the authors as likely due to the chronic nature of the sample, which
+          is not fully captured in the limitations. The relationship is correlational,
+          not causal, but the method label is incorrect.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: false
+          omissions: The authors note that the lack of effect for time post-stroke
+            may be due to the chronic stage of all participants, which is a specific
+            limitation not fully captured. Also, the method is VBCM, not LSM.
+          concern: The method is labeled as LSM, but the paper explicitly states VBCM
+            was used. The limitation regarding the chronic stage masking time effects
+            is missing.
+          verdict: disagree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: The draft claims the analysis was VBCM, but the paper explicitly
+          defines VBCM as 'voxel-based correlational methodology' (p.4), not 'morphology'.
+          This is a terminology error. Additionally, the finding omits that lesion
+          volume, another covariate, did alter results for executive functions, which
+          qualifies the 'no effect' claim regarding covariates in general.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: The paper defines VBCM as 'voxel-based correlational methodology',
+            not 'morphology' as stated in the claim. Also, the claim that covariates
+            did not alter results is qualified by the fact that lesion volume did
+            reduce significance for executive functions.
+          concern: The draft incorrectly expands the acronym VBCM to 'voxel-based
+            correlational morphology' whereas the paper defines it as 'voxel-based
+            correlational methodology'. This is a factual error in the terminology.
+            Furthermore, the finding focuses on age/time having no effect but omits
+            that lesion volume (another covariate) did have an effect on the executive
+            functions factor, which is a crucial qualification present in the same
+            paragraph.
+          verdict: disagree
+      problems: []
+      error: null
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['approve', 'defer', 'defer'] over 3 run(s))
+      — no override applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: ddec5fec3bc98cd375361b436d9fd54da6d063758a9e9ebfbe6a34bc0e569c26
+  run_id: 3
+  timestamp: '2026-12-07T12:50:55+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 10/10 quotes (100%) — exact 10
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately reflects the paper's statement that including
+        age and time post-stroke did not alter VBCM results. Passages are verbatim.
+        The 'no_effect' direction is appropriate for a covariate analysis showing
+        no change in pattern. Limitations regarding small sample size and chronic
+        status are correctly captured. No contradictions or omissions found.
+      per_finding: &id002
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: ''
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately reflects the paper's statement that including age and time post-stroke\
+      \ did not alter VBCM results. Passages are verbatim. The 'no_effect' direction\
+      \ is appropriate for a covariate analysis showing no change in pattern. Limitations\
+      \ regarding small sample size and chronic status are correctly captured. No\
+      \ contradictions or omissions found.\",\n  \"per_finding\": [\n    {\n     \
+      \ \"id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n\
+      \      \"numbers_match\": true,\n      \"limitations_captured\": true,\n   \
+      \   \"omissions\": \"\",\n      \"concern\": \"\",\n      \"verdict\": \"agree\"\
+      \n    }\n  ]\n}"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's statement that including
+          age and time post-stroke did not alter VBCM results. Passages are verbatim.
+          The 'no_effect' direction is appropriate for a covariate analysis showing
+          no change in pattern. Limitations regarding small sample size and chronic
+          status are correctly captured. No contradictions or omissions found.
+        per_finding: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's statement that age
+          and time post-stroke did not alter VBCM results. Passages are verbatim.
+          The 'no_effect' direction is appropriate for a null covariate result. Limitations
+          regarding sample size and chronic status are captured. No contradictions
+          found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's statement that age
+          and time post-stroke covariates did not alter VBCM results. Passages are
+          verbatim, sample details (n=36, chronic) are correct, and limitations are
+          captured. The distinction regarding lesion volume is properly noted in the
+          notes.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T12:50:55+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

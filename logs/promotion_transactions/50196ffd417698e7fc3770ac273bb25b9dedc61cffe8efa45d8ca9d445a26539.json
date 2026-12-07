@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/regions/left_angular_gyrus__Biondo2024__U007.md",
+  "canonical": "regions/left_angular_gyrus.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "2d4f8e2d5426ae2954bbf0cbe30b97bf1debf17e0ff676e806de8ff38bf77396",
+  "before": "a5964fed3d0cff832abaf6295cde8e8721c4c4e8f169a5d312df989766675d31",
+  "after": "f8e96a729ca1f3c10c9738bec201204e734cb4549b5450a6baa4e73add40b1be",
+  "line": "2026-12-07 | MODEL-APPROVED | @Biondo2024 | left_angular_gyrus | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

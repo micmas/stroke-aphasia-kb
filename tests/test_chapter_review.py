@@ -60,3 +60,13 @@ def test_distinct_approval_cannot_overwrite_published_evidence(chapter):
     apply_record(root,record,'Reviewer',True,True,True)
     record['_record']='different.json'
     assert apply_record(root,record,'Reviewer',True,True,True)[0]=='blocked'
+
+
+def test_public_export_preserves_automatic_review_provenance(chapter):
+    root, record, _ = chapter
+    apply_record(root, record, 'Reviewer', True, True, True)
+    path = next((root/'chapters/dysphagia/approved').glob('*/*.json'))
+    data = json.loads(path.read_text())
+    data['review']['reviewer'] = 'model:qwen3.8:27b'
+    write_json(path, data)
+    assert public_export(root)['findings'][0]['review_kind'] == 'model'

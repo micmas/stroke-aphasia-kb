@@ -111,8 +111,66 @@
      }
     ]
    },
-   "interpretDamage": [],
-   "locationFindings": [],
+   "interpretDamage": [
+    {
+     "citations": [
+      "@Biondo2024"
+     ],
+     "contributing_regions": [
+      "left_arcuate_fasciculus_slf"
+     ],
+     "direction": "likely",
+     "n_findings": 1,
+     "score": 1.292,
+     "target": "syntactic_processing",
+     "target_kind": "impairment"
+    },
+    {
+     "citations": [
+      "@Basilakos2015"
+     ],
+     "contributing_regions": [
+      "left_ifg_pars_opercularis"
+     ],
+     "direction": "ambiguous",
+     "n_findings": 1,
+     "score": 0.0,
+     "target": "form_to_articulation",
+     "target_kind": "impairment"
+    }
+   ],
+   "locationFindings": [
+    {
+     "citation": "@Biondo2024",
+     "cohort_group": "Biondo2024",
+     "contribution": 1.292,
+     "design_w": 0.8,
+     "direction": "likely",
+     "finding_id": "f1",
+     "lesion_pct": 9.5,
+     "predicts": "syntactic_processing",
+     "predicts_kind": "impairment",
+     "region": "left_arcuate_fasciculus_slf",
+     "region_pct": 95.0,
+     "side": "left",
+     "source_id": "left_arcuate_fasciculus_slf"
+    },
+    {
+     "citation": "@Basilakos2015",
+     "cohort_group": "University of South Carolina",
+     "contribution": 0.0,
+     "design_w": 0.8,
+     "direction": "no_effect",
+     "finding_id": "f1",
+     "lesion_pct": 15.0,
+     "predicts": "form_to_articulation",
+     "predicts_kind": "impairment",
+     "region": "left_ifg_pars_opercularis",
+     "region_pct": 85.71428571428571,
+     "side": "left",
+     "source_id": "left_ifg_pars_opercularis"
+    }
+   ],
    "regionDamage": [
     {
      "lesion_pct": 15.0,
@@ -981,7 +1039,10 @@
      "units_hit": []
     }
    ],
-   "symptomImpairments": [],
+   "symptomImpairments": [
+    "syntactic_processing",
+    "form_to_articulation"
+   ],
    "therapies": [],
    "unitDamage": [
     {
@@ -5525,7 +5586,17 @@
  },
  "disconnectome": {
   "arcuate_cut": {
-   "findings": [],
+   "findings": [
+    {
+     "citation": "@Biondo2024",
+     "finding_id": "f1",
+     "predicts": "syntactic_processing",
+     "region": "left_arcuate_fasciculus_slf",
+     "region_pct": 83.0,
+     "side": "left",
+     "source_id": "left_arcuate_fasciculus_slf"
+    }
+   ],
    "fractions": {
     "Association_ArcuateFasciculusL": 0.83,
     "Association_ArcuateFasciculusR": 0.0,

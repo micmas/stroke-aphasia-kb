@@ -8,8 +8,8 @@ findings:
     status: construct_separated
     category: behaviour_or_language_construct
     original_target: mist_sf_performance
-    reason: Separated the construct from the score/task using the published claim and linked source passages.
-      This is metadata correction, not scientific approval.
+    reason: Separated the construct from the score/task using the published claim
+      and linked source passages. This is metadata correction, not scientific approval.
     audited_on: '2026-11-25'
     scope: Published metadata and linked excerpts; no new model pass or human approval
   outcome_measurement:
@@ -17,8 +17,8 @@ findings:
     instruments:
     - name: Memory for Intentions Screening Test–Short Form
     metric: Summary score or subscales specified in the claim; timing retained
-    note: Task conditions, covariates, change metric and timing remain in the claim and source passages.
-      Instrument version/subtests require final source verification.
+    note: Task conditions, covariates, change metric and timing remain in the claim
+      and source passages. Instrument version/subtests require final source verification.
   target: prospective_memory
   target_kind: impairment
   claim: Stroke patients in the acute and early sub-acute stage scored significantly
@@ -30,78 +30,64 @@ findings:
   method: behavioral_only
   sample:
     n: 58
-    population: acute and early sub-acute stroke patients
-    phase: not_reported
-    time_post_onset: 1 day to 3 months post-stroke
+    population: Full cohort of 58 stroke patients assessed in acute or early subacute
+      recovery; outcome-specific analysed stroke n=54–56 and control n=46–47 (Table
+      2).
+    phase: mixed
+    time_post_onset: 2–62 days post-stroke
+    cohort: Full recruited stroke cohort n=58; Table 2 outcome-specific stroke denominators
+      range from 54 to 56 and control denominators from 46 to 47. The full cohort
+      count is not the analysed denominator for every comparison.
   statistics:
-    threshold: not_transcribed
+    threshold: Bonferroni-corrected alpha = .0045
   confounders_controlled: []
-  confounders_not_controlled: []
+  confounders_not_controlled:
+  - education
+  - pre-morbid IQ (NART-IQ)
   region_definition:
     kind: not_reported
-    description: Not transcribed; see source passages and claim.
+    description: Not applicable for this behavioral claim.
   author_limitations:
   - Sample may be biased toward relatively high-functioning patients due to self-selection
+  - The stroke and control groups differed in education and estimated premorbid IQ.
+    The authors found no significant association of these variables with PM in either
+    group; the between-group comparisons were nevertheless unadjusted.
   evidence_quality: cohort
   strength: weak
   notes: 'Exposure measurement: Prospective memory performance measured using a bedside-modified
     short form of the Memory for Intentions Screening Test (MIST-SF). No significant
     differences were observed on the 2-min Delay, Recognition, Time-Based Long Delay,
-    and Event-Based Long Delay scales. Additional metadata has not been transcribed;
-    review the pending-field flags before approval. PDF image reading (P3-S2-C6, two-model
-    agreement, human verification pending): .
-
-    We administered a short form of the Memory for Intentions
-
-    Screening Test (MIST-SF; Raskin et al., 2016), modified for bedside
-
-    administration, to acute and early sub-acute stroke patients (1 day–3
-
-    months post-stroke) Original text-layer quotation is preserved below. PDF image
-    reading (P4-S1-C9, two-model agreement, human verification pending): . There were
-    58 stroke patients included in the
-
-    sample (31 % female) Original text-layer quotation is preserved below. PDF image
-    reading (P8-S1-C1, two-model agreement, human verification pending): acute and
-    early sub-acute stage of recovery (1 day–3 months post-stroke;
-
-    Bernhardt et al., 2017) Original text-layer quotation is preserved below.'
+    and Event-Based Long Delay scales. The stated 1-day-to-3-month window is the study
+    framing; the observed participants were assessed 2–62 days post-stroke. These
+    are unadjusted Mann–Whitney between-group comparisons. Although the authors describe
+    the groups as age-matched, education and premorbid IQ differed; regression adjustments
+    elsewhere in the paper do not apply to these comparisons. Table 2 uses outcome-specific
+    denominators after removal of outliers.'
   imaging_details:
-    reference_space: not_reported
-    atlases_used: []
+    reference_space: MNI
+    atlases_used:
+    - Schaefer-Yeo Atlas
+    - AAL
+    - Harvard-Oxford subcortical atlas
   lesion_mapping: {}
-  provenance:
-    extracted_by: model:gemma4:31b
-    extracted_on: '2026-11-24'
-    paper_section: Main paper; qualitative core draft
-    confidence: low
-    flags:
-    - core_profile_machine_prepared
-    - human_approval_pending
-    - core_text_check_only
-    - paper_completeness_pending
-    - pdf_visual_review_pending
-    - not_transcribed:statistics
-    - not_transcribed:confounders_controlled
-    - not_transcribed:confounders_not_controlled
-    - not_transcribed:region_definition
-    - not_transcribed:imaging_details.reference_space
-    - not_transcribed:imaging_details.atlases_used
-    - not_transcribed:lesion_mapping
-    - not_transcribed:sample.phase
-    - not_transcribed:strength
-    - proposed_concept:mist_sf_performance
   citation: '@Gilbert2025'
   source_passages:
-  - section: Original source P1-S1-C12
-    page: 1
-    quote: "PM deficits were observed in acute patients on \nseven of eleven MIST-SF\
-      \ outcome measures."
+  - section: 3.1 PM at acute and early sub-acute stage
+    page: 5
+    quote: "Stroke patients scored significantly lower than control participants \n\
+      on 7/11 MIST-SF measures (Table 2). These measures were the overall \nSummary\
+      \ Score and the 15-min Delay, Time-Based, Event-Based, Verbal \nResponse, Action\
+      \ Response, and the Long Delay Total subscales. The \ndifference between controls\
+      \ and stroke patients on the Time-Based \nsubscale (r = −.33) was of similar\
+      \ magnitude to the difference be­\ntween groups on the Event-Based subscale\
+      \ (r = −.31). No differences \nwere observed between stroke patients and control\
+      \ participants on the 2- \nmin Delay, Recognition, Time-Based Long Delay and\
+      \ Event-Based Long \nDelay scales."
     supports: claim
   - section: Original source P5-S3-C8
     page: 5
-    quote: "PM at acute and early sub-acute stage\nStroke patients scored significantly\
-      \ lower than control participants \non 7/11 MIST-SF measures (Table 2)."
+    quote: "Stroke patients scored significantly lower than control participants \n\
+      on 7/11 MIST-SF measures (Table 2)."
     supports: claim
   - section: Original source P5-S3-C9
     page: 5
@@ -129,8 +115,82 @@ findings:
     quote: "Finally, \nour study sampled stroke patients who were relatively high\
       \ functioning \n(likely due to self-selection bias)."
     supports: limitation
+  - page: 4
+    quote: 'Participants took part 2–62 days post-stroke (M = 19.03, SD =
+
+      14.75).'
+    supports: sample
+    section: 2.1 Participants
+  - page: 5
+    quote: "Mann–Whitney U tests were used for all between-group \ncomparisons, and\
+      \ a Wilcoxon signed rank test was used to compare \npatients’ acute performance\
+      \ to follow-up performance."
+    supports: method
+    section: 2.4 Statistical analyses
+  - page: 6
+    quote: "Table 2 \nMIST-SF scores for acute stroke patients and control participants.\n\
+      Variable\nStroke\nControl\nU\nz\np\nra\nn\nM\nSD\nMed.\nn\nM\nSD\nMed.\nShort\
+      \ Delay\nSummary Score\n55\n15.75\n5.79\n18\n46\n19.79\n2.75\n21\n736.50\n¡3.67\n\
+      < .001\n¡.37\n2-min Delay\n56\n2.74\n1.21\n3\n47\n3.37\n.73\n4\n941.50\n−2.62\n\
+      .009\n−.26\n15-min Delay\n55\n2.50\n.99\n3\n46\n3.18\n.59\n3\n763\n¡3.59\n<\
+      \ .001\n¡.36\nTime-Based\n56\n2.07\n1.07\n2\n47\n2.80\n.73\n3\n821\n¡3.38\n\
+      < .001\n¡.33\nEvent-Based\n55\n3.17\n1.15\n4\n46\n3.79\n.48\n4\n890.50\n¡3.10\n\
+      .002\n¡.31\nVerbal Response\n56\n3.54\n1.53\n4\n47\n4.56\n.93\n4.5\n811.50\n\
+      ¡3.40\n< .001\n¡.34\nAction Response\n55\n1.70\n.61\n2\n46\n2\n.21\n2\n992.50\n\
+      ¡3.10\n.002\n¡.31\nRecognition\n54\n3.67\n.55\n4\n46\n3.89\n.31\n4\n1004\n−2.33\n\
+      .020\n−.23\nLong Delay\nTime-Based\n54\n.91\n.78\n1\n47\n1.19\n.59\n1\n952\n\
+      −2.26\n.024\n−.22\nEvent-Based\n56\n1.63\n.75\n2\n46\n1.96\n.21\n2\n1059\n−2.58\n\
+      .010\n−.26\nTotal\n54\n2.52\n1.13\n2.5\n47\n3.13\n.69\n3\n838\n¡3.04\n.002\n\
+      ¡.30\nNote. Bolded comparisons are significant at the Bonferroni-corrected significance\
+      \ level (α = .0045). ar is an estimate of effect size calculated using the formula\
+      \ r =\nz̅̅̅̅\nN\n√\n(Rost et al., 2022)."
+    supports: sample
+    section: Table 2
+  - section: 4.3 Limitations and future directions
+    page: 10
+    quote: "A key limitation of this study was the differences in educational level\
+      \ \nand pre-morbid IQ between the stroke patients and control participants,"
+    supports: limitation
+  - section: 4.3 Limitations and future directions
+    page: 11
+    quote: "with control participants having 1.77 more years of education and IQ \n\
+      scores that are 6.29 points higher, on average. Previous work has found \nthat\
+      \ higher intelligence and education are associated with better PM \n(Woods et\
+      \ al., 2008; Groot et al., 2002). However, in this study, there \nwere no significant\
+      \ associations between PM abilities and pre-morbid \nintelligence or education,\
+      \ in either stroke patients or control partici­\npants. This suggests that it\
+      \ is unlikely that group differences in PM can \nbe explained by differences\
+      \ in education or pre-morbid IQ."
+    supports: limitation
+  provenance:
+    extracted_by: model:gemma4:31b
+    extracted_on: '2026-11-24'
+    paper_section: Main paper; qualitative core draft
+    confidence: medium
+    flags:
+    - human_approval_pending
+    - paper_completeness_pending
+    source_repaired_by: model:gemma4:31b
+  edits:
+  - by: model:gemma4:31b
+    date: '2026-12-07'
+    reason: Whole-PDF source completion; see logs/auto_review/repairs/acute_pm_deficit__Gilbert2025__R001/20261207T131818157227Z.json
+  - by: agent:codex
+    date: '2026-12-07'
+    reason: 'Verified CC BY source pages 4–6: observed timing, mixed phase, per-outcome
+      denominators and unadjusted group comparisons. Independent approval still required.'
+  - by: agent:codex
+    date: '2026-12-07'
+    reason: Put the reported education/IQ limitation in author_limitations, foreground
+      analysed denominators, and replace the abstract claim quote with the full Results
+      paragraph including the 15-min measure.
+  review:
+    reviewer: model:qwen3.8:27b
+    reviewed_on: '2026-12-07'
+    tier: A
+    extractor: model:gemma4:31b
 schema_version: '2.8'
-status: draft
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-24'
 relationship_review:
@@ -1287,19 +1347,22 @@ relationship_review:
     - Human PDF review and approval
     - Pending metadata enrichment
     - Main Results, figures and tables completeness check
-reviewer_marks:
+resolved_reviewer_marks:
 - id: relationship-source-check
   page: 1
   quote: "PM deficits were observed in acute patients on \nseven of eleven MIST-SF\
     \ outcome measures."
-  status: pending
+  status: done
   by: agent:relationship-converter
   date: '2026-11-24'
   note: 'Before approval: verify mapped claim/target, anatomy, timing, personal-factor
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
+  resolved_by: model:qwen3.8:27b
+reviewer: model:qwen3.8:27b
+reviewed_on: '2026-12-07'
+review_tier: A
 ---
-
 # Source review required
 
 This draft is unapproved. The full audit and original proposal are retained in the frontmatter. Resolve the pending source-check mark before approval.

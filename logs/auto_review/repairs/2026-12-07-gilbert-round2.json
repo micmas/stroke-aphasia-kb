@@ -1,0 +1,14 @@
+{
+  "operator": "agent:codex",
+  "draft": "drafts/impairments/acute_pm_deficit__Gilbert2025__R001.md",
+  "before_sha256": "de0a257dbebcfdc15cb4425e6625f37c8264aaf1255c2a1252e10af9c6a93ada",
+  "after_sha256": "cf314b285c631d77840a0d6b4cab8d6718e4ffbd6fef0679f3ca47787dd19bd6",
+  "pages": [
+    5,
+    6,
+    10,
+    11
+  ],
+  "reason": "Put the reported education/IQ limitation in author_limitations, foreground analysed denominators, and replace the abstract claim quote with the full Results paragraph including the 15-min measure.",
+  "approved": false
+}

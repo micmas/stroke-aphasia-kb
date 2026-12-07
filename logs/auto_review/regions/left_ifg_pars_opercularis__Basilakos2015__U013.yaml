@@ -1,0 +1,134 @@
+draft_path: drafts/regions/left_ifg_pars_opercularis__Basilakos2015__U013.md
+runs:
+- draft_sha256: ca75b027c2502693d522216d13397ca1576ff697400d2235dbb83eaca97ffe23
+  run_id: 1
+  timestamp: '2026-12-07T08:53:20+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 9/9 quotes (100%) — exact 9
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The finding accurately reflects the paper's conclusion that IFGpo
+        damage was not a significant predictor of AOS severity, supported by the specific
+        statistics (0.05% of cluster, 0.14% damage) and sample details (n=43, 52.5±38.9
+        months). All quoted passages are verbatim and support their respective fields.
+        The relationship is correctly identified as correlational (LSM), and the strength
+        is appropriately moderate given the null result.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: ''
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The finding\
+      \ accurately reflects the paper's conclusion that IFGpo damage was not a significant\
+      \ predictor of AOS severity, supported by the specific statistics (0.05% of\
+      \ cluster, 0.14% damage) and sample details (n=43, 52.5±38.9 months). All quoted\
+      \ passages are verbatim and support their respective fields. The relationship\
+      \ is correctly identified as correlational (LSM), and the strength is appropriately\
+      \ moderate given the null result.\",\n  \"per_finding\": [\n    {\n      \"\
+      id\": \"f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\"\
+      : true,\n      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n\
+      \      \"numbers_match\": true,\n      \"limitations_captured\": true,\n   \
+      \   \"omissions\": \"\",\n      \"concern\": \"\",\n      \"verdict\": \"agree"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's conclusion that IFGpo
+          damage was not a significant predictor of AOS severity, supported by the
+          specific statistics (0.05% of cluster, 0.14% damage) and sample details
+          (n=43, 52.5±38.9 months). All quoted passages are verbatim and support their
+          respective fields. The relationship is correctly identified as correlational
+          (LSM), and the strength is appropriately moderate given the null result.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim that
+          IFGpo was not a significant predictor of AOS severity is supported by the
+          text stating it accounted for <1% (0.05%) of the cluster, which is below
+          the 3% threshold for reporting ROIs in Table 2. All statistics, sample details,
+          and methodological descriptions match the source text verbatim or closely.
+          The relationship is correctly identified as correlational (voxel-based lesion
+          mapping).
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim that
+          IFGpo was not a significant predictor of AOS is supported by the text stating
+          it accounted for <1% of the cluster and did not replicate previous work.
+          Statistics (0.05%, 0.14% damage) match the text verbatim. The relationship
+          is correctly identified as correlational (LSM), and the sample details (n=43,
+          chronic phase) are accurate. No contradictions or omissions found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T08:53:20+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

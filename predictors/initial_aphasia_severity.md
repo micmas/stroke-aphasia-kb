@@ -25,9 +25,145 @@ status: approved
 review_tier: legacy
 created_by: agent:claude-sonnet-4-6
 created_on: 2026-05-06
-findings: []
+findings:
+- id: f1
+  target: prognosis
+  target_kind: prognosis
+  claim: A multivariate model combining the Aphasia Rapid Test at day 7 and a combined
+    imaging variable (infarct volume ≥ 50 ml or intersection index ≥ 20% in the left
+    temporo-parietal white matter) correctly classified 89% of patients for good aphasia
+    outcome (AHS 0-2) at 3 months.
+  direction: likely
+  relationship: correlational
+  method: behavioral_only
+  sample:
+    n: 73
+    population: patients with ischemic stroke in the left middle cerebral artery territory
+      and persistent aphasia at day 1
+    phase: mixed
+    time_post_onset: day 7
+    cohort: Pitié-Salpêtrière Hospital
+  statistics:
+    threshold: not_reported
+    effect_size: 89% accuracy
+  confounders_controlled:
+  - Aphasia Rapid Test at day 7
+  - infarct volume ≥ 50 ml or intersection index ≥ 20%
+  confounders_not_controlled:
+  - amount of Speech and Language Therapy
+  region_definition:
+    kind: manual_ROI
+    description: left temporo-parietal white matter (TPWM) region-of-interest as defined
+      in Rosso et al. 2015
+  author_limitations:
+  - single center study
+  - in-sample analysis
+  - missing data reduced sample size to one-third of eligible patients
+  evidence_quality: cohort
+  strength: moderate
+  notes: The model explained 62.8% of the variance.
+  outcome_timing:
+    type: follow-up
+    interval: 3 months
+  imaging_details:
+    reference_space: other
+    reference_space_detail: MNI space using the Echo-planar imaging (EPI) template
+      provided in SPM12
+    atlases_used: []
+  lesion_mapping:
+    analysis: multivariate
+    n_analysed: 73
+    lesion_volume_correction: none
+    multiple_comparisons: not_reported
+  provenance:
+    extracted_by: model:gemma4:31b
+    extracted_on: '2026-11-19'
+    paper_section: Main PDF, local model source check
+    confidence: medium
+    flags:
+    - human_approval_pending
+    - model_source_check_not_human_review
+    - paper_completeness_pending
+  citation: '@Benghanem2019'
+  source_passages:
+  - section: Local model source check; original PDF
+    page: 2
+    quote: "Materials and methods\nPatients\nWe enrolled 73 patients admitted to the\
+      \ stroke unit of the \nPitié-Salpêtrière Hospital who consecutively met the\
+      \ follow-\ning criteria: (1) ischemic stroke in the left middle cerebral \n\
+      artery (MCA) territory, (2) persistent aphasia at day 1 post \nstroke (≥ 1 point\
+      \ in the language items of the NIHSS), (3) \nage ≥ 18 years, (4) MRI performed\
+      \ at 1–2 days post stroke \nand suitable for spatial normalization, (5) no severe\
+      \ white \nmatter lesions (Fazekas score < 3), (6) an available ART \nscore at\
+      \ day 7 post-stroke and Aphasia Handicap Score \n(AHS) at 3 months post-stroke."
+    supports: sample
+  - section: Local model source check; original PDF
+    page: 2
+    quote: "Language scoring\nThe initial severity of aphasia was assessed at day\
+      \ 7 post-stroke \nusing the ART, which is a standardized bedside assessment\
+      \ \nto rate aphasia severity in stroke patients in less than 3 min \n[8]."
+    supports: method
+  - section: Local model source check; original PDF
+    page: 2
+    quote: "The ART is a 26-point scale with higher scores indicating \ngreater impairment."
+    supports: method
+  - section: Local model source check; original PDF
+    page: 2
+    quote: "Here, good \noutcome was defined as an AHS 0–2, which has a concordance\
+      \ \nof 95% with an ASRS 3–5."
+    supports: claim
+  - section: Local model source check; original PDF
+    page: 3
+    quote: "To this purpose, the diffusion image of \neach subject was normalized\
+      \ to MNI space using the Echo-\nplanar imaging (EPI) template provided in SPM12\
+      \ (http://\nwww.fil.ion.ucl.ac.uk/spm) similar to previous studies [30, \n31]."
+    supports: imaging_details
+  - section: Local model source check; original PDF
+    page: 4
+    quote: "It retained ART D7 with an OR of 0.744 \n(95% CI 0.636–0.871, p < 0.0002)\
+      \ and the combined vari-\nable “volume ≥ 50 ml or intersection index ≥ 20%”\
+      \ with an \nOR of 0.11 (95% CI 0.02–0.61, p: 0.01)."
+    supports: statistics
+  - section: Local model source check; original PDF
+    page: 4
+    quote: "The model cor-\nrectly classified 89% of the patients (41/46 with good\
+      \ out-\ncome and 24/27 with poor outcome), and explained 62.8% \nof the variance."
+    supports: statistics
+  - section: Local model source check; original PDF
+    page: 5
+    quote: "Multivariate prediction of outcome\nThe stepwise logistic regression retained\
+      \ ART at D7 and \nthe combined “size or site” variable as independent predic-\n\
+      tors and the model correctly classified 89% of the patients."
+    supports: claim
+  - section: Local model source check; original PDF
+    page: 6
+    quote: "Limitations\nFirst, this is a single center study based on data acquired\
+      \ \nduring routine care."
+    supports: limitation
+  - section: Local model source check; original PDF
+    page: 6
+    quote: "The missing data (especially MRI at \n24–48 h and language assessment\
+      \ at 3 months) explained \nthat we included only about one-third of the potentially\
+      \ eli-\ngible patients."
+    supports: limitation
+  - section: Local model source check; original PDF
+    page: 6
+    quote: "We did not control (nor reliably monitor) the \namount of Speech and Language\
+      \ Therapy, which, neverthe-\nless, is systematically given to our patients at\
+      \ least twice a \nweek."
+    supports: confounders
+  - section: Local model source check; original PDF
+    page: 6
+    quote: "Fourth, our analy-\nses are an in-sample analysis and should be confirmed\
+      \ by \nindependent out-of-sample studies, as an external validation."
+    supports: limitation
+  review:
+    reviewer: model:qwen3.8:27b
+    reviewed_on: '2026-12-07'
+    tier: A
+    extractor: model:gemma4:31b
 source: curated
-last_reviewed: '2026-10-30'
+last_reviewed: '2026-12-07'
 notes: 'Lazar et al. 2010 (Stroke) is a 4-page paper using n=21 mild-to-moderate aphasic
 
   stroke patients from the PARIS database. The key finding is that initial WAB composite

@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/semantic_component__Akkad2023__U015.md",
+  "canonical": "predictors/semantic_component.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "0357954949c554d763ce7ee4296f861e8a3169f6fb86140de1a57d38d58124b4",
+  "before": null,
+  "after": "d105219160bf1eb520f99641fbad41cf762267f38d65fa76d616818071c8590c",
+  "line": "2026-12-07 | MODEL-APPROVED | @Akkad2023 | semantic_component | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

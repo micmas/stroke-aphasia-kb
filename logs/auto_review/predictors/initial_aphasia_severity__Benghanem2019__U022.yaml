@@ -1,0 +1,213 @@
+draft_path: drafts/predictors/initial_aphasia_severity__Benghanem2019__U022.md
+runs:
+- draft_sha256: 8d6512cd2cba1280b4b04a07cc1f4800d244884c6d57745bbecba101372c0bc3
+  run_id: 1
+  timestamp: '2026-12-07T08:43:49+00:00'
+  mode: with_llm_review
+  verdict: checks_passed
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 12/12 quotes (100%) — exact 12
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: approve
+      rationale: The draft accurately reflects the paper's findings. The claim regarding
+        the 89% classification accuracy of the multivariate model (ART D7 + combined
+        imaging variable) is supported by the text on pages 4 and 5. The sample size
+        (n=73), inclusion criteria, and limitations (single center, in-sample analysis,
+        missing data) are correctly identified and quoted. The relationship is appropriately
+        labeled as correlational/predictive based on logistic regression, and the
+        strength is fair given the authors' caveats about external validation.
+      per_finding:
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: agree
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The draft\
+      \ accurately reflects the paper's findings. The claim regarding the 89% classification\
+      \ accuracy of the multivariate model (ART D7 + combined imaging variable) is\
+      \ supported by the text on pages 4 and 5. The sample size (n=73), inclusion\
+      \ criteria, and limitations (single center, in-sample analysis, missing data)\
+      \ are correctly identified and quoted. The relationship is appropriately labeled\
+      \ as correlational/predictive based on logistic regression, and the strength\
+      \ is fair given the authors' caveats about external validation.\",\n  \"per_finding\"\
+      : [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"\
+      passage_supports_field\": true,\n      \"relationship_faithful\": true,\n  \
+      \    \"strength_fair\": true,\n      \"numbers_match\": true,\n     "
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - defer
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['approve', 'approve', 'defer'] over 3 run(s))
+      — no override applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: 8d6512cd2cba1280b4b04a07cc1f4800d244884c6d57745bbecba101372c0bc3
+  run_id: 2
+  timestamp: '2026-12-07T12:54:20+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 12/12 quotes (100%) — exact 12
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen3.8:27b
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: The draft accurately reflects the paper's findings. The claim regarding
+        the 89% classification accuracy of the multivariate model (ART D7 + combined
+        imaging variable) is supported by the text on pages 4 and 5. The sample size
+        (n=73), inclusion criteria, and limitations (single center, in-sample, missing
+        data) are correctly identified. The relationship is appropriately labeled
+        as correlational/predictive rather than causal, consistent with the study
+        design.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: agree
+        verdict: agree
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"The draft\
+      \ accurately reflects the paper's findings. The claim regarding the 89% classification\
+      \ accuracy of the multivariate model (ART D7 + combined imaging variable) is\
+      \ supported by the text on pages 4 and 5. The sample size (n=73), inclusion\
+      \ criteria, and limitations (single center, in-sample, missing data) are correctly\
+      \ identified. The relationship is appropriately labeled as correlational/predictive\
+      \ rather than causal, consistent with the study design.\",\n  \"per_finding\"\
+      : [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"\
+      passage_supports_field\": true,\n      \"relationship_faithful\": true,\n  \
+      \    \"strength_fair\": true,\n      \"numbers_match\": true,\n      \"limitations_captured\"\
+      : true,\n      \"omissions\": \"\",\n      \"concern\": \"agr"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: The draft accurately reflects the paper's findings. The claim regarding
+          the 89% classification accuracy of the multivariate model (ART D7 + combined
+          imaging variable) is supported by the text on pages 4 and 5. The sample
+          size (n=73), inclusion criteria, and limitations (single center, in-sample,
+          missing data) are correctly identified. The relationship is appropriately
+          labeled as correlational/predictive rather than causal, consistent with
+          the study design.
+        per_finding: *id001
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: The finding accurately reflects the paper's multivariate logistic
+          regression results. The claim that the model (ART D7 + combined imaging
+          variable) classified 89% of patients is supported by the text (p.4, p.5).
+          The sample size (n=73), cohort details, and limitations (single center,
+          in-sample, missing data) are correctly captured. The relationship is appropriately
+          labeled as correlational/predictive rather than causal, consistent with
+          the authors' use of 'predict' in a prognostic context. All quoted passages
+          are verbatim and support their respective fields.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All checks passed. The draft accurately reflects the paper's findings
+          regarding the multivariate model's 89% accuracy, the specific predictors
+          (ART D7 and combined imaging variable), and the sample characteristics.
+          Limitations such as single-center design and in-sample analysis are correctly
+          captured. No contradictions or fabricated passages were found.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: agree
+          verdict: agree
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T12:54:20+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review
