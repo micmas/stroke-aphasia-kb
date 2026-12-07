@@ -23,7 +23,7 @@ def repairable(flag):
 
 
 def correction_schema(finding, required):
-    from aphasia_kb import PHASE_VOCAB, DIRECTION_VOCAB, STRENGTH_VOCAB, RELATIONSHIP_VOCAB, METHOD_VOCAB, REGION_DEF_KIND_VOCAB
+    from aphasia_kb import PHASE_VOCAB, DIRECTION_VOCAB, STRENGTH_VOCAB, RELATIONSHIP_VOCAB, METHOD_VOCAB, REGION_DEF_KIND_VOCAB, REFERENCE_SPACE_VOCAB, DESIGN_VOCAB, EVIDENCE_VOCAB, SUPPORTS_VOCAB
     def obj(properties):
         return dict(type='object',properties=properties,required=list(properties),additionalProperties=False)
     def shape(value):
@@ -46,6 +46,27 @@ def correction_schema(finding, required):
         props['instruments']=dict(type='array',items=dict(type='object',properties={'name':dict(type='string',minLength=1)},required=['name']))
     if 'region_definition' in fields:
         fields['region_definition']['properties']['kind']=dict(enum=sorted(REGION_DEF_KIND_VOCAB))
+    import lesion_mapping as lm
+    if 'design' in fields:fields['design']=dict(enum=sorted(DESIGN_VOCAB))
+    fields['evidence_quality']=dict(enum=sorted(EVIDENCE_VOCAB))
+    fields['sample']['properties']['n']=dict(type=['integer','string','null'])
+    if 'imaging_details' in fields:
+        props=fields['imaging_details']['properties']
+        props['reference_space']=dict(enum=sorted(REFERENCE_SPACE_VOCAB))
+        props['atlases_used']=dict(type='array',items=dict(type='string'))
+        if 'modalities' in props:
+            props['modalities']=dict(type='array',items=dict(type='object',properties={'modality':dict(type='string')},required=['modality']))
+    if 'lesion_mapping' in fields:
+        props=fields['lesion_mapping']['properties']
+        for key,vocab in [('analysis',lm.ANALYSIS_VOCAB),('lesion_volume_correction',lm.VOLUME_VOCAB),('multiple_comparisons',lm.CORRECTION_VOCAB)]:
+            props[key]=dict(enum=sorted(vocab))
+        props['n_analysed']=dict(anyOf=[dict(type='integer',minimum=1),dict(const='not_reported')])
+    if 'source_passages' in fields:
+        props=fields['source_passages']['items'].setdefault('properties',{})
+        props['supports']=dict(enum=sorted(SUPPORTS_VOCAB));props['page']=dict(type='integer',minimum=1)
+        props.setdefault('quote',dict(type='string',minLength=20));props.setdefault('section',dict(type='string'))
+        fields['source_passages']['items']['type']='object'
+        fields['source_passages']['items']['required']=list(props)
     finding_schema=obj(fields)
     resolution=obj(dict(resolved=dict(type='boolean'),pages=dict(type='array',items=dict(type='integer',minimum=1)),
         note=dict(type='string',minLength=60)))
@@ -119,6 +140,8 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         'were within the acute 1–7-day band. Distinguish the full recruited cohort from each analysed denominator. '
         'Preserve the existing conservative evidence strength; effect magnitude is not evidence certainty. '
         'For a nonanatomical finding, region_definition.kind is not_reported with a not-applicable explanation. '
+        'Use the schema vocabulary exactly. If the source says MNI without specifying MNI152 or MNI305, '
+        'record reference_space=other and preserve the unspecified MNI label in notes; never guess a template version. '
         'Only actual analysis covariates or explicit design matching belong in confounders_controlled; '
         'a nonsignificant baseline age difference does not establish statistical adjustment. '
         'Fill metadata that was not transcribed only from explicit source evidence. Distinguish not applicable, '
