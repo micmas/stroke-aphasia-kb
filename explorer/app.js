@@ -1,4 +1,4 @@
-import {coveragePage} from './chapter-presentation.js';
+import {coveragePage, searchPage} from './chapter-presentation.js';
 import { overviewTopics } from './overview-topics.js';
 import { atlasCoverage, mappingStatus } from './atlas-coverage.js';
 import { ANATOMY, FACTORS } from './topic-categories.js';
@@ -1101,82 +1101,8 @@ const SEARCH_QUESTIONS = {
 };
 const DATABASE_NAMES = { pubmed: 'PubMed', scopus: 'Scopus', psycinfo: 'PsycINFO', embase: 'Embase', cinahl: 'CINAHL', wos: 'Web of Science', central: 'CENTRAL', cdsr: 'Cochrane Reviews', openalex: 'OpenAlex' };
 function searchQuestions(index, route) {
-  const searches = [...index.screening.searches.values()];
-  const groups = new Map();
-  for (const run of searches) {
-    const key = run.strategy || run.id;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(run);
-  }
-  const selected = route.params.get('q');
-  const questionCode = key => key.startsWith('q') ? key.split('_')[0].replace(/^q/, 'Q') : key;
-  const databases = [...new Set(searches.map(run => run.database))].sort((a, b) => (['pubmed', 'scopus', 'psycinfo'].indexOf(a) - ['pubmed', 'scopus', 'psycinfo'].indexOf(b)));
-  const orderedGroups = [...groups.entries()].sort(([a], [b]) => { const order = Object.keys(SEARCH_QUESTIONS); return (order.includes(a) ? order.indexOf(a) : order.length) - (order.includes(b) ? order.indexOf(b) : order.length); });
-  const retrievedCount = runs => !runs.length ? '—' : runs.some(run => run.retrieved == null) ? 'Not recorded' : runs.reduce((total, run) => total + Number(run.retrieved), 0).toLocaleString();
-  const countTable = h('div', { class: 'table-wrap' }, h('table', { class: 'search-counts' },
-    h('caption', { text: 'Records retrieved (N), before removing duplicates within or between searches' }),
-    h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Question' }), databases.map(db => h('th', { scope: 'col', class: 'num', text: DATABASE_NAMES[db] || db })), h('th', { scope: 'col', class: 'num', text: 'Total' }))),
-    h('tbody', {}, orderedGroups.map(([key, runs]) => h('tr', {},
-      h('th', { scope: 'row' }, h('a', { href: `#/searches?q=${encodeURIComponent(key)}`, text: `${questionCode(key)} · ${SEARCH_QUESTIONS[key]?.[0] || key}` })),
-      databases.map(db => h('td', { class: 'num', text: retrievedCount(runs.filter(run => run.database === db)) })), h('td', { class: 'num', text: retrievedCount(runs) })))),
-    h('tfoot', {}, h('tr', {}, h('th', { scope: 'row', text: 'All recorded searches' }), databases.map(db => h('td', { class: 'num', text: retrievedCount(searches.filter(run => run.database === db)) })), h('td', { class: 'num', text: retrievedCount(searches) })))));
-
-  const filterText = run => Object.entries(run.filters || {}).map(([key, value]) => `${key}: ${value}`).join(' · ') || 'No filters recorded';
-  const download = () => {
-    const text = ['Stroke aphasia KB — recorded database searches',
-      'Plain-English questions explain the search purpose; exact queries below are unchanged from the search register.',
-      ...searches.map(run => [
-        `\n${run.id} — ${DATABASE_NAMES[run.database] || run.database} — ${run.date || 'date not recorded'}`,
-        `Strategy: ${run.strategy || 'not recorded'}`,
-        `Question ${questionCode(run.strategy || run.id)}: ${SEARCH_QUESTIONS[run.strategy]?.[0] || 'See the recorded query'}`,
-        `Filters: ${filterText(run)}`, `Hits: ${run.hits ?? 'not recorded'}; retrieved: ${run.retrieved ?? 'not recorded'}`,
-        `Run by: ${run.run_by || 'not recorded'}`,
-        `Protocol version: ${run.protocol?.version ?? 'not recorded'}; fingerprint: ${run.protocol?.fingerprint || 'not recorded'}; commit: ${run.protocol?.commit || 'not recorded'}`,
-        run.query || 'No query recorded',
-      ].join('\n'))].join('\n\n');
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    const a = h('a', { href: url, download: 'aphasia-kb-database-searches.txt' });
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-  return h('div', { class: 'editorial-page search-guide' },
-    h('p', { class: 'eyebrow', text: 'How we find the literature' }),
-    h('h1', { text: 'The questions behind our searches' }),
-    h('p', { class: 'lead', text: 'These questions explain what we looked for. Open a question’s search records to see the original terms, dates and filters.' }),
-    h('p', {}, `${searches.length} recorded searches · ${groups.size} question areas. `,
-      h('a', { href: '#/coverage', text: 'Back to the screening flow →' })),
-    h('p', { class: 'small', text: 'Question labels follow the search protocol. Counts below are retrieved records before removing duplicates; the same paper can appear in several questions or databases. Screening decides which papers belong in the KB.' }),
-    h('div', { class: 'editorial-actions' },
-      h('button', { class: 'btn', type: 'button', onclick: download, text: 'Download all questions and exact searches' }),
-      h('a', { href: 'https://github.com/micmas/stroke-aphasia-kb/blob/main/docs/SCREENING.md', text: 'Read the screening protocol' })),
-    selected ? h('p', {}, h('a', { href: '#/searches', text: 'Show all search questions' })) : null,
-    selected && !groups.has(selected) ? h('p', { class: 'notice', text: 'No recorded search matches this question.' }) : null,
-    !selected ? h('section', { class: 'search-count-summary' }, h('h2', { text: 'Records by question and database' }), countTable) : null,
-    orderedGroups.filter(([key]) => !selected || selected === key).map(([key, runs]) => {
-      const [question, explanation] = SEARCH_QUESTIONS[key] || ['What does this recorded search look for?', 'This search has no plain-English summary yet. Its original query is available below.'];
-      return h('section', { class: 'search-question' },
-        h('p', { class: 'eyebrow', text: `Question ${questionCode(key)}` }),
-        h('h2', { text: question }), h('p', { text: explanation }),
-        h('p', { class: 'small muted' }, databases.filter(db => runs.some(run => run.database === db)).map(db => `${DATABASE_NAMES[db] || db}: ${retrievedCount(runs.filter(run => run.database === db))}`).join(' · '),
-          ' · ', h('a', { href: `#/searches?q=${encodeURIComponent(key)}`, text: 'Link to this question' })),
-        h('details', {}, h('summary', { text: `Exact search terms and records (${runs.length})` }),
-          runs.map(run => h('section', { class: 'search-run' },
-            h('h3', { text: `${DATABASE_NAMES[run.database] || run.database} · ${run.id} · ${run.date || 'date not recorded'}` }),
-            h('p', { class: 'small', text: `${filterText(run)} · ${run.hits ?? '?'} hits · ${run.retrieved ?? '?'} retrieved · run by ${run.run_by || 'not recorded'}` }),
-            h('pre', { class: 'search-query', tabindex: '0', 'aria-label': `Exact query for ${run.id}` }, h('code', { text: run.query || 'No query recorded' })),
-            h('p', { class: 'small muted', text: `Strategy: ${key}. Protocol version ${run.protocol?.version ?? '?'} · fingerprint ${run.protocol?.fingerprint || '?'} · commit ${run.protocol?.commit || '?'}.` }),
-            run.file ? h('p', { class: 'small muted', text: `Imported from ${run.file}` }) : null,
-            h('a', { href: coverageHref({ search: run.id }), text: `See listed records from ${run.id} →` })))));
-    }),
-    h('details', { class: 'editorial-details' }, h('summary', { text: 'How to read the database terms' }),
-      h('ul', {},
-        h('li', { text: 'OR groups alternatives: any of the listed words can match.' }),
-        h('li', { text: 'AND joins concepts: the record must match both groups.' }),
-        h('li', { text: 'An asterisk (*) allows word endings. Quotation marks group phrases; the exact behaviour depends on the database.' }),
-        h('li', { text: 'Field labels tell a database where to search. For example, PubMed [tiab] means title or abstract and [Mesh] means a subject heading. Scopus uses TITLE-ABS-KEY; PsycINFO uses labels such as TI (title), AB (abstract) and DE (subject heading).' }))),
-    h('p', { class: 'small muted' }, 'This page lists searches recorded as run, with their original strings and filters. The ',
-      h('a', { href: 'https://github.com/micmas/stroke-aphasia-kb/blob/main/screening/strategies.yaml', text: 'strategy file' }),
-      ' also contains additional targeted searches; a planned strategy is not evidence that a search was run. ',
-      h('a', { href: 'https://github.com/micmas/stroke-aphasia-kb/blob/main/screening/searches.yaml', text: 'View the full search register' }), '.'));
+  return searchPage({h, searches: [...index.screening.searches.values()], questions: SEARCH_QUESTIONS,
+    databaseNames: DATABASE_NAMES, selected: route.params.get('q'), recordHref: run => coverageHref({search: run.id})});
 }
 
 function coverage(index, route) {

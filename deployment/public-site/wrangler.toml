@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2025-10-01"
 [assets]
 binding = "ASSETS"
-run_worker_first = ["/api/coverage/*", "/api/review-progress/*"]
+run_worker_first = ["/", "/api/coverage/*", "/api/review-progress/*"]
 directory = "dist"
 not_found_handling = "404-page"
 [[routes]]
