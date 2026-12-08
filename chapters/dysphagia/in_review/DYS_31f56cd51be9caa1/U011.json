@@ -1,25 +1,27 @@
 {
-  "id": "U007",
-  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
-  "source_status": "approved",
-  "source_id": "elder age",
+  "id": "U011",
+  "source_path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+  "source_status": "in_review",
+  "source_id": "diabetes",
   "source_kind": "predictor",
   "citation": "@DYS_31f56cd51be9caa1",
-  "target": "risk of dysphagia",
+  "target": "dysphagia",
   "target_kind": "impairment",
   "clinical_source_kind": "predictor",
-  "proposal_label": "elder age → risk of dysphagia",
-  "claim": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+  "proposal_label": "diabetes → dysphagia",
+  "claim": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
   "clinical_statement_status": "unverified",
   "clinical_statement_sources": {
-    "text": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+    "text": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
     "result_ids": [
-      "P5-S1-C3"
+      "P6-S1-C5",
+      "P6-S1-C7"
     ],
     "population_ids": [],
     "timing_ids": [],
     "comparison_ids": [
-      "P5-S1-C3"
+      "P6-S1-C5",
+      "P6-S1-C7"
     ],
     "qualification_ids": [],
     "missing_details": [
@@ -30,17 +32,25 @@
   "draft_writing_provenance": {
     "version": "dysphagia-draft-writing-v1",
     "model": "gemma4:26b",
-    "source_unit_sha256": "f8d667aa9f4499599b431ba1e89a4991b78eb52ed8842823c305edf6b2400889",
+    "source_unit_sha256": "427045f6583f25e9cef7f1299efb1ca8ba65b8163aa1e56ccb559d774818f9c5",
     "image_sources": [
       {
-        "pdf_page": 5,
-        "sha256": "327e7013c5220452fc80453cf1c7dc8720b80f7d6efb27917e813fb59dcc89a4"
+        "pdf_page": 2,
+        "sha256": "170647ae312b799ea11d403b88f06ee79d44ba83fc86a978c8eaf4073c9e5121"
+      },
+      {
+        "pdf_page": 6,
+        "sha256": "abd882d67346e26726d20b38dcd2342fcb5ad5c444191dd14a9e98bc7dfbfb42"
+      },
+      {
+        "pdf_page": 8,
+        "sha256": "f83f9b5c3b88dc23473d114bcb1831cd55f9f7a05ed3a9e053e4ae0a9e1779e7"
       }
     ],
     "source_correction": {
       "reviewer": "agent:codex",
       "date": "2026-12-04",
-      "source_unit": "U007",
+      "source_unit": "U011",
       "approved": false
     }
   },
@@ -54,14 +64,32 @@
   },
   "clinical_holds": [],
   "relationship": "association",
-  "direction": "positive",
+  "direction": "not_stated",
   "strength": "",
   "source_passages": [
     {
-      "quote": "The results showed that the\nrisk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50,\nP<0.001, Fig 2).",
-      "page": 5,
+      "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+      "page": 6,
       "supports": "claim",
-      "source_id": "P5-S1-C3"
+      "source_id": "P6-S1-C5"
+    },
+    {
+      "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+      "page": 6,
+      "supports": "claim",
+      "source_id": "P6-S1-C7"
+    },
+    {
+      "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+      "page": 8,
+      "supports": "method",
+      "source_id": "P8-S2-C4"
+    },
+    {
+      "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+      "page": 2,
+      "supports": "method",
+      "source_id": "P2-S1-C10"
     }
   ],
   "outcome_measurement": {
@@ -77,9 +105,9 @@
     },
     {
       "label": "Swallowing assessment: construct",
-      "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
-      "page": 1,
-      "source_id": "P1-S1-C6"
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
     },
     {
       "label": "Swallowing assessment: scale version",
@@ -89,9 +117,9 @@
     },
     {
       "label": "Swallowing assessment: metric",
-      "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
-      "page": 1,
-      "source_id": "P1-S1-C6"
+      "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+      "page": 3,
+      "source_id": "P3-S2-C10"
     },
     {
       "label": "Swallowing assessment: unit of analysis",
@@ -113,52 +141,42 @@
     },
     {
       "label": "Predictor or grouping measurement: construct",
-      "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
-      "page": 1,
-      "source_id": "P1-S1-C7"
+      "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+      "page": 6,
+      "source_id": "P6-S1-C7"
     },
     {
       "label": "Predictor or grouping measurement: metric",
-      "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
-      "page": 1,
-      "source_id": "P1-S1-C7"
-    },
-    {
-      "label": "Predictor or grouping measurement: stroke population",
-      "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
-      "page": 1,
-      "source_id": "P1-S1-C7"
+      "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+      "page": 6,
+      "source_id": "P6-S1-C7"
     }
   ],
   "proposal_origin": "current_study",
-  "proposal_result": "reported_detected",
+  "proposal_result": "reported_not_detected",
   "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
   "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
   "review": {
     "reviewer": "model:qwen3.8:27b",
     "reviewed_on": "2026-12-07",
-    "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T130449754661Z.json",
-    "source_digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+    "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U011/20261207-whitespace-normalized.json",
+    "source_digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
     "resolutions": {
-      "table_result_scope": {
-        "confirmed": true,
-        "note": "The result corresponds to the 'Age and dysphagia after stroke' section on Page 5 and Figure 2 on Page 6."
-      },
       "interpretation": {
         "confirmed": true,
-        "note": "The finding correctly interprets the SMD as an association and acknowledges the observational nature of the data."
+        "note": "The claim correctly interprets the statistical association as non-causal and observational."
       },
       "measurement": {
         "confirmed": true,
-        "note": "The finding correctly notes that assessment tools and timing varied across the included studies, as detailed in Table 1."
+        "note": "The claim correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis."
       },
       "completeness": {
         "confirmed": true,
-        "note": "The finding is consistent with the paper's conclusions and does not omit material conflicting evidence."
+        "note": "The claim captures the main finding regarding diabetes without omitting relevant context or conflicting evidence."
       },
       "extraction_checks": {
         "confirmed": true,
-        "note": "The numerical values and context match the source text."
+        "note": "All numbers in the claim match the source text exactly."
       }
     }
   },
@@ -175,7 +193,11 @@
   },
   "publication": {
     "chapter": "dysphagia",
-    "approved_at": "2026-12-07T13:04:50.390768+00:00",
+    "approved_at": "2026-12-07T13:45:42.127731+00:00",
     "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+  },
+  "audit_hold": {
+    "reason": "Batch human audit found substantive metadata/evidence-context issues; source review required",
+    "date": "2026-12-08"
   }
 }

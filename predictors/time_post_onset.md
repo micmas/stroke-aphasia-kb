@@ -19,7 +19,7 @@ assessment:
 units: days or months (specify per finding)
 typical_range: <7 days (acute) | 7–30 days (subacute) | >6 months (chronic)
 direction_of_severity: not_applicable
-status: approved
+status: in_review
 reviewer: human:michele
 reviewed_on: 2026-05-01
 created_by: human:michele
@@ -193,6 +193,9 @@ notes: 'Starter entry for schema v2.3. Time post-onset gates almost every other 
   most spontaneous recovery. Findings attached here should specify the exact window
   being reported and whether any patients changed window during follow-up.'
 last_reviewed: '2026-12-07'
+audit_hold:
+  reason: Batch human audit remediation; source review required
+  date: '2026-12-08'
 ---
 # Time post-stroke onset
 

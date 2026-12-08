@@ -1,0 +1,22 @@
+{
+  "published_entries_reconciled": [
+    "predictors/time_post_onset.md",
+    "predictors/phonology_pca_factor.md",
+    "predictors/semantic_component.md",
+    "predictors/initial_aphasia_severity.md",
+    "predictors/age_time_post_stroke_vbcm.md",
+    "predictors/words_per_minute.md",
+    "impairments/canonical_non_canonical_comprehension_association.md",
+    "impairments/acute_pm_deficit.md",
+    "impairments/subacute_naming_recovery.md",
+    "regions/left_ifg_pars_opercularis.md",
+    "regions/left_arcuate_fasciculus_slf.md",
+    "regions/left_angular_gyrus.md",
+    "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U009.json",
+    "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U008.json",
+    "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U007.json",
+    "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U011.json"
+  ],
+  "later_local_only_entries_not_added": true,
+  "new_model_approvals": 0
+}

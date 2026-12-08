@@ -10,7 +10,7 @@
   "clinical_source_kind": "predictor",
   "proposal_label": "hypertension → dysphagia",
   "claim": "In this systematic review of ischemic stroke, Hypertension compared with no hypertension was associated with higher odds of dysphagia (OR 1.96, 95% CI 1.48–2.61). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
-  "clinical_statement_status": "unverified",
+  "clinical_statement_status": "verified",
   "clinical_statement_sources": {
     "text": "In this systematic review of ischemic stroke, Hypertension compared with no hypertension was associated with higher odds of dysphagia (OR 1.96, 95% CI 1.48–2.61). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
     "result_ids": [
@@ -80,16 +80,10 @@
       "source_id": "P6-S1-C4"
     },
     {
-      "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
-      "page": 8,
+      "page": 3,
+      "quote": "Binary outcomes were presented as Mantel–Haenszel-style odds ratios (OR) with 95% confidence intervals (CI).",
       "supports": "method",
-      "source_id": "P8-S2-C4"
-    },
-    {
-      "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
-      "page": 2,
-      "supports": "method",
-      "source_id": "P2-S1-C10"
+      "section": "Data analysis; human-audit correction"
     }
   ],
   "outcome_measurement": {
@@ -153,7 +147,7 @@
     }
   ],
   "proposal_origin": "current_study",
-  "proposal_result": "reported_not_detected",
+  "proposal_result": "reported_detected",
   "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
   "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
   "review": {
@@ -195,5 +189,34 @@
     "chapter": "dysphagia",
     "approved_at": "2026-12-07T13:39:39.095335+00:00",
     "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
-  }
+  },
+  "clinical_statement_review": {
+    "reviewer": "human:Michele",
+    "date": "2026-12-08",
+    "basis": "Conditional acceptance reconciled against original source and accepted metadata corrections; see audit record."
+  },
+  "audited_by": "human:Michele",
+  "human_audit": {
+    "decision": "accept_with_correction",
+    "submission": "logs/auto_review/human_audits/2026-12-08/submission.json",
+    "corrected_by": "agent:codex",
+    "source_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+    "date": "2026-12-08",
+    "correction_verified": true,
+    "automatic_eligibility_override": false
+  },
+  "background_context": [
+    {
+      "page": 8,
+      "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+      "source_id": "P8-S2-C4",
+      "role": "background, not analysis methods"
+    },
+    {
+      "page": 2,
+      "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+      "source_id": "P2-S1-C10",
+      "role": "background, not analysis methods"
+    }
+  ]
 }

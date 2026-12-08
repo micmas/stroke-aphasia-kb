@@ -1,0 +1,152 @@
+{
+  "status": "batch_remediation_human_review_required",
+  "audit_result": "fail",
+  "failure_assessed_by": "agent:codex",
+  "human_submission_preserved": true,
+  "reason": "Accepted corrections address wrong-study context, inaccurate timing metadata and evidence-role/result-label conflicts; conditional acceptance is not retroactively a clean original audit.",
+  "reviewed_findings": 5,
+  "remaining_findings": 15,
+  "automatic_resume": false,
+  "changes": [
+    {
+      "path": "predictors/time_post_onset.md",
+      "held_path": "predictors/time_post_onset.md",
+      "before_sha256": "0372b4d22e26e6bf8967c54ba8fb71ba0e3e4b67aab06dff411cb90e70aa0458",
+      "after_sha256": "1dd9df8ad14c9647b67c3e4412494001c82ed9616bb16c26e7367b0ee41b3d3f",
+      "human_decision": null
+    },
+    {
+      "path": "predictors/slt_frequency_moderate_severe_aphasia.md",
+      "held_path": null,
+      "before_sha256": "db476ae12e3c56e9fc64b152eb43d472a40ac0c3c850cb875bd46929cab9bf8f",
+      "after_sha256": "4f233c82241dd0049f14ffe14b1b7f4b6fb38c05f93113ffd37aa5b3067b68c2",
+      "human_decision": "pass"
+    },
+    {
+      "path": "predictors/phonology_pca_factor.md",
+      "held_path": "predictors/phonology_pca_factor.md",
+      "before_sha256": "0b72e22dd9c606decf1aeff7ca8edb41b3e8d3b846d7cc2058c6a5796f7efe64",
+      "after_sha256": "2140964b09134e091db4260e3a418caee6c1a9459cc5a50803e416a33288e472",
+      "human_decision": null
+    },
+    {
+      "path": "predictors/fluency_comprehension_map_correlation.md",
+      "held_path": "predictors/fluency_comprehension_map_correlation.md",
+      "before_sha256": "1e1b5aef58d2ac3335c0ae1caabf76eccfb6a0bd1d0e56f607c4fe148a67e382",
+      "after_sha256": "7eb740f1f1b12591668a53f79fef76d13a00fd7cc9ba376b8b9168a37bdc8278",
+      "human_decision": null
+    },
+    {
+      "path": "predictors/slt_dosage_auditory_comprehension.md",
+      "held_path": null,
+      "before_sha256": "ad90db272512fcc82fff5fbb645bedb617baee5b574dc76aaddf7bfa393643f1",
+      "after_sha256": "d720edac121e4bd5ced6c998768c5949456817733836561b802b734674633fb8",
+      "human_decision": "accept_with_correction"
+    },
+    {
+      "path": "predictors/semantic_component.md",
+      "held_path": "predictors/semantic_component.md",
+      "before_sha256": "d105219160bf1eb520f99641fbad41cf762267f38d65fa76d616818071c8590c",
+      "after_sha256": "a01a72c2a119b8526e5e76dfc8b9cc8acd01fe64548f847af93d8e92d80c1a46",
+      "human_decision": null
+    },
+    {
+      "path": "predictors/initial_aphasia_severity.md",
+      "held_path": "predictors/initial_aphasia_severity.md",
+      "before_sha256": "3d018f8b295e076ca46b895c34ea68c564ed5885a872a5e8a3891afe6c2e569f",
+      "after_sha256": "d3b8c05ff6b20ea8b1420a0c8074e0dea22e679aa40f130d4a7ce93ff1ad0b81",
+      "human_decision": null
+    },
+    {
+      "path": "predictors/age_time_post_stroke_vbcm.md",
+      "held_path": "predictors/age_time_post_stroke_vbcm.md",
+      "before_sha256": "00e6ac8e668b55e16d6ceaadd1bbca1e10861040cb73f84053d235e9fa077baa",
+      "after_sha256": "5a5ebc4055b5774dc7127518f142cf1180dd876fe9aab94a4c12dd1e9d329fea",
+      "human_decision": null
+    },
+    {
+      "path": "predictors/words_per_minute.md",
+      "held_path": "predictors/words_per_minute.md",
+      "before_sha256": "a68fcb7dd1b0185ada6fc11ac2cc2329619fcb83dae124c24d8b7777e311370d",
+      "after_sha256": "4ccfc97fef2e249652132f6da745c6ce0bab7d4d38f69cb90909d4d3505f029f",
+      "human_decision": null
+    },
+    {
+      "path": "impairments/canonical_non_canonical_comprehension_association.md",
+      "held_path": "impairments/canonical_non_canonical_comprehension_association.md",
+      "before_sha256": "46a74dfe02c92e6d150219770ccab707abc79e99dfffe552497af94c5680b62e",
+      "after_sha256": "c3f59ca593ec49c8a596a49f192cb40b91083d70bca0d3623b378859eb349d84",
+      "human_decision": null
+    },
+    {
+      "path": "impairments/acute_pm_deficit.md",
+      "held_path": "impairments/acute_pm_deficit.md",
+      "before_sha256": "b1c839aacbfee1c8dea6904fa0137395afffcd0da3ce9935cd81a8fd64aacd47",
+      "after_sha256": "5aafcdacf5ce87b930c7df687e46830fdd22ae8ba63570a3e857332ae2fd5a76",
+      "human_decision": null
+    },
+    {
+      "path": "impairments/subacute_naming_recovery.md",
+      "held_path": null,
+      "before_sha256": "211997c3419f8325dc30a68eb5197a27c0a0c401b15e2fc541d8ec4dd74d4ad0",
+      "after_sha256": "b7c40f91bb325dee3c25a1de0034adacfc878d1cb1c4de440c32e53ca93bcc9a",
+      "human_decision": "accept_with_correction"
+    },
+    {
+      "path": "regions/left_ifg_pars_opercularis.md",
+      "held_path": "regions/left_ifg_pars_opercularis.md",
+      "before_sha256": "260dd764fa19151ed4d21ab824ea74840d1543c21de551e8f67cc3baa0d35869",
+      "after_sha256": "32faa17c8d81a30212f76fec0bedf41479eca6be74cd67b70874b75fc623f47f",
+      "human_decision": null
+    },
+    {
+      "path": "regions/left_arcuate_fasciculus_slf.md",
+      "held_path": "regions/left_arcuate_fasciculus_slf.md",
+      "before_sha256": "126f827265d2bf3209187b4ed0f176d1400a224de83722c90ea9a792b0b9e337",
+      "after_sha256": "7355adf01521f33e59726e75494d1043cf98155952bd7c503f03298db32fea42",
+      "human_decision": null
+    },
+    {
+      "path": "regions/left_angular_gyrus.md",
+      "held_path": null,
+      "before_sha256": "f8e96a729ca1f3c10c9738bec201204e734cb4549b5450a6baa4e73add40b1be",
+      "after_sha256": "6259705d58ad7d8fcd2a53e38d35cf3fc4435b04d4c7f42d0b235273898e52a2",
+      "human_decision": "accept_with_correction"
+    },
+    {
+      "path": "regions/brocas_area.md",
+      "held_path": "drafts/regions/brocas_area__human_audit_20261208_f2.md",
+      "before_sha256": "b4a56b111177d2ffa16e9540d9462c092bc022554e743beddd9a7e63ea66dd0c",
+      "after_sha256": "00d59a24b9605642a57b33c7e7eca781ea2577cbc2ce8507c6995f1db026a5a4",
+      "human_decision": null
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U009.json",
+      "held_path": null,
+      "before_sha256": "4aa20508a505dcae89734424246ead54215bea759365fec354fb6f70e9041718",
+      "after_sha256": "efb0526cd53febdb788c3908951074cf145dfc3f51a00184c7bccdac815aad75",
+      "human_decision": "accept_with_correction"
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U008.json",
+      "held_path": "chapters/dysphagia/in_review/DYS_31f56cd51be9caa1/U008.json",
+      "before_sha256": "a394f53f350a39a4fd2b1ee3cfc990769c25674b5ea5e03165e1e88c7390f460",
+      "after_sha256": null,
+      "human_decision": null
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U007.json",
+      "held_path": "chapters/dysphagia/in_review/DYS_31f56cd51be9caa1/U007.json",
+      "before_sha256": "1dece4b7a376350768199059a8e6d9772e2e804048a40f90e510dd1c2dc7958c",
+      "after_sha256": null,
+      "human_decision": null
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U011.json",
+      "held_path": "chapters/dysphagia/in_review/DYS_31f56cd51be9caa1/U011.json",
+      "before_sha256": "69a09b28de39f2a07cacc06a9c85aa8a440cf1b711ea76e8bf53793538282534",
+      "after_sha256": null,
+      "human_decision": null
+    }
+  ]
+}

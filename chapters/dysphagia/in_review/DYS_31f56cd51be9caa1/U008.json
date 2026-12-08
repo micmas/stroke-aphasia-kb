@@ -1,7 +1,7 @@
 {
   "id": "U008",
   "source_path": "dysphagia/DYS_31f56cd51be9caa1/U008",
-  "source_status": "approved",
+  "source_status": "in_review",
   "source_id": "gender",
   "source_kind": "predictor",
   "citation": "@DYS_31f56cd51be9caa1",
@@ -183,5 +183,9 @@
     "chapter": "dysphagia",
     "approved_at": "2026-12-07T13:45:03.959051+00:00",
     "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+  },
+  "audit_hold": {
+    "reason": "Batch human audit found substantive metadata/evidence-context issues; source review required",
+    "date": "2026-12-08"
   }
 }

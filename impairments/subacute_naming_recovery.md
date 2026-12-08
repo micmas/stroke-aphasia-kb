@@ -15,7 +15,8 @@ findings:
     n: 10
     population: participants with aphasia due to first-ever left-hemisphere stroke
     phase: mixed
-    time_post_onset: within 3 months
+    time_post_onset: 'First naming assessment: 17–62 days after stroke (mean 39.4).
+      Second: 50–96 days (mean 72.8). Enrolment was within 3 months.'
     cohort: convenience subsample from a multicenter RCT on tDCS
   statistics:
     threshold: P = .015
@@ -32,7 +33,9 @@ findings:
   - varied timing of data collection
   evidence_quality: cohort
   strength: moderate
-  notes: The improvement was observed from a mean BNT score of 34.8 to 40.5.
+  notes: The improvement was observed from a mean BNT score of 34.8 to 40.5. Participants
+    received naming therapy, with mixed tDCS/sham exposure. This group change is not
+    an estimate of untreated natural recovery or a causal treatment effect.
   outcome_timing:
     type: longitudinal
     interval: approximately 1 month
@@ -119,6 +122,15 @@ findings:
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: accept_with_correction
+    submission: logs/auto_review/human_audits/2026-12-08/submission.json
+    corrected_by: agent:codex
+    source_sha256: eced2b5115c01465a6bcf6c63cd51aa6557fe1951db56dbb4a245ddd49aef701
+    date: '2026-12-08'
+    correction_verified: true
+    automatic_eligibility_override: false
 schema_version: '2.8'
 status: approved
 created_by: agent:relationship-converter

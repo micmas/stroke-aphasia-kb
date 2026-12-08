@@ -4,7 +4,7 @@ id: left_arcuate_fasciculus_slf
 name: Left Arcuate Fasciculus and Superior Longitudinal Fascicle (Dorsal Language
   Pathway)
 kind: tract
-status: approved
+status: in_review
 review_tier: legacy
 created_by: agent:claude-sonnet-4-6
 created_on: 2026-05-06
@@ -193,6 +193,9 @@ findings:
 reviewer: claude-cowork
 reviewed_on: '2026-05-06'
 last_reviewed: '2026-12-07'
+audit_hold:
+  reason: Batch human audit remediation; source review required
+  date: '2026-12-08'
 ---
 # Left Arcuate Fasciculus / Superior Longitudinal Fascicle (Dorsal Language Pathway)
 

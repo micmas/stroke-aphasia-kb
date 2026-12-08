@@ -190,7 +190,7 @@ findings:
     tier: A
     extractor: model:gemma4:31b
 schema_version: '2.8'
-status: approved
+status: in_review
 created_by: agent:relationship-converter
 created_on: '2026-11-24'
 relationship_review:
@@ -1362,6 +1362,9 @@ resolved_reviewer_marks:
 reviewer: model:qwen3.8:27b
 reviewed_on: '2026-12-07'
 review_tier: A
+audit_hold:
+  reason: Batch human audit remediation; source review required
+  date: '2026-12-08'
 ---
 # Source review required
 
