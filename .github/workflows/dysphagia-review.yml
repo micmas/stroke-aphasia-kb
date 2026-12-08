@@ -12,6 +12,7 @@ on:
       - 'staging/dysphagia/functions/**'
       - 'staging/dysphagia/web/**'
       - 'scripts/build_dysphagia_review.py'
+      - 'scripts/build_review_progress.py'
       - 'scripts/chapter_review.py'
       - 'chapters/dysphagia/**'
       - 'explorer/project-shell.*'

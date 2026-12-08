@@ -41,6 +41,7 @@ export function reviewSummary(baseline, events=[]) {
  }
  return {outdated_browser_work:outdatedWork.size,browser_work_drafts:new Set([...latest.values()].filter(r=>r.kind==='work').map(r=>r.id)).size,outdated_submissions:outdated.size,draft_papers:baseline.draft_papers??null, browser_work_scope:'synced browsers only', updated_at:updated,checked_at:new Date().toISOString(),total_drafts:baseline.drafts?drafts.size:null,...counts,
   screening_awaiting_application:screening.size,approved_findings:baseline.approved_findings??null,approved_papers:baseline.approved_papers??null,
+  approved_by_kind:baseline.approved_by_kind?Object.fromEntries(['human','automatic','unreported'].map(k=>[k,baseline.approved_by_kind[k]??null])):null,
   kb_snapshot_at:baseline.updated_at,chapter:baseline.chapter};
 }
 export async function aphasiaProgress(bucket){
