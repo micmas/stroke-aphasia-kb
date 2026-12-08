@@ -1,0 +1,68 @@
+{
+  "human_reviewer": "Michele",
+  "date": "2026-12-08T02:27:27.042Z",
+  "record_type": "human audit submission - pending reconciliation",
+  "automatic_resume": false,
+  "findings": [
+    {
+      "path": "regions/left_angular_gyrus.md",
+      "finding": "f1",
+      "citation": "@Biondo2024",
+      "entry_sha256": "f8e96a729ca1f3c10c9738bec201204e734cb4549b5450a6baa4e73add40b1be",
+      "source_sha256": "95c7ba0fbcae47fa0a2b9e4464989b20bd28acf6336150aaa28d95ac1d563b83",
+      "decision": "accept_with_correction",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": "Replace the unrelated note with: “Biondo2024 studied sentence comprehension in 131 chronic left-hemisphere stroke survivors. This angular-gyrus result comes from lesion–symptom mapping, not the separate white-matter disconnection analysis.”",
+      "correction_status": "pending_application_and_verification"
+    },
+    {
+      "path": "predictors/slt_dosage_auditory_comprehension.md",
+      "finding": "f1",
+      "citation": "@Brady2022",
+      "entry_sha256": "ad90db272512fcc82fff5fbb645bedb617baee5b574dc76aaddf7bfa393643f1",
+      "source_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+      "decision": "accept_with_correction",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": "Label 550 as the overall outcome dataset; keep the subgroup counts (59 and 34) alongside their estimates. Keep this treatment finding on the human-review route. Do not treat matching words as automatic-approval eligibility.",
+      "correction_status": "pending_application_and_verification"
+    },
+    {
+      "path": "impairments/subacute_naming_recovery.md",
+      "finding": "f1",
+      "citation": "@BlomSmink2020",
+      "entry_sha256": "211997c3419f8325dc30a68eb5197a27c0a0c401b15e2fc541d8ec4dd74d4ad0",
+      "source_sha256": "eced2b5115c01465a6bcf6c63cd51aa6557fe1951db56dbb4a245ddd49aef701",
+      "decision": "accept_with_correction",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": "Use: “First naming assessment: 17–62 days after stroke (mean 39.4). Second: 50–96 days (mean 72.8). Enrolment was within 3 months.” Keep the therapy/tDCS context; this is not proof of untreated natural recovery.",
+      "correction_status": "pending_application_and_verification"
+    },
+    {
+      "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U009.json",
+      "finding": "U009",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "entry_sha256": "4aa20508a505dcae89734424246ead54215bea759365fec354fb6f70e9041718",
+      "source_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+      "decision": "accept_with_correction",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": "Change the contradictory result label to “reported detected”; reconcile the statement-review status through the review workflow. Use page 3 for actual analysis methods. Retain the warning about differing assessment methods/timing.",
+      "correction_status": "pending_application_and_verification"
+    },
+    {
+      "path": "predictors/slt_frequency_moderate_severe_aphasia.md",
+      "finding": "f1",
+      "citation": "@Brady2022",
+      "entry_sha256": "db476ae12e3c56e9fc64b152eb43d472a40ac0c3c850cb875bd46929cab9bf8f",
+      "source_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+      "decision": "pass",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": null,
+      "correction_status": null
+    }
+  ]
+}

@@ -1,0 +1,3045 @@
+[
+  {
+    "path": "predictors/time_post_onset.md",
+    "finding": "f1",
+    "citation": "@Ali2021",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "In the speech-and-language-therapy-exposed subgroup enrolled more than 6 months after aphasia onset (243 participants from 9 RCT datasets, within the broader auditory-comprehension dataset of 1056 participants), estimated mean change at first follow-up was +1.4 correct AAT Token Test responses (95% CI -1.9 to 4.7).",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "More correct responses \nwere observed for enrollment within 1 month of stroke \n(+5.3 correct, 95% CI [1.7–8.8], IPD=139, 6 RCTs); \ngains were also evident >6 months post aphasia onset \n(+1.4 correct, 95% CI [−1.9 to 4.7] IPD=243, 9 RCTs).",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "More correct responses \nwere observed for enrollment within 1 month of stroke \n(+5.3 correct, 95% CI [1.7–8.8], IPD=139, 6 RCTs); \ngains were also evident >6 months post aphasia onset \n(+1.4 correct, 95% CI [−1.9 to 4.7] IPD=243, 9 RCTs).",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "More correct responses \nwere observed for enrollment within 1 month of stroke \n(+5.3 correct, 95% CI [1.7–8.8], IPD=139, 6 RCTs); \ngains were also evident >6 months post aphasia onset \n(+1.4 correct, 95% CI [−1.9 to 4.7] IPD=243, 9 RCTs).",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "The absolute change \nin language domain scores from baseline to first follow-up was \nregressed onto stroke, aphasia, and demographic covariates \nspecified a priori (baseline language impairment score, age, \nsex, lesioned hemisphere, stroke type, handedness, language \nof data collection, and time since stroke).",
+        "supports": "method"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "The absolute change \nin language domain scores from baseline to first follow-up was \nregressed onto stroke, aphasia, and demographic covariates \nspecified a priori (baseline language impairment score, age, \nsex, lesioned hemisphere, stroke type, handedness, language \nof data collection, and time since stroke).",
+        "supports": "confounders"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "Education, \nhandedness, and socioeconomic status were therefore \nexcluded as covariates from our analyses.",
+        "supports": "confounders"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "We were unable to account for spontaneous recovery \nin our study.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 1,
+        "quote": "RESULTS: Assessments at baseline (median=43.6 weeks poststroke; interquartile range [4–165.1]) and first-follow-up \n(median=10 weeks from baseline; interquartile range [3–26]) were available for n=943 on overall-language ability, \nn=1056 on auditory comprehension, n=791 on naming and n=974 on functional-communication.",
+        "supports": "sample"
+      },
+      {
+        "page": 3,
+        "quote": "Only variables that \nwere significant at univariable level (P<0.1) were included in \nthe multivariable analysis. Each multivariable analysis included \nthe study as a random covariate to account for possible vari-\nability in the outcome measure between studies, with the demo-\ngraphic variables modeled jointly.",
+        "supports": "confounders",
+        "section": "PDF source check, 2026-12-07 repair"
+      },
+      {
+        "page": 4,
+        "quote": "Data \nare therefore presented on those who had access to SLT \nduring the study intervention period.",
+        "supports": "sample",
+        "section": "PDF source check, 2026-12-07 repair"
+      },
+      {
+        "page": 7,
+        "quote": "We were unable to account for spontaneous recovery \nin our study. Many potentially important covariates such \nas language stimulation in the living environment, other \nconcomitant rehabilitation interventions, education \nlevel, initial stroke severity, mood disorders, co-existing \ncognitive impairments, and socioeconomic status were \ninconsistently available across the datasets, and there-\nfore could not inform our planned analyses.",
+        "supports": "limitation",
+        "section": "PDF source check, 2026-12-07 repair"
+      }
+    ],
+    "original_entry_sha256": "0372b4d22e26e6bf8967c54ba8fb71ba0e3e4b67aab06dff411cb90e70aa0458",
+    "original_finding": {
+      "id": "f1",
+      "target": "form_to_meaning",
+      "target_kind": "impairment",
+      "claim": "In the speech-and-language-therapy-exposed subgroup enrolled more than 6 months after aphasia onset (243 participants from 9 RCT datasets, within the broader auditory-comprehension dataset of 1056 participants), estimated mean change at first follow-up was +1.4 correct AAT Token Test responses (95% CI -1.9 to 4.7).",
+      "direction": "mixed",
+      "relationship": "correlational",
+      "method": "meta-analysis",
+      "sample": {
+        "n": 243,
+        "population": "poststroke aphasia participants enrolled more than 6 months after onset, with access to speech and language therapy during the study period; auditory-comprehension subgroup from 9 RCT datasets",
+        "phase": "chronic",
+        "time_post_onset": "more than 6 months",
+        "cohort": "RELEASE RCT auditory-comprehension subgroup"
+      },
+      "statistics": {
+        "threshold": "not_reported",
+        "effect_size": "+1.4 correct (95% CI [−1.9 to 4.7])"
+      },
+      "confounders_controlled": [
+        "study (random effect)"
+      ],
+      "confounders_not_controlled": [
+        "handedness",
+        "education level",
+        "socioeconomic status"
+      ],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "not_reported"
+      },
+      "author_limitations": [
+        "unable to account for spontaneous recovery",
+        "several potentially important covariates were inconsistently available across datasets"
+      ],
+      "evidence_quality": "meta-analysis",
+      "strength": "weak",
+      "notes": "The reported confidence interval includes zero. Direction is recorded as unclear (mixed): the point estimate is positive but the interval includes zero, so the estimate does not establish a nonzero gain and does not prove absence of recovery or therapy benefit. The authors described gains as evident. The n=243 is the >6-month RCT subgroup, not all 1056 auditory-comprehension participants. The model included study as a random effect; candidate demographic covariates entered multivariable analysis only if significant at univariable P<0.1. Time since stroke was observational, not randomized, so this finding does not establish a causal effect of delaying treatment.",
+      "outcome_timing": {
+        "type": "follow-up",
+        "interval": "first follow-up; overall analysed data median 10 weeks from baseline, subgroup-specific interval not reported"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-18",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Ali2021",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "More correct responses \nwere observed for enrollment within 1 month of stroke \n(+5.3 correct, 95% CI [1.7–8.8], IPD=139, 6 RCTs); \ngains were also evident >6 months post aphasia onset \n(+1.4 correct, 95% CI [−1.9 to 4.7] IPD=243, 9 RCTs).",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "More correct responses \nwere observed for enrollment within 1 month of stroke \n(+5.3 correct, 95% CI [1.7–8.8], IPD=139, 6 RCTs); \ngains were also evident >6 months post aphasia onset \n(+1.4 correct, 95% CI [−1.9 to 4.7] IPD=243, 9 RCTs).",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "More correct responses \nwere observed for enrollment within 1 month of stroke \n(+5.3 correct, 95% CI [1.7–8.8], IPD=139, 6 RCTs); \ngains were also evident >6 months post aphasia onset \n(+1.4 correct, 95% CI [−1.9 to 4.7] IPD=243, 9 RCTs).",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "The absolute change \nin language domain scores from baseline to first follow-up was \nregressed onto stroke, aphasia, and demographic covariates \nspecified a priori (baseline language impairment score, age, \nsex, lesioned hemisphere, stroke type, handedness, language \nof data collection, and time since stroke).",
+          "supports": "method"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "The absolute change \nin language domain scores from baseline to first follow-up was \nregressed onto stroke, aphasia, and demographic covariates \nspecified a priori (baseline language impairment score, age, \nsex, lesioned hemisphere, stroke type, handedness, language \nof data collection, and time since stroke).",
+          "supports": "confounders"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "Education, \nhandedness, and socioeconomic status were therefore \nexcluded as covariates from our analyses.",
+          "supports": "confounders"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "We were unable to account for spontaneous recovery \nin our study.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 1,
+          "quote": "RESULTS: Assessments at baseline (median=43.6 weeks poststroke; interquartile range [4–165.1]) and first-follow-up \n(median=10 weeks from baseline; interquartile range [3–26]) were available for n=943 on overall-language ability, \nn=1056 on auditory comprehension, n=791 on naming and n=974 on functional-communication.",
+          "supports": "sample"
+        },
+        {
+          "page": 3,
+          "quote": "Only variables that \nwere significant at univariable level (P<0.1) were included in \nthe multivariable analysis. Each multivariable analysis included \nthe study as a random covariate to account for possible vari-\nability in the outcome measure between studies, with the demo-\ngraphic variables modeled jointly.",
+          "supports": "confounders",
+          "section": "PDF source check, 2026-12-07 repair"
+        },
+        {
+          "page": 4,
+          "quote": "Data \nare therefore presented on those who had access to SLT \nduring the study intervention period.",
+          "supports": "sample",
+          "section": "PDF source check, 2026-12-07 repair"
+        },
+        {
+          "page": 7,
+          "quote": "We were unable to account for spontaneous recovery \nin our study. Many potentially important covariates such \nas language stimulation in the living environment, other \nconcomitant rehabilitation interventions, education \nlevel, initial stroke severity, mood disorders, co-existing \ncognitive impairments, and socioeconomic status were \ninconsistently available across the datasets, and there-\nfore could not inform our planned analyses.",
+          "supports": "limitation",
+          "section": "PDF source check, 2026-12-07 repair"
+        }
+      ],
+      "edits": [
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "claim",
+            "sample",
+            "outcome_timing",
+            "notes",
+            "confounders_controlled",
+            "author_limitations",
+            "source_passages"
+          ],
+          "note": "Checked original CC BY PDF pages 3, 4 and 7; clarified subgroup and uncertainty without changing the reported estimate. Pending independent review."
+        },
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "claim",
+            "direction",
+            "notes"
+          ],
+          "note": "Clarified uncertainty rather than asserting no effect; made SLT exposure and subgroup denominator explicit in the claim after independent review. Reported numerical estimates unchanged."
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/time_post_onset.md",
+    "entry_sha256": "1dd9df8ad14c9647b67c3e4412494001c82ed9616bb16c26e7367b0ee41b3d3f"
+  },
+  {
+    "path": "predictors/phonology_pca_factor.md",
+    "finding": "f1",
+    "citation": "@Akkad2023",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "The phonological component explained the largest proportion of behavioural variance in adults with chronic post-stroke aphasia and anomia.",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "The phonological component \nexplained the largest proportion of behavioural variance in our group of \nanomic adults.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Neuropsychological profiles and principal language-cognitive factors \nThe rotated PCA produced a four-factor solution which accounted for \n55% of variance in participants’ performance (F1 = 28.6%; F2 = 10.6%; \nF3 = 8.3%; F4 = 7.1%).",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "It is important to note that our \nfindings are limited by a small sample size and should be interpreted \nwith caution.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "Participants’ scores on all assessments were entered into a PCA with \nvarimax rotation (conducted with SPSS 26.0).",
+        "supports": "method"
+      },
+      {
+        "page": 2,
+        "quote": "The partici­\npants in this study had relatively intact comprehension and no speech \napraxia.",
+        "supports": "sample",
+        "section": "Source-checked PDF; 2026-12-07 repair"
+      },
+      {
+        "page": 3,
+        "quote": "Participants’ scores on all assessments were entered into a PCA with \nvarimax rotation (conducted with SPSS 26.0). Missing data was replaced \nby the mean. However, incidence of missing data was low, limited to two \ndata points across the dataset (Supplementary Table 1). We had 55 \nvariables and 36 cases. Factors with an eigenvalue ≥1.0 were extracted \nthen rotated.",
+        "supports": "method",
+        "section": "Source-checked PDF; 2026-12-07 repair"
+      }
+    ],
+    "original_entry_sha256": "0b72e22dd9c606decf1aeff7ca8edb41b3e8d3b846d7cc2058c6a5796f7efe64",
+    "original_finding": {
+      "id": "f1",
+      "target": "phonological_production",
+      "target_kind": "impairment",
+      "claim": "The phonological component explained the largest proportion of behavioural variance in adults with chronic post-stroke aphasia and anomia.",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "behavioral_only",
+      "sample": {
+        "n": 36,
+        "population": "English speakers with chronic aphasia and anomia after a single left-hemisphere stroke, with relatively intact comprehension and no speech apraxia",
+        "phase": "chronic",
+        "time_post_onset": "at least 12 months",
+        "cohort": "not_reported"
+      },
+      "statistics": {
+        "threshold": "not_reported",
+        "effect_size": "28.6% of variance"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "not_reported"
+      },
+      "author_limitations": [
+        "small sample size"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "Exploratory varimax-rotated PCA of 55 behavioural variables in 36 participants; F1 explained 28.6% of variance and the four factors together approximately 55%. The phonology component loaded principally on single-word and non-word repetition. This is variance within the assessed battery, not prospective recovery prediction or variance in all language abilities.",
+      "outcome_timing": {
+        "type": "at_assessment",
+        "interval": "chronic"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-18",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Akkad2023",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "The phonological component \nexplained the largest proportion of behavioural variance in our group of \nanomic adults.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Neuropsychological profiles and principal language-cognitive factors \nThe rotated PCA produced a four-factor solution which accounted for \n55% of variance in participants’ performance (F1 = 28.6%; F2 = 10.6%; \nF3 = 8.3%; F4 = 7.1%).",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "It is important to note that our \nfindings are limited by a small sample size and should be interpreted \nwith caution.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "Participants’ scores on all assessments were entered into a PCA with \nvarimax rotation (conducted with SPSS 26.0).",
+          "supports": "method"
+        },
+        {
+          "page": 2,
+          "quote": "The partici­\npants in this study had relatively intact comprehension and no speech \napraxia.",
+          "supports": "sample",
+          "section": "Source-checked PDF; 2026-12-07 repair"
+        },
+        {
+          "page": 3,
+          "quote": "Participants’ scores on all assessments were entered into a PCA with \nvarimax rotation (conducted with SPSS 26.0). Missing data was replaced \nby the mean. However, incidence of missing data was low, limited to two \ndata points across the dataset (Supplementary Table 1). We had 55 \nvariables and 36 cases. Factors with an eigenvalue ≥1.0 were extracted \nthen rotated.",
+          "supports": "method",
+          "section": "Source-checked PDF; 2026-12-07 repair"
+        }
+      ],
+      "edits": [
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "notes",
+            "sample.population",
+            "source_passages"
+          ],
+          "note": "Checked the CC BY source PDF, including rendered Results and tables; not an approval."
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/phonology_pca_factor.md",
+    "entry_sha256": "2140964b09134e091db4260e3a418caee6c1a9459cc5a50803e416a33288e472"
+  },
+  {
+    "path": "predictors/fluency_comprehension_map_correlation.md",
+    "finding": "f1",
+    "citation": "@Bates2003",
+    "review": {
+      "reviewer": "model:qwen4:latest",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "The statistical map for speech fluency is positively correlated with the statistical map for auditory comprehension, suggesting that areas associated with one measure can to some extent predict areas associated with the other.",
+    "source_passages": [
+      {
+        "section": "Original source P3-S1-C9",
+        "page": 3,
+        "quote": "When fluency and auditory comprehension\nwere compared in this manner, a correlation of 0.59 was obtained\n(see Supplementary Fig. 1 online).",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P3-S1-C10",
+        "page": 3,
+        "quote": "This correlation reflects approx-\nimately 35% overlap in the variance and suggests that areas asso-\nciated with performance on one measure can, to some extent,\npredict areas associated with the other.",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P3-S1-C8",
+        "page": 3,
+        "quote": "With VLSM, similarity between statistical maps can be assessed\nby calculating the correlation between t-scores on two tasks, treat-\ning voxels as subjects.",
+        "supports": "method"
+      },
+      {
+        "section": "Original source P2-S1-C11",
+        "page": 2,
+        "quote": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P2-S2-C6",
+        "page": 2,
+        "quote": "Patients were tested\nat least one year after stroke.",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P2-S1-C13",
+        "page": 2,
+        "quote": "For this reason, we focused on\nthe fluency and auditory comprehension subtests of a standard\nassessment tool, the Western Aphasia Battery (WAB)6.",
+        "supports": "method"
+      }
+    ],
+    "original_entry_sha256": "1e1b5aef58d2ac3335c0ae1caabf76eccfb6a0bd1d0e56f607c4fe148a67e382",
+    "original_finding": {
+      "id": "f1",
+      "target_audit": {
+        "status": "approved",
+        "category": "non_behaviour_or_methodological",
+        "original_target": "auditory_comprehension_map",
+        "reason": "The target is a statistical map (predictor), not a behavioral outcome.",
+        "audited_on": "2026-11-25",
+        "scope": "Published metadata and linked excerpts"
+      },
+      "outcome_measurement": {
+        "status": "not_applicable",
+        "instruments": [
+          {
+            "name": "Western Aphasia Battery (WAB) fluency subtest"
+          },
+          {
+            "name": "Western Aphasia Battery (WAB) auditory comprehension subtest"
+          }
+        ],
+        "note": "The outcome is the correlation between the resulting VLSM maps of these two subtests."
+      },
+      "target": "auditory_comprehension_map",
+      "target_kind": "predictor",
+      "claim": "The statistical map for speech fluency is positively correlated with the statistical map for auditory comprehension, suggesting that areas associated with one measure can to some extent predict areas associated with the other.",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "VLSM",
+      "sample": {
+        "n": 101,
+        "population": "left-hemisphere-injured stroke patients with some degree of speech or language impairment",
+        "phase": "chronic",
+        "time_post_onset": "at least one year after stroke"
+      },
+      "statistics": {
+        "threshold": "not_reported"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "not-applicable: voxel-wise whole-brain analysis"
+      },
+      "author_limitations": [
+        "results suggest these areas might support core language functions common to both measures"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "weak",
+      "notes": "Correlation of 0.59 between voxel-wise t-scores of fluency and auditory comprehension maps, reflecting approximately 35% overlap in variance.",
+      "imaging_details": {
+        "reference_space": "other",
+        "atlases_used": []
+      },
+      "lesion_mapping": {
+        "lesion_volume_correction": "not_reported"
+      },
+      "citation": "@Bates2003",
+      "source_passages": [
+        {
+          "section": "Original source P3-S1-C9",
+          "page": 3,
+          "quote": "When fluency and auditory comprehension\nwere compared in this manner, a correlation of 0.59 was obtained\n(see Supplementary Fig. 1 online).",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P3-S1-C10",
+          "page": 3,
+          "quote": "This correlation reflects approx-\nimately 35% overlap in the variance and suggests that areas asso-\nciated with performance on one measure can, to some extent,\npredict areas associated with the other.",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P3-S1-C8",
+          "page": 3,
+          "quote": "With VLSM, similarity between statistical maps can be assessed\nby calculating the correlation between t-scores on two tasks, treat-\ning voxels as subjects.",
+          "supports": "method"
+        },
+        {
+          "section": "Original source P2-S1-C11",
+          "page": 2,
+          "quote": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P2-S2-C6",
+          "page": 2,
+          "quote": "Patients were tested\nat least one year after stroke.",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P2-S1-C13",
+          "page": 2,
+          "quote": "For this reason, we focused on\nthe fluency and auditory comprehension subtests of a standard\nassessment tool, the Western Aphasia Battery (WAB)6.",
+          "supports": "method"
+        }
+      ],
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-20",
+        "paper_section": "Main paper; qualitative core draft",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "paper_completeness_pending"
+        ],
+        "source_repaired_by": "model:gemma4:31b"
+      },
+      "edits": [
+        {
+          "by": "model:gemma4:31b",
+          "date": "2026-12-07",
+          "reason": "Whole-PDF source completion; see logs/auto_review/repairs/fluency_comprehension_map_correlation__Bates2003__R014/20261207T155640996858Z.json"
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen4:latest",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/fluency_comprehension_map_correlation.md",
+    "entry_sha256": "7eb740f1f1b12591668a53f79fef76d13a00fd7cc9ba376b8b9168a37bdc8278"
+  },
+  {
+    "path": "predictors/semantic_component.md",
+    "finding": "f1",
+    "citation": "@Akkad2023",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "The semantic component explained the least amount of behavioural variance in the sample of adults with chronic post-stroke aphasia.",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "The semantic component explained the \nleast amount of behavioural variance in our sample.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Neuropsychological profiles and principal language-cognitive factors \nThe rotated PCA produced a four-factor solution which accounted for \n55% of variance in participants’ performance (F1 = 28.6%; F2 = 10.6%; \nF3 = 8.3%; F4 = 7.1%).",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "It is important to note that our \nfindings are limited by a small sample size and should be interpreted \nwith caution.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "Participants’ scores on all assessments were entered into a PCA with \nvarimax rotation (conducted with SPSS 26.0).",
+        "supports": "method"
+      }
+    ],
+    "original_entry_sha256": "d105219160bf1eb520f99641fbad41cf762267f38d65fa76d616818071c8590c",
+    "original_finding": {
+      "id": "f1",
+      "target": "semantics",
+      "target_kind": "impairment",
+      "claim": "The semantic component explained the least amount of behavioural variance in the sample of adults with chronic post-stroke aphasia.",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "behavioral_only",
+      "sample": {
+        "n": 36,
+        "population": "adults with chronic post-stroke aphasia and long-term speech production deficits (anomia)",
+        "phase": "chronic",
+        "time_post_onset": "at least 12 months",
+        "cohort": "not_reported"
+      },
+      "statistics": {
+        "threshold": "not_reported",
+        "effect_size": "7.1%"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "latent variable from PCA"
+      },
+      "author_limitations": [
+        "small sample size"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "The variance explained is reported as part of a four-factor PCA solution.",
+      "outcome_timing": {
+        "type": "single_point",
+        "interval": "chronic"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-18",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Akkad2023",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "The semantic component explained the \nleast amount of behavioural variance in our sample.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Neuropsychological profiles and principal language-cognitive factors \nThe rotated PCA produced a four-factor solution which accounted for \n55% of variance in participants’ performance (F1 = 28.6%; F2 = 10.6%; \nF3 = 8.3%; F4 = 7.1%).",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "It is important to note that our \nfindings are limited by a small sample size and should be interpreted \nwith caution.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "Participants’ scores on all assessments were entered into a PCA with \nvarimax rotation (conducted with SPSS 26.0).",
+          "supports": "method"
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/semantic_component.md",
+    "entry_sha256": "a01a72c2a119b8526e5e76dfc8b9cc8acd01fe64548f847af93d8e92d80c1a46"
+  },
+  {
+    "path": "predictors/initial_aphasia_severity.md",
+    "finding": "f1",
+    "citation": "@Benghanem2019",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "A multivariate model combining the Aphasia Rapid Test at day 7 and a combined imaging variable (infarct volume ≥ 50 ml or intersection index ≥ 20% in the left temporo-parietal white matter) correctly classified 89% of patients for good aphasia outcome (AHS 0-2) at 3 months.",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "Materials and methods\nPatients\nWe enrolled 73 patients admitted to the stroke unit of the \nPitié-Salpêtrière Hospital who consecutively met the follow-\ning criteria: (1) ischemic stroke in the left middle cerebral \nartery (MCA) territory, (2) persistent aphasia at day 1 post \nstroke (≥ 1 point in the language items of the NIHSS), (3) \nage ≥ 18 years, (4) MRI performed at 1–2 days post stroke \nand suitable for spatial normalization, (5) no severe white \nmatter lesions (Fazekas score < 3), (6) an available ART \nscore at day 7 post-stroke and Aphasia Handicap Score \n(AHS) at 3 months post-stroke.",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "Language scoring\nThe initial severity of aphasia was assessed at day 7 post-stroke \nusing the ART, which is a standardized bedside assessment \nto rate aphasia severity in stroke patients in less than 3 min \n[8].",
+        "supports": "method"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "The ART is a 26-point scale with higher scores indicating \ngreater impairment.",
+        "supports": "method"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "Here, good \noutcome was defined as an AHS 0–2, which has a concordance \nof 95% with an ASRS 3–5.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "To this purpose, the diffusion image of \neach subject was normalized to MNI space using the Echo-\nplanar imaging (EPI) template provided in SPM12 (http://\nwww.fil.ion.ucl.ac.uk/spm) similar to previous studies [30, \n31].",
+        "supports": "imaging_details"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "It retained ART D7 with an OR of 0.744 \n(95% CI 0.636–0.871, p < 0.0002) and the combined vari-\nable “volume ≥ 50 ml or intersection index ≥ 20%” with an \nOR of 0.11 (95% CI 0.02–0.61, p: 0.01).",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "The model cor-\nrectly classified 89% of the patients (41/46 with good out-\ncome and 24/27 with poor outcome), and explained 62.8% \nof the variance.",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Multivariate prediction of outcome\nThe stepwise logistic regression retained ART at D7 and \nthe combined “size or site” variable as independent predic-\ntors and the model correctly classified 89% of the patients.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "Limitations\nFirst, this is a single center study based on data acquired \nduring routine care.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "The missing data (especially MRI at \n24–48 h and language assessment at 3 months) explained \nthat we included only about one-third of the potentially eli-\ngible patients.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "We did not control (nor reliably monitor) the \namount of Speech and Language Therapy, which, neverthe-\nless, is systematically given to our patients at least twice a \nweek.",
+        "supports": "confounders"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "Fourth, our analy-\nses are an in-sample analysis and should be confirmed by \nindependent out-of-sample studies, as an external validation.",
+        "supports": "limitation"
+      }
+    ],
+    "original_entry_sha256": "3d018f8b295e076ca46b895c34ea68c564ed5885a872a5e8a3891afe6c2e569f",
+    "original_finding": {
+      "id": "f1",
+      "target": "prognosis",
+      "target_kind": "prognosis",
+      "claim": "A multivariate model combining the Aphasia Rapid Test at day 7 and a combined imaging variable (infarct volume ≥ 50 ml or intersection index ≥ 20% in the left temporo-parietal white matter) correctly classified 89% of patients for good aphasia outcome (AHS 0-2) at 3 months.",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "behavioral_only",
+      "sample": {
+        "n": 73,
+        "population": "patients with ischemic stroke in the left middle cerebral artery territory and persistent aphasia at day 1",
+        "phase": "mixed",
+        "time_post_onset": "day 7",
+        "cohort": "Pitié-Salpêtrière Hospital"
+      },
+      "statistics": {
+        "threshold": "not_reported",
+        "effect_size": "89% accuracy"
+      },
+      "confounders_controlled": [
+        "Aphasia Rapid Test at day 7",
+        "infarct volume ≥ 50 ml or intersection index ≥ 20%"
+      ],
+      "confounders_not_controlled": [
+        "amount of Speech and Language Therapy"
+      ],
+      "region_definition": {
+        "kind": "manual_ROI",
+        "description": "left temporo-parietal white matter (TPWM) region-of-interest as defined in Rosso et al. 2015"
+      },
+      "author_limitations": [
+        "single center study",
+        "in-sample analysis",
+        "missing data reduced sample size to one-third of eligible patients"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "The model explained 62.8% of the variance.",
+      "outcome_timing": {
+        "type": "follow-up",
+        "interval": "3 months"
+      },
+      "imaging_details": {
+        "reference_space": "other",
+        "reference_space_detail": "MNI space using the Echo-planar imaging (EPI) template provided in SPM12",
+        "atlases_used": []
+      },
+      "lesion_mapping": {
+        "analysis": "multivariate",
+        "n_analysed": 73,
+        "lesion_volume_correction": "none",
+        "multiple_comparisons": "not_reported"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-19",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Benghanem2019",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "Materials and methods\nPatients\nWe enrolled 73 patients admitted to the stroke unit of the \nPitié-Salpêtrière Hospital who consecutively met the follow-\ning criteria: (1) ischemic stroke in the left middle cerebral \nartery (MCA) territory, (2) persistent aphasia at day 1 post \nstroke (≥ 1 point in the language items of the NIHSS), (3) \nage ≥ 18 years, (4) MRI performed at 1–2 days post stroke \nand suitable for spatial normalization, (5) no severe white \nmatter lesions (Fazekas score < 3), (6) an available ART \nscore at day 7 post-stroke and Aphasia Handicap Score \n(AHS) at 3 months post-stroke.",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "Language scoring\nThe initial severity of aphasia was assessed at day 7 post-stroke \nusing the ART, which is a standardized bedside assessment \nto rate aphasia severity in stroke patients in less than 3 min \n[8].",
+          "supports": "method"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "The ART is a 26-point scale with higher scores indicating \ngreater impairment.",
+          "supports": "method"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "Here, good \noutcome was defined as an AHS 0–2, which has a concordance \nof 95% with an ASRS 3–5.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "To this purpose, the diffusion image of \neach subject was normalized to MNI space using the Echo-\nplanar imaging (EPI) template provided in SPM12 (http://\nwww.fil.ion.ucl.ac.uk/spm) similar to previous studies [30, \n31].",
+          "supports": "imaging_details"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "It retained ART D7 with an OR of 0.744 \n(95% CI 0.636–0.871, p < 0.0002) and the combined vari-\nable “volume ≥ 50 ml or intersection index ≥ 20%” with an \nOR of 0.11 (95% CI 0.02–0.61, p: 0.01).",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "The model cor-\nrectly classified 89% of the patients (41/46 with good out-\ncome and 24/27 with poor outcome), and explained 62.8% \nof the variance.",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Multivariate prediction of outcome\nThe stepwise logistic regression retained ART at D7 and \nthe combined “size or site” variable as independent predic-\ntors and the model correctly classified 89% of the patients.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "Limitations\nFirst, this is a single center study based on data acquired \nduring routine care.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "The missing data (especially MRI at \n24–48 h and language assessment at 3 months) explained \nthat we included only about one-third of the potentially eli-\ngible patients.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "We did not control (nor reliably monitor) the \namount of Speech and Language Therapy, which, neverthe-\nless, is systematically given to our patients at least twice a \nweek.",
+          "supports": "confounders"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "Fourth, our analy-\nses are an in-sample analysis and should be confirmed by \nindependent out-of-sample studies, as an external validation.",
+          "supports": "limitation"
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/initial_aphasia_severity.md",
+    "entry_sha256": "d3b8c05ff6b20ea8b1420a0c8074e0dea22e679aa40f130d4a7ce93ff1ad0b81"
+  },
+  {
+    "path": "predictors/age_time_post_stroke_vbcm.md",
+    "finding": "f1",
+    "citation": "@Akkad2023",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "Including age and time post-stroke as covariates in the voxel-based correlational (VBCM) analysis of principal component analysis (PCA) factors did not alter the pattern of results obtained.",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).",
+        "supports": "method"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "In order to ensure that the results were not merely attrib­\nutable to lesion size, each participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM.",
+        "supports": "confounders"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 6,
+        "quote": "Including age and time post-stroke in the VBCM model with the PCA \nfactor scores did not alter the pattern of results obtained.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "It is important to note that our \nfindings are limited by a small sample size and should be interpreted \nwith caution.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "The images were normalised into \nstandard Montreal Neurological Institute (MNI) space using a modified \nFig. 1.",
+        "supports": "imaging_details"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "All anatomical labels were based on the Harvard–Oxford atlas \nin MNI space. \n3.",
+        "supports": "imaging_details"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "Clusters were obtained \nby applying a voxel-level threshold at p ≤0.001 \nand a family-wise error correction of p < 0.05 at \ncluster level.",
+        "supports": "statistics"
+      },
+      {
+        "page": 6,
+        "quote": "Including age and time post-stroke in the VBCM model with the PCA \nfactor scores did not alter the pattern of results obtained. All participants \nwere in the chronic stage, which might be why time post-stroke, an often \nimportant covariate, had no substantive effect on the results. However, \nincluding lesion volume in the model reduced the significance of the \nexecutive functions measure, which only reached suprathreshold at \nvoxel-level p < 0.05 and FWEc cluster-level p < 0.05, but did not alter \nthe pattern of results in the remaining 3 PCA factors.",
+        "supports": "limitation",
+        "section": "Source-checked PDF; 2026-12-07 repair"
+      }
+    ],
+    "original_entry_sha256": "00e6ac8e668b55e16d6ceaadd1bbca1e10861040cb73f84053d235e9fa077baa",
+    "original_finding": {
+      "id": "f1",
+      "target": "executive_functions",
+      "target_kind": "impairment",
+      "claim": "Including age and time post-stroke as covariates in the voxel-based correlational (VBCM) analysis of principal component analysis (PCA) factors did not alter the pattern of results obtained.",
+      "direction": "no_effect",
+      "relationship": "correlational",
+      "method": "LSM",
+      "sample": {
+        "n": 36,
+        "population": "English speakers with chronic aphasia following a single left-hemisphere stroke",
+        "phase": "chronic",
+        "time_post_onset": "at least 12 months",
+        "cohort": "not_reported"
+      },
+      "statistics": {
+        "threshold": "not_reported",
+        "effect_size": "not_reported"
+      },
+      "confounders_controlled": [
+        "lesion_volume"
+      ],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "whole-brain VBCM"
+      },
+      "author_limitations": [
+        "small sample size",
+        "all participants were chronic, which the authors suggest may explain the lack of a substantive time-post-stroke covariate effect"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "VBCM is the source-specific lesion-symptom mapping method; the paper describes it as a variant of VLSM. Age and time post-stroke did not change the pattern for the four PCA factors in this chronic cohort. This does not apply to lesion volume: separately adding lesion volume reduced significance for executive functions while leaving the other three factor patterns unchanged. This is a cross-sectional covariate analysis, not evidence that age or time cannot affect recovery.",
+      "outcome_timing": {
+        "type": "status_at_assessment",
+        "interval": "chronic"
+      },
+      "imaging_details": {
+        "reference_space": "other",
+        "reference_space_detail": "MNI (exact variant unspecified). standard Montreal Neurological Institute (MNI) space",
+        "atlases_used": [
+          "Harvard–Oxford atlas"
+        ]
+      },
+      "lesion_mapping": {
+        "analysis": "univariate",
+        "n_analysed": 36,
+        "lesion_volume_correction": "covariate",
+        "multiple_comparisons": "fwe"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-18",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Akkad2023",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "Thirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "Lesion-Symptom mapping \nFor lesion-symptom mapping, we used the fuzzy lesion images as \ndescribed above and correlated these with PCA factor scores using a \nvoxel-based correlational methodology (VBCM) (Tyler et al., 2005), a \nvariant of voxel-lesion symptom mapping (VLSM) (Bates et al., 2003).",
+          "supports": "method"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "In order to ensure that the results were not merely attrib­\nutable to lesion size, each participants’ lesion volume was calculated \nfrom the lesion identified by the automated lesion identification method \n(Seghier et al., 2008) and this was entered as a covariate in the VBCM.",
+          "supports": "confounders"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 6,
+          "quote": "Including age and time post-stroke in the VBCM model with the PCA \nfactor scores did not alter the pattern of results obtained.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "It is important to note that our \nfindings are limited by a small sample size and should be interpreted \nwith caution.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "The images were normalised into \nstandard Montreal Neurological Institute (MNI) space using a modified \nFig. 1.",
+          "supports": "imaging_details"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "All anatomical labels were based on the Harvard–Oxford atlas \nin MNI space. \n3.",
+          "supports": "imaging_details"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "Clusters were obtained \nby applying a voxel-level threshold at p ≤0.001 \nand a family-wise error correction of p < 0.05 at \ncluster level.",
+          "supports": "statistics"
+        },
+        {
+          "page": 6,
+          "quote": "Including age and time post-stroke in the VBCM model with the PCA \nfactor scores did not alter the pattern of results obtained. All participants \nwere in the chronic stage, which might be why time post-stroke, an often \nimportant covariate, had no substantive effect on the results. However, \nincluding lesion volume in the model reduced the significance of the \nexecutive functions measure, which only reached suprathreshold at \nvoxel-level p < 0.05 and FWEc cluster-level p < 0.05, but did not alter \nthe pattern of results in the remaining 3 PCA factors.",
+          "supports": "limitation",
+          "section": "Source-checked PDF; 2026-12-07 repair"
+        }
+      ],
+      "edits": [
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "notes",
+            "source_passages"
+          ],
+          "note": "Checked the CC BY source PDF, including rendered Results and tables; not an approval."
+        },
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "claim",
+            "author_limitations",
+            "notes"
+          ],
+          "note": "After deferred independent review, made the chronic-cohort qualification explicit and used the unambiguous VBCM method name. Both were checked against source PDF pages 4 and 6."
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/age_time_post_stroke_vbcm.md",
+    "entry_sha256": "5a5ebc4055b5774dc7127518f142cf1180dd876fe9aab94a4c12dd1e9d329fea"
+  },
+  {
+    "path": "predictors/words_per_minute.md",
+    "finding": "f1",
+    "citation": "@Basilakos2014",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "In a supplementary AphasiaBank analysis of 247 individuals with available speech transcripts and WAB-R scores, words per minute correlated positively with WAB-R fluency subtest scores (r=0.546, p<0.01).",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Indeed,this analysis\nsuggests that the two measures are correlated, r = 0.546, p < 0.01,\nwith an increase in WPM corresponding to increased ﬂuency\nscores.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Scores from 247 individuals were\nobtained from individuals who had both transcribed speech sam-\nples and WAB-R test scores (mean WAB AQ = 70.62, SD = 19.98;\nmeanWAB ﬂuency score = 6.26,SD = 2.482).",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Nevertheless, we queried the AphasiaBank database\n(MacWhinney et al., 2011) to obtain measures of WPM and WAB\nﬂuency subtest scores in order to determine the extent that these\ntwo ﬂuency measures are related.",
+        "supports": "method"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Indeed,this analysis\nsuggests that the two measures are correlated, r = 0.546, p < 0.01,\nwith an increase in WPM corresponding to increased ﬂuency\nscores.",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "This suggests that different measures of ﬂuency are related,\nbut not completely redundant.",
+        "supports": "limitation"
+      },
+      {
+        "page": 5,
+        "quote": "measure of speech ﬂuency, as ratings are based on forced-choice\nassignment on a scale of 0–10 and do not take into consid-\neration how other factors may inﬂuence ﬂuent speech produc-\ntion (e.g., speech initiation and maintenance, agrammatism, lex-\nical retrieval). Similarly, WPM does not completely account for\nother factors that may inﬂuence ﬂuent speech production as\nnoted above.",
+        "supports": "limitation",
+        "section": "PDF source check, 2026-12-07 repair"
+      }
+    ],
+    "original_entry_sha256": "a68fcb7dd1b0185ada6fc11ac2cc2329619fcb83dae124c24d8b7777e311370d",
+    "original_finding": {
+      "id": "f1",
+      "target": "fluency",
+      "target_kind": "impairment",
+      "claim": "In a supplementary AphasiaBank analysis of 247 individuals with available speech transcripts and WAB-R scores, words per minute correlated positively with WAB-R fluency subtest scores (r=0.546, p<0.01).",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "behavioral_only",
+      "sample": {
+        "n": 247,
+        "population": "AphasiaBank database individuals with both transcribed speech samples and WAB-R test scores; supplementary behavioural analysis separate from the primary imaging cohort",
+        "phase": "not_reported",
+        "time_post_onset": "not_reported",
+        "cohort": "AphasiaBank"
+      },
+      "statistics": {
+        "threshold": "p < 0.01",
+        "effect_size": "r = 0.546"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "not_reported"
+      },
+      "author_limitations": [
+        "different measures of fluency are related, but not completely redundant",
+        "WAB-R fluency ratings and words per minute do not fully capture other contributors to fluent speech production, including initiation, maintenance, agrammatism and lexical retrieval"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "This database analysis compared two fluency measures; it is separate from the paper's primary imaging cohort and does not establish that increasing speaking rate causes improved fluency. The database subgroup's stroke chronicity was not reported. The two measures are related but not interchangeable.",
+      "outcome_timing": {
+        "type": "at_assessment",
+        "interval": "not_reported"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-18",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Basilakos2014",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Indeed,this analysis\nsuggests that the two measures are correlated, r = 0.546, p < 0.01,\nwith an increase in WPM corresponding to increased ﬂuency\nscores.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Scores from 247 individuals were\nobtained from individuals who had both transcribed speech sam-\nples and WAB-R test scores (mean WAB AQ = 70.62, SD = 19.98;\nmeanWAB ﬂuency score = 6.26,SD = 2.482).",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Nevertheless, we queried the AphasiaBank database\n(MacWhinney et al., 2011) to obtain measures of WPM and WAB\nﬂuency subtest scores in order to determine the extent that these\ntwo ﬂuency measures are related.",
+          "supports": "method"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Indeed,this analysis\nsuggests that the two measures are correlated, r = 0.546, p < 0.01,\nwith an increase in WPM corresponding to increased ﬂuency\nscores.",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "This suggests that different measures of ﬂuency are related,\nbut not completely redundant.",
+          "supports": "limitation"
+        },
+        {
+          "page": 5,
+          "quote": "measure of speech ﬂuency, as ratings are based on forced-choice\nassignment on a scale of 0–10 and do not take into consid-\neration how other factors may inﬂuence ﬂuent speech produc-\ntion (e.g., speech initiation and maintenance, agrammatism, lex-\nical retrieval). Similarly, WPM does not completely account for\nother factors that may inﬂuence ﬂuent speech production as\nnoted above.",
+          "supports": "limitation",
+          "section": "PDF source check, 2026-12-07 repair"
+        }
+      ],
+      "edits": [
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "sample.population",
+            "claim",
+            "notes",
+            "author_limitations",
+            "source_passages"
+          ],
+          "note": "Checked the CC BY PDF discussion and its separate AphasiaBank analysis; pending independent review."
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "predictors/words_per_minute.md",
+    "entry_sha256": "4ccfc97fef2e249652132f6da745c6ce0bab7d4d38f69cb90909d4d3505f029f"
+  },
+  {
+    "path": "impairments/canonical_non_canonical_comprehension_association.md",
+    "finding": "f1",
+    "citation": "@Fang2025",
+    "review": {
+      "reviewer": "model:qwen4:latest",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "comprehension accuracy for canonical sentences is strongly positively associated with comprehension accuracy for non-canonical sentences",
+    "source_passages": [
+      {
+        "section": "Original source P9-S1-C9",
+        "page": 9,
+        "quote": "Correlational analyses (Figure 3) demonstrated a strong positive association between\ncomprehension accuracy for canonical vs. non‑canonical sentences (rs = 0.89, Bonferroni‑\nHolm‑corrected p < 0.001).",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P1-S2-C3",
+        "page": 1,
+        "quote": "Methods: Twenty‑three\nright‑handed native Mandarin speakers with subacute (1–6 months post‑onset) single left‑\nhemisphere strokes underwent diffusion MRI.",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P4-S2-C4",
+        "page": 4,
+        "quote": "Ultimately, 23 participants (19 men and 4 women) were included in the\ncurrent analysis, with a mean stroke duration of 9.4 weeks at assessment.",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P5-S2-C3",
+        "page": 5,
+        "quote": "The Assessment of Verbs and Sentences from the Chinese Aphasia Language Battery\n(CALB‑AVS) [46], adapted from the Northwestern Assessment of Verbs and Sentences\n(NAVS) [47], was used to evaluate verb and sentence deficits in the participants.",
+        "supports": "method"
+      },
+      {
+        "section": "Original source P16-S2-C10",
+        "page": 16,
+        "quote": "First, the relatively small sample size of\nthis study may reduce its statistical power.",
+        "supports": "limitation"
+      }
+    ],
+    "original_entry_sha256": "46a74dfe02c92e6d150219770ccab707abc79e99dfffe552497af94c5680b62e",
+    "original_finding": {
+      "id": "f1",
+      "target_audit": {
+        "status": "behaviour_label_present",
+        "category": "behaviour_or_language_construct",
+        "original_target": "non_canonical_sentence_comprehension",
+        "reason": "Label names a behaviour or language construct; its exact operational definition and measurement still need source review.",
+        "audited_on": "2026-11-25",
+        "scope": "Published metadata and linked excerpts; no new model pass or human approval"
+      },
+      "outcome_measurement": {
+        "status": "identified",
+        "instruments": [
+          {
+            "name": "Sentence Comprehension Test of the Chinese Aphasia Language Battery (CALB-AVS)"
+          }
+        ],
+        "note": "Accuracy scores for canonical and non-canonical sentence types."
+      },
+      "target": "non_canonical_sentence_comprehension",
+      "target_kind": "impairment",
+      "claim": "comprehension accuracy for canonical sentences is strongly positively associated with comprehension accuracy for non-canonical sentences",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "behavioral_only",
+      "sample": {
+        "n": 23,
+        "population": "right-handed native Mandarin speakers with subacute single left-hemisphere strokes and aphasia",
+        "phase": "mixed",
+        "time_post_onset": "1-6 months (mean 9.4 weeks)"
+      },
+      "statistics": {
+        "threshold": "p < 0.001 (Bonferroni-Holm corrected)"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "not-applicable: behavioral correlation"
+      },
+      "author_limitations": [
+        "relatively small sample size"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "weak",
+      "notes": "Exposure measurement: comprehension accuracy for canonical sentences as measured by the Sentence Comprehension Test of the CALB-AVS. Outcome measurement: comprehension accuracy for non-canonical sentences as measured by the Sentence Comprehension Test of the CALB-AVS. Correlation coefficient rs = 0.89.",
+      "imaging_details": {
+        "reference_space": "not_reported",
+        "atlases_used": []
+      },
+      "lesion_mapping": {},
+      "citation": "@Fang2025",
+      "source_passages": [
+        {
+          "section": "Original source P9-S1-C9",
+          "page": 9,
+          "quote": "Correlational analyses (Figure 3) demonstrated a strong positive association between\ncomprehension accuracy for canonical vs. non‑canonical sentences (rs = 0.89, Bonferroni‑\nHolm‑corrected p < 0.001).",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P1-S2-C3",
+          "page": 1,
+          "quote": "Methods: Twenty‑three\nright‑handed native Mandarin speakers with subacute (1–6 months post‑onset) single left‑\nhemisphere strokes underwent diffusion MRI.",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P4-S2-C4",
+          "page": 4,
+          "quote": "Ultimately, 23 participants (19 men and 4 women) were included in the\ncurrent analysis, with a mean stroke duration of 9.4 weeks at assessment.",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P5-S2-C3",
+          "page": 5,
+          "quote": "The Assessment of Verbs and Sentences from the Chinese Aphasia Language Battery\n(CALB‑AVS) [46], adapted from the Northwestern Assessment of Verbs and Sentences\n(NAVS) [47], was used to evaluate verb and sentence deficits in the participants.",
+          "supports": "method"
+        },
+        {
+          "section": "Original source P16-S2-C10",
+          "page": 16,
+          "quote": "First, the relatively small sample size of\nthis study may reduce its statistical power.",
+          "supports": "limitation"
+        }
+      ],
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-23",
+        "paper_section": "Main paper; qualitative core draft",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "paper_completeness_pending"
+        ],
+        "source_repaired_by": "model:gemma4:31b"
+      },
+      "edits": [
+        {
+          "by": "model:gemma4:31b",
+          "date": "2026-12-07",
+          "reason": "Whole-PDF source completion; see logs/auto_review/repairs/canonical_non_canonical_comprehension_association__Fang2025__R003/20261207T135409638138Z.json"
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen4:latest",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "impairments/canonical_non_canonical_comprehension_association.md",
+    "entry_sha256": "c3f59ca593ec49c8a596a49f192cb40b91083d70bca0d3623b378859eb349d84"
+  },
+  {
+    "path": "impairments/acute_pm_deficit.md",
+    "finding": "f1",
+    "citation": "@Gilbert2025",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "Stroke patients in the acute and early sub-acute stage scored significantly lower than control participants on seven of eleven MIST-SF outcome measures, specifically the overall Summary Score and the 15-min Delay, Time-Based, Event-Based, Verbal Response, Action Response, and Long Delay Total subscales.",
+    "source_passages": [
+      {
+        "section": "3.1 PM at acute and early sub-acute stage",
+        "page": 5,
+        "quote": "Stroke patients scored significantly lower than control participants \non 7/11 MIST-SF measures (Table 2). These measures were the overall \nSummary Score and the 15-min Delay, Time-Based, Event-Based, Verbal \nResponse, Action Response, and the Long Delay Total subscales. The \ndifference between controls and stroke patients on the Time-Based \nsubscale (r = −.33) was of similar magnitude to the difference be­\ntween groups on the Event-Based subscale (r = −.31). No differences \nwere observed between stroke patients and control participants on the 2- \nmin Delay, Recognition, Time-Based Long Delay and Event-Based Long \nDelay scales.",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P5-S3-C8",
+        "page": 5,
+        "quote": "Stroke patients scored significantly lower than control participants \non 7/11 MIST-SF measures (Table 2).",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P5-S3-C9",
+        "page": 5,
+        "quote": "These measures were the overall \nSummary Score and the 15-min Delay, Time-Based, Event-Based, Verbal \nResponse, Action Response, and the Long Delay Total subscales.",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P3-S2-C6",
+        "page": 3,
+        "quote": "We administered a short form of the Memory for Intentions \nScreening Test (MIST-SF; Raskin et al., 2016), modified for bedside \nadministration, to acute and early sub-acute stroke patients (1 day–3 \nmonths post-stroke).",
+        "supports": "method"
+      },
+      {
+        "section": "Original source P4-S1-C9",
+        "page": 4,
+        "quote": "There were 58 stroke patients included in the \nsample (31 % female).",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P8-S1-C1",
+        "page": 8,
+        "quote": "\nacute and early sub-acute stage of recovery (1 day–3 months post-stroke; \nBernhardt et al., 2017).",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P11-S2-C7",
+        "page": 11,
+        "quote": "Finally, \nour study sampled stroke patients who were relatively high functioning \n(likely due to self-selection bias).",
+        "supports": "limitation"
+      },
+      {
+        "page": 4,
+        "quote": "Participants took part 2–62 days post-stroke (M = 19.03, SD =\n14.75).",
+        "supports": "sample",
+        "section": "2.1 Participants"
+      },
+      {
+        "page": 5,
+        "quote": "Mann–Whitney U tests were used for all between-group \ncomparisons, and a Wilcoxon signed rank test was used to compare \npatients’ acute performance to follow-up performance.",
+        "supports": "method",
+        "section": "2.4 Statistical analyses"
+      },
+      {
+        "page": 6,
+        "quote": "Table 2 \nMIST-SF scores for acute stroke patients and control participants.\nVariable\nStroke\nControl\nU\nz\np\nra\nn\nM\nSD\nMed.\nn\nM\nSD\nMed.\nShort Delay\nSummary Score\n55\n15.75\n5.79\n18\n46\n19.79\n2.75\n21\n736.50\n¡3.67\n< .001\n¡.37\n2-min Delay\n56\n2.74\n1.21\n3\n47\n3.37\n.73\n4\n941.50\n−2.62\n.009\n−.26\n15-min Delay\n55\n2.50\n.99\n3\n46\n3.18\n.59\n3\n763\n¡3.59\n< .001\n¡.36\nTime-Based\n56\n2.07\n1.07\n2\n47\n2.80\n.73\n3\n821\n¡3.38\n< .001\n¡.33\nEvent-Based\n55\n3.17\n1.15\n4\n46\n3.79\n.48\n4\n890.50\n¡3.10\n.002\n¡.31\nVerbal Response\n56\n3.54\n1.53\n4\n47\n4.56\n.93\n4.5\n811.50\n¡3.40\n< .001\n¡.34\nAction Response\n55\n1.70\n.61\n2\n46\n2\n.21\n2\n992.50\n¡3.10\n.002\n¡.31\nRecognition\n54\n3.67\n.55\n4\n46\n3.89\n.31\n4\n1004\n−2.33\n.020\n−.23\nLong Delay\nTime-Based\n54\n.91\n.78\n1\n47\n1.19\n.59\n1\n952\n−2.26\n.024\n−.22\nEvent-Based\n56\n1.63\n.75\n2\n46\n1.96\n.21\n2\n1059\n−2.58\n.010\n−.26\nTotal\n54\n2.52\n1.13\n2.5\n47\n3.13\n.69\n3\n838\n¡3.04\n.002\n¡.30\nNote. Bolded comparisons are significant at the Bonferroni-corrected significance level (α = .0045). ar is an estimate of effect size calculated using the formula r =\nz̅̅̅̅\nN\n√\n(Rost et al., 2022).",
+        "supports": "sample",
+        "section": "Table 2"
+      },
+      {
+        "section": "4.3 Limitations and future directions",
+        "page": 10,
+        "quote": "A key limitation of this study was the differences in educational level \nand pre-morbid IQ between the stroke patients and control participants,",
+        "supports": "limitation"
+      },
+      {
+        "section": "4.3 Limitations and future directions",
+        "page": 11,
+        "quote": "with control participants having 1.77 more years of education and IQ \nscores that are 6.29 points higher, on average. Previous work has found \nthat higher intelligence and education are associated with better PM \n(Woods et al., 2008; Groot et al., 2002). However, in this study, there \nwere no significant associations between PM abilities and pre-morbid \nintelligence or education, in either stroke patients or control partici­\npants. This suggests that it is unlikely that group differences in PM can \nbe explained by differences in education or pre-morbid IQ.",
+        "supports": "limitation"
+      }
+    ],
+    "original_entry_sha256": "b1c839aacbfee1c8dea6904fa0137395afffcd0da3ce9935cd81a8fd64aacd47",
+    "original_finding": {
+      "id": "f1",
+      "target_audit": {
+        "status": "construct_separated",
+        "category": "behaviour_or_language_construct",
+        "original_target": "mist_sf_performance",
+        "reason": "Separated the construct from the score/task using the published claim and linked source passages. This is metadata correction, not scientific approval.",
+        "audited_on": "2026-11-25",
+        "scope": "Published metadata and linked excerpts; no new model pass or human approval"
+      },
+      "outcome_measurement": {
+        "status": "identified",
+        "instruments": [
+          {
+            "name": "Memory for Intentions Screening Test–Short Form"
+          }
+        ],
+        "metric": "Summary score or subscales specified in the claim; timing retained",
+        "note": "Task conditions, covariates, change metric and timing remain in the claim and source passages. Instrument version/subtests require final source verification."
+      },
+      "target": "prospective_memory",
+      "target_kind": "impairment",
+      "claim": "Stroke patients in the acute and early sub-acute stage scored significantly lower than control participants on seven of eleven MIST-SF outcome measures, specifically the overall Summary Score and the 15-min Delay, Time-Based, Event-Based, Verbal Response, Action Response, and Long Delay Total subscales.",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "behavioral_only",
+      "sample": {
+        "n": 58,
+        "population": "Full cohort of 58 stroke patients assessed in acute or early subacute recovery; outcome-specific analysed stroke n=54–56 and control n=46–47 (Table 2).",
+        "phase": "mixed",
+        "time_post_onset": "2–62 days post-stroke",
+        "cohort": "Full recruited stroke cohort n=58; Table 2 outcome-specific stroke denominators range from 54 to 56 and control denominators from 46 to 47. The full cohort count is not the analysed denominator for every comparison."
+      },
+      "statistics": {
+        "threshold": "Bonferroni-corrected alpha = .0045"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [
+        "education",
+        "pre-morbid IQ (NART-IQ)"
+      ],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "Not applicable for this behavioral claim."
+      },
+      "author_limitations": [
+        "Sample may be biased toward relatively high-functioning patients due to self-selection",
+        "The stroke and control groups differed in education and estimated premorbid IQ. The authors found no significant association of these variables with PM in either group; the between-group comparisons were nevertheless unadjusted."
+      ],
+      "evidence_quality": "cohort",
+      "strength": "weak",
+      "notes": "Exposure measurement: Prospective memory performance measured using a bedside-modified short form of the Memory for Intentions Screening Test (MIST-SF). No significant differences were observed on the 2-min Delay, Recognition, Time-Based Long Delay, and Event-Based Long Delay scales. The stated 1-day-to-3-month window is the study framing; the observed participants were assessed 2–62 days post-stroke. These are unadjusted Mann–Whitney between-group comparisons. Although the authors describe the groups as age-matched, education and premorbid IQ differed; regression adjustments elsewhere in the paper do not apply to these comparisons. Table 2 uses outcome-specific denominators after removal of outliers.",
+      "imaging_details": {
+        "reference_space": "MNI",
+        "atlases_used": [
+          "Schaefer-Yeo Atlas",
+          "AAL",
+          "Harvard-Oxford subcortical atlas"
+        ]
+      },
+      "lesion_mapping": {},
+      "citation": "@Gilbert2025",
+      "source_passages": [
+        {
+          "section": "3.1 PM at acute and early sub-acute stage",
+          "page": 5,
+          "quote": "Stroke patients scored significantly lower than control participants \non 7/11 MIST-SF measures (Table 2). These measures were the overall \nSummary Score and the 15-min Delay, Time-Based, Event-Based, Verbal \nResponse, Action Response, and the Long Delay Total subscales. The \ndifference between controls and stroke patients on the Time-Based \nsubscale (r = −.33) was of similar magnitude to the difference be­\ntween groups on the Event-Based subscale (r = −.31). No differences \nwere observed between stroke patients and control participants on the 2- \nmin Delay, Recognition, Time-Based Long Delay and Event-Based Long \nDelay scales.",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P5-S3-C8",
+          "page": 5,
+          "quote": "Stroke patients scored significantly lower than control participants \non 7/11 MIST-SF measures (Table 2).",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P5-S3-C9",
+          "page": 5,
+          "quote": "These measures were the overall \nSummary Score and the 15-min Delay, Time-Based, Event-Based, Verbal \nResponse, Action Response, and the Long Delay Total subscales.",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P3-S2-C6",
+          "page": 3,
+          "quote": "We administered a short form of the Memory for Intentions \nScreening Test (MIST-SF; Raskin et al., 2016), modified for bedside \nadministration, to acute and early sub-acute stroke patients (1 day–3 \nmonths post-stroke).",
+          "supports": "method"
+        },
+        {
+          "section": "Original source P4-S1-C9",
+          "page": 4,
+          "quote": "There were 58 stroke patients included in the \nsample (31 % female).",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P8-S1-C1",
+          "page": 8,
+          "quote": "\nacute and early sub-acute stage of recovery (1 day–3 months post-stroke; \nBernhardt et al., 2017).",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P11-S2-C7",
+          "page": 11,
+          "quote": "Finally, \nour study sampled stroke patients who were relatively high functioning \n(likely due to self-selection bias).",
+          "supports": "limitation"
+        },
+        {
+          "page": 4,
+          "quote": "Participants took part 2–62 days post-stroke (M = 19.03, SD =\n14.75).",
+          "supports": "sample",
+          "section": "2.1 Participants"
+        },
+        {
+          "page": 5,
+          "quote": "Mann–Whitney U tests were used for all between-group \ncomparisons, and a Wilcoxon signed rank test was used to compare \npatients’ acute performance to follow-up performance.",
+          "supports": "method",
+          "section": "2.4 Statistical analyses"
+        },
+        {
+          "page": 6,
+          "quote": "Table 2 \nMIST-SF scores for acute stroke patients and control participants.\nVariable\nStroke\nControl\nU\nz\np\nra\nn\nM\nSD\nMed.\nn\nM\nSD\nMed.\nShort Delay\nSummary Score\n55\n15.75\n5.79\n18\n46\n19.79\n2.75\n21\n736.50\n¡3.67\n< .001\n¡.37\n2-min Delay\n56\n2.74\n1.21\n3\n47\n3.37\n.73\n4\n941.50\n−2.62\n.009\n−.26\n15-min Delay\n55\n2.50\n.99\n3\n46\n3.18\n.59\n3\n763\n¡3.59\n< .001\n¡.36\nTime-Based\n56\n2.07\n1.07\n2\n47\n2.80\n.73\n3\n821\n¡3.38\n< .001\n¡.33\nEvent-Based\n55\n3.17\n1.15\n4\n46\n3.79\n.48\n4\n890.50\n¡3.10\n.002\n¡.31\nVerbal Response\n56\n3.54\n1.53\n4\n47\n4.56\n.93\n4.5\n811.50\n¡3.40\n< .001\n¡.34\nAction Response\n55\n1.70\n.61\n2\n46\n2\n.21\n2\n992.50\n¡3.10\n.002\n¡.31\nRecognition\n54\n3.67\n.55\n4\n46\n3.89\n.31\n4\n1004\n−2.33\n.020\n−.23\nLong Delay\nTime-Based\n54\n.91\n.78\n1\n47\n1.19\n.59\n1\n952\n−2.26\n.024\n−.22\nEvent-Based\n56\n1.63\n.75\n2\n46\n1.96\n.21\n2\n1059\n−2.58\n.010\n−.26\nTotal\n54\n2.52\n1.13\n2.5\n47\n3.13\n.69\n3\n838\n¡3.04\n.002\n¡.30\nNote. Bolded comparisons are significant at the Bonferroni-corrected significance level (α = .0045). ar is an estimate of effect size calculated using the formula r =\nz̅̅̅̅\nN\n√\n(Rost et al., 2022).",
+          "supports": "sample",
+          "section": "Table 2"
+        },
+        {
+          "section": "4.3 Limitations and future directions",
+          "page": 10,
+          "quote": "A key limitation of this study was the differences in educational level \nand pre-morbid IQ between the stroke patients and control participants,",
+          "supports": "limitation"
+        },
+        {
+          "section": "4.3 Limitations and future directions",
+          "page": 11,
+          "quote": "with control participants having 1.77 more years of education and IQ \nscores that are 6.29 points higher, on average. Previous work has found \nthat higher intelligence and education are associated with better PM \n(Woods et al., 2008; Groot et al., 2002). However, in this study, there \nwere no significant associations between PM abilities and pre-morbid \nintelligence or education, in either stroke patients or control partici­\npants. This suggests that it is unlikely that group differences in PM can \nbe explained by differences in education or pre-morbid IQ.",
+          "supports": "limitation"
+        }
+      ],
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-24",
+        "paper_section": "Main paper; qualitative core draft",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "paper_completeness_pending"
+        ],
+        "source_repaired_by": "model:gemma4:31b"
+      },
+      "edits": [
+        {
+          "by": "model:gemma4:31b",
+          "date": "2026-12-07",
+          "reason": "Whole-PDF source completion; see logs/auto_review/repairs/acute_pm_deficit__Gilbert2025__R001/20261207T131818157227Z.json"
+        },
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "reason": "Verified CC BY source pages 4–6: observed timing, mixed phase, per-outcome denominators and unadjusted group comparisons. Independent approval still required."
+        },
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "reason": "Put the reported education/IQ limitation in author_limitations, foreground analysed denominators, and replace the abstract claim quote with the full Results paragraph including the 15-min measure."
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "impairments/acute_pm_deficit.md",
+    "entry_sha256": "5aafcdacf5ce87b930c7df687e46830fdd22ae8ba63570a3e857332ae2fd5a76"
+  },
+  {
+    "path": "regions/left_ifg_pars_opercularis.md",
+    "finding": "f1",
+    "citation": "@Basilakos2015",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "Damage to the inferior frontal gyrus pars opercularis (IFGpo) did not predict the severity of speech errors characteristic of apraxia of speech (AOS).",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "We hypothesized that (1) speech errors \nunique to AOS are associated with damage in cortical motor \nand somatosensory areas16–20 and (2) speech errors that can \noccur in aphasia are predominantly represented by patterns \nof damage along the ventral stream and dorsal areas that are \nresponsible for higher level production processes.24\nMethods\nParticipants\nForty-three patients who incurred a single-event left-hemisphere \nstroke (17 women; mean age, 59.2±10.7) were included.",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 2,
+        "quote": "All were tested at the chronic phase of recovery (ie, >6 months post \nstroke; mean month post onset, 52.5±38.9).",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "Lesion cost-function masking29 was then used for segmentation and \nnormalization30 with the stroke-control template image included with \nthe Clinical Toolbox.",
+        "supports": "method"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "Whole-brain \nanalyses were completed with the threshold for statistical significance \nset to P<0.05, using 4000 permutations to control for multiple com-\nparisons.36 Threshold-free cluster enhancement (TFCE)37 was used to \nimprove signal-to-noise detection of significant clusters using rou-\ntines developed by Christian Gaser (http://dbm.neuro.uni-jena.de/\ntfce/).",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "The 200th most significant value (5%) was used \nas the subsequent statistical threshold, robustly controlling for fami-\nlywise error.",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "The 3 thresholded clusters were subsequently scrutinized \nusing the Johns Hopkins University38 atlas and a custom \nMatlab script to identify the extent to which each cluster occu-\npied different anatomic brain areas.",
+        "supports": "region_definition"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 3,
+        "quote": "There was a small region (34 \nvoxels) where damage predicted both AOS and aphasic errors \n(after treating the other behavior as a nuisance variable).",
+        "supports": "confounders"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "Finally, this study did not replicate previous work that has \ncredited the IFGpo with damage crucial for AOS.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 5,
+        "quote": "The IFGpo \naccounted for <1% of the AOS cluster (0.05%), with only \n0.14% damage to this ROI; however, the IFGpo accounted \nfor 2.23% of the aphasia severity cluster, with 33.69% IFGpo \ndamage associated with aphasia.",
+        "supports": "statistics"
+      }
+    ],
+    "original_entry_sha256": "260dd764fa19151ed4d21ab824ea74840d1543c21de551e8f67cc3baa0d35869",
+    "original_finding": {
+      "id": "f1",
+      "target": "form_to_articulation",
+      "target_kind": "impairment",
+      "claim": "Damage to the inferior frontal gyrus pars opercularis (IFGpo) did not predict the severity of speech errors characteristic of apraxia of speech (AOS).",
+      "direction": "no_effect",
+      "relationship": "correlational",
+      "method": "LSM",
+      "sample": {
+        "n": 43,
+        "population": "patients who incurred a single-event left-hemisphere stroke",
+        "phase": "chronic",
+        "time_post_onset": "mean 52.5±38.9 months",
+        "cohort": "University of South Carolina"
+      },
+      "statistics": {
+        "threshold": "P<0.05",
+        "effect_size": "IFGpo accounted for 0.05% of the AOS cluster and 0.14% of the ROI was damaged"
+      },
+      "confounders_controlled": [
+        "aphasic speech errors"
+      ],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "atlas",
+        "description": "Johns Hopkins University (JHU) atlas ROI for inferior frontal gyrus pars opercularis"
+      },
+      "author_limitations": [],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "The IFGpo was found to be a significant predictor for speech errors that can occur in aphasia, but not for those characteristic of AOS.",
+      "outcome_timing": {
+        "type": "single_point",
+        "interval": "chronic"
+      },
+      "imaging_details": {
+        "reference_space": "other",
+        "reference_space_detail": "stroke-control template image included with the Clinical Toolbox",
+        "atlases_used": [
+          "Johns Hopkins University atlas"
+        ]
+      },
+      "lesion_mapping": {
+        "analysis": "univariate",
+        "n_analysed": 43,
+        "lesion_volume_correction": "none",
+        "multiple_comparisons": "permutation_fwe"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-18",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Basilakos2015",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "We hypothesized that (1) speech errors \nunique to AOS are associated with damage in cortical motor \nand somatosensory areas16–20 and (2) speech errors that can \noccur in aphasia are predominantly represented by patterns \nof damage along the ventral stream and dorsal areas that are \nresponsible for higher level production processes.24\nMethods\nParticipants\nForty-three patients who incurred a single-event left-hemisphere \nstroke (17 women; mean age, 59.2±10.7) were included.",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 2,
+          "quote": "All were tested at the chronic phase of recovery (ie, >6 months post \nstroke; mean month post onset, 52.5±38.9).",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "Lesion cost-function masking29 was then used for segmentation and \nnormalization30 with the stroke-control template image included with \nthe Clinical Toolbox.",
+          "supports": "method"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "Whole-brain \nanalyses were completed with the threshold for statistical significance \nset to P<0.05, using 4000 permutations to control for multiple com-\nparisons.36 Threshold-free cluster enhancement (TFCE)37 was used to \nimprove signal-to-noise detection of significant clusters using rou-\ntines developed by Christian Gaser (http://dbm.neuro.uni-jena.de/\ntfce/).",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "The 200th most significant value (5%) was used \nas the subsequent statistical threshold, robustly controlling for fami-\nlywise error.",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "The 3 thresholded clusters were subsequently scrutinized \nusing the Johns Hopkins University38 atlas and a custom \nMatlab script to identify the extent to which each cluster occu-\npied different anatomic brain areas.",
+          "supports": "region_definition"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 3,
+          "quote": "There was a small region (34 \nvoxels) where damage predicted both AOS and aphasic errors \n(after treating the other behavior as a nuisance variable).",
+          "supports": "confounders"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "Finally, this study did not replicate previous work that has \ncredited the IFGpo with damage crucial for AOS.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 5,
+          "quote": "The IFGpo \naccounted for <1% of the AOS cluster (0.05%), with only \n0.14% damage to this ROI; however, the IFGpo accounted \nfor 2.23% of the aphasia severity cluster, with 33.69% IFGpo \ndamage associated with aphasia.",
+          "supports": "statistics"
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "regions/left_ifg_pars_opercularis.md",
+    "entry_sha256": "32faa17c8d81a30212f76fec0bedf41479eca6be74cd67b70874b75fc623f47f"
+  },
+  {
+    "path": "regions/left_arcuate_fasciculus_slf.md",
+    "finding": "f1",
+    "citation": "@Biondo2024",
+    "review": {
+      "reviewer": "model:qwen3.8:27b",
+      "reviewed_on": "2026-12-07",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "Disconnection of both the left superior longitudinal fasciculus (SLF) and the arcuate fasciculus (AF) was associated with impaired comprehension of sentences containing object extraction.",
+    "source_passages": [
+      {
+        "section": "Local model source check; original PDF",
+        "page": 4,
+        "quote": "Materials and methods\nParticipants and measures\nParticipants included 131 individuals (32 females and 99 \nmales) who sustained a single left hemisphere stroke at least \n6 months before being tested and scanned.",
+        "supports": "sample"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "The Toolkit is based on the HCP-842 atlas, \nwhich was built by using high-resolution diffusion MRI \ndata collected from 842 healthy participants.66 Each par­\nticipant’s lesion and the atlas’ tracts were first embedded \nin the same space to identify the subset of streamlines that \npass through the lesion-occupied volume.",
+        "supports": "region_definition"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "All LSM analyses were implemented with the freely \navailable CLSM Matlab package.72\nTract disconnection analyses\nTo evaluate the impact of tract-level disconnection \nseverity on auditory sentence comprehension, we performed \nPearson correlations analyses, Bonferroni corrected for the \nnumber of tracts (alpha = 0.0038).",
+        "supports": "statistics"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 10,
+        "quote": "Interestingly, the disconnection of the left \nSLF and AF only affected the comprehension of certain types \nof complex sentence structures: the disconnection of the SLF \nimpacted the comprehension of sentences with subject extrac­\ntion, while the disconnection of both the SLF and the AF af­\nfected the comprehension of sentences containing object \nextraction.",
+        "supports": "claim"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 13,
+        "quote": "Also, although \nthe CYCLE-R controls for a number of linguistic variables \nacross sentence types (e.g. word frequency), other variables \nare not controlled (e.g. sentence length), thus limiting the \nability of creating controlled minimal pairs.9 Another limita­\ntion is that our disconnection analyses relied on indirect \nmeasures of structural disconnection, as diffusion tensor im­\naging data were only available for a subset of participants.",
+        "supports": "limitation"
+      },
+      {
+        "section": "Local model source check; original PDF",
+        "page": 7,
+        "quote": "Indirect structural disconnection mapping\nThe Lesion Quantification Toolkit54 was used to model \nthe effects of each lesion on the typical white matter con­\nnectome to estimate the degree of white matter tract dis­\nconnection.",
+        "supports": "method"
+      },
+      {
+        "page": 13,
+        "quote": "This study, while illuminating the neural correlates of syn­\ntactic comprehension, has a number of specific limitations. \nThe current study utilized the CYCLE-R, which was devel­\noped to test comprehension on a wide range of syntactic \nstructures but has a small number of test stimuli per subtest \nand a non-exhaustive set of sentence types. Also, although \nthe CYCLE-R controls for a number of linguistic variables \nacross sentence types (e.g. word frequency), other variables \nare not controlled (e.g. sentence length), thus limiting the \nability of creating controlled minimal pairs.9 Another limita­\ntion is that our disconnection analyses relied on indirect \nmeasures of structural disconnection, as diffusion tensor im­\naging data were only available for a subset of participants. \nDiffusion tensor imaging data collection is now a part of \nour standard protocol, and we hope we can offer more reli­\nable diffusion tensor imaging–based disconnection analyses \nin the future.",
+        "supports": "limitation",
+        "section": "PDF source check, 2026-12-07 repair"
+      },
+      {
+        "page": 14,
+        "quote": "Finally, the generalizability of these findings is subject to \ncertain limitations related to the specific population studied. \nFuture research should aim to test such finer-grained levels of \nsyntactic complexity in more diverse populations. For in­\nstance, conducting similar studies in non-English speaking \npopulations would help determine if our findings are consist­\nent across languages with different syntactic structures and \nlinguistic features.",
+        "supports": "limitation",
+        "section": "PDF source check, 2026-12-07 repair"
+      },
+      {
+        "page": 7,
+        "quote": "Two of 131 participants \ndid not have accuracy scores for the subject extraction and \nobject extraction sentence groups. Pairwise deletion was \nchosen to preserve as much information as possible for \neach analysis.",
+        "supports": "sample",
+        "section": "PDF source check, 2026-12-07 repair"
+      },
+      {
+        "page": 10,
+        "quote": "Interestingly, the disconnection of the left \nSLF and AF only affected the comprehension of certain types \nof complex sentence structures: the disconnection of the SLF \nimpacted the comprehension of sentences with subject extrac­\ntion, while the disconnection of both the SLF and the AF af­\nfected the comprehension of sentences containing object \nextraction. Comprehension of passive sentences was not sig­\nnificantly affected by the disconnection of any dorsal tracts.",
+        "supports": "claim",
+        "section": "PDF source check, 2026-12-07 repair"
+      }
+    ],
+    "original_entry_sha256": "126f827265d2bf3209187b4ed0f176d1400a224de83722c90ea9a792b0b9e337",
+    "original_finding": {
+      "id": "f1",
+      "target": "syntactic_processing",
+      "target_kind": "impairment",
+      "claim": "Disconnection of both the left superior longitudinal fasciculus (SLF) and the arcuate fasciculus (AF) was associated with impaired comprehension of sentences containing object extraction.",
+      "direction": "likely",
+      "relationship": "correlational",
+      "method": "disconnectome",
+      "sample": {
+        "n": 129,
+        "population": "left-hemisphere stroke survivors from a cohort of 131; two lacked subject- and object-extraction accuracy scores and analyses used pairwise deletion",
+        "phase": "chronic",
+        "time_post_onset": "at least 6 months",
+        "cohort": "Biondo2024"
+      },
+      "statistics": {
+        "threshold": "P < 0.0038",
+        "effect_size": "not_reported"
+      },
+      "confounders_controlled": [],
+      "confounders_not_controlled": [],
+      "region_definition": {
+        "kind": "atlas",
+        "description": "HCP-842 atlas streamlines"
+      },
+      "author_limitations": [
+        "small number of CYCLE-R items per subtest and non-exhaustive sentence types",
+        "sentence length not controlled",
+        "no error-type information for detailed error-based analyses",
+        "generalizability limited by the studied population, including language",
+        "tract-disconnection results use indirect atlas-based estimates because participant diffusion imaging was only available for a subset"
+      ],
+      "evidence_quality": "cohort",
+      "strength": "moderate",
+      "notes": "Separate Pearson correlations related each tract's atlas-estimated disconnection to comprehension; the claim does not imply a combined-tract interaction or causal effect. SLF disconnection also related to subject extraction, whereas neither dorsal tract significantly related to passive comprehension. The object-extraction analysis has 129 available accuracy scores, derived from 131 participants minus the two reported missing scores; the full study cohort was 131. Lesion-size adjustment reported for LSM must not be attributed to these simple tract correlations.",
+      "outcome_timing": {
+        "type": "single_point",
+        "interval": "at least 6 months post-stroke"
+      },
+      "imaging_details": {
+        "reference_space": "other",
+        "reference_space_detail": "MNI (exact variant unspecified). standard MNI space with a 2-mm isovoxel resolution",
+        "atlases_used": [
+          "HCP-842 atlas"
+        ]
+      },
+      "lesion_mapping": {
+        "analysis": "not_reported",
+        "n_analysed": 129,
+        "lesion_volume_correction": "none",
+        "multiple_comparisons": "bonferroni"
+      },
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-19",
+        "paper_section": "Main PDF, local model source check",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "model_source_check_not_human_review",
+          "paper_completeness_pending"
+        ]
+      },
+      "citation": "@Biondo2024",
+      "source_passages": [
+        {
+          "section": "Local model source check; original PDF",
+          "page": 4,
+          "quote": "Materials and methods\nParticipants and measures\nParticipants included 131 individuals (32 females and 99 \nmales) who sustained a single left hemisphere stroke at least \n6 months before being tested and scanned.",
+          "supports": "sample"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "The Toolkit is based on the HCP-842 atlas, \nwhich was built by using high-resolution diffusion MRI \ndata collected from 842 healthy participants.66 Each par­\nticipant’s lesion and the atlas’ tracts were first embedded \nin the same space to identify the subset of streamlines that \npass through the lesion-occupied volume.",
+          "supports": "region_definition"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "All LSM analyses were implemented with the freely \navailable CLSM Matlab package.72\nTract disconnection analyses\nTo evaluate the impact of tract-level disconnection \nseverity on auditory sentence comprehension, we performed \nPearson correlations analyses, Bonferroni corrected for the \nnumber of tracts (alpha = 0.0038).",
+          "supports": "statistics"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 10,
+          "quote": "Interestingly, the disconnection of the left \nSLF and AF only affected the comprehension of certain types \nof complex sentence structures: the disconnection of the SLF \nimpacted the comprehension of sentences with subject extrac­\ntion, while the disconnection of both the SLF and the AF af­\nfected the comprehension of sentences containing object \nextraction.",
+          "supports": "claim"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 13,
+          "quote": "Also, although \nthe CYCLE-R controls for a number of linguistic variables \nacross sentence types (e.g. word frequency), other variables \nare not controlled (e.g. sentence length), thus limiting the \nability of creating controlled minimal pairs.9 Another limita­\ntion is that our disconnection analyses relied on indirect \nmeasures of structural disconnection, as diffusion tensor im­\naging data were only available for a subset of participants.",
+          "supports": "limitation"
+        },
+        {
+          "section": "Local model source check; original PDF",
+          "page": 7,
+          "quote": "Indirect structural disconnection mapping\nThe Lesion Quantification Toolkit54 was used to model \nthe effects of each lesion on the typical white matter con­\nnectome to estimate the degree of white matter tract dis­\nconnection.",
+          "supports": "method"
+        },
+        {
+          "page": 13,
+          "quote": "This study, while illuminating the neural correlates of syn­\ntactic comprehension, has a number of specific limitations. \nThe current study utilized the CYCLE-R, which was devel­\noped to test comprehension on a wide range of syntactic \nstructures but has a small number of test stimuli per subtest \nand a non-exhaustive set of sentence types. Also, although \nthe CYCLE-R controls for a number of linguistic variables \nacross sentence types (e.g. word frequency), other variables \nare not controlled (e.g. sentence length), thus limiting the \nability of creating controlled minimal pairs.9 Another limita­\ntion is that our disconnection analyses relied on indirect \nmeasures of structural disconnection, as diffusion tensor im­\naging data were only available for a subset of participants. \nDiffusion tensor imaging data collection is now a part of \nour standard protocol, and we hope we can offer more reli­\nable diffusion tensor imaging–based disconnection analyses \nin the future.",
+          "supports": "limitation",
+          "section": "PDF source check, 2026-12-07 repair"
+        },
+        {
+          "page": 14,
+          "quote": "Finally, the generalizability of these findings is subject to \ncertain limitations related to the specific population studied. \nFuture research should aim to test such finer-grained levels of \nsyntactic complexity in more diverse populations. For in­\nstance, conducting similar studies in non-English speaking \npopulations would help determine if our findings are consist­\nent across languages with different syntactic structures and \nlinguistic features.",
+          "supports": "limitation",
+          "section": "PDF source check, 2026-12-07 repair"
+        },
+        {
+          "page": 7,
+          "quote": "Two of 131 participants \ndid not have accuracy scores for the subject extraction and \nobject extraction sentence groups. Pairwise deletion was \nchosen to preserve as much information as possible for \neach analysis.",
+          "supports": "sample",
+          "section": "PDF source check, 2026-12-07 repair"
+        },
+        {
+          "page": 10,
+          "quote": "Interestingly, the disconnection of the left \nSLF and AF only affected the comprehension of certain types \nof complex sentence structures: the disconnection of the SLF \nimpacted the comprehension of sentences with subject extrac­\ntion, while the disconnection of both the SLF and the AF af­\nfected the comprehension of sentences containing object \nextraction. Comprehension of passive sentences was not sig­\nnificantly affected by the disconnection of any dorsal tracts.",
+          "supports": "claim",
+          "section": "PDF source check, 2026-12-07 repair"
+        }
+      ],
+      "edits": [
+        {
+          "by": "agent:codex",
+          "date": "2026-12-07",
+          "fields": [
+            "author_limitations",
+            "source_passages",
+            "sample",
+            "lesion_mapping.n_analysed",
+            "notes"
+          ],
+          "note": "Verified CC BY PDF Methods, Results, Fig. 3 and limitations; pending independent review."
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "regions/left_arcuate_fasciculus_slf.md",
+    "entry_sha256": "7355adf01521f33e59726e75494d1043cf98155952bd7c503f03298db32fea42"
+  },
+  {
+    "path": "regions/brocas_area.md",
+    "finding": "f2",
+    "citation": "@Bates2003",
+    "review": {
+      "reviewer": "model:qwen4:latest",
+      "reviewed_on": "2026-12-08",
+      "tier": "A",
+      "extractor": "model:gemma4:31b"
+    },
+    "claim": "Broca's area is not especially important for fluency once lesions to the insula have been accounted for",
+    "source_passages": [
+      {
+        "section": "Original source P3-S1-C6",
+        "page": 3,
+        "quote": "These maps\nshowed that the anterior insula is critical for fluency, independent\nof Broca’s area (Fig. 2a), whereas Broca’s area is not especially\nimportant for fluency once lesions to the insula have been\naccounted for (Fig. 2b).",
+        "supports": "claim"
+      },
+      {
+        "section": "Original source P3-S1-C4",
+        "page": 3,
+        "quote": "Based\non anatomical criteria, we identified central voxels in four a priori\nROIs: Broca’s area, the anterior insula, Wernicke’s area and the\nmiddle temporal gyrus.",
+        "supports": "method"
+      },
+      {
+        "section": "Original source P3-S1-C5",
+        "page": 3,
+        "quote": "We constructed four maps factoring out\nthe effects of these voxels by carrying out analyses of covariance\n(ANCOVAs) at all other voxels using the state (intact or lesioned)\nof each voxel of interest as the covariates (Fig. 2).",
+        "supports": "method"
+      },
+      {
+        "section": "Original source P2-S1-C11",
+        "page": 2,
+        "quote": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P2-S2-C6",
+        "page": 2,
+        "quote": "Patients were tested\nat least one year after stroke.",
+        "supports": "sample"
+      },
+      {
+        "section": "Original source P2-S1-C13",
+        "page": 2,
+        "quote": "For this reason, we focused on\nthe fluency and auditory comprehension subtests of a standard\nassessment tool, the Western Aphasia Battery (WAB)6.",
+        "supports": "method"
+      },
+      {
+        "section": "Original source P3-S1-C1",
+        "page": 3,
+        "quote": "In lesion studies, an area may emerge as relevant either because\nit has a direct causal role or because of a diaschitic effect involving\nhighly correlated lesions some distance away.",
+        "supports": "confounders"
+      },
+      {
+        "section": "Figure 2 Legend",
+        "page": 2,
+        "quote": "One-tailed P-values are plotted.",
+        "supports": "statistics"
+      }
+    ],
+    "original_entry_sha256": "b4a56b111177d2ffa16e9540d9462c092bc022554e743beddd9a7e63ea66dd0c",
+    "original_finding": {
+      "id": "f2",
+      "target_audit": {
+        "status": "behaviour_label_present",
+        "category": "behaviour_or_language_construct",
+        "original_target": "speech_fluency",
+        "reason": "Label names a behaviour or language construct; its exact operational definition and measurement still need source review.",
+        "audited_on": "2026-11-25",
+        "scope": "Published metadata and linked excerpts; no new model pass or human approval"
+      },
+      "outcome_measurement": {
+        "status": "identified",
+        "instruments": [
+          {
+            "name": "Western Aphasia Battery (WAB) fluency subtest"
+          }
+        ],
+        "note": "Fluency scores reflect a combination of articulatory, word-finding and sentence-production skills."
+      },
+      "target": "speech_fluency",
+      "target_kind": "impairment",
+      "claim": "Broca's area is not especially important for fluency once lesions to the insula have been accounted for",
+      "direction": "no_effect",
+      "relationship": "correlational",
+      "method": "VLSM",
+      "sample": {
+        "n": 101,
+        "population": "left-hemisphere-injured stroke patients who showed some degree of speech or language impairment",
+        "phase": "chronic",
+        "time_post_onset": "at least one year after stroke"
+      },
+      "statistics": {
+        "threshold": "one-tailed P-values"
+      },
+      "confounders_controlled": [
+        "lesion state of the anterior insula (as covariate in ANCOVA)"
+      ],
+      "confounders_not_controlled": [
+        "diaschitic effects involving highly correlated lesions some distance away"
+      ],
+      "region_definition": {
+        "kind": "not_reported",
+        "description": "Central voxels in an a priori ROI for Broca's area based on anatomical criteria."
+      },
+      "author_limitations": [],
+      "evidence_quality": "cohort",
+      "strength": "weak",
+      "notes": "Exposure measurement: Patient lesion overlap with a predefined ROI for Broca's area. Analysis performed using ANCOVA factoring out the state of the anterior insula.",
+      "imaging_details": {
+        "reference_space": "not_reported",
+        "atlases_used": []
+      },
+      "lesion_mapping": {
+        "analysis": "region_based",
+        "lesion_volume_correction": "not_reported"
+      },
+      "citation": "@Bates2003",
+      "source_passages": [
+        {
+          "section": "Original source P3-S1-C6",
+          "page": 3,
+          "quote": "These maps\nshowed that the anterior insula is critical for fluency, independent\nof Broca’s area (Fig. 2a), whereas Broca’s area is not especially\nimportant for fluency once lesions to the insula have been\naccounted for (Fig. 2b).",
+          "supports": "claim"
+        },
+        {
+          "section": "Original source P3-S1-C4",
+          "page": 3,
+          "quote": "Based\non anatomical criteria, we identified central voxels in four a priori\nROIs: Broca’s area, the anterior insula, Wernicke’s area and the\nmiddle temporal gyrus.",
+          "supports": "method"
+        },
+        {
+          "section": "Original source P3-S1-C5",
+          "page": 3,
+          "quote": "We constructed four maps factoring out\nthe effects of these voxels by carrying out analyses of covariance\n(ANCOVAs) at all other voxels using the state (intact or lesioned)\nof each voxel of interest as the covariates (Fig. 2).",
+          "supports": "method"
+        },
+        {
+          "section": "Original source P2-S1-C11",
+          "page": 2,
+          "quote": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P2-S2-C6",
+          "page": 2,
+          "quote": "Patients were tested\nat least one year after stroke.",
+          "supports": "sample"
+        },
+        {
+          "section": "Original source P2-S1-C13",
+          "page": 2,
+          "quote": "For this reason, we focused on\nthe fluency and auditory comprehension subtests of a standard\nassessment tool, the Western Aphasia Battery (WAB)6.",
+          "supports": "method"
+        },
+        {
+          "section": "Original source P3-S1-C1",
+          "page": 3,
+          "quote": "In lesion studies, an area may emerge as relevant either because\nit has a direct causal role or because of a diaschitic effect involving\nhighly correlated lesions some distance away.",
+          "supports": "confounders"
+        },
+        {
+          "section": "Figure 2 Legend",
+          "page": 2,
+          "quote": "One-tailed P-values are plotted.",
+          "supports": "statistics"
+        }
+      ],
+      "provenance": {
+        "extracted_by": "model:gemma4:31b",
+        "extracted_on": "2026-11-20",
+        "paper_section": "Main paper; qualitative core draft",
+        "confidence": "medium",
+        "flags": [
+          "human_approval_pending",
+          "paper_completeness_pending"
+        ],
+        "source_repaired_by": "model:gemma4:31b"
+      },
+      "edits": [
+        {
+          "by": "model:gemma4:31b",
+          "date": "2026-12-07",
+          "reason": "Whole-PDF source completion; see logs/auto_review/repairs/brocas_area__Bates2003__R011/20261207T155951927089Z.json"
+        },
+        {
+          "by": "model:gemma4:31b",
+          "date": "2026-12-08",
+          "reason": "Whole-PDF source completion; see logs/auto_review/repairs/brocas_area__Bates2003__R011/20261207T160318210197Z.json"
+        }
+      ],
+      "review": {
+        "reviewer": "model:qwen4:latest",
+        "reviewed_on": "2026-12-08",
+        "tier": "A",
+        "extractor": "model:gemma4:31b"
+      }
+    },
+    "held_path": "drafts/regions/brocas_area__human_audit_20261208_f2.md",
+    "entry_sha256": "17662e7ecfc8717661cad35910b6bf485012e273947dbaad701d802538645ff1"
+  },
+  {
+    "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U008.json",
+    "finding": "U008",
+    "citation": "@DYS_31f56cd51be9caa1",
+    "reviewer": "model:qwen3.8:27b",
+    "claim": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+    "source_passages": [
+      {
+        "quote": "\nthere was no significant difference in the gender between dysphagia and no dysphagia patients\n(OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+        "page": 6,
+        "supports": "claim",
+        "source_id": "P6-S1-C1"
+      },
+      {
+        "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+        "page": 2,
+        "supports": "method",
+        "source_id": "P2-S1-C10"
+      }
+    ],
+    "original_entry_sha256": "a394f53f350a39a4fd2b1ee3cfc990769c25674b5ea5e03165e1e88c7390f460",
+    "original_finding": {
+      "id": "U008",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U008",
+      "source_status": "approved",
+      "source_id": "gender",
+      "source_kind": "predictor",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
+      "proposal_label": "gender → dysphagia",
+      "claim": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "clinical_statement_status": "unverified",
+      "clinical_statement_sources": {
+        "text": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+        "result_ids": [
+          "P6-S1-C1"
+        ],
+        "population_ids": [],
+        "timing_ids": [],
+        "comparison_ids": [
+          "P6-S1-C1"
+        ],
+        "qualification_ids": [],
+        "missing_details": [
+          "population",
+          "timing"
+        ]
+      },
+      "draft_writing_provenance": {
+        "version": "dysphagia-draft-writing-v1",
+        "model": "gemma4:26b",
+        "source_unit_sha256": "e796e9f898fed24f0103f018e303080f021cb7afe3b52f14dac619180884c0a2",
+        "image_sources": [
+          {
+            "pdf_page": 2,
+            "sha256": "170647ae312b799ea11d403b88f06ee79d44ba83fc86a978c8eaf4073c9e5121"
+          },
+          {
+            "pdf_page": 6,
+            "sha256": "abd882d67346e26726d20b38dcd2342fcb5ad5c444191dd14a9e98bc7dfbfb42"
+          }
+        ],
+        "source_correction": {
+          "reviewer": "agent:codex",
+          "date": "2026-12-04",
+          "source_unit": "U008",
+          "approved": false
+        }
+      },
+      "source_check": {
+        "checked_by": "agent:codex source correction; not approval",
+        "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
+        "remaining": [],
+        "corrections": [
+          "agent:codex, 2026-12-04: Results pooled estimates and Figures 2–6 checked; abstract and repeated Results sentences consolidated. Retain null sex comparison. Assessment timing and instruments differ; no adjusted causality claimed. Publication bias belongs in quality context."
+        ]
+      },
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "\nthere was no significant difference in the gender between dysphagia and no dysphagia patients\n(OR = 1.07, 95%CI:0.91–1.27, P = 0.40, Fig 3).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C1"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: assessment timing",
+          "quote": "Study\nCountry\nSample\nsize\nCases of\ndysphagia\nSwallowing disorder assessment\ntool\nDysphagia evaluator\nTimepoint of dysphagia\nassessment\nBeharry\n2019\nNew\nZealand\n340\n81\nBDST\nNurse\n24 hours after admission to\nhospital\nCong 2012\nChina\n496\n103\nWST\nPhysician\nAt the admission to hospital\nFlowers\n2017\nCanada\n160\n76\nClinical symptom and tool\nassessment\nSLP\nWithin 14 days after stroke\nHao 2018\nChina\n177\n87\nSSA\nRehabilitation physician\n24 hours after admission to\nhospital\nHenke 2017\nGermany\n1442\n413\nTwo-step assessment of\nswallowing function\nSLP\n24 hours after admission to\nhospital\nHuang\n2007\nChina\n563\n75\nSwallowing disorders clinical\nscreening system\nPhysician\nDuring the hospital stay\nLapa 2017\nGermany\n59\n14\nClinical swallowing disorder\nassessment and FEES\nSLP\n24 hours after admission to\nhospital\nMeng 2021\nChina\n542\n202\nWST\nRehabilitation technician and stroke\nrehabilitation specialist nurse\n48 hours after admission to\nhospital\nRemesso\n2011\nBrazil\n596\n117\nBedside symptom assessment\nand tool assessment\nMedical team\nWithin 14 days after\nadmission to hospital\nYang 2018\nSouth\nKorea\n262\n15\nVFSS\nRehabilitation physician\nDuring the hospital stay\nNotes: SSA, standardized swallowing assessment; WST, water swallowing test; BDST, Burke Dysphagia Screening Test; VFSS, video fluoroscopy swallowing study; FEES,\nfiberoptic endoscopic evaluation of swallowing.\nhttps://doi.org/10.1371/journal.pone.0270096.t001\nTable 2.",
+          "page": 5,
+          "source_id": "P5-S1-C8"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "There was no significant\ndifference in the gender between dysphagia and no dysphagia patients (OR = 1.07, 95%\nCI:0.91–1.27, P = 0.40).",
+          "page": 1,
+          "source_id": "P1-S1-C8"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U008/20261207T134503170430Z-normalized.json",
+        "source_digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the null result and the observational nature of the study."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes the variation in assessment tools and timing, which is a key limitation of the meta-analysis."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim is a complete and accurate summary of the gender finding."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim have been verified against the source text."
+          }
+        }
+      },
+      "paper": {
+        "citation": "@DYS_31f56cd51be9caa1",
+        "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+        "id": "DYS-31f56cd51be9caa1",
+        "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+        "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "annotation_passages_placed": 14,
+        "annotation_passages_missed": 0
+      },
+      "publication": {
+        "chapter": "dysphagia",
+        "approved_at": "2026-12-07T13:45:03.959051+00:00",
+        "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+      }
+    },
+    "held_path": "chapters/dysphagia/in_review/DYS_31f56cd51be9caa1/U008.json",
+    "entry_sha256": "c58cbf7131141ceb2ef0b6a0061ba54f17ddc0b57d4d88ac71dc93aa095297b2"
+  },
+  {
+    "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U007.json",
+    "finding": "U007",
+    "citation": "@DYS_31f56cd51be9caa1",
+    "reviewer": "model:qwen3.8:27b",
+    "claim": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+    "source_passages": [
+      {
+        "quote": "The results showed that the\nrisk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50,\nP<0.001, Fig 2).",
+        "page": 5,
+        "supports": "claim",
+        "source_id": "P5-S1-C3"
+      }
+    ],
+    "original_entry_sha256": "1dece4b7a376350768199059a8e6d9772e2e804048a40f90e510dd1c2dc7958c",
+    "original_finding": {
+      "id": "U007",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U007",
+      "source_status": "approved",
+      "source_id": "elder age",
+      "source_kind": "predictor",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "risk of dysphagia",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
+      "proposal_label": "elder age → risk of dysphagia",
+      "claim": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "clinical_statement_status": "unverified",
+      "clinical_statement_sources": {
+        "text": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+        "result_ids": [
+          "P5-S1-C3"
+        ],
+        "population_ids": [],
+        "timing_ids": [],
+        "comparison_ids": [
+          "P5-S1-C3"
+        ],
+        "qualification_ids": [],
+        "missing_details": [
+          "population",
+          "timing"
+        ]
+      },
+      "draft_writing_provenance": {
+        "version": "dysphagia-draft-writing-v1",
+        "model": "gemma4:26b",
+        "source_unit_sha256": "f8d667aa9f4499599b431ba1e89a4991b78eb52ed8842823c305edf6b2400889",
+        "image_sources": [
+          {
+            "pdf_page": 5,
+            "sha256": "327e7013c5220452fc80453cf1c7dc8720b80f7d6efb27917e813fb59dcc89a4"
+          }
+        ],
+        "source_correction": {
+          "reviewer": "agent:codex",
+          "date": "2026-12-04",
+          "source_unit": "U007",
+          "approved": false
+        }
+      },
+      "source_check": {
+        "checked_by": "agent:codex source correction; not approval",
+        "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
+        "remaining": [],
+        "corrections": [
+          "agent:codex, 2026-12-04: Results pooled estimates and Figures 2–6 checked; abstract and repeated Results sentences consolidated. Retain null sex comparison. Assessment timing and instruments differ; no adjusted causality claimed. Publication bias belongs in quality context."
+        ]
+      },
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "positive",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "The results showed that the\nrisk of dysphagia was higher in stroke patients with elder age (SMD = 0.42, 95%CI:0.34–0.50,\nP<0.001, Fig 2).",
+          "page": 5,
+          "supports": "claim",
+          "source_id": "P5-S1-C3"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "Results\nA total of 10 studies involving 4637 ischemic stroke patients were included, 1183(25.51%)\npatients had dysphagia after stroke.",
+          "page": 1,
+          "source_id": "P1-S1-C6"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: stroke population",
+          "quote": "The synthesized outcomes showed that elder age\n(SMD = 0.42, 95%CI:0.34–0.50), hypertension (OR = 1.96, 95%CI:1.48–2.61), diabetes\n(OR = 1.83, 95%CI:1.47–2.28), brainstem stroke (OR = 2.12, 95%CI:1.45–3.09) were asso-\nciated with dysphagia in patients with ischemic stroke (all P<0.05).",
+          "page": 1,
+          "source_id": "P1-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_detected",
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T130449754661Z.json",
+        "source_digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+        "resolutions": {
+          "table_result_scope": {
+            "confirmed": true,
+            "note": "The result corresponds to the 'Age and dysphagia after stroke' section on Page 5 and Figure 2 on Page 6."
+          },
+          "interpretation": {
+            "confirmed": true,
+            "note": "The finding correctly interprets the SMD as an association and acknowledges the observational nature of the data."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The finding correctly notes that assessment tools and timing varied across the included studies, as detailed in Table 1."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The finding is consistent with the paper's conclusions and does not omit material conflicting evidence."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "The numerical values and context match the source text."
+          }
+        }
+      },
+      "paper": {
+        "citation": "@DYS_31f56cd51be9caa1",
+        "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+        "id": "DYS-31f56cd51be9caa1",
+        "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+        "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "annotation_passages_placed": 14,
+        "annotation_passages_missed": 0
+      },
+      "publication": {
+        "chapter": "dysphagia",
+        "approved_at": "2026-12-07T13:04:50.390768+00:00",
+        "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+      }
+    },
+    "held_path": "chapters/dysphagia/in_review/DYS_31f56cd51be9caa1/U007.json",
+    "entry_sha256": "fae4c28171753851e5202d4ea87e163dad876554f704df6af633dbd09a251f73"
+  },
+  {
+    "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U011.json",
+    "finding": "U011",
+    "citation": "@DYS_31f56cd51be9caa1",
+    "reviewer": "model:qwen3.8:27b",
+    "claim": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+    "source_passages": [
+      {
+        "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+        "page": 6,
+        "supports": "claim",
+        "source_id": "P6-S1-C5"
+      },
+      {
+        "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+        "page": 6,
+        "supports": "claim",
+        "source_id": "P6-S1-C7"
+      },
+      {
+        "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+        "page": 8,
+        "supports": "method",
+        "source_id": "P8-S2-C4"
+      },
+      {
+        "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+        "page": 2,
+        "supports": "method",
+        "source_id": "P2-S1-C10"
+      }
+    ],
+    "original_entry_sha256": "69a09b28de39f2a07cacc06a9c85aa8a440cf1b711ea76e8bf53793538282534",
+    "original_finding": {
+      "id": "U011",
+      "source_path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+      "source_status": "approved",
+      "source_id": "diabetes",
+      "source_kind": "predictor",
+      "citation": "@DYS_31f56cd51be9caa1",
+      "target": "dysphagia",
+      "target_kind": "impairment",
+      "clinical_source_kind": "predictor",
+      "proposal_label": "diabetes → dysphagia",
+      "claim": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+      "clinical_statement_status": "unverified",
+      "clinical_statement_sources": {
+        "text": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
+        "result_ids": [
+          "P6-S1-C5",
+          "P6-S1-C7"
+        ],
+        "population_ids": [],
+        "timing_ids": [],
+        "comparison_ids": [
+          "P6-S1-C5",
+          "P6-S1-C7"
+        ],
+        "qualification_ids": [],
+        "missing_details": [
+          "population",
+          "timing"
+        ]
+      },
+      "draft_writing_provenance": {
+        "version": "dysphagia-draft-writing-v1",
+        "model": "gemma4:26b",
+        "source_unit_sha256": "427045f6583f25e9cef7f1299efb1ca8ba65b8163aa1e56ccb559d774818f9c5",
+        "image_sources": [
+          {
+            "pdf_page": 2,
+            "sha256": "170647ae312b799ea11d403b88f06ee79d44ba83fc86a978c8eaf4073c9e5121"
+          },
+          {
+            "pdf_page": 6,
+            "sha256": "abd882d67346e26726d20b38dcd2342fcb5ad5c444191dd14a9e98bc7dfbfb42"
+          },
+          {
+            "pdf_page": 8,
+            "sha256": "f83f9b5c3b88dc23473d114bcb1831cd55f9f7a05ed3a9e053e4ae0a9e1779e7"
+          }
+        ],
+        "source_correction": {
+          "reviewer": "agent:codex",
+          "date": "2026-12-04",
+          "source_unit": "U011",
+          "approved": false
+        }
+      },
+      "source_check": {
+        "checked_by": "agent:codex source correction; not approval",
+        "scope": "Existing extracted evidence and original page images for this proposal. Whole-paper completeness still requires review.",
+        "remaining": [],
+        "corrections": [
+          "agent:codex, 2026-12-04: Results pooled estimates and Figures 2–6 checked; abstract and repeated Results sentences consolidated. Retain null sex comparison. Assessment timing and instruments differ; no adjusted causality claimed. Publication bias belongs in quality context."
+        ]
+      },
+      "clinical_holds": [],
+      "relationship": "association",
+      "direction": "not_stated",
+      "strength": "",
+      "source_passages": [
+        {
+          "quote": "Diabetes and dysphagia after stroke 4 studies [12, 14, 19, 20] evaluated the relationship\nbetween diabetes and dysphagia, and there was no statistical heterogeneity among the studies\n(I2 = 0, P = 0.99).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C5"
+        },
+        {
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "supports": "claim",
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+          "page": 8,
+          "supports": "method",
+          "source_id": "P8-S2-C4"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "method",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "outcome_measurement": {
+        "status": "needs_source_review",
+        "instruments": []
+      },
+      "measurement_details": [
+        {
+          "label": "Swallowing assessment: assessment method",
+          "quote": "The dys-\nphagia assessment tools used in the studies mainly included standardized swallowing assess-\nment (SSA), water swallowing test(WST), Burke Dysphagia Screening Test(BDST), video\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n3 / 14\n\n",
+          "page": 3,
+          "source_id": "P3-S2-C12"
+        },
+        {
+          "label": "Swallowing assessment: construct",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: scale version",
+          "quote": "The search\nPLOS ONE\nDysphagia & stroke\nPLOS ONE | https://doi.org/10.1371/journal.pone.0270096\nJune 16, 2022\n2 / 14\nNewcastle-Ottawa scale; OR, odds ratios; PRISMA,\npreferred reporting items for systematic reviews\nand meta-analyses; SMD, standardized mean\ndifferences; SSA, standardized swallowing\nassessment; VFSS, video fluoroscopy swallowing\nstudy; WST, water swallowing test.\n\n",
+          "page": 2,
+          "source_id": "P2-S2-C9"
+        },
+        {
+          "label": "Swallowing assessment: metric",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: unit of analysis",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: denominator",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Swallowing assessment: stroke population",
+          "quote": "The characteristics of included studies\nOf the 10 included studies [12–21], a total of 4637 ischemic stroke patients were involved, and\n1183(25.51%) patients had dysphagia after stroke.",
+          "page": 3,
+          "source_id": "P3-S2-C10"
+        },
+        {
+          "label": "Predictor or grouping measurement: construct",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        },
+        {
+          "label": "Predictor or grouping measurement: metric",
+          "quote": "The results showed\nthat the risk of dysphagia was higher in stroke patients with diabetes (OR = 1.83, 95%CI:1.47–\n2.28, P<0.001, Fig 5).",
+          "page": 6,
+          "source_id": "P6-S1-C7"
+        }
+      ],
+      "proposal_origin": "current_study",
+      "proposal_result": "reported_not_detected",
+      "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+      "review": {
+        "reviewer": "model:qwen3.8:27b",
+        "reviewed_on": "2026-12-07",
+        "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U011/20261207-whitespace-normalized.json",
+        "source_digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+        "resolutions": {
+          "interpretation": {
+            "confirmed": true,
+            "note": "The claim correctly interprets the statistical association as non-causal and observational."
+          },
+          "measurement": {
+            "confirmed": true,
+            "note": "The claim correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis."
+          },
+          "completeness": {
+            "confirmed": true,
+            "note": "The claim captures the main finding regarding diabetes without omitting relevant context or conflicting evidence."
+          },
+          "extraction_checks": {
+            "confirmed": true,
+            "note": "All numbers in the claim match the source text exactly."
+          }
+        }
+      },
+      "paper": {
+        "citation": "@DYS_31f56cd51be9caa1",
+        "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+        "id": "DYS-31f56cd51be9caa1",
+        "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+        "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "annotation_passages_placed": 14,
+        "annotation_passages_missed": 0
+      },
+      "publication": {
+        "chapter": "dysphagia",
+        "approved_at": "2026-12-07T13:45:42.127731+00:00",
+        "source_pdf_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74"
+      }
+    },
+    "held_path": "chapters/dysphagia/in_review/DYS_31f56cd51be9caa1/U011.json",
+    "entry_sha256": "628b90cbc5b62952a6c9ad966856f9b834b661644fc5646e0b433c8b4c7c0fa1"
+  }
+]

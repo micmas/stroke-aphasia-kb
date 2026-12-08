@@ -21,7 +21,7 @@ units: score 0–30 (lower = more severe)
 typical_range: 0–30; cut-off for aphasia ≤28; mild-to-moderate range 14–28 in this
   sample
 direction_of_severity: lower_is_worse
-status: approved
+status: in_review
 review_tier: legacy
 created_by: agent:claude-sonnet-4-6
 created_on: 2026-05-06
@@ -189,6 +189,9 @@ notes: 'Lazar et al. 2010 (Stroke) is a 4-page paper using n=21 mild-to-moderate
   Method coded as behavioral_only; imaging: none for this finding.'
 reviewer: auto-reviewer
 reviewed_on: '2026-05-06'
+audit_hold:
+  reason: Batch human audit remediation; source review required
+  date: '2026-12-08'
 ---
 # Initial aphasia severity as predictor of 90-day recovery (Lazar 2010)
 

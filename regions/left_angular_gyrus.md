@@ -184,43 +184,19 @@ findings:
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: accept_with_correction
+    submission: logs/auto_review/human_audits/2026-12-08/submission.json
+    corrected_by: agent:codex
+    source_sha256: 95c7ba0fbcae47fa0a2b9e4464989b20bd28acf6336150aaa28d95ac1d563b83
+    date: '2026-12-08'
+    correction_verified: true
+    automatic_eligibility_override: false
 source: extracted
-notes: 'PPA EXCLUSION: This paper includes both acute stroke (N=37 with imaging) and
-  primary progressive
-
-  aphasia (N=31 with imaging, N=138 behaviorally). Per extraction rules, PPA is a
-  non-stroke
-
-  etiology and is excluded from this draft. Only the acute stroke findings (Table
-  5) are extracted.
-
-  This is documented in provenance.flags on both findings.
-
-
-  The paper also reports left middle temporal gyrus associated with object naming
-  only (LASSO
-
-  value=−0.121, p=.397, not independently significant) and left insula + total lesion
-  volume
-
-  associated with action naming only. These are not independently statistically significant
-
-  findings and are partially covered in f2 notes above. If desired, a separate draft
-  for
-
-  left_middle_temporal_gyrus__Breining2022 and left_insula__Breining2022 could be
-  added.
-
-
-  Method coded as MLPA (multivariate lesion-symptom — LASSO regression) rather than
-  VLSM
-
-  (univariate). The MRICloud ROI pipeline is atlas-based not voxel-wise.
-
-
-  Citation info verified from paper: Aphasiology. 2022, Vol. 36, No. 6, 732–760.
-
-  DOI: 10.1080/02687038.2021.1907291'
+notes: Biondo2024 studied sentence comprehension in 131 chronic left-hemisphere stroke
+  survivors. This angular-gyrus result comes from lesion–symptom mapping, not the
+  separate white-matter disconnection analysis.
 reviewer: michele
 reviewed_on: '2026-05-06'
 last_reviewed: '2026-12-07'

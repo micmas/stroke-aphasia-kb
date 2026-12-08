@@ -1,0 +1,27 @@
+[
+  {
+    "path": "regions/left_angular_gyrus.md",
+    "status": "accepted_correction_verified",
+    "sha256": "6259705d58ad7d8fcd2a53e38d35cf3fc4435b04d4c7f42d0b235273898e52a2"
+  },
+  {
+    "path": "predictors/slt_dosage_auditory_comprehension.md",
+    "status": "accepted_correction_verified",
+    "sha256": "d720edac121e4bd5ced6c998768c5949456817733836561b802b734674633fb8"
+  },
+  {
+    "path": "impairments/subacute_naming_recovery.md",
+    "status": "accepted_correction_verified",
+    "sha256": "b7c40f91bb325dee3c25a1de0034adacfc878d1cb1c4de440c32e53ca93bcc9a"
+  },
+  {
+    "path": "chapters/dysphagia/approved/DYS_31f56cd51be9caa1/U009.json",
+    "status": "accepted_correction_verified",
+    "sha256": "efb0526cd53febdb788c3908951074cf145dfc3f51a00184c7bccdac815aad75"
+  },
+  {
+    "path": "predictors/slt_frequency_moderate_severe_aphasia.md",
+    "status": "human_pass_bound_to_unchanged_finding",
+    "sha256": "4f233c82241dd0049f14ffe14b1b7f4b6fb38c05f93113ffd37aa5b3067b68c2"
+  }
+]

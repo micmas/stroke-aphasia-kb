@@ -3,7 +3,7 @@ schema_version: 2.8
 id: left_ifg_pars_opercularis
 name: Left IFG Pars Opercularis (Broca's area, dorsal stream hub)
 kind: classical
-status: approved
+status: in_review
 review_tier: legacy
 created_by: agent:claude-sonnet-4-6
 created_on: 2026-05-06
@@ -144,6 +144,9 @@ source: draft
 reviewer: auto-reviewer
 reviewed_on: '2026-05-06'
 last_reviewed: '2026-12-07'
+audit_hold:
+  reason: Batch human audit remediation; source review required
+  date: '2026-12-08'
 ---
 # Left IFG Pars Opercularis — Fridriksson 2018 Anatomy (RLSM + CLSM)
 

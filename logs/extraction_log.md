@@ -876,3 +876,5 @@ add an `EXTRACTED` line for every run.
 2026-12-07 | MODEL-APPROVED | @Benghanem2019 | initial_aphasia_severity | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 24745bd683c51b0d6ebfbbb4b60c652b6befcc71db1a0cdba4d1747ded1b12ac
 2026-12-07 | MODEL-APPROVED | @Gilbert2025 | acute_pm_deficit | reviewer: model:qwen3.8:27b | extractor: model:gemma4:31b | tier: A | operation: 408236cc2a6f55b2fa3a83364216748f6c969c34885b71c3b552e47feceb64ff
 2026-12-07 | MODEL-APPROVED | @Fang2025 | canonical_non_canonical_comprehension_association | reviewer: model:qwen4:latest | extractor: model:gemma4:31b | tier: A | operation: c9ec57e2e3ff4496a48d7d10572782e4bd023e2e4f4729416bcf7308c5578e1a
+
+2026-12-08 | AUDIT | fail | first 20 model approvals | human submission: Michele (4 conditional accepts, 1 pass); remediation classification: agent:codex | 5 inspected and reconciled; 15 require human review | automatic approval paused | logs/auto_review/human_audits/2026-12-08/reconciliation.json
