@@ -5,11 +5,25 @@ ROOT=Path(__file__).resolve().parents[1]
 def load_export(path):
     data=json.loads(path.read_text())
     return json.loads(''.join((path.parent/p).read_text() for p in data['parts'])) if data.get('_kb_json_parts') else data
+def approval_totals(findings):
+    """Count canonical approved findings, never requests, held records or model checks."""
+    approved=[f for f in findings if f.get('source_status')=='approved']
+    counts={'human':0,'automatic':0,'unreported':0}
+    for f in approved:
+        kind=f.get('review_kind')
+        if kind not in ('human','model'):
+            reviewer=str((f.get('review') or {}).get('reviewer') or f.get('reviewer') or '')
+            kind='model' if reviewer.startswith('model:') else 'human' if reviewer.startswith('human:') else None
+        counts['automatic' if kind=='model' else 'human' if kind=='human' else 'unreported']+=1
+    return {'approved_findings':len(approved),
+            'approved_papers':len({f['citation'] for f in approved if f.get('citation')}),
+            'approved_by_kind':counts}
+
 def build(portal,root=ROOT):
     kb=load_export(portal/'export/stroke-aphasia-kb-drafts.json')
     bindings=json.loads((portal/'drafts.json').read_text())['drafts']
     manifest=json.loads((portal/'manifest.json').read_text())
-    if not bindings: raise ValueError('Current source bindings required')
+    if not isinstance(bindings,dict): raise ValueError('Current source bindings required')
     drafts=[{'id':path,'digest':b['digest'],'findings':b['findings']} for path,b in bindings.items()]
     records=[];settled=[]
     for folder in ['inbox','applied']:
@@ -20,11 +34,11 @@ def build(portal,root=ROOT):
                 records.append({k:r.get(k) for k in ['kind','id','reviewer','submitted','draft_digest','verdict','stage','decision','per_finding']})
     for path,b in bindings.items():
         for r in b.get('reviews',[]):
+            if not str(r.get('by','')).startswith('human:'):continue
             if r.get('stale') or r.get('reviewed_digest')!=b['digest']:continue
             records.append({'id':path,'kind':'verdict','draft_digest':b['digest'],'reviewer':str(r.get('by','')).removeprefix('human:'),'submitted':r.get('date',''),'verdict':'agree_defer','per_finding':r.get('findings',[])})
-    approved=[f for f in kb['findings'] if f.get('source_status')=='approved']
     draft_papers={f.get('citation') for f in kb['findings'] if f.get('source_path') in bindings and f.get('citation')}
-    result={'draft_papers':len(draft_papers) if draft_papers else None,'chapter':'aphasia','updated_at':manifest['built'],'drafts':drafts,'records':records,'settled':settled,'approvers':manifest.get('approvers',[]),'approved_findings':len(approved),'approved_papers':len({f['citation'] for f in approved})}
+    result={'draft_papers':len(draft_papers),'chapter':'aphasia','updated_at':manifest['built'],'drafts':drafts,'records':records,'settled':settled,'approvers':manifest.get('approvers',[]),**approval_totals(kb['findings'])}
     # Outside the static site: this contains private reviewer identifiers.
     out=portal.parent/'review-progress.json';out.write_text(json.dumps(result,ensure_ascii=False));return out
 if __name__=='__main__':

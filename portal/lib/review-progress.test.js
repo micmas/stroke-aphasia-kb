@@ -33,3 +33,15 @@ test('successive partial assessments retain earlier finding decisions',()=>{
  const a=record('b',{draft_digest:'v2',verdict:'agree_defer'}),b=record('b',{draft_digest:'v2',submitted:'2026-12-02T02:00:00Z',verdict:'agree_defer',per_finding:[{id:'f2',verdict:'unsure'}]});
  assert.equal(reviewSummary(baseline,[a,b]).assessment_submitted,1);
 });
+
+test('published approval totals follow the baseline, not submitted requests; holds remove approvals',()=>{
+ const kinds={human:3,automatic:4,unreported:0,private_reviewer:'SECRET'};
+ const result=reviewSummary({...baseline,approved_by_kind:kinds},[record()]);
+ assert.deepEqual(result.approved_by_kind,{human:3,automatic:4,unreported:0});
+ assert.equal(result.approved_findings,7);
+ assert.equal(result.approval_requested,1);
+ assert.ok(!JSON.stringify(result).includes('SECRET'));
+ const held=reviewSummary({...baseline,approved_findings:6,approved_by_kind:{human:3,automatic:3,unreported:0}});
+ assert.equal(held.approved_by_kind.automatic,3);
+ assert.equal(reviewSummary(baseline).approved_by_kind,null);
+});
