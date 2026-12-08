@@ -1,0 +1,435 @@
+draft_path: drafts/predictors/slt_dosage_auditory_comprehension__Brady2022__R008.md
+runs:
+- draft_sha256: 395e4557fdc051202b419810cce91f0cc4fbfd6d8e74f2cad7435016b5d8b589
+  run_id: 1
+  timestamp: '2026-12-07T18:00:02+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 5/5 quotes (100%) — exact 5
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: All quoted passages are verbatim and the claim, n=550, and dosage
+        thresholds (14/20/50 h) match p.5 exactly; correlational/likely framing and
+        weak strength are faithful. However, the authors' own material caveats — exploratory,
+        hypothesis-generating analysis with risk of false positive/negative findings,
+        highly selected participants, unavailable pre-randomization SLT data — are
+        not recorded.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: false
+        omissions: Authors state the analysis is exploratory and hypothesis-generating
+          with 'a risk of false negative and positive findings' requiring confirmatory
+          replication, that it 'reflects highly selected participants', and that 'Pre-randomization
+          SLT and language change data were unavailable'; none of these are recorded
+          in author_limitations or notes.
+        concern: Claim is verbatim from p.5 and Table 1 (working-age 20-to-50 SLT-h,
+          6.1 [1.8, 10.4], IPD 59; older 20-to-50, 5.8 [1.3, 10.2], IPD 34) is consistent
+          with it. Sample n=550 (AAT-TT, 16 RCTs) matches. Direction/relationship
+          and weak strength are appropriate for an associational subgroup result.
+          Only the limitation set is incomplete.
+        verdict: disagree
+      numeric_evidence: &id002
+      - finding_id: f1
+        field: claim
+        claim_number: '14'
+        source_number: '14'
+        matches: true
+        page: 5
+        source_quote: Working-age participants’ auditory comprehension gains were
+          greatest for 20–50 SLT-h (with similar gains for 14–20 h); older participants’
+          significant gains were only observed for > 20 SLT-h.
+      - finding_id: f1
+        field: claim
+        claim_number: '20'
+        source_number: '20'
+        matches: true
+        page: 5
+        source_quote: Working-age participants’ auditory comprehension gains were
+          greatest for 20–50 SLT-h (with similar gains for 14–20 h); older participants’
+          significant gains were only observed for > 20 SLT-h.
+      - finding_id: f1
+        field: claim
+        claim_number: '50'
+        source_number: '50'
+        matches: true
+        page: 5
+        source_quote: Working-age participants’ auditory comprehension gains were
+          greatest for 20–50 SLT-h (with similar gains for 14–20 h); older participants’
+          significant gains were only observed for > 20 SLT-h.
+      - finding_id: f1
+        field: sample.n
+        claim_number: '550'
+        source_number: '550'
+        matches: true
+        page: 5
+        source_quote: functional communication (AAT-SSC 533 IPD; 14 RCTs); and auditory
+          comprehension (AAT-TT 550 IPD; 16 RCTs).
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"All quoted\
+      \ passages are verbatim and the claim, n=550, and dosage thresholds (14/20/50\
+      \ h) match p.5 exactly; correlational/likely framing and weak strength are faithful.\
+      \ However, the authors' own material caveats — exploratory, hypothesis-generating\
+      \ analysis with risk of false positive/negative findings, highly selected participants,\
+      \ unavailable pre-randomization SLT data — are not recorded.\",\n  \"per_finding\"\
+      : [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"\
+      passage_supports_field\": true,\n      \"relationship_faithful\": true,\n  \
+      \    \"strength_fair\": true,\n      \"numbers_match\": true,\n      \"limitations_captured\"\
+      : false,\n      \"omissions\": \"Authors state the analysis is exploratory and\
+      \ hypothesis-generating with 'a risk of false n"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - defer
+    - null
+    vote_reviews:
+    - parsed:
+        overall_verdict: defer
+        rationale: All quoted passages are verbatim and the claim, n=550, and dosage
+          thresholds (14/20/50 h) match p.5 exactly; correlational/likely framing
+          and weak strength are faithful. However, the authors' own material caveats
+          — exploratory, hypothesis-generating analysis with risk of false positive/negative
+          findings, highly selected participants, unavailable pre-randomization SLT
+          data — are not recorded.
+        per_finding: *id001
+        numeric_evidence: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: All five quotes verify verbatim and the claim, n=550, confounders
+          and dosage thresholds match the text. However, the authors' further stated
+          caveats ("highly selected participants"; "hypothesis generating approach
+          carries a risk of false negative and positive findings") and Table 1's subgroup
+          estimates/IPD counts for this cell are unrecorded, and sample.time_post_onset
+          holds the measurement window, not post-onset timing.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: false
+          omissions: 'Table 1 estimates/IPD for this exact cell (working-age 20-to-50:
+            6.1 [1.8, 10.4], IPD 59(6); >65y 20-to-50: 5.8 [1.3, 10.2], IPD 34(7))
+            left untranscribed; statistics field empty. Authors also state the meta-synthesis
+            "reflects highly selected participants" and that the "hypothesis generating
+            approach carries a risk of false negative and positive findings" — neither
+            recorded. sample.time_post_onset records the baseline-to-first-follow-up
+            window rather than post-onset timing.'
+          concern: Quotes and numbers are accurate; the claim is faithfully associational
+            and strength=weak is conservative. Deferral rests on incomplete limitation
+            capture and untranscribed Table 1 estimates/IPD counts for the age subgroups,
+            plus the mislabelled time_post_onset field.
+          verdict: disagree
+        numeric_evidence:
+        - finding_id: f1
+          field: claim
+          claim_number: '14'
+          source_number: '14'
+          matches: true
+          page: 5
+          source_quote: Working-age participants’ auditory comprehension gains were
+            greatest for 20–50 SLT-h (with similar gains for 14–20 h); older participants’
+            significant gains were only observed for > 20 SLT-h.
+        - finding_id: f1
+          field: claim
+          claim_number: '20'
+          source_number: '20'
+          matches: true
+          page: 5
+          source_quote: gains were greatest for 20–50 SLT-h (with similar gains for
+            14–20 h); older participants’ significant gains were only observed for
+            > 20 SLT-h.
+        - finding_id: f1
+          field: claim
+          claim_number: '50'
+          source_number: '50'
+          matches: true
+          page: 5
+          source_quote: Working-age participants’ auditory comprehension gains were
+            greatest for 20–50 SLT-h (with similar gains for 14–20 h)
+        - finding_id: f1
+          field: sample.n
+          claim_number: '550'
+          source_number: '550'
+          matches: true
+          page: 5
+          source_quote: and auditory comprehension (AAT-TT 550 IPD; 16 RCTs).
+      problems: []
+      error: null
+    - parsed: null
+      problems:
+      - transport error
+      error: Output limit reached without a final answer (15,593 thinking tokens).
+        The run is incomplete; reduce the task size or explicitly increase the output
+        allowance.
+    unanimous: false
+    guardrails:
+    - votes disagreed or were incomplete (['defer', 'defer'] over 3 run(s)) — no override
+      applied
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: cbb9748ca808b964de0405737315233fac90c8b42b4ed45e32012db507c10c43
+  run_id: 2
+  timestamp: '2026-12-07T18:05:08+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 8/8 quotes (100%) — exact 8
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: All eight quoted passages appear verbatim on the cited pages and
+        support their tagged fields. The claim reproduces the paper's dosage sentence
+        exactly (20–50, 14–20, >20 SLT-h); n=550 AAT-TT IPD matches p.5; Table 1 estimates
+        in notes match. Correlational/likely/weak are conservative and consistent
+        with the authors' exploratory framing.
+      per_finding: &id003
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: Abstract notes dosage associations were broadly similar across age
+          groups; the recorded claim is still a faithful restatement of the specific
+          Results sentence.
+        verdict: agree
+      numeric_evidence: &id004
+      - finding_id: f1
+        field: claim
+        claim_number: '14'
+        source_number: '14'
+        matches: true
+        page: 5
+        source_quote: Working-age participants’ auditory comprehension gains were
+          greatest for 20–50 SLT-h (with similar gains for 14–20 h)
+      - finding_id: f1
+        field: claim
+        claim_number: '20'
+        source_number: '20'
+        matches: true
+        page: 5
+        source_quote: older participants’ significant gains were only observed for
+          > 20 SLT-h.
+      - finding_id: f1
+        field: claim
+        claim_number: '50'
+        source_number: '50'
+        matches: true
+        page: 5
+        source_quote: gains were greatest for 20–50 SLT-h (with similar gains for
+          14–20 h)
+      - finding_id: f1
+        field: sample.n
+        claim_number: '550'
+        source_number: '550'
+        matches: true
+        page: 5
+        source_quote: and auditory comprehension (AAT-TT 550 IPD; 16 RCTs).
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"All eight\
+      \ quoted passages appear verbatim on the cited pages and support their tagged\
+      \ fields. The claim reproduces the paper's dosage sentence exactly (20–50, 14–20,\
+      \ >20 SLT-h); n=550 AAT-TT IPD matches p.5; Table 1 estimates in notes match.\
+      \ Correlational/likely/weak are conservative and consistent with the authors'\
+      \ exploratory framing.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\"\
+      ,\n      \"passage_present\": true,\n      \"passage_supports_field\": true,\n\
+      \      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n  \
+      \    \"numbers_match\": true,\n      \"limitations_captured\": true,\n     \
+      \ \"omissions\": \"\",\n      \"concern\": \"Abstract notes dosage associations\
+      \ were broadly similar across age groups; the recorded claim is still a faithful\
+      \ restatement"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: All eight quoted passages appear verbatim on the cited pages and
+          support their tagged fields. The claim reproduces the paper's dosage sentence
+          exactly (20–50, 14–20, >20 SLT-h); n=550 AAT-TT IPD matches p.5; Table 1
+          estimates in notes match. Correlational/likely/weak are conservative and
+          consistent with the authors' exploratory framing.
+        per_finding: *id003
+        numeric_evidence: *id004
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All eight quoted passages appear verbatim in the text layer and
+          support their tagged fields. The claim reproduces the paper's own dosage
+          sentence for auditory comprehension; n=550 matches the AAT-TT IPD count;
+          the exploratory/hypothesis-generating framing justifies weak strength and
+          correlational (non-causal) labelling.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: claim
+          claim_number: '14'
+          source_number: '14'
+          matches: true
+          page: 5
+          source_quote: Working-age participants’ auditory comprehension gains were
+            greatest for 20–50 SLT-h (with similar gains for 14–20 h)
+        - finding_id: f1
+          field: claim
+          claim_number: '20'
+          source_number: '20'
+          matches: true
+          page: 5
+          source_quote: older participants’ significant gains were only observed for
+            > 20 SLT-h.
+        - finding_id: f1
+          field: claim
+          claim_number: '50'
+          source_number: '50'
+          matches: true
+          page: 5
+          source_quote: Working-age participants’ auditory comprehension gains were
+            greatest for 20–50 SLT-h (with similar gains for 14–20 h)
+        - finding_id: f1
+          field: sample.n
+          claim_number: '550'
+          source_number: '550'
+          matches: true
+          page: 5
+          source_quote: and auditory comprehension (AAT-TT 550 IPD; 16 RCTs).
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All quoted passages appear verbatim; the claim reproduces the paper's
+          own dosage sentence for auditory comprehension by age group. Sample n=550
+          (AAT-TT, 16 RCTs) and Table 1 estimates in notes match. Correlational/likely
+          labelling and weak strength are conservative and consistent with the authors'
+          exploratory, hypothesis-generating framing.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: none material
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: claim
+          claim_number: '14'
+          source_number: '14'
+          matches: true
+          page: 5
+          source_quote: Working-age participants’ auditory comprehension gains were
+            greatest for 20–50 SLT-h (with similar gains for 14–20 h); older participants’
+            significant gains were only observed for > 20 SLT-h.
+        - finding_id: f1
+          field: claim
+          claim_number: '20'
+          source_number: '20'
+          matches: true
+          page: 5
+          source_quote: gains were greatest for 20–50 SLT-h (with similar gains for
+            14–20 h); older participants’ significant gains were only observed for
+            > 20 SLT-h.
+        - finding_id: f1
+          field: claim
+          claim_number: '50'
+          source_number: '50'
+          matches: true
+          page: 5
+          source_quote: Working-age participants’ auditory comprehension gains were
+            greatest for 20–50 SLT-h (with similar gains for 14–20 h)
+        - finding_id: f1
+          field: sample.n
+          claim_number: '550'
+          source_number: '550'
+          matches: true
+          page: 5
+          source_quote: functional communication (AAT-SSC 533 IPD; 14 RCTs); and auditory
+            comprehension (AAT-TT 550 IPD; 16 RCTs).
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T18:05:08+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

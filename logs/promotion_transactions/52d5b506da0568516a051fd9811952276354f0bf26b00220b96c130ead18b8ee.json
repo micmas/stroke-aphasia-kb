@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/slt_dosage_auditory_comprehension__final_human_audit_20261208.md",
+  "canonical": "predictors/slt_dosage_auditory_comprehension.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "19d0a6b9dc755f924accfa148875c7bc40db5996d031eac05b58d9c5598d9081",
+  "before": null,
+  "after": "65e84b5665cffb21f8d5d0b076848872f85b6f3922a28ba9fc247c20757b6956",
+  "line": "2026-12-08 | APPROVED | @Brady2022 | slt_dosage_auditory_comprehension | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

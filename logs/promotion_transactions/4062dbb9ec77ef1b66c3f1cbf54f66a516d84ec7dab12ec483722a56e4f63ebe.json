@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/phonology_pca_factor__final_human_audit_20261208.md",
+  "canonical": "predictors/phonology_pca_factor.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "6010376785026003372f1c182d1512a2269eb1d5b04fb40680cd7eb76930d86b",
+  "before": null,
+  "after": "58f1d90430494d1da317652223b50048167964b17cdd85a7819da11673979c61",
+  "line": "2026-12-08 | APPROVED | @Akkad2023 | phonology_pca_factor | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

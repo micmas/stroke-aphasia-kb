@@ -1,0 +1,173 @@
+draft_path: drafts/predictors/fluency_comprehension_map_correlation__Bates2003__R014.md
+runs:
+- draft_sha256: a31732f6a29211e37a4e40f10a340ab57eadc1c0763a16d03340d8f69ae48067
+  run_id: 1
+  timestamp: '2026-12-07T15:58:30+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 6/6 quotes (100%) — exact 6
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: All six passages appear verbatim on pp.2–3 and support their tagged
+        fields. n=101, r=0.59 and ~35% variance overlap match the text exactly. The
+        paper frames this as a correlative map comparison ('correlative techniques'),
+        so correlational/likely is faithful; VLSM is the correct method for this analysis.
+        Strength 'weak' is conservative, not overstated. No author-stated limitation
+        weakens this specific correlation.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: ''
+        verdict: agree
+      numeric_evidence: &id002
+      - finding_id: f1
+        field: sample.n
+        claim_number: '101'
+        source_number: '101'
+        matches: true
+        page: 2
+        source_quote: We analyzed data on speech fluency and language comprehension
+          for 101 left-hemisphere-injured stroke patients who showed some degree of
+          speech or language impairment.
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"All six\
+      \ passages appear verbatim on pp.2–3 and support their tagged fields. n=101,\
+      \ r=0.59 and ~35% variance overlap match the text exactly. The paper frames\
+      \ this as a correlative map comparison ('correlative techniques'), so correlational/likely\
+      \ is faithful; VLSM is the correct method for this analysis. Strength 'weak'\
+      \ is conservative, not overstated. No author-stated limitation weakens this\
+      \ specific correlation.\",\n  \"per_finding\": [\n    {\n      \"id\": \"f1\"\
+      ,\n      \"passage_present\": true,\n      \"passage_supports_field\": true,\n\
+      \      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n  \
+      \    \"numbers_match\": true,\n      \"limitations_captured\": true,\n     \
+      \ \"omissions\": \"\",\n      \"concern\": \"\",\n      \"verdict\": \"agree\"\
+      \n    }\n  ],\n  \"numer"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: All six passages appear verbatim on pp.2–3 and support their tagged
+          fields. n=101, r=0.59 and ~35% variance overlap match the text exactly.
+          The paper frames this as a correlative map comparison ('correlative techniques'),
+          so correlational/likely is faithful; VLSM is the correct method for this
+          analysis. Strength 'weak' is conservative, not overstated. No author-stated
+          limitation weakens this specific correlation.
+        per_finding: *id001
+        numeric_evidence: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All six quoted passages appear verbatim (pp. 2–3) and support their
+          tagged fields. n=101, r=0.59, ~35% variance overlap all match. The paper
+          frames this as a map-correlation with hedged 'can, to some extent, predict'
+          language; correlational/likely and VLSM method are faithful. Strength 'weak'
+          is conservative, not overstated. No contradicting result or material author
+          caveat omitted.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: r=0.59 is carried in notes rather than statistics.effect; threshold
+            for the underlying maps (P=0.05, Bonferroni) is not for the correlation
+            itself, so 'not_reported' is acceptable.
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '101'
+          source_number: '101'
+          matches: true
+          page: 2
+          source_quote: We analyzed data on speech fluency and language comprehen-sion
+            for 101 left-hemisphere-injured stroke patients who showed some degree
+            of speech or language impairment.
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All six quoted passages appear verbatim on the cited pages and
+          support their tagged fields. n=101, r=0.59, ~35% variance overlap, and 'at
+          least one year after stroke' match the text. The paper itself frames the
+          map correlation as suggestive/predictive, so correlational + likely + weak
+          strength is faithful and conservative. No contradicting result or stated
+          limitation specific to this analysis was omitted.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: The recorded author_limitations item ('core language functions
+            common to both measures') is an author interpretation rather than a stated
+            limitation, but the paper offers no specific caveat for this map-correlation
+            analysis (the diaschisis caveat concerns individual lesion-region interpretation),
+            so nothing material is missing. Threshold 'not_reported' is correct for
+            the correlation analysis itself; the P=0.05/Bonferroni thresholds reported
+            in Fig. 1 apply to the underlying maps, not this correlation.
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '101'
+          source_number: '101'
+          matches: true
+          page: 2
+          source_quote: We analyzed data on speech fluency and language comprehen-
+            sion for 101 left-hemisphere-injured stroke patients who showed some degree
+            of speech or language impairment.
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T15:58:30+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review
