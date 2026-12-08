@@ -70,3 +70,18 @@ def test_correction_schema_uses_kb_imaging_vocab_without_guessing_template():
     jsonschema.validate([{'modality':'T1'}],schema['imaging_details']['properties']['modalities'])
     jsonschema.validate(46,schema['lesion_mapping']['properties']['n_analysed'])
     assert 'other' in reference['enum'] and 'MNI152' in reference['enum']
+
+
+def test_resolution_schema_requires_evidence_pages_even_when_not_applicable():
+    import jsonschema
+    finding = dict(id='f1', citation='@Test', target='language', target_kind='impairment', strength='weak')
+    flag = 'not_transcribed:lesion_mapping'
+    schema = repair.correction_schema(finding, [flag])['properties']['resolutions']['properties'][flag]
+    resolution = dict(resolved=True, pages=[], note='The behavioral analysis used language scores only; the Methods describe no lesion mapping for this analysis.')
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(resolution, schema)
+    resolution['pages'] = [4]
+    jsonschema.validate(resolution, schema)
+    resolution['pages'] = [0]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(resolution, schema)

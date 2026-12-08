@@ -68,7 +68,7 @@ def correction_schema(finding, required):
         fields['source_passages']['items']['type']='object'
         fields['source_passages']['items']['required']=list(props)
     finding_schema=obj(fields)
-    resolution=obj(dict(resolved=dict(type='boolean'),pages=dict(type='array',items=dict(type='integer',minimum=1)),
+    resolution=obj(dict(resolved=dict(type='boolean'),pages=dict(type='array',minItems=1,items=dict(type='integer',minimum=1)),
         note=dict(type='string',minLength=60)))
     return obj(dict(decision=dict(enum=['ready','defer']),reason=dict(type='string'),
         resolutions=obj({flag:resolution for flag in required}),corrected_finding=finding_schema))
@@ -148,6 +148,9 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         'not reported and unknown; never turn missing transcription into a claim that a paper did not report it. '
         'Keep nulls and sensitivity results. If any material issue is unresolved, return defer. '
         'Resolve EVERY listed preparation flag with a source-specific explanation and PDF page number(s). '
+        'A not-applicable or not-reported resolution still needs the actual Methods or Results pages inspected, '
+        'and an explanation of why that field is inapplicable or unavailable for this specific analysis. '
+        'Never leave pages empty or invent a page to satisfy the schema; defer if source support is unavailable. '
         'For proposed_concept flags, verify the unchanged target construct actually corresponds to the tested outcome. '
         'Keep exact source quotations with correct physical PDF pages. Do not include provenance or review approvals '
         'in corrected_finding; the caller preserves provenance and records your role. Return JSON: '
