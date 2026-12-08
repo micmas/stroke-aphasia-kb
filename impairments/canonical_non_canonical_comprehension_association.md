@@ -29,7 +29,8 @@ findings:
     population: right-handed native Mandarin speakers with subacute single left-hemisphere
       strokes and aphasia
     phase: mixed
-    time_post_onset: 1-6 months (mean 9.4 weeks)
+    time_post_onset: '4–20 weeks post-stroke; mean 9.4 weeks, SD 4.7. Eligibility:
+      within six months.'
   statistics:
     threshold: p < 0.001 (Bonferroni-Holm corrected)
   confounders_controlled: []
@@ -105,12 +106,27 @@ findings:
     date: '2026-12-07'
     reason: Whole-PDF source completion; see logs/auto_review/repairs/canonical_non_canonical_comprehension_association__Fang2025__R003/20261207T135409638138Z.json
   review:
-    reviewer: model:qwen4:latest
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen4:latest
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: accept_with_correction
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: logs/auto_review/human_audits/2026-12-08-completion/followup.json
+    source_sha256: b03d4e3907f66a45b11f94009eb4c6d8f3a05e006abd7f49d160ad223a8f2b30
+    reviewed_entry_sha256: c3f59ca593ec49c8a596a49f192cb40b91083d70bca0d3623b378859eb349d84
+    date: '2026-12-08'
+    corrected_by: agent:codex
+    correction_verified: true
+    automatic_resume: false
 schema_version: '2.8'
-status: in_review
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-23'
 relationship_review:
@@ -1225,12 +1241,9 @@ resolved_reviewer_marks:
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
   resolved_by: model:qwen4:latest
-reviewer: model:qwen4:latest
-reviewed_on: '2026-12-07'
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 review_tier: A
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
 ---
 # Source review required
 

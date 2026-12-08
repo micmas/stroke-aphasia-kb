@@ -1,0 +1,77 @@
+{
+  "kind": "chapter_review",
+  "chapter": "dysphagia",
+  "id": "dysphagia/DYS_31f56cd51be9caa1/U011",
+  "_record": "logs/auto_review/human_audits/2026-12-08-completion/U011-application.json",
+  "submitted": "2026-12-08T02:53:50.071Z",
+  "operator": "agent:codex",
+  "human_submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+  "review": {
+    "digest": "a567d7f63c581d01468b48832a3c7fb01d78e5f597555f589c785a59bb7a1db2",
+    "verdict": "approve",
+    "marks": [],
+    "rationale": "Apply source-bound human audit decision, preserving prior model provenance and accepted corrections. No claim of a new human whole-paper inventory.",
+    "findings": {
+      "U011": {
+        "verdict": "agree",
+        "passages": {
+          "0": "fine",
+          "1": "fine",
+          "2": "fine"
+        },
+        "edits": {},
+        "added": []
+      }
+    },
+    "resolutions": {
+      "interpretation": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The claim correctly interprets the statistical association as non-causal and observational. Human audit: Michele inspected this finding against the source pages and accepted the stated correction.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "measurement": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The claim correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis. Human audit: Michele inspected this finding against the source pages and accepted the stated correction.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "completeness": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The claim captures the main finding regarding diabetes without omitting relevant context or conflicting evidence. Human audit: Michele inspected this finding against the source pages and accepted the stated correction.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "extraction_checks": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): All numbers in the claim match the source text exactly. Human audit: Michele inspected this finding against the source pages and accepted the stated correction. Accepted repair: background excerpts are retained as background; actual pooling method is evidenced on page 3. The result classification is now reported_detected, consistent with OR 1.83 (1.47–2.28).",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "chapter_review",
+  "chapter": "dysphagia",
+  "id": "dysphagia/DYS_31f56cd51be9caa1/U008",
+  "_record": "logs/auto_review/human_audits/2026-12-08-completion/U008-application.json",
+  "submitted": "2026-12-08T02:53:50.071Z",
+  "operator": "agent:codex",
+  "human_submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+  "review": {
+    "digest": "1cf6a04b787b70a97e5f7ee33045300f2d25576527abeac05dfdd304bd6e69a6",
+    "verdict": "approve",
+    "marks": [],
+    "rationale": "Apply source-bound human audit decision, preserving prior model provenance and accepted corrections. No claim of a new human whole-paper inventory.",
+    "findings": {
+      "U008": {
+        "verdict": "agree",
+        "passages": {
+          "0": "fine",
+          "1": "fine"
+        },
+        "edits": {},
+        "added": []
+      }
+    },
+    "resolutions": {
+      "interpretation": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The claim correctly interprets the null result and the observational nature of the study. Human audit: Michele inspected this finding against the source pages and accepted the stated correction.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "measurement": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The claim correctly notes the variation in assessment tools and timing, which is a key limitation of the meta-analysis. Human audit: Michele inspected this finding against the source pages and accepted the stated correction.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "completeness": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The claim is a complete and accurate summary of the gender finding. Human audit: Michele inspected this finding against the source pages and accepted the stated correction.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "extraction_checks": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): All numbers in the claim have been verified against the source text. Human audit: Michele inspected this finding against the source pages and accepted the stated correction. Accepted repair: background excerpts are retained as background; actual pooling method is evidenced on page 3.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "chapter_review",
+  "chapter": "dysphagia",
+  "id": "dysphagia/DYS_31f56cd51be9caa1/U007",
+  "_record": "logs/auto_review/human_audits/2026-12-08-completion/U007-application.json",
+  "submitted": "2026-12-08T02:53:50.071Z",
+  "operator": "agent:codex",
+  "human_submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+  "review": {
+    "digest": "ddd10601a73205df4d59e123f3fdb360b5562419b21c07ccf08814d911d3d6db",
+    "verdict": "approve",
+    "marks": [],
+    "rationale": "Apply source-bound human audit decision, preserving prior model provenance and accepted corrections. No claim of a new human whole-paper inventory.",
+    "findings": {
+      "U007": {
+        "verdict": "agree",
+        "passages": {
+          "0": "fine"
+        },
+        "edits": {},
+        "added": []
+      }
+    },
+    "resolutions": {
+      "table_result_scope": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The result corresponds to the 'Age and dysphagia after stroke' section on Page 5 and Figure 2 on Page 6. Human audit: Michele inspected this finding against the source pages and accepted the existing claim.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "interpretation": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The finding correctly interprets the SMD as an association and acknowledges the observational nature of the data. Human audit: Michele inspected this finding against the source pages and accepted the existing claim.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "measurement": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The finding correctly notes that assessment tools and timing varied across the included studies, as detailed in Table 1. Human audit: Michele inspected this finding against the source pages and accepted the existing claim.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "completeness": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The finding is consistent with the paper's conclusions and does not omit material conflicting evidence. Human audit: Michele inspected this finding against the source pages and accepted the existing claim.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      },
+      "extraction_checks": {
+        "confirmed": true,
+        "note": "Prior independent model source check (model:qwen3.8:27b): The numerical values and context match the source text. Human audit: Michele inspected this finding against the source pages and accepted the existing claim.",
+        "preparation_by": "agent:codex",
+        "source_pages": [
+          3,
+          5,
+          6,
+          7,
+          10
+        ]
+      }
+    }
+  }
+}

@@ -878,3 +878,14 @@ add an `EXTRACTED` line for every run.
 2026-12-07 | MODEL-APPROVED | @Fang2025 | canonical_non_canonical_comprehension_association | reviewer: model:qwen4:latest | extractor: model:gemma4:31b | tier: A | operation: c9ec57e2e3ff4496a48d7d10572782e4bd023e2e4f4729416bcf7308c5578e1a
 
 2026-12-08 | AUDIT | fail | first 20 model approvals | human submission: Michele (4 conditional accepts, 1 pass); remediation classification: agent:codex | 5 inspected and reconciled; 15 require human review | automatic approval paused | logs/auto_review/human_audits/2026-12-08/reconciliation.json
+2026-12-08 | APPROVED | @Ali2021 | time_post_onset | reviewer: human:Michele | tier: A | operation: b2e52168406eb9e92cb558e2af8ee2c7e83796fb1518483aede9f9ccc1594653
+2026-12-08 | APPROVED | @Benghanem2019 | initial_aphasia_severity | reviewer: human:Michele | tier: A | operation: 2a9c044df8322ed272223298dba6dc5fdecdcba0305ceee159ee8f730aac9066
+2026-12-08 | APPROVED | @Akkad2023 | age_time_post_stroke_vbcm | reviewer: human:Michele | tier: A | operation: 5dd15378cd257dc80276ce21b9a272a1ff4cdd2b34f9cfb9bf0267b9dd71c62c
+2026-12-08 | APPROVED | @Basilakos2014 | words_per_minute | reviewer: human:Michele | tier: A | operation: f3bd7ff4f62739c9d5099928512951db621d3c9b5f79fbed40a58a151481f261
+2026-12-08 | APPROVED | @Fang2025 | canonical_non_canonical_comprehension_association | reviewer: human:Michele | tier: A | operation: ab4c69ab9594e9ff2325020b7ef54c1794dbdd30984145143ac2a032346a4f94
+2026-12-08 | APPROVED | @Gilbert2025 | acute_pm_deficit | reviewer: human:Michele | tier: A | operation: 7258d07807f81fbb345fedc9ddc0d8ec985646dc9369605ca0ad0ecde30d2bbb
+2026-12-08 | APPROVED | @Basilakos2015 | left_ifg_pars_opercularis | reviewer: human:Michele | tier: B | operation: e9484de17feda343db7b93f5cf3b1d31705ef4f476d1cf14ea1f1bfcf8b21386
+2026-12-08 | APPROVED | @Biondo2024 | left_arcuate_fasciculus_slf | reviewer: human:Michele | tier: B | operation: eee351e4680c6a7e2003b758c5021aca0db41f57e7f216b385a328ee787cf8ea
+2026-12-08 | APPROVED | @Bates2003 | brocas_area | reviewer: human:Michele | tier: A | operation: e2284c35dfbf969cb520491c984a9bfbf1cfd8ee2a9359a4b0c34f73aa2b4720
+
+2026-12-08 | HUMAN-AUDIT-RECONCILED | Michele | 12 source-bound decisions applied through promote.py/chapter_review; 3 batch findings remain held; automatic review remains paused | logs/auto_review/human_audits/2026-12-08-completion/reconciliation.json

@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/words_per_minute__human_audit_completion_20261208.md",
+  "canonical": "predictors/words_per_minute.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "8a003499d5746087a477165a3a53879cd028d017a89d933b1d5eaa074f3372b7",
+  "before": null,
+  "after": "d94be6ed516b35017380a777dfcc2f08d3835aa3df221303fb405d737d756c1a",
+  "line": "2026-12-08 | APPROVED | @Basilakos2014 | words_per_minute | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

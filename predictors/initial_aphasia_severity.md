@@ -21,21 +21,24 @@ units: score 0–30 (lower = more severe)
 typical_range: 0–30; cut-off for aphasia ≤28; mild-to-moderate range 14–28 in this
   sample
 direction_of_severity: lower_is_worse
-status: in_review
-review_tier: legacy
+status: approved
+review_tier: A
 created_by: agent:claude-sonnet-4-6
 created_on: 2026-05-06
 findings:
 - id: f1
   target: prognosis
   target_kind: prognosis
-  claim: A multivariate model combining the Aphasia Rapid Test at day 7 and a combined
-    imaging variable (infarct volume ≥ 50 ml or intersection index ≥ 20% in the left
-    temporo-parietal white matter) correctly classified 89% of patients for good aphasia
-    outcome (AHS 0-2) at 3 months.
+  claim: In the 73-person development cohort, a stepwise logistic-regression model
+    combining ART at day 7 with MRI-derived infarct volume ≥50 mL or temporoparietal
+    white-matter intersection ≥20% correctly classified 89% of patients as having
+    good (AHS 0–2) versus poor aphasia outcome at three months. This was in-sample
+    performance.
   direction: likely
   relationship: correlational
-  method: behavioral_only
+  method:
+  - behavioral_only
+  - structural_MRI
   sample:
     n: 73
     population: patients with ischemic stroke in the left middle cerebral artery territory
@@ -46,9 +49,7 @@ findings:
   statistics:
     threshold: not_reported
     effect_size: 89% accuracy
-  confounders_controlled:
-  - Aphasia Rapid Test at day 7
-  - infarct volume ≥ 50 ml or intersection index ≥ 20%
+  confounders_controlled: []
   confounders_not_controlled:
   - amount of Speech and Language Therapy
   region_definition:
@@ -61,7 +62,12 @@ findings:
   - missing data reduced sample size to one-third of eligible patients
   evidence_quality: cohort
   strength: moderate
-  notes: The model explained 62.8% of the variance.
+  notes: 'Stepwise logistic regression with clinical and MRI predictors: ART at day
+    7 and the combined imaging variable. These predictors are not a general confounder-adjustment
+    set. The model explained 62.8% of variance. Overall classification: 41/46 good
+    plus 24/27 poor outcomes (65/73). The paper internally differs: Table 1 gives
+    47 good outcomes while the model paragraph gives 46; this discrepancy is retained,
+    not reconciled by assumption. Independent validation is needed.'
   outcome_timing:
     type: follow-up
     interval: 3 months
@@ -158,10 +164,25 @@ findings:
       \ by \nindependent out-of-sample studies, as an external validation."
     supports: limitation
   review:
-    reviewer: model:qwen3.8:27b
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen3.8:27b
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: accept_with_correction
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: null
+    source_sha256: de74f7cd268421bddcb9fb6c0342ce9097101bb93fa6984b50ad91bc1fcc285b
+    reviewed_entry_sha256: d3b8c05ff6b20ea8b1420a0c8074e0dea22e679aa40f130d4a7ce93ff1ad0b81
+    date: '2026-12-08'
+    corrected_by: agent:codex
+    correction_verified: true
+    automatic_resume: false
 source: curated
 last_reviewed: '2026-12-07'
 notes: 'Lazar et al. 2010 (Stroke) is a 4-page paper using n=21 mild-to-moderate aphasic
@@ -187,11 +208,8 @@ notes: 'Lazar et al. 2010 (Stroke) is a 4-page paper using n=21 mild-to-moderate
   paper.
 
   Method coded as behavioral_only; imaging: none for this finding.'
-reviewer: auto-reviewer
-reviewed_on: '2026-05-06'
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 ---
 # Initial aphasia severity as predictor of 90-day recovery (Lazar 2010)
 

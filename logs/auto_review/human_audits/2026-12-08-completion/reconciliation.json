@@ -1,0 +1,85 @@
+{
+  "human_reviewer": "Michele",
+  "operator": "agent:codex",
+  "date": "2026-12-08T02:53:50.071Z",
+  "approved_findings": 12,
+  "aphasia": 9,
+  "dysphagia": 3,
+  "remaining_batch_findings": 3,
+  "automatic_resume": false,
+  "prior_model_reviews_preserved": true,
+  "fang_followup": "followup.json",
+  "approvals": [
+    {
+      "source": "predictors/time_post_onset.md",
+      "canonical": "predictors/time_post_onset.md",
+      "after_sha256": "fa5ac19a63bfcc9f38cde60c9d983817a6a3d26874200c9cb35c1f539519e75f",
+      "decision": "pass"
+    },
+    {
+      "source": "predictors/initial_aphasia_severity.md",
+      "canonical": "predictors/initial_aphasia_severity.md",
+      "after_sha256": "f314858cd6a39e08df109fa18c1f01bd88ca0dfec1da8138ab4e85c825eaa7d0",
+      "decision": "accept_with_correction"
+    },
+    {
+      "source": "predictors/age_time_post_stroke_vbcm.md",
+      "canonical": "predictors/age_time_post_stroke_vbcm.md",
+      "after_sha256": "e2921f192ad9e20ab8189a3adc708e69a3a78f1048f5f15bba2fe11f435b82a7",
+      "decision": "pass"
+    },
+    {
+      "source": "predictors/words_per_minute.md",
+      "canonical": "predictors/words_per_minute.md",
+      "after_sha256": "d94be6ed516b35017380a777dfcc2f08d3835aa3df221303fb405d737d756c1a",
+      "decision": "pass"
+    },
+    {
+      "source": "impairments/canonical_non_canonical_comprehension_association.md",
+      "canonical": "impairments/canonical_non_canonical_comprehension_association.md",
+      "after_sha256": "9b70bda24d7b04dd0b40bfcb7b790a8306218344ff19cb87dd70a9dcf7e918bb",
+      "decision": "accept_with_correction"
+    },
+    {
+      "source": "impairments/acute_pm_deficit.md",
+      "canonical": "impairments/acute_pm_deficit.md",
+      "after_sha256": "287abbb88517f6c99ef053bf9ae3fb5d33242740ca3d65d1ef61d6192cbf3a3b",
+      "decision": "pass"
+    },
+    {
+      "source": "regions/left_ifg_pars_opercularis.md",
+      "canonical": "regions/left_ifg_pars_opercularis.md",
+      "after_sha256": "813cf6d394dd97f0d1a6b9d414727f588efe5faca48f1f51e1cb77fc62b7960c",
+      "decision": "accept_with_correction"
+    },
+    {
+      "source": "regions/left_arcuate_fasciculus_slf.md",
+      "canonical": "regions/left_arcuate_fasciculus_slf.md",
+      "after_sha256": "c00828fe7ddd49b081567a9f28c7acfa8b589541811381dba799f6ea4786d3e8",
+      "decision": "pass"
+    },
+    {
+      "source": "drafts/regions/brocas_area__human_audit_20261208_f2.md",
+      "canonical": "regions/brocas_area.md",
+      "after_sha256": "c533e3b527f092f50a53f100d0c0ec74f2bc37ad37cfa8d4f4d8da7fbf7420de",
+      "decision": "accept_with_correction"
+    }
+  ],
+  "remaining": [
+    {
+      "path": "predictors/phonology_pca_factor.md",
+      "citation": "@Akkad2023",
+      "finding": "f1"
+    },
+    {
+      "path": "predictors/fluency_comprehension_map_correlation.md",
+      "citation": "@Bates2003",
+      "finding": "f1"
+    },
+    {
+      "path": "predictors/semantic_component.md",
+      "citation": "@Akkad2023",
+      "finding": "f1"
+    }
+  ]
+}

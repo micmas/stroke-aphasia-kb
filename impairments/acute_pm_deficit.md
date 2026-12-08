@@ -64,11 +64,13 @@ findings:
     elsewhere in the paper do not apply to these comparisons. Table 2 uses outcome-specific
     denominators after removal of outliers.'
   imaging_details:
-    reference_space: MNI
+    reference_space: other
     atlases_used:
     - Schaefer-Yeo Atlas
     - AAL
     - Harvard-Oxford subcortical atlas
+    reference_space_detail: MNI; specific template not reported in this record. Imaging
+      is not used for this behavioural group comparison.
   lesion_mapping: {}
   citation: '@Gilbert2025'
   source_passages:
@@ -185,12 +187,27 @@ findings:
       analysed denominators, and replace the abstract claim quote with the full Results
       paragraph including the 15-min measure.
   review:
-    reviewer: model:qwen3.8:27b
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen3.8:27b
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: pass
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: null
+    source_sha256: d59d4244e03d6511de1087e4b8e6f9623244898d6e93fc4aa64d77da86d510d9
+    reviewed_entry_sha256: 5aafcdacf5ce87b930c7df687e46830fdd22ae8ba63570a3e857332ae2fd5a76
+    date: '2026-12-08'
+    corrected_by: null
+    correction_verified: true
+    automatic_resume: false
 schema_version: '2.8'
-status: in_review
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-24'
 relationship_review:
@@ -1359,12 +1376,9 @@ resolved_reviewer_marks:
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
   resolved_by: model:qwen3.8:27b
-reviewer: model:qwen3.8:27b
-reviewed_on: '2026-12-07'
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 review_tier: A
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
 ---
 # Source review required
 

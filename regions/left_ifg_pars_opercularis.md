@@ -3,8 +3,8 @@ schema_version: 2.8
 id: left_ifg_pars_opercularis
 name: Left IFG Pars Opercularis (Broca's area, dorsal stream hub)
 kind: classical
-status: in_review
-review_tier: legacy
+status: approved
+review_tier: B
 created_by: agent:claude-sonnet-4-6
 created_on: 2026-05-06
 hemisphere: left
@@ -13,24 +13,20 @@ aliases:
 - Broca's area posterior
 - left pars opercularis
 - IFG opercularis
-notes: "Fridriksson 2018 \"Anatomy of aphasia revisited\" (Brain) uses RLSM and CLSM\
-  \ (connectome-LSM)\nin 159 chronic LH stroke patients to map clinical aphasia test\
-  \ performance to dual-stream damage.\nThis draft focuses on left IFG pars opercularis\
-  \ (dorsal stream hub):\n  f1: pars opercularis as strongest single predictor of\
-  \ speech fluency (multivariate RLSM R2=0.40)\n  f2: pars opercularis in the network\
-  \ underlying aphasia severity (AQ), primarily via CLSM\nSee companion draft left_posterior_stg__Fridriksson2018Anatomy.md\
-  \ for ventral stream findings.\nCohort overlaps with @Fridriksson2018 (same USC\
-  \ lab).\nThe paper also reports PCA-derived speech production component (Component\
-  \ 1) primarily mapped to\ndorsal stream including precentral gyrus; speech comprehension\
-  \ component (Component 2) to ventral\nstream including posterior STG — these PCA-derived\
-  \ findings are in a separate draft."
+notes: 'This finding is from Basilakos2015: 43 chronic left-hemisphere stroke participants,
+  with AOS and aphasic speech-error severity analysed separately while accounting
+  for the other error-severity measure. Earlier file-level Fridriksson2018 context
+  belonged to a different study and is retained in the pre-correction audit snapshot.'
 findings:
 - id: f1
   target: form_to_articulation
   target_kind: impairment
-  claim: Damage to the inferior frontal gyrus pars opercularis (IFGpo) did not predict
-    the severity of speech errors characteristic of apraxia of speech (AOS).
-  direction: no_effect
+  claim: IFG pars opercularis contributed only 0.05% of the AOS-related statistical
+    cluster (0.14% of the ROI), compared with 2.23% of the aphasia-related cluster
+    (33.69% of the ROI), in analyses accounting for the other error-severity measure.
+    The authors did not replicate a prominent IFG pars opercularis contribution to
+    AOS.
+  direction: mixed
   relationship: correlational
   method: LSM
   sample:
@@ -41,8 +37,7 @@ findings:
     cohort: University of South Carolina
   statistics:
     threshold: P<0.05
-    effect_size: IFGpo accounted for 0.05% of the AOS cluster and 0.14% of the ROI
-      was damaged
+    effect_size: not_reported
   confounders_controlled:
   - aphasic speech errors
   confounders_not_controlled: []
@@ -50,11 +45,14 @@ findings:
     kind: atlas
     description: Johns Hopkins University (JHU) atlas ROI for inferior frontal gyrus
       pars opercularis
-  author_limitations: []
+  author_limitations:
+  - The authors explicitly state that these results do not discount a role for IFG
+    or insula in speech production in general.
   evidence_quality: cohort
   strength: moderate
-  notes: The IFGpo was found to be a significant predictor for speech errors that
-    can occur in aphasia, but not for those characteristic of AOS.
+  notes: The percentages in the claim describe spatial overlap, not behavioural effect
+    sizes or percentages of patients. The limited IFG pars opercularis contribution
+    to the AOS map does not establish a general absence of a role in speech production.
   outcome_timing:
     type: single_point
     interval: chronic
@@ -136,17 +134,29 @@ findings:
       \ severity cluster, with 33.69% IFGpo \ndamage associated with aphasia."
     supports: statistics
   review:
-    reviewer: model:qwen3.8:27b
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: B
+  review_history:
+  - reviewer: model:qwen3.8:27b
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: accept_with_correction
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: null
+    source_sha256: 0aab187171d50dda12559003dd6f8fc1b500aa589d5e28c9e9d9814780bff658
+    reviewed_entry_sha256: 32faa17c8d81a30212f76fec0bedf41479eca6be74cd67b70874b75fc623f47f
+    date: '2026-12-08'
+    corrected_by: agent:codex
+    correction_verified: true
+    automatic_resume: false
 source: draft
-reviewer: auto-reviewer
-reviewed_on: '2026-05-06'
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 last_reviewed: '2026-12-07'
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
 ---
 # Left IFG Pars Opercularis — Fridriksson 2018 Anatomy (RLSM + CLSM)
 

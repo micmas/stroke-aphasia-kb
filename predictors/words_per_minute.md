@@ -132,12 +132,27 @@ findings:
     note: Checked the CC BY PDF discussion and its separate AphasiaBank analysis;
       pending independent review.
   review:
-    reviewer: model:qwen3.8:27b
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen3.8:27b
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: pass
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: null
+    source_sha256: ef936e4f2e06d05151975ac93052b5430b4a91bd28862b9a95907eea3746054f
+    reviewed_entry_sha256: 4ccfc97fef2e249652132f6da745c6ce0bab7d4d38f69cb90909d4d3505f029f
+    date: '2026-12-08'
+    corrected_by: null
+    correction_verified: true
+    automatic_resume: false
 schema_version: '2.8'
-status: in_review
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-18'
 relationship_review:
@@ -495,12 +510,9 @@ resolved_reviewer_marks:
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
   resolved_by: model:qwen3.8:27b
-reviewer: model:qwen3.8:27b
-reviewed_on: '2026-12-07'
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 review_tier: A
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
 ---
 # Source review required
 

@@ -1,0 +1,366 @@
+draft_path: drafts/regions/brocas_area__Bates2003__R011.md
+runs:
+- draft_sha256: cc5fefc53b061815333b780e4b7a27e40c878b8aae03b1317f257bb54accc8b3
+  run_id: 1
+  timestamp: '2026-12-07T16:02:47+00:00'
+  mode: with_llm_review
+  verdict: defer_to_human
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 6/6 quotes (100%) — exact 6
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: null
+    parsed:
+      overall_verdict: defer
+      rationale: Quotes are verbatim and the VLSM/ANCOVA null result is faithfully
+        recorded, but the threshold is taken from the Fig. 1 t-map legend rather than
+        the Fig. 2 ANCOVA, the diaschisis caveat is unrecorded, and the listed white-matter
+        limitation is absent from this text.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: false
+        limitations_captured: false
+        omissions: Author caveat that 'the apparent role of the insula in fluency
+          could be an indirect consequence of lesions to Broca's area' (diaschisis
+          / highly correlated lesions) is not recorded, and confounders_not_controlled
+          is empty. The recorded author_limitations ('structural MRI limitations for
+          white-matter labels') appears nowhere in this text. The threshold wording
+          is quoted from the Fig. 1 t-map legend, whereas this finding's analysis
+          is the Fig. 2 ANCOVA, for which only 'One-tailed P-values are plotted' is
+          stated.
+        concern: Threshold misattributed to the wrong analysis; material diaschisis
+          caveat omitted; unsupported limitation entry.
+        verdict: disagree
+      numeric_evidence: &id002
+      - finding_id: f1
+        field: sample.n
+        claim_number: '101'
+        source_number: '101'
+        matches: true
+        page: 2
+        source_quote: We analyzed data on speech fluency and language comprehen-sion
+          for 101 left-hemisphere-injured stroke patients who showed some degree of
+          speech or language impairment.
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '0.05'
+        source_number: '0.05'
+        matches: true
+        page: 2
+        source_quote: Only voxels that were significant at P = 0.05 (controlling the
+          expected proportion of false positives) are shown.
+      overall_verdict_v1: agree_defer
+    raw_preview: "{\n  \"overall_verdict\": \"defer\",\n  \"rationale\": \"Quotes\
+      \ are verbatim and the VLSM/ANCOVA null result is faithfully recorded, but the\
+      \ threshold is taken from the Fig. 1 t-map legend rather than the Fig. 2 ANCOVA,\
+      \ the diaschisis caveat is unrecorded, and the listed white-matter limitation\
+      \ is absent from this text.\",\n  \"per_finding\": [\n    {\n      \"id\": \"\
+      f1\",\n      \"passage_present\": true,\n      \"passage_supports_field\": true,\n\
+      \      \"relationship_faithful\": true,\n      \"strength_fair\": true,\n  \
+      \    \"numbers_match\": false,\n      \"limitations_captured\": false,\n   \
+      \   \"omissions\": \"Author caveat that 'the apparent role of the insula in\
+      \ fluency could be an indirect consequence of lesions to Broca's area' (diaschisis\
+      \ / highly correlated lesions) is not recorded, and confounders_not_controlled\
+      \ is empt"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - defer
+    - defer
+    - defer
+    vote_reviews:
+    - parsed:
+        overall_verdict: defer
+        rationale: Quotes are verbatim and the VLSM/ANCOVA null result is faithfully
+          recorded, but the threshold is taken from the Fig. 1 t-map legend rather
+          than the Fig. 2 ANCOVA, the diaschisis caveat is unrecorded, and the listed
+          white-matter limitation is absent from this text.
+        per_finding: *id001
+        numeric_evidence: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: All six quotes are verbatim and the claim, n=101, chronic timing
+          and P=0.05 value match the text; VLSM/ANCOVA method and correlational, no_effect
+          direction are faithful. But the recorded author_limitations ('structural
+          MRI limitations for white-matter labels') appears nowhere in the paper,
+          and the authors' diaschisis caveat is unrecorded. The threshold is also
+          taken from the Fig. 1 t-map legend, not the Fig. 2 ANCOVA maps.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: false
+          omissions: Author caveat that a region may appear relevant 'because of a
+            diaschitic effect involving highly correlated lesions some distance away'
+            (p.3) is not recorded; additionally the recorded author_limitations item
+            ('structural MRI limitations for white-matter labels') has no counterpart
+            anywhere in the paper text.
+          concern: The [method]-tagged WAB passage supports the outcome measurement
+            (WAB fluency subtest) rather than the VLSM analysis itself; minor. The
+            P=0.05 threshold is quoted from the Fig. 1 t-map legend, whereas this
+            finding's analysis is the Fig. 2 ANCOVA maps, for which the text only
+            states 'One-tailed P-values are plotted.'
+          verdict: disagree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '101'
+          source_number: '101'
+          matches: true
+          page: 2
+          source_quote: We analyzed data on speech fluency and language comprehen-sion
+            for 101 left-hemisphere-injured stroke patients who showed some degree
+            of speech or language impairment.
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.05'
+          source_number: '0.05'
+          matches: true
+          page: 2
+          source_quote: Only voxels that were significant at P = 0.05 (controlling
+            the expected proportion of false positives) are shown.
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: defer
+        rationale: All six quoted passages appear verbatim and support their tagged
+          fields; n=101 and the P=0.05 threshold match the text; VLSM/ANCOVA method
+          and correlational, no_effect framing are faithful. However, the recorded
+          author limitation ('structural MRI limitations for white-matter labels')
+          does not appear anywhere in the paper text, and the authors' own caveat
+          that the insula effect could be a diaschitic consequence of Broca's area
+          lesions is not recorded.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: false
+          omissions: Author caveat (p.3) that 'the apparent role of the insula in
+            fluency could be an indirect consequence of lesions to Broca's area' is
+            not recorded; the recorded limitation about structural MRI/white-matter
+            labels is not stated anywhere in the paper text.
+          concern: The P=0.05 (FPR-controlling) threshold is stated in the Fig. 1
+            t-map legend, whereas the Fig. 2 ANCOVA maps are described only as plotting
+            one-tailed P-values; the recorded author_limitation is unverifiable in
+            the supplied text.
+          verdict: disagree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '101'
+          source_number: '101'
+          matches: true
+          page: 2
+          source_quote: We analyzed data on speech fluency and language comprehen-
+            sion for 101 left-hemisphere-injured stroke patients who showed some degree
+            of speech or language impairment.
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.05'
+          source_number: '0.05'
+          matches: true
+          page: 2
+          source_quote: Only voxels that were significant at P = 0.05 (controlling
+            the expected proportion of false positives) are shown.
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+- draft_sha256: 939cbd272171cc4512e500d83fe53585f5968b55f984aff2efff7352caf507fe
+  run_id: 2
+  timestamp: '2026-12-07T16:05:17+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 8/8 quotes (100%) — exact 8
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: All eight quoted passages appear verbatim in the text layer and each
+        supports its tagged field. The claim, no_effect direction, correlational relationship,
+        VLSM/ANCOVA method, n=101 sample and one-tailed P threshold all match the
+        paper. Diaschisis caveat is recorded. No contradiction or material omission
+        found.
+      per_finding: &id003
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: ''
+        verdict: agree
+      numeric_evidence: &id004
+      - finding_id: f1
+        field: sample.n
+        claim_number: '101'
+        source_number: '101'
+        matches: true
+        page: 2
+        source_quote: We analyzed data on speech fluency and language comprehen-sion
+          for 101 left-hemisphere-injured stroke patients who showed some degree of
+          speech or language impairment.
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"All eight\
+      \ quoted passages appear verbatim in the text layer and each supports its tagged\
+      \ field. The claim, no_effect direction, correlational relationship, VLSM/ANCOVA\
+      \ method, n=101 sample and one-tailed P threshold all match the paper. Diaschisis\
+      \ caveat is recorded. No contradiction or material omission found.\",\n  \"\
+      per_finding\": [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n\
+      \      \"passage_supports_field\": true,\n      \"relationship_faithful\": true,\n\
+      \      \"strength_fair\": true,\n      \"numbers_match\": true,\n      \"limitations_captured\"\
+      : true,\n      \"omissions\": \"\",\n      \"concern\": \"\",\n      \"verdict\"\
+      : \"agree\"\n    }\n  ],\n  \"numeric_evidence\": [\n    {\n      \"finding_id\"\
+      : \"f1\",\n      \"field\": \"sample.n\",\n      \"claim_number\": \"101\",\n"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: All eight quoted passages appear verbatim in the text layer and
+          each supports its tagged field. The claim, no_effect direction, correlational
+          relationship, VLSM/ANCOVA method, n=101 sample and one-tailed P threshold
+          all match the paper. Diaschisis caveat is recorded. No contradiction or
+          material omission found.
+        per_finding: *id003
+        numeric_evidence: *id004
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All eight quoted passages appear verbatim in the text layer and
+          support their tagged fields. The claim, no_effect direction, correlational
+          relationship, VLSM/ANCOVA method, n=101 sample and one-tailed P-value threshold
+          all match the paper. Weak strength is conservative, not overstated.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '101'
+          source_number: '101'
+          matches: true
+          page: 2
+          source_quote: We analyzed data on speech fluency and language comprehen-
+            sion for 101 left-hemisphere-injured stroke patients who showed some degree
+            of speech or language impairment.
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All eight quoted passages appear verbatim in the text layer and
+          support their tagged fields. The claim, correlational/no_effect direction,
+          VLSM-ANCOVA method, n=101 chronic left-hemisphere sample, and one-tailed
+          P-value threshold all match. Fig. 2 legend is consistent with the text (2a
+          covaries out Broca's area; 2b covaries out insula). Diaschisis caveat is
+          recorded; authors state no further limitations for this result.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: Fig. 2 legend (2a = fluency covarying out Broca's area; 2b = fluency
+            covarying out anterior insula) is consistent with the quoted text, so
+            no internal contradiction. No explicit author-stated limitations beyond
+            the diaschisis caveat, which is recorded in confounders_not_controlled.
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: sample.n
+          claim_number: '101'
+          source_number: '101'
+          matches: true
+          page: 2
+          source_quote: We analyzed data on speech fluency and language comprehen-
+            sion for 101 left-hemisphere-injured stroke patients who showed some degree
+            of speech or language impairment.
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T16:05:17+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review
