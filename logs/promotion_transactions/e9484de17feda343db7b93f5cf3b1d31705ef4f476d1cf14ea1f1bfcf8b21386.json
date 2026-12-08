@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/regions/left_ifg_pars_opercularis__human_audit_completion_20261208.md",
+  "canonical": "regions/left_ifg_pars_opercularis.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "2a8c0ff8e9bb7b43fe5b6cf6199198e62a90f3bd0907d3a9d3d5303f509be2c4",
+  "before": null,
+  "after": "813cf6d394dd97f0d1a6b9d414727f588efe5faca48f1f51e1cb77fc62b7960c",
+  "line": "2026-12-08 | APPROVED | @Basilakos2015 | left_ifg_pars_opercularis | reviewer: human:Michele | tier: B\n",
+  "record_ids": [],
+  "done": true
+}

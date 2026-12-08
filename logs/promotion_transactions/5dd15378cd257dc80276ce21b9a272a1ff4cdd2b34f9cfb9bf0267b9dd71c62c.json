@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/age_time_post_stroke_vbcm__human_audit_completion_20261208.md",
+  "canonical": "predictors/age_time_post_stroke_vbcm.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "2d9ed821a7bc67d97975d93836e895a6c9e2311dbf8aaea802bf08572a95f795",
+  "before": null,
+  "after": "e2921f192ad9e20ab8189a3adc708e69a3a78f1048f5f15bba2fe11f435b82a7",
+  "line": "2026-12-08 | APPROVED | @Akkad2023 | age_time_post_stroke_vbcm | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

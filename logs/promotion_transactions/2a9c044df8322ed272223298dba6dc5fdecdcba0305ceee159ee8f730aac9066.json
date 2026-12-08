@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/initial_aphasia_severity__human_audit_completion_20261208.md",
+  "canonical": "predictors/initial_aphasia_severity.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "6795765df69ef2430b97ce14802a876a84c9dcfed9a061a069361b0ba70c6903",
+  "before": null,
+  "after": "f314858cd6a39e08df109fa18c1f01bd88ca0dfec1da8138ab4e85c825eaa7d0",
+  "line": "2026-12-08 | APPROVED | @Benghanem2019 | initial_aphasia_severity | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

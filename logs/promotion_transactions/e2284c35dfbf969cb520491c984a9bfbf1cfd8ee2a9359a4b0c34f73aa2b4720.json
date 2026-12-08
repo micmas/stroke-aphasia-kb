@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/regions/brocas_area__human_audit_completion_20261208.md",
+  "canonical": "regions/brocas_area.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "9ccde10c429ff417e9fd20bc0827ae29e09cf881be992c50c7c1a6ae7a7d222e",
+  "before": "1e8822e1e2ae1330b04a78166ca2725ada438c6e7ca9892da3ac42fb126dd448",
+  "after": "c533e3b527f092f50a53f100d0c0ec74f2bc37ad37cfa8d4f4d8da7fbf7420de",
+  "line": "2026-12-08 | APPROVED | @Bates2003 | brocas_area | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

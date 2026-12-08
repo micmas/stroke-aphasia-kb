@@ -19,9 +19,9 @@ assessment:
 units: days or months (specify per finding)
 typical_range: <7 days (acute) | 7–30 days (subacute) | >6 months (chronic)
 direction_of_severity: not_applicable
-status: in_review
-reviewer: human:michele
-reviewed_on: 2026-05-01
+status: approved
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 created_by: human:michele
 created_on: 2026-05-01
 findings:
@@ -183,19 +183,32 @@ findings:
       and subgroup denominator explicit in the claim after independent review. Reported
       numerical estimates unchanged.
   review:
-    reviewer: model:qwen3.8:27b
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen3.8:27b
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: pass
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: null
+    source_sha256: e892d43e338ecd29cd3f64363943450b6e1a22e1bb59f948bd635d56d9f8b6cb
+    reviewed_entry_sha256: 1dd9df8ad14c9647b67c3e4412494001c82ed9616bb16c26e7367b0ee41b3d3f
+    date: '2026-12-08'
+    corrected_by: null
+    correction_verified: true
+    automatic_resume: false
 notes: 'Starter entry for schema v2.3. Time post-onset gates almost every other prediction
   in the aphasia literature: acute findings (oedema, diaschisis) rarely generalise
   to chronic stages, and chronic-stage prognostic relationships have already absorbed
   most spontaneous recovery. Findings attached here should specify the exact window
   being reported and whether any patients changed window during follow-up.'
 last_reviewed: '2026-12-07'
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
+review_tier: A
 ---
 # Time post-stroke onset
 

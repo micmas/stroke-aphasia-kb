@@ -1,0 +1,11 @@
+{
+  "path": "dysphagia/DYS_31f56cd51be9caa1/U011",
+  "digest": "a567d7f63c581d01468b48832a3c7fb01d78e5f597555f589c785a59bb7a1db2",
+  "record": "logs/auto_review/human_audits/2026-12-08-completion/U011-application.json",
+  "reviewer": "human:Michele",
+  "submitted": "2026-12-08T02:53:50.071Z",
+  "applied_at": "2026-12-08T02:57:46.885643+00:00",
+  "verdict": "approve",
+  "status": "applied",
+  "published": true
+}

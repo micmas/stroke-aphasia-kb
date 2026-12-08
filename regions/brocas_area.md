@@ -182,6 +182,162 @@ findings:
     reviewer: human:michele
     reviewed_on: '2026-12-03'
     tier: B
+- id: f2
+  target_audit:
+    status: behaviour_label_present
+    category: behaviour_or_language_construct
+    original_target: speech_fluency
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
+    audited_on: '2026-11-25'
+    scope: Published metadata and linked excerpts; no new model pass or human approval
+  outcome_measurement:
+    status: identified
+    instruments:
+    - name: Western Aphasia Battery (WAB) fluency subtest
+    note: Fluency scores reflect a combination of articulatory, word-finding and sentence-production
+      skills.
+  target: speech_fluency
+  target_kind: impairment
+  claim: In this chronic-stroke cohort, the authors reported that Broca’s area was
+    not especially important for fluency after accounting for lesion status of the
+    central anterior-insula voxel.
+  direction: no_effect
+  relationship: correlational
+  method: VLSM
+  sample:
+    n: 101
+    population: left-hemisphere-injured stroke patients who showed some degree of
+      speech or language impairment
+    phase: chronic
+    time_post_onset: at least one year after stroke
+  statistics:
+    threshold: one-tailed P-values
+  confounders_controlled:
+  - lesion state of the anterior insula (as covariate in ANCOVA)
+  confounders_not_controlled:
+  - diaschitic effects involving highly correlated lesions some distance away
+  region_definition:
+    kind: not_reported
+    description: Central voxels in an a priori ROI for Broca's area based on anatomical
+      criteria.
+  author_limitations: []
+  evidence_quality: cohort
+  strength: weak
+  notes: Four anatomically selected central voxels represented the a priori regions;
+    intact-versus-lesioned status of each central voxel was entered as a covariate
+    in separate voxelwise ANCOVAs. This is not adjustment for whole-ROI lesion overlap
+    or a general absence of a Broca contribution.
+  imaging_details:
+    reference_space: not_reported
+    atlases_used: []
+  lesion_mapping:
+    analysis: region_based
+    lesion_volume_correction: not_reported
+  citation: '@Bates2003'
+  source_passages:
+  - section: Original source P3-S1-C6
+    page: 3
+    quote: 'These maps
+
+      showed that the anterior insula is critical for fluency, independent
+
+      of Broca’s area (Fig. 2a), whereas Broca’s area is not especially
+
+      important for fluency once lesions to the insula have been
+
+      accounted for (Fig. 2b).'
+    supports: claim
+  - section: Original source P3-S1-C4
+    page: 3
+    quote: 'Based
+
+      on anatomical criteria, we identified central voxels in four a priori
+
+      ROIs: Broca’s area, the anterior insula, Wernicke’s area and the
+
+      middle temporal gyrus.'
+    supports: method
+  - section: Original source P3-S1-C5
+    page: 3
+    quote: 'We constructed four maps factoring out
+
+      the effects of these voxels by carrying out analyses of covariance
+
+      (ANCOVAs) at all other voxels using the state (intact or lesioned)
+
+      of each voxel of interest as the covariates (Fig. 2).'
+    supports: method
+  - section: Original source P2-S1-C11
+    page: 2
+    quote: 'We analyzed data on speech fluency and language comprehen-
+
+      sion for 101 left-hemisphere-injured stroke patients who showed
+
+      some degree of speech or language impairment.'
+    supports: sample
+  - section: Original source P2-S2-C6
+    page: 2
+    quote: 'Patients were tested
+
+      at least one year after stroke.'
+    supports: sample
+  - section: Original source P2-S1-C13
+    page: 2
+    quote: 'For this reason, we focused on
+
+      the fluency and auditory comprehension subtests of a standard
+
+      assessment tool, the Western Aphasia Battery (WAB)6.'
+    supports: method
+  - section: Original source P3-S1-C1
+    page: 3
+    quote: 'In lesion studies, an area may emerge as relevant either because
+
+      it has a direct causal role or because of a diaschitic effect involving
+
+      highly correlated lesions some distance away.'
+    supports: confounders
+  - section: Figure 2 Legend
+    page: 2
+    quote: One-tailed P-values are plotted.
+    supports: statistics
+  provenance:
+    extracted_by: model:gemma4:31b
+    extracted_on: '2026-11-20'
+    paper_section: Main paper; qualitative core draft
+    confidence: medium
+    flags:
+    - human_approval_pending
+    - paper_completeness_pending
+    source_repaired_by: model:gemma4:31b
+  edits:
+  - by: model:gemma4:31b
+    date: '2026-12-07'
+    reason: Whole-PDF source completion; see logs/auto_review/repairs/brocas_area__Bates2003__R011/20261207T155951927089Z.json
+  - by: model:gemma4:31b
+    date: '2026-12-08'
+    reason: Whole-PDF source completion; see logs/auto_review/repairs/brocas_area__Bates2003__R011/20261207T160318210197Z.json
+  review:
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen4:latest
+    reviewed_on: '2026-12-08'
+    tier: A
+    extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: accept_with_correction
+    submission: logs/auto_review/human_audits/2026-12-08-completion/submission.json
+    followup: null
+    source_sha256: ad741c4c3a6e952e4b8f7e42179c0d026428ac91e5f90ef9b8a348743ec7a8ef
+    reviewed_entry_sha256: 17662e7ecfc8717661cad35910b6bf485012e273947dbaad701d802538645ff1
+    date: '2026-12-08'
+    corrected_by: agent:codex
+    correction_verified: true
+    automatic_resume: false
 schema_version: '2.8'
 status: approved
 created_by: agent:relationship-converter
@@ -974,6 +1130,7 @@ portal_reviews:
 reviewer: human:michele
 reviewed_on: '2026-12-03'
 review_tier: B
+last_reviewed: '2026-12-08'
 ---
 # Source review required
 

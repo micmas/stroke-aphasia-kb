@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/impairments/canonical_non_canonical_comprehension_association__human_audit_completion_20261208.md",
+  "canonical": "impairments/canonical_non_canonical_comprehension_association.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "6ac6524df4c9c0ff51e391b8e525163aa0c520f08a1972bb9427495c11f60eb0",
+  "before": null,
+  "after": "9b70bda24d7b04dd0b40bfcb7b790a8306218344ff19cb87dd70a9dcf7e918bb",
+  "line": "2026-12-08 | APPROVED | @Fang2025 | canonical_non_canonical_comprehension_association | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

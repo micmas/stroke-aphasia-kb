@@ -25,7 +25,7 @@
       "clinical_source_kind": "predictor",
       "proposal_label": "elder age → risk of dysphagia",
       "claim": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
-      "clinical_statement_status": "unverified",
+      "clinical_statement_status": "verified",
       "clinical_statement_sources": {
         "text": "In this systematic review of ischemic stroke, Dysphagic patients were older than non-dysphagic patients (pooled age SMD .42, 95% CI .34–.50). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
         "result_ids": [
@@ -148,7 +148,63 @@
       "proposal_origin": "current_study",
       "proposal_result": "reported_detected",
       "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+      "paper": {
+        "citation": "@DYS_31f56cd51be9caa1",
+        "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+        "id": "DYS-31f56cd51be9caa1",
+        "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+        "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "annotation_passages_placed": 14,
+        "annotation_passages_missed": 0
+      },
+      "review_history": [
+        {
+          "reviewer": "model:qwen3.8:27b",
+          "reviewed_on": "2026-12-07",
+          "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U007/20261207T130449754661Z.json",
+          "source_digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+          "resolutions": {
+            "table_result_scope": {
+              "confirmed": true,
+              "note": "The result corresponds to the 'Age and dysphagia after stroke' section on Page 5 and Figure 2 on Page 6."
+            },
+            "interpretation": {
+              "confirmed": true,
+              "note": "The finding correctly interprets the SMD as an association and acknowledges the observational nature of the data."
+            },
+            "measurement": {
+              "confirmed": true,
+              "note": "The finding correctly notes that assessment tools and timing varied across the included studies, as detailed in Table 1."
+            },
+            "completeness": {
+              "confirmed": true,
+              "note": "The finding is consistent with the paper's conclusions and does not omit material conflicting evidence."
+            },
+            "extraction_checks": {
+              "confirmed": true,
+              "note": "The numerical values and context match the source text."
+            }
+          }
+        }
+      ],
+      "clinical_statement_review": {
+        "reviewer": "human:Michele",
+        "date": "2026-12-08",
+        "basis": "Source-bound human audit submission; accepted corrections prepared by agent:codex."
+      },
+      "audited_by": "human:Michele",
+      "human_audit": {
+        "decision": "pass",
+        "submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+        "source_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "reviewed_entry_sha256": "fae4c28171753851e5202d4ea87e163dad876554f704df6af633dbd09a251f73",
+        "corrected_by": null,
+        "correction_verified": true,
+        "automatic_resume": false
+      }
     },
     {
       "id": "U008",
@@ -162,7 +218,7 @@
       "clinical_source_kind": "predictor",
       "proposal_label": "gender → dysphagia",
       "claim": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
-      "clinical_statement_status": "unverified",
+      "clinical_statement_status": "verified",
       "clinical_statement_sources": {
         "text": "In this systematic review of ischemic stroke, Female compared with male sex was not significantly associated with dysphagia (OR 1.07, 95% CI .91–1.27; P=.40). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
         "result_ids": [
@@ -220,10 +276,10 @@
           "source_id": "P6-S1-C1"
         },
         {
-          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
-          "page": 2,
+          "page": 3,
+          "quote": "Binary outcomes were presented as Mantel–Haenszel-style odds ratios (OR) with 95% confidence intervals (CI).",
           "supports": "method",
-          "source_id": "P2-S1-C10"
+          "section": "Data analysis; accepted human-audit correction"
         }
       ],
       "outcome_measurement": {
@@ -295,7 +351,67 @@
       "proposal_origin": "current_study",
       "proposal_result": "reported_not_detected",
       "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+      "paper": {
+        "citation": "@DYS_31f56cd51be9caa1",
+        "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+        "id": "DYS-31f56cd51be9caa1",
+        "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+        "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "annotation_passages_placed": 14,
+        "annotation_passages_missed": 0
+      },
+      "review_history": [
+        {
+          "reviewer": "model:qwen3.8:27b",
+          "reviewed_on": "2026-12-07",
+          "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U008/20261207T134503170430Z-normalized.json",
+          "source_digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+          "resolutions": {
+            "interpretation": {
+              "confirmed": true,
+              "note": "The claim correctly interprets the null result and the observational nature of the study."
+            },
+            "measurement": {
+              "confirmed": true,
+              "note": "The claim correctly notes the variation in assessment tools and timing, which is a key limitation of the meta-analysis."
+            },
+            "completeness": {
+              "confirmed": true,
+              "note": "The claim is a complete and accurate summary of the gender finding."
+            },
+            "extraction_checks": {
+              "confirmed": true,
+              "note": "All numbers in the claim have been verified against the source text."
+            }
+          }
+        }
+      ],
+      "clinical_statement_review": {
+        "reviewer": "human:Michele",
+        "date": "2026-12-08",
+        "basis": "Source-bound human audit submission; accepted corrections prepared by agent:codex."
+      },
+      "background_context": [
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "background",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "audited_by": "human:Michele",
+      "human_audit": {
+        "decision": "accept_with_correction",
+        "submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+        "source_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "reviewed_entry_sha256": "c58cbf7131141ceb2ef0b6a0061ba54f17ddc0b57d4d88ac71dc93aa095297b2",
+        "corrected_by": "agent:codex",
+        "correction_verified": true,
+        "automatic_resume": false
+      }
     },
     {
       "id": "U009",
@@ -468,7 +584,7 @@
       "clinical_source_kind": "predictor",
       "proposal_label": "diabetes → dysphagia",
       "claim": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
-      "clinical_statement_status": "unverified",
+      "clinical_statement_status": "verified",
       "clinical_statement_sources": {
         "text": "In this systematic review of ischemic stroke, Diabetes compared with no diabetes was associated with higher odds of dysphagia (OR 1.83, 95% CI 1.47–2.28). These are pooled observational associations, not independently adjusted causal effects; assessment tools and timing varied across studies.",
         "result_ids": [
@@ -538,16 +654,10 @@
           "source_id": "P6-S1-C7"
         },
         {
-          "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
-          "page": 8,
+          "page": 3,
+          "quote": "Binary outcomes were presented as Mantel–Haenszel-style odds ratios (OR) with 95% confidence intervals (CI).",
           "supports": "method",
-          "source_id": "P8-S2-C4"
-        },
-        {
-          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
-          "page": 2,
-          "supports": "method",
-          "source_id": "P2-S1-C10"
+          "section": "Data analysis; accepted human-audit correction"
         }
       ],
       "outcome_measurement": {
@@ -611,9 +721,75 @@
         }
       ],
       "proposal_origin": "current_study",
-      "proposal_result": "reported_not_detected",
+      "proposal_result": "reported_detected",
       "audit_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/audit.json",
-      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json"
+      "original_record_url": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/proposals.json",
+      "paper": {
+        "citation": "@DYS_31f56cd51be9caa1",
+        "title": "Risk factors of dysphagia in patients with ischemic stroke: A meta-analysis and systematic review.",
+        "id": "DYS-31f56cd51be9caa1",
+        "pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "original_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74.pdf",
+        "annotated_pdf": "/review-aids/dysphagia-source-checked-20261204-v2/DYS_31f56cd51be9caa1/assets/17244d758573b68ccb56fcf8344b28953452fb825239f31c539111808314553f.pdf",
+        "annotation_passages_placed": 14,
+        "annotation_passages_missed": 0
+      },
+      "review_history": [
+        {
+          "reviewer": "model:qwen3.8:27b",
+          "reviewed_on": "2026-12-07",
+          "record": "logs/auto_review/chapters/dysphagia/DYS_31f56cd51be9caa1/U011/20261207-whitespace-normalized.json",
+          "source_digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+          "resolutions": {
+            "interpretation": {
+              "confirmed": true,
+              "note": "The claim correctly interprets the statistical association as non-causal and observational."
+            },
+            "measurement": {
+              "confirmed": true,
+              "note": "The claim correctly notes that assessment tools and timing varied across studies, which is a key limitation of the meta-analysis."
+            },
+            "completeness": {
+              "confirmed": true,
+              "note": "The claim captures the main finding regarding diabetes without omitting relevant context or conflicting evidence."
+            },
+            "extraction_checks": {
+              "confirmed": true,
+              "note": "All numbers in the claim match the source text exactly."
+            }
+          }
+        }
+      ],
+      "clinical_statement_review": {
+        "reviewer": "human:Michele",
+        "date": "2026-12-08",
+        "basis": "Source-bound human audit submission; accepted corrections prepared by agent:codex."
+      },
+      "background_context": [
+        {
+          "quote": "Hypertension and diabetes are not only the risk factors for stroke, but also the risk factors\nfor dysphagia in stroke patients [52, 53].",
+          "page": 8,
+          "supports": "background",
+          "source_id": "P8-S2-C4"
+        },
+        {
+          "quote": "Besides, the patient gender and muscle strength, etc. may also affect the occurrence of dyspha-\ngia, but research results are inconsistent.",
+          "page": 2,
+          "supports": "background",
+          "source_id": "P2-S1-C10"
+        }
+      ],
+      "audited_by": "human:Michele",
+      "human_audit": {
+        "decision": "accept_with_correction",
+        "submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+        "source_sha256": "6344a60e0d839ab7976cae10b365edb2367f269431a29ba638c25fabdaa01e74",
+        "reviewed_entry_sha256": "628b90cbc5b62952a6c9ad966856f9b834b661644fc5646e0b433c8b4c7c0fa1",
+        "corrected_by": "agent:codex",
+        "correction_verified": true,
+        "automatic_resume": false
+      }
     },
     {
       "id": "U013",
@@ -775,7 +951,7 @@
   ],
   "bindings": {
     "dysphagia/DYS_31f56cd51be9caa1/U007": {
-      "digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+      "digest": "ddd10601a73205df4d59e123f3fdb360b5562419b21c07ccf08814d911d3d6db",
       "findings": [
         "U007"
       ],
@@ -828,10 +1004,12 @@
           "holds": []
         }
       },
-      "quality_version": "dysphagia-clinical-result-v3"
+      "quality_version": "dysphagia-clinical-result-v3",
+      "previous_digest": "a36111a77b11fb2e2c378f3094f91d6bec158273fb81e5af5abd548abe04c3c6",
+      "human_audit_submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U008": {
-      "digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+      "digest": "1cf6a04b787b70a97e5f7ee33045300f2d25576527abeac05dfdd304bd6e69a6",
       "findings": [
         "U008"
       ],
@@ -877,7 +1055,9 @@
           "holds": []
         }
       },
-      "quality_version": "dysphagia-clinical-result-v3"
+      "quality_version": "dysphagia-clinical-result-v3",
+      "previous_digest": "ab93026fdb7df420689ccd60f293a6df5bec043fab85ec38bc647d89fd96422d",
+      "human_audit_submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U009": {
       "digest": "bcb8f9a86e9c13726c65da7b7847363226ef84adf18e29af8542ff35d3303175",
@@ -929,7 +1109,7 @@
       "quality_version": "dysphagia-clinical-result-v3"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U011": {
-      "digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+      "digest": "a567d7f63c581d01468b48832a3c7fb01d78e5f597555f589c785a59bb7a1db2",
       "findings": [
         "U011"
       ],
@@ -963,7 +1143,7 @@
       ],
       "approval_requires_passages": true,
       "passage_counts": {
-        "U011": 4
+        "U011": 3
       },
       "clinical_claim_requirements": {
         "U011": {
@@ -975,7 +1155,9 @@
           "holds": []
         }
       },
-      "quality_version": "dysphagia-clinical-result-v3"
+      "quality_version": "dysphagia-clinical-result-v3",
+      "previous_digest": "53bc5139d7b0a617b236d3077ba7b4961666cf8c5a7adfc6fe364b0b28a05981",
+      "human_audit_submission": "logs/auto_review/human_audits/2026-12-08-completion/submission.json"
     },
     "dysphagia/DYS_31f56cd51be9caa1/U013": {
       "digest": "bd8000f3a795430854e5f68a0ea466cf264d86a799fa53e26161dad82504a4e3",
