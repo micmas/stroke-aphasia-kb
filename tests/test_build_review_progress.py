@@ -25,7 +25,7 @@ def test_applied_approval_and_hold_refresh_empty_queue(tmp_path):
     findings=[{'source_status':'approved','citation':'@A','review_kind':'human'},
               {'source_status':'approved','citation':'@B','review_kind':'model'}]
     export.write_text(json.dumps({'findings':findings}))
-    (portal/'drafts.json').write_text(json.dumps({'drafts':{}}))
+    (portal/'drafts.json').write_text(json.dumps({'drafts':{},'exportDigest':'current-export'}))
     (portal/'manifest.json').write_text(json.dumps({'built':'today'}))
     data=json.loads(build(portal,tmp_path).read_text())
     assert data['drafts']==[] and data['draft_papers']==0
@@ -58,3 +58,14 @@ def test_chapter_approvals_preserve_model_identity_and_unknown_provenance():
         {'source_status':'in_review','citation':'@C','review':{'reviewer':'model:qwen4'}}])
     assert result=={'approved_findings':3,'approved_papers':2,
                     'approved_by_kind':{'human':1,'automatic':1,'unreported':1}}
+
+
+def test_unbound_stale_export_cannot_publish_a_false_empty_queue(tmp_path):
+    import pytest
+    portal=tmp_path/'portal/dist';(portal/'export').mkdir(parents=True)
+    (portal/'export/stroke-aphasia-kb-drafts.json').write_text(json.dumps({'findings':[]}))
+    (portal/'manifest.json').write_text(json.dumps({'built':'today'}))
+    (portal/'drafts.json').write_text(json.dumps({'drafts':{},'exportDigest':None}))
+    with pytest.raises(ValueError,match='unbound export'):
+        build(portal,tmp_path)
+    assert not (portal.parent/'review-progress.json').exists()

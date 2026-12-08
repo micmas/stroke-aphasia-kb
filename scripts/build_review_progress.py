@@ -21,9 +21,11 @@ def approval_totals(findings):
 
 def build(portal,root=ROOT):
     kb=load_export(portal/'export/stroke-aphasia-kb-drafts.json')
-    bindings=json.loads((portal/'drafts.json').read_text())['drafts']
+    binding_data=json.loads((portal/'drafts.json').read_text())
+    bindings=binding_data['drafts']
     manifest=json.loads((portal/'manifest.json').read_text())
-    if not isinstance(bindings,dict): raise ValueError('Current source bindings required')
+    if not isinstance(bindings,dict) or (not bindings and not binding_data.get('exportDigest')):
+        raise ValueError('Current source bindings required; an unbound export is not an empty queue')
     drafts=[{'id':path,'digest':b['digest'],'findings':b['findings']} for path,b in bindings.items()]
     records=[];settled=[]
     for folder in ['inbox','applied']:
