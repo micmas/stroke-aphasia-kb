@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/predictors/slt_frequency_moderate_severe_aphasia__final_human_audit_20261208.md",
+  "canonical": "predictors/slt_frequency_moderate_severe_aphasia.md",
+  "log": "logs/extraction_log.md",
+  "draft_sha": "6bd5c40d0d74c26aba495624946693e8d077ebe322adb8966da1f292514609e4",
+  "before": null,
+  "after": "6d40ed3c2d5c30fbc60c4be1bddf024a3adbe862c17e8089d481e92e8a996f4f",
+  "line": "2026-12-08 | APPROVED | @Brady2022 | slt_frequency_moderate_severe_aphasia | reviewer: human:Michele | tier: A\n",
+  "record_ids": [],
+  "done": true
+}

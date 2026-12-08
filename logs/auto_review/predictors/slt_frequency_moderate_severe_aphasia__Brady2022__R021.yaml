@@ -1,0 +1,273 @@
+draft_path: drafts/predictors/slt_frequency_moderate_severe_aphasia__Brady2022__R021.md
+runs:
+- draft_sha256: 673c7f9804dfc05626ac4c3db3f990b5c4ad48c369bfbc3ea6ba512417673e03
+  run_id: 1
+  timestamp: '2026-12-07T20:44:46+00:00'
+  mode: with_llm_review
+  verdict: auto_approve
+  checks:
+  - name: schema_valid
+    passed: true
+    blocker: true
+  - name: no_low_confidence_findings
+    passed: true
+    blocker: true
+  - name: no_contradictions
+    passed: true
+    blocker: true
+  - name: pdf_quote_match
+    passed: true
+    blocker: true
+    details:
+    - matched 3/3 quotes (100%) — exact 2, table 1
+  - name: no_human_review_flags
+    passed: true
+    blocker: false
+  - name: cross_finding_consistency
+    passed: true
+    blocker: false
+  review_tier: A
+  tier_reasons: []
+  llm_review:
+    model: qwen4:latest
+    backend: ollama (local)
+    verdict_override: approve
+    parsed:
+      overall_verdict: approve
+      rationale: All three quoted passages appear verbatim (pp. 5, 7, 8). Table 1's
+        functional-communication row for the moderate–severe subgroup gives MD 1.0
+        [0.5, 1.5], IPD 55 (2 RCTs), matching the draft exactly. The paper frames
+        this as an exploratory, hypothesis-generating association; the correlational/likely
+        labels and weak strength are conservative, not overstated. Authors' limitations
+        (baseline-to-first-follow-up only, predominantly English-speaking, rarely
+        reported comorbidities) are recorded.
+      per_finding: &id001
+      - id: f1
+        passage_present: true
+        passage_supports_field: true
+        relationship_faithful: true
+        strength_fair: true
+        numbers_match: true
+        limitations_captured: true
+        omissions: ''
+        concern: Table row is labelled 'Severe–moderate aphasia' in the source; the
+          p.8 text confirms this is the moderate–severe subgroup, so the draft's reading
+          is correct.
+        verdict: agree
+      numeric_evidence: &id002
+      - finding_id: f1
+        field: claim
+        claim_number: '4'
+        source_number: '4'
+        matches: true
+        page: 8
+        source_quote: When SLT was 4 days/week, participants with moderate–severe
+          aphasia experienced the greatest overall-language, auditory comprehension,
+          and functional communication gains.
+      - finding_id: f1
+        field: sample.n
+        claim_number: '55'
+        source_number: '55'
+        matches: true
+        page: 7
+        source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '1.0'
+        source_number: '1.0'
+        matches: true
+        page: 7
+        source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '0.5'
+        source_number: '0.5'
+        matches: true
+        page: 7
+        source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '1.5'
+        source_number: '1.5'
+        matches: true
+        page: 7
+        source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+      - finding_id: f1
+        field: statistics.threshold
+        claim_number: '95'
+        source_number: '95'
+        matches: true
+        page: 7
+        source_quote: Subgroup | Frequency* days weekly | Points [95% CI] | IPD (RCTs)
+          | Intensity* hours weekly | Points [95% CI] | IPD (RCTs)
+      overall_verdict_v1: override_approve
+    raw_preview: "{\n  \"overall_verdict\": \"approve\",\n  \"rationale\": \"All three\
+      \ quoted passages appear verbatim (pp. 5, 7, 8). Table 1's functional-communication\
+      \ row for the moderate–severe subgroup gives MD 1.0 [0.5, 1.5], IPD 55 (2 RCTs),\
+      \ matching the draft exactly. The paper frames this as an exploratory, hypothesis-generating\
+      \ association; the correlational/likely labels and weak strength are conservative,\
+      \ not overstated. Authors' limitations (baseline-to-first-follow-up only, predominantly\
+      \ English-speaking, rarely reported comorbidities) are recorded.\",\n  \"per_finding\"\
+      : [\n    {\n      \"id\": \"f1\",\n      \"passage_present\": true,\n      \"\
+      passage_supports_field\": true,\n      \"relationship_faithful\": true,\n  \
+      \    \"strength_fair\": true,\n      \"numbers_match\": true,\n      \"limitations_captured\"\
+      : true,\n      \"omissi"
+    error: null
+    votes: 3
+    vote_verdicts:
+    - approve
+    - approve
+    - approve
+    vote_reviews:
+    - parsed:
+        overall_verdict: approve
+        rationale: All three quoted passages appear verbatim (pp. 5, 7, 8). Table
+          1's functional-communication row for the moderate–severe subgroup gives
+          MD 1.0 [0.5, 1.5], IPD 55 (2 RCTs), matching the draft exactly. The paper
+          frames this as an exploratory, hypothesis-generating association; the correlational/likely
+          labels and weak strength are conservative, not overstated. Authors' limitations
+          (baseline-to-first-follow-up only, predominantly English-speaking, rarely
+          reported comorbidities) are recorded.
+        per_finding: *id001
+        numeric_evidence: *id002
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All quoted passages are present (Table 1 row rendered with pipes).
+          The claim matches p.8 verbatim; MD 1.0 [0.5, 1.5] and IPD 55 match Table
+          1 exactly. 'Correlational/likely' fits the paper's own 'explored associations'
+          framing; 'weak' strength is fair given the authors call it exploratory/hypothesis-generating.
+          Stated limitations are captured; no contradicting result.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: claim
+          claim_number: '4'
+          source_number: '4'
+          matches: true
+          page: 8
+          source_quote: When SLT was 4 days/week, participants with moderate–severe
+            aphasia experienced the greatest overall-language, auditory comprehension,
+            and functional communication gains.
+        - finding_id: f1
+          field: sample.n
+          claim_number: '55'
+          source_number: '55'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.5'
+          source_number: '0.5'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '1.0'
+          source_number: '1.0'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '1.5'
+          source_number: '1.5'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '95'
+          source_number: '95'
+          matches: true
+          page: 7
+          source_quote: Subgroup Frequency* days weekly Points [95% CI] IPD (RCTs)
+      problems: []
+      error: null
+    - parsed:
+        overall_verdict: approve
+        rationale: All three quoted passages appear verbatim (pp. 8, 7, 5) and support
+          their tagged fields. Table 1 row (Severe–moderate aphasia, 4 days/week,
+          1.0 [0.5, 1.5], IPD 55 (2)) matches the recorded MD, CI and n exactly. Paper
+          frames this as an exploratory association, so correlational/likely and weak
+          strength are fair; stated limitations are recorded.
+        per_finding:
+        - id: f1
+          passage_present: true
+          passage_supports_field: true
+          relationship_faithful: true
+          strength_fair: true
+          numbers_match: true
+          limitations_captured: true
+          omissions: ''
+          concern: ''
+          verdict: agree
+        numeric_evidence:
+        - finding_id: f1
+          field: claim
+          claim_number: '4'
+          source_number: '4'
+          matches: true
+          page: 8
+          source_quote: When SLT was 4 days/week, participants with moderate–severe
+            aphasia experienced the greatest overall-language, auditory comprehension,
+            and functional communication gains.
+        - finding_id: f1
+          field: sample.n
+          claim_number: '55'
+          source_number: '55'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia 4 1.0 [0.5, 1.5] IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '0.5'
+          source_number: '0.5'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia 4 1.0 [0.5, 1.5] IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '1.0'
+          source_number: '1.0'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia 4 1.0 [0.5, 1.5] IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '1.5'
+          source_number: '1.5'
+          matches: true
+          page: 7
+          source_quote: Severe–moderate aphasia 4 1.0 [0.5, 1.5] IPD 55 (2)
+        - finding_id: f1
+          field: statistics.threshold
+          claim_number: '95'
+          source_number: '95'
+          matches: true
+          page: 7
+          source_quote: Subgroup Frequency* days weekly Points [95% CI] IPD (RCTs)
+            Intensity* hours weekly Points [95% CI] IPD (RCTs)
+      problems: []
+      error: null
+    unanimous: true
+    guardrails: []
+    extractor: model:gemma4:31b
+    independent: true
+    papers_missing: []
+last_run: '2026-12-07T20:44:46+00:00'
+latest_verdict: auto_approve
+latest_mode: with_llm_review

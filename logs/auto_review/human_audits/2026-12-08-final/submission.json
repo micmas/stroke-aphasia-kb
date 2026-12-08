@@ -1,0 +1,50 @@
+{
+  "human_reviewer": "Michele",
+  "date": "2026-12-08T03:23:00.284Z",
+  "record_type": "human audit submission - pending reconciliation",
+  "automatic_resume": false,
+  "findings": [
+    {
+      "path": "predictors/phonology_pca_factor.md",
+      "finding": "f1",
+      "citation": "@Akkad2023",
+      "entry_sha256": "2140964b09134e091db4260e3a418caee6c1a9459cc5a50803e416a33288e472",
+      "source_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+      "already_applied": false,
+      "prereview_version": "2026-12-08-v1",
+      "decision": "pass",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": null,
+      "correction_status": null
+    },
+    {
+      "path": "predictors/fluency_comprehension_map_correlation.md",
+      "finding": "f1",
+      "citation": "@Bates2003",
+      "entry_sha256": "7eb740f1f1b12591668a53f79fef76d13a00fd7cc9ba376b8b9168a37bdc8278",
+      "source_sha256": "ad741c4c3a6e952e4b8f7e42179c0d026428ac91e5f90ef9b8a348743ec7a8ef",
+      "already_applied": false,
+      "prereview_version": "2026-12-08-v1",
+      "decision": "accept_with_correction",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": "Replace the claim with: “Across voxels, fluency and auditory-comprehension VLSM t-statistic maps were positively correlated (r = 0.59; approximately 35% shared variance) in this 101-person chronic-stroke cohort.” Move the statement about functions common to both measures from author_limitations into interpretation notes; it is an interpretation, not a limitation. State that this is map similarity, not individual prognosis.",
+      "correction_status": "pending_application_and_verification"
+    },
+    {
+      "path": "predictors/semantic_component.md",
+      "finding": "f1",
+      "citation": "@Akkad2023",
+      "entry_sha256": "a01a72c2a119b8526e5e76dfc8b9cc8acd01fe64548f847af93d8e92d80c1a46",
+      "source_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+      "already_applied": false,
+      "prereview_version": "2026-12-08-v1",
+      "decision": "pass",
+      "notes": "",
+      "inspected": true,
+      "accepted_correction": null,
+      "correction_status": null
+    }
+  ]
+}

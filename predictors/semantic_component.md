@@ -89,12 +89,27 @@ findings:
       varimax rotation (conducted with SPSS 26.0)."
     supports: method
   review:
-    reviewer: model:qwen3.8:27b
+    reviewer: human:Michele
+    reviewed_on: '2026-12-08'
+    tier: A
+  review_history:
+  - reviewer: model:qwen3.8:27b
     reviewed_on: '2026-12-07'
     tier: A
     extractor: model:gemma4:31b
+  audited_by: human:Michele
+  human_audit:
+    decision: pass
+    submission: logs/auto_review/human_audits/2026-12-08-final/submission.json
+    source_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
+    reviewed_entry_sha256: a01a72c2a119b8526e5e76dfc8b9cc8acd01fe64548f847af93d8e92d80c1a46
+    corrected_version_sha256: null
+    date: '2026-12-08'
+    corrected_by: null
+    correction_verified: true
+    automatic_resume: false
 schema_version: '2.8'
-status: in_review
+status: approved
 created_by: agent:relationship-converter
 created_on: '2026-11-18'
 relationship_review:
@@ -466,12 +481,9 @@ resolved_reviewer_marks:
     roles, all qualifiers, source audit issues and main-PDF tables/figures; check
     missing results. This model proposal is not verified.'
   resolved_by: model:qwen3.8:27b
-reviewer: model:qwen3.8:27b
-reviewed_on: '2026-12-07'
+reviewer: human:Michele
+reviewed_on: '2026-12-08'
 review_tier: A
-audit_hold:
-  reason: Batch human audit remediation; source review required
-  date: '2026-12-08'
 ---
 # Source review required
 

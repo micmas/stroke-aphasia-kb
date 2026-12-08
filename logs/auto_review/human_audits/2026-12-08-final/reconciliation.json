@@ -1,0 +1,212 @@
+{
+  "status": "all_20_batch_findings_human_reviewed_and_reconciled",
+  "operator": "agent:codex",
+  "human_reviewer": "Michele",
+  "final_three_decisions": 3,
+  "previously_reviewed_brady_treatment_findings_promoted_via_human_route": 2,
+  "remaining_batch_findings": 0,
+  "automatic_resume": false,
+  "original_audit_fail_preserved": true,
+  "results": [
+    {
+      "source": "predictors/phonology_pca_factor.md",
+      "entry_sha256": "2140964b09134e091db4260e3a418caee6c1a9459cc5a50803e416a33288e472",
+      "draft": "drafts/predictors/phonology_pca_factor__final_human_audit_20261208.md",
+      "canonical": "predictors/phonology_pca_factor.md",
+      "prior_submission": false,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "details": "Check(name='schema_valid', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_low_confidence_findings",
+          "passed": true,
+          "details": "Check(name='no_low_confidence_findings', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_contradictions",
+          "passed": true,
+          "details": "Check(name='no_contradictions', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "pdf_quote_match",
+          "passed": true,
+          "details": "Check(name='pdf_quote_match', passed=True, blocker=True, details=['matched 8/8 quotes (100%) \u2014 exact 8'])"
+        },
+        {
+          "name": "no_human_review_flags",
+          "passed": true,
+          "details": "Check(name='no_human_review_flags', passed=True, blocker=False, details=[])"
+        },
+        {
+          "name": "cross_finding_consistency",
+          "passed": true,
+          "details": "Check(name='cross_finding_consistency', passed=True, blocker=False, details=[])"
+        }
+      ],
+      "after_sha256": "58f1d90430494d1da317652223b50048167964b17cdd85a7819da11673979c61"
+    },
+    {
+      "source": "predictors/fluency_comprehension_map_correlation.md",
+      "entry_sha256": "7eb740f1f1b12591668a53f79fef76d13a00fd7cc9ba376b8b9168a37bdc8278",
+      "draft": "drafts/predictors/fluency_comprehension_map_correlation__final_human_audit_20261208.md",
+      "canonical": "predictors/fluency_comprehension_map_correlation.md",
+      "prior_submission": false,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "details": "Check(name='schema_valid', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_low_confidence_findings",
+          "passed": true,
+          "details": "Check(name='no_low_confidence_findings', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_contradictions",
+          "passed": true,
+          "details": "Check(name='no_contradictions', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "pdf_quote_match",
+          "passed": true,
+          "details": "Check(name='pdf_quote_match', passed=True, blocker=True, details=['matched 6/6 quotes (100%) \u2014 exact 6'])"
+        },
+        {
+          "name": "no_human_review_flags",
+          "passed": true,
+          "details": "Check(name='no_human_review_flags', passed=True, blocker=False, details=[])"
+        },
+        {
+          "name": "cross_finding_consistency",
+          "passed": true,
+          "details": "Check(name='cross_finding_consistency', passed=True, blocker=False, details=[])"
+        }
+      ],
+      "after_sha256": "2457111d5d3463df3b09ced420c9a1b27773618a90f18b4ffbdeda0e0f6aaae6"
+    },
+    {
+      "source": "predictors/semantic_component.md",
+      "entry_sha256": "a01a72c2a119b8526e5e76dfc8b9cc8acd01fe64548f847af93d8e92d80c1a46",
+      "draft": "drafts/predictors/semantic_component__final_human_audit_20261208.md",
+      "canonical": "predictors/semantic_component.md",
+      "prior_submission": false,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "details": "Check(name='schema_valid', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_low_confidence_findings",
+          "passed": true,
+          "details": "Check(name='no_low_confidence_findings', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_contradictions",
+          "passed": true,
+          "details": "Check(name='no_contradictions', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "pdf_quote_match",
+          "passed": true,
+          "details": "Check(name='pdf_quote_match', passed=True, blocker=True, details=['matched 6/6 quotes (100%) \u2014 exact 6'])"
+        },
+        {
+          "name": "no_human_review_flags",
+          "passed": true,
+          "details": "Check(name='no_human_review_flags', passed=True, blocker=False, details=[])"
+        },
+        {
+          "name": "cross_finding_consistency",
+          "passed": true,
+          "details": "Check(name='cross_finding_consistency', passed=True, blocker=False, details=[])"
+        }
+      ],
+      "after_sha256": "3f75fbc04cdd553d3dd17a2d492fe23c6f25c0fb22ce018f0a2c8ec2e24d738a"
+    },
+    {
+      "source": "predictors/slt_dosage_auditory_comprehension.md",
+      "entry_sha256": "d720edac121e4bd5ced6c998768c5949456817733836561b802b734674633fb8",
+      "draft": "drafts/predictors/slt_dosage_auditory_comprehension__final_human_audit_20261208.md",
+      "canonical": "predictors/slt_dosage_auditory_comprehension.md",
+      "prior_submission": true,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "details": "Check(name='schema_valid', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_low_confidence_findings",
+          "passed": true,
+          "details": "Check(name='no_low_confidence_findings', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_contradictions",
+          "passed": true,
+          "details": "Check(name='no_contradictions', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "pdf_quote_match",
+          "passed": true,
+          "details": "Check(name='pdf_quote_match', passed=True, blocker=True, details=['matched 8/8 quotes (100%) \u2014 exact 8'])"
+        },
+        {
+          "name": "no_human_review_flags",
+          "passed": true,
+          "details": "Check(name='no_human_review_flags', passed=True, blocker=False, details=[])"
+        },
+        {
+          "name": "cross_finding_consistency",
+          "passed": true,
+          "details": "Check(name='cross_finding_consistency', passed=True, blocker=False, details=[])"
+        }
+      ],
+      "after_sha256": "65e84b5665cffb21f8d5d0b076848872f85b6f3922a28ba9fc247c20757b6956"
+    },
+    {
+      "source": "predictors/slt_frequency_moderate_severe_aphasia.md",
+      "entry_sha256": "4f233c82241dd0049f14ffe14b1b7f4b6fb38c05f93113ffd37aa5b3067b68c2",
+      "draft": "drafts/predictors/slt_frequency_moderate_severe_aphasia__final_human_audit_20261208.md",
+      "canonical": "predictors/slt_frequency_moderate_severe_aphasia.md",
+      "prior_submission": true,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "details": "Check(name='schema_valid', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_low_confidence_findings",
+          "passed": true,
+          "details": "Check(name='no_low_confidence_findings', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "no_contradictions",
+          "passed": true,
+          "details": "Check(name='no_contradictions', passed=True, blocker=True, details=[])"
+        },
+        {
+          "name": "pdf_quote_match",
+          "passed": true,
+          "details": "Check(name='pdf_quote_match', passed=True, blocker=True, details=['matched 3/3 quotes (100%) \u2014 exact 2, table 1'])"
+        },
+        {
+          "name": "no_human_review_flags",
+          "passed": true,
+          "details": "Check(name='no_human_review_flags', passed=True, blocker=False, details=[])"
+        },
+        {
+          "name": "cross_finding_consistency",
+          "passed": true,
+          "details": "Check(name='cross_finding_consistency', passed=True, blocker=False, details=[])"
+        }
+      ],
+      "after_sha256": "6d40ed3c2d5c30fbc60c4be1bddf024a3adbe862c17e8089d481e92e8a996f4f"
+    }
+  ]
+}

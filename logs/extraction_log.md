@@ -889,3 +889,10 @@ add an `EXTRACTED` line for every run.
 2026-12-08 | APPROVED | @Bates2003 | brocas_area | reviewer: human:Michele | tier: A | operation: e2284c35dfbf969cb520491c984a9bfbf1cfd8ee2a9359a4b0c34f73aa2b4720
 
 2026-12-08 | HUMAN-AUDIT-RECONCILED | Michele | 12 source-bound decisions applied through promote.py/chapter_review; 3 batch findings remain held; automatic review remains paused | logs/auto_review/human_audits/2026-12-08-completion/reconciliation.json
+2026-12-08 | APPROVED | @Akkad2023 | phonology_pca_factor | reviewer: human:Michele | tier: A | operation: 4062dbb9ec77ef1b66c3f1cbf54f66a516d84ec7dab12ec483722a56e4f63ebe
+2026-12-08 | APPROVED | @Bates2003 | fluency_comprehension_map_correlation | reviewer: human:Michele | tier: A | operation: 3d1dad1cd8a5d85d4b479673f8fb504a0ce7e5e19ca5f76b997f94131611720f
+2026-12-08 | APPROVED | @Akkad2023 | semantic_component | reviewer: human:Michele | tier: A | operation: 920eea242e7b71d8addd97b7ac719af0ff31556c088e486a2892dba55e5c7785
+2026-12-08 | APPROVED | @Brady2022 | slt_dosage_auditory_comprehension | reviewer: human:Michele | tier: A | operation: 52d5b506da0568516a051fd9811952276354f0bf26b00220b96c130ead18b8ee
+2026-12-08 | APPROVED | @Brady2022 | slt_frequency_moderate_severe_aphasia | reviewer: human:Michele | tier: A | operation: 9181964c116e65255ff2e04169e528f1ed03d94e4aec842bda3ba22cd8cef449
+
+2026-12-08 | HUMAN-AUDIT-REMEDIATION-COMPLETE | Michele | all 20 original batch findings now human reviewed and reconciled; original audit failure retained; no automatic worker resumed | logs/auto_review/human_audits/2026-12-08-final/reconciliation.json
