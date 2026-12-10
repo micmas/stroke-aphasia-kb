@@ -1,3 +1,4 @@
+import {monthlyRecords,monthlyManifest} from '../../portal/lib/monthly-records.js';
 import {serveOpenAccess,syncOaDecisions} from '../../portal/lib/open-access.js';
 import {verifyAccessJwt} from '../../staging/dysphagia/functions/_middleware.js';
 export const stages=['title_abstract','full_text','evidence_review'];
@@ -31,7 +32,7 @@ export async function decisions(request,env,reviewer){
  if(request.method!=='POST')return new Response('Method not allowed',{status:405});
  let body;try{body=await request.json();}catch{return Response.json({error:'Invalid JSON'},{status:400});}
  const object=await env.PRIVATE.get('screening/record-ids.json');if(!object)return Response.json({error:'Record register unavailable'},{status:503});
- const error=validate(body,new Set(await object.json()),saved);if(error)return Response.json({error},{status:400});
+ const error=validate(body,new Set([...(await object.json()),...(await monthlyRecords(env.PRIVATE)).map(r=>r.id)]),saved);if(error)return Response.json({error},{status:400});
  if(body.sha!==revision)return Response.json({error:'Another tab changed these decisions. Reload; your pending choices remain in this browser.'},{status:409});
  const now=new Date().toISOString(),writeId=crypto.randomUUID();
  const changes=body.decisions.map(d=>({id:d.id,stage:d.stage,decision:d.decision,reason:d.reason,notes:d.notes,evidence:Object.fromEntries(fields.map(f=>[f,d.evidence?.[f]||''])),reviewer,date:now,section:'practice',clinical_domain:'aphasia'}));
@@ -76,6 +77,12 @@ export default {async scheduled(controller,env){await reconcileOpenAccess(env);}
    return serveOpenAccess(request,env.PRIVATE);
   }
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
+  if(url.pathname==='/records-monthly.json')return Response.json((await monthlyRecords(env.PRIVATE)).sort((a,b)=>b.discovered_at.localeCompare(a.discovered_at)),{headers:{'Cache-Control':'no-store'}});
+  if(url.pathname==='/records.json'){
+   const manifest=await env.PRIVATE.get('screening/records.json');
+   if(!manifest)return new Response('Records unavailable',{status:503});
+   return Response.json(await monthlyManifest(env.PRIVATE,await manifest.json()),{headers:{'Cache-Control':'no-store'}});
+  }
   if(/^\/records(?:-\d{3})?\.json$/.test(url.pathname)){
    const obj=await env.PRIVATE.get('screening'+url.pathname);if(!obj)return new Response('Records unavailable',{status:404});
    return new Response(request.method==='HEAD'?null:obj.body,{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});

@@ -67,3 +67,44 @@ can send complete RIS/NBIB updates, and whether API credentials can operate from
 GitHub-hosted servers or require a UQ network. Full-text harvesting, model training
 and redistribution are not requested. Local title/abstract triage is a separate
 review step; confirm any relevant licensed-abstract use conditions separately.
+
+## Automatic screening delivery and coverage
+
+The monthly job now reconciles newly detected PubMed references against each
+chapter's existing screening register before delivery. Exact identifiers and
+compatible title/year/author matches prevent repeated imports; conflicting
+identifiers remain separate for assessment. New candidates appear before the
+existing title/abstract backlog. No human decisions or evidence approvals change.
+
+Aphasia's additional bibliographic register is `screening/monthly-candidates.json`;
+normal screening records take precedence when decisions have been applied. Its
+incremental search records live in `screening/monthly-searches.json`. Abstracts
+remain in the private bucket. Dysphagia and Practice use a separate private
+`monthly/records.json` overlay; their D1 reviewer state is never replaced.
+
+`explorer/monthly-search.json` records deliveries and counts by chapter and run.
+A push with the existing portal publication credential rebuilds public coverage
+and the Aphasia portal. The shared Coverage page shows monthly updates and marks
+subscription imports as not connected. The first baseline adds no historical
+backlog. New candidates are not studies included in the review.
+
+Delivery must succeed before the discovery watermark is persisted. Retry counts
+use the run ID; already delivered candidates retain their IDs. Missing private
+baseline chunks or candidate-ID collisions stop delivery instead of treating the
+register as empty. A failed query retains its previous watermark while successful
+queries can still be delivered. Check the Actions run if coverage stops updating.
+
+The Cloudflare mailer checks daily at 12:30 Brisbane and sends one summary per
+calendar month, after a delivery has been recorded, to
+`m.massontrottier@uq.edu.au`. It uses Email Routing's verified destination and
+stores the receipt in R2 only after sending succeeds. A later manual run in the
+same month updates Coverage but does not send another monthly email. Delivery
+failure leaves the email unsent for retry. As with email generally, an interruption
+between successful sending and receipt storage can cause a duplicate message.
+
+The local model worker prefers `screening-candidates.json`, containing only the
+newly admitted queue records with their portal IDs. Suggestions stay local and
+non-binding. The Mac must be awake, signed in to GitHub, and able to reach Ollama;
+GitHub discovery, portal delivery, coverage and email do not depend on the Mac.
+Native subscription alerts still arrive separately and require import; they are
+not included in automatic paper-addition totals.

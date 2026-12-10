@@ -81,13 +81,15 @@ export function renderImportCoverage(manifest, prismaDiagram, {databases, search
       const response=await fetch(`/api/coverage/${chapter}`,{cache:'no-store'});if(!response.ok)throw new Error();
       const data=await response.json(),ta=data.title_abstract,ft=data.full_text;
       live.replaceChildren(summaryTiles([
-        {value:number(manifest.raw_records),label:'database records',detail:'Before deduplication'},
+        {value:number(manifest.raw_records+(data.monthly_records||0)),label:'database records',detail:`Before deduplication · ${data.monthly_added||0} additional monthly candidates`},
         {value:number(ta.screened),label:'screened',detail:`Title/abstract · ${number(ta.include)} kept · ${number(ta.exclude)} excluded · ${number(ta.unsure)} unsure / conflicting`},
         {value:number(ft.include),label:'included at full text',detail:`${number(data.retrieval.assessed)} assessed · ${number(ft.exclude)} excluded · ${number(ft.unsure)} unsure / conflicting`},
         {value:data.review_aids===null?null:number(data.review_aids),label:'saved review aids',detail:'Unapproved · source checks required'},
       ]),paragraph(`Checked ${new Date(data.updated_at).toLocaleString()}. Refreshes every 30 seconds while this page is open. Conflicting reviewer decisions remain unresolved; full-text totals require current title/abstract inclusion.`));
       exclusionSummary.replaceChildren(...['title_abstract','full_text'].map(stage=>paragraph(`${stage==='title_abstract'?'Title/abstract':'Full text'}: ${Object.entries(data[stage].reasons).map(([reason,count])=>`${reason.replaceAll('_',' ')} (${number(count)})`).join('; ')||'No saved exclusions'}`)));
-      diagramWrap.replaceChildren(prismaDiagram(index,{identificationOnly:true,initialScreeningRecords:manifest.unique_records,reportedCounts:{
+      index.screening.prisma.identification.databases.records=manifest.raw_records+(data.monthly_records||0);
+      index.screening.prisma.identification.duplicatesRemoved=manifest.duplicates_collapsed+(data.monthly_records||0)-(data.monthly_added||0);
+      diagramWrap.replaceChildren(prismaDiagram(index,{identificationOnly:true,initialScreeningRecords:manifest.unique_records+(data.monthly_added||0),reportedCounts:{
         'Records screened (title/abstract)':ta.screened,excluded_ta:ta.exclude,
         'Reports sought for retrieval':data.retrieval.sought,db_not_retrieved:data.retrieval.not_retrieved,
         'Reports assessed for eligibility':data.retrieval.assessed,excluded_ft:ft.exclude,

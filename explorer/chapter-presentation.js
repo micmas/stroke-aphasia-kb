@@ -1,3 +1,4 @@
+import {monthlySearchProgress} from './monthly-search.js';
 import {liveReviewProgress} from './review-progress.js';
 // Shared public presentation. Chapters supply content; structure belongs here.
 export function element(tag, attrs = {}, ...children) {
@@ -42,7 +43,7 @@ export function coveragePage({chapter='aphasia', meta, tiles = [], notice, flowI
       element('section', {}, element('h2', {text:'Why candidates were excluded'}), exclusions),
       element('section', {}, element('h2', {text:'Who decided'}), reviewers)),
     element('h2', {text:'Coverage of the evidence gaps'}), gaps,
-    element('section', {id:'database-searches'}, element('h2', {text:'Database searches'}), searches),
+    element('section', {id:'database-searches'}, element('h2', {text:'Database searches'}), monthlySearchProgress(chapter), searches),
     element('h2', {id:'candidates', text:'Candidates'}), candidates);
   return page;
 }

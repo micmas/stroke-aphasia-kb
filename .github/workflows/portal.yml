@@ -48,6 +48,8 @@ jobs:
       - run: pip install -r .github/requirements.txt
       - run: npm ci
         working-directory: portal
+      - name: Deploy monthly summary mailer
+        run: portal/node_modules/.bin/wrangler deploy --config portal/mailer/wrangler.toml
       - name: Regenerate the exports
         run: |
           python3 scripts/export_webapp.py --out export/stroke-aphasia-kb.json --fixtures export --indent 1
@@ -58,6 +60,9 @@ jobs:
           bucket=$(python3 -c "import json; print(json.load(open('portal.config.json'))['pdfsBucket'])")
           npx wrangler r2 object get "$bucket/private/abstracts.jsonl" --file ../screening/abstracts.jsonl --remote \
             || echo "::warning::no abstracts in the bucket yet (publish_portal.py --sync); the queue will show titles without abstracts"
+      - name: Fetch monthly discovery abstracts
+        if: hashFiles('screening/monthly-candidates.json') != ''
+        run: portal/node_modules/.bin/wrangler r2 object get stroke-aphasia-kb-pdfs/monthly/records.json --file screening/monthly-private.json --remote
       - name: Assemble the portal
         run: python3 scripts/publish_portal.py
       - name: Deploy to Cloudflare Pages

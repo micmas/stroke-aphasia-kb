@@ -5,6 +5,7 @@ on:
     paths:
       - 'deployment/practice-review/**'
       - 'portal/lib/open-access.js'
+      - 'portal/lib/monthly-records.js'
       - 'portal/web/open-access.js'
       - 'staging/dysphagia/functions/**'
       - 'staging/practice/web/**'
