@@ -37,5 +37,6 @@ export async function chapterProgress(db,bucket,chapter){
  const byId=new Map();for(const row of ta.results){if(!byId.has(row.record_id))byId.set(row.record_id,[]);byId.get(row.record_id).push(row);}
  for(const [id,rows]of byId)if(summarise(rows).include===1)eligible.add(id);
  const index=await bucket.get('review-aids/index.json');const aids=index?await index.json():null;
- return {updated_at:new Date().toISOString(),title_abstract:summarise(ta.results),...fullTextProgress(ft.results.filter(r=>eligible.has(r.record_id)),eligible.size),review_aids:aids?new Set(aids.papers.map(p=>p.id)).size:null,review_aids_updated_at:aids?.updated_at||null,approved_findings:null};
+ const monthly=await (await bucket.get('monthly/progress.json'))?.json() || {records:0,added:0};
+ return {monthly_added:monthly.added,monthly_records:monthly.records,updated_at:new Date().toISOString(),title_abstract:summarise(ta.results),...fullTextProgress(ft.results.filter(r=>eligible.has(r.record_id)),eligible.size),review_aids:aids?new Set(aids.papers.map(p=>p.id)).size:null,review_aids_updated_at:aids?.updated_at||null,approved_findings:null};
 }

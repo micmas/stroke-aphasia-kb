@@ -151,7 +151,13 @@ def load_searches(root: Path = ROOT) -> list[dict]:
     if not path.exists():
         return []
     data = _load(path.read_text(encoding="utf-8")) or {}
-    return list(data.get("searches") or [])
+    searches = list(data.get("searches") or [])
+    monthly = root / "screening" / "monthly-searches.json"
+    if monthly.exists():
+        import json
+        known = {r["id"] for r in searches}
+        searches.extend(r for r in json.loads(monthly.read_text()) if r["id"] not in known)
+    return searches
 
 
 def load_candidates(root: Path = ROOT) -> list[dict]:
@@ -159,7 +165,13 @@ def load_candidates(root: Path = ROOT) -> list[dict]:
     if not path.exists():
         return []
     data = _load(path.read_text(encoding="utf-8")) or {}
-    return list(data.get("candidates") or [])
+    candidates = list(data.get("candidates") or [])
+    monthly = root / "screening" / "monthly-candidates.json"
+    if monthly.exists():
+        import json
+        known = {r["id"] for r in candidates}
+        candidates.extend(r for r in json.loads(monthly.read_text()) if r["id"] not in known)
+    return candidates
 
 
 # libyaml (C) when available: the register holds ~20,000 candidates, and the pure-Python

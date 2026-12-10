@@ -1,3 +1,4 @@
+import {monthlyRecords,monthlyManifest} from '../../portal/lib/monthly-records.js';
 import {flushSubmissions} from '../../portal/lib/chapter-submissions.js';
 import {savedWork} from '../../portal/lib/saved-work.js';
 import {workProgress} from '../../portal/lib/work-progress.js';
@@ -61,6 +62,12 @@ export default {
    return serveOpenAccess(request,env.PRIVATE);
   }
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
+  if(url.pathname==='/records-monthly.json')return Response.json((await monthlyRecords(env.PRIVATE)).sort((a,b)=>b.discovered_at.localeCompare(a.discovered_at)),{headers:{'Cache-Control':'no-store'}});
+  if(url.pathname==='/records.json'){
+   const manifest=await env.PRIVATE.get('screening/records.json');
+   if(!manifest)return new Response('Records unavailable',{status:503});
+   return Response.json(await monthlyManifest(env.PRIVATE,await manifest.json()),{headers:{'Cache-Control':'no-store'}});
+  }
   if(/^\/records(?:-\d{3})?\.json$/.test(url.pathname)){
    const object=await env.PRIVATE.get('screening'+url.pathname);
    if(!object)return new Response('Screening records unavailable',{status:404});

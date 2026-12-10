@@ -424,6 +424,16 @@ def screening_bundle(root: Path = ROOT, ta_limit: int = 300) -> dict:
         except Exception as e:  # noqa: BLE001
             print(f"  ⚠ prioritised ranking failed ({str(e)[:80]}); taking the first {ta_limit} by id")
             ta_ids = sorted(ta_ids)[:ta_limit]
+    # Monthly discoveries precede the backlog, including beyond the page cap.
+    monthly_ids = sorted((r["id"] for r in rows.values() if r.get("discovered_at")
+                          and r["stage"] in ("awaiting_ta", "unsure_ta")),
+                         key=lambda cid: rows[cid]["discovered_at"], reverse=True)
+    ta_ids = list(dict.fromkeys(monthly_ids + ta_ids))[:max(ta_limit, len(monthly_ids))]
+    private_monthly = root / "screening" / "monthly-private.json"
+    if private_monthly.exists():
+        by_pmid = {str(r.get("pmid")): r.get("abstract", "") for r in json.loads(private_monthly.read_text())}
+        abstracts.update({cid: by_pmid[str(r["pmid"])] for cid, r in rows.items()
+                          if r.get("discovered_at") and str(r.get("pmid")) in by_pmid})
     # Keep the ranked T/A order stable; uploads outside the capped page are appended.
     uploaded_ta = [r["id"] for r in rows.values() if r.get("pdf_uploaded_at")
                    and r["stage"] in ("awaiting_ta", "unsure_ta")]
@@ -433,7 +443,7 @@ def screening_bundle(root: Path = ROOT, ta_limit: int = 300) -> dict:
     for cid in ta_ids + ft_ids:
         r = rows[cid]
         cands.append({k: r.get(k) for k in ("id", "key", "doi", "pmid", "title", "year", "first_author", "authors", "journal",
-                                             "stage", "for", "sources", "pdf_file", "pdf_uploaded_at", "upload_ids") if r.get(k) not in (None, "", [])}
+                                             "stage", "for", "sources", "pdf_file", "pdf_uploaded_at", "upload_ids", "discovered_at") if r.get(k) not in (None, "", [])}
                      | {"abstract": abstracts.get(r["id"], ""), "history": [{k: d.get(k) for k in ("stage", "decision", "reason", "by", "date") if d.get(k)}
                                                                                for d in (r.get("screening") or [])],
                         "suggestion": r.get("suggestion")})

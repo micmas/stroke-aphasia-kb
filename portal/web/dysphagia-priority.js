@@ -11,5 +11,5 @@ export function instrumentalLabels(record) {
 export function prioritiseInstrumentalStudies(records) {
   const priority = [], other = [];
   for (const record of records) (instrumentalLabels(record).length ? priority : other).push(record);
-  return [...priority, ...other];
+  return [...priority, ...other].sort((a,b)=>String(b.discovered_at||'').localeCompare(String(a.discovered_at||'')));
 }

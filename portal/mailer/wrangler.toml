@@ -10,7 +10,15 @@ workers_dev = false          # no public address: only the portal's service bind
 
 [vars]
 FROM = "review-portal@aphasia-kb.app"
+MONTHLY_TO = "m.massontrottier@uq.edu.au"
 
 # Email Routing: sends only to destination addresses verified on the account.
 [[send_email]]
 name = "MAIL"
+
+# Daily retry; sends once per Brisbane calendar month after a delivered report.
+[triggers]
+crons = ["30 2 * * *"]
+[[r2_buckets]]
+binding = "REPORTS"
+bucket_name = "stroke-aphasia-kb-pdfs"

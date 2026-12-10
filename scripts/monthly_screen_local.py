@@ -60,7 +60,9 @@ def poll(workspace, limit=20):
                 downloaded = subprocess.run(['gh','run','download',str(run['databaseId']),'--repo',REPO,'--name','monthly-search-results','--dir',str(folder)], capture_output=True)
                 if downloaded.returncode:
                     print(f"Run {run['databaseId']}: results unavailable; retry later."); continue
-            rows=json.loads((folder/'candidates.json').read_text())
+            candidate_file=folder/'screening-candidates.json'
+            if not candidate_file.exists(): candidate_file=folder/'candidates.json'
+            rows=json.loads(candidate_file.read_text())
             target=folder/'suggestions.json'
             suggestions=json.loads(target.read_text()) if target.exists() else {}
             for row in rows:

@@ -1,3 +1,4 @@
+import {sendMonthly} from './monthly.js';
 // portal-mailer — a Worker with one job: email the maintainers when someone asks, on the
 // portal's welcome page, to become a reviewer. Pages Functions cannot send mail themselves,
 // so the portal calls this Worker through a service binding (MAILER in portal/wrangler.toml).
@@ -45,6 +46,15 @@ export function compose(from, to, request, portalUrl, now = new Date()) {
 }
 
 export default {
+  async scheduled(controller, env) {
+    await sendMonthly(env, async message => {
+      const headers=[`From: Stroke KB <${env.FROM}>`,`To: ${env.MONTHLY_TO}`,
+        `Subject: Stroke KB monthly search summary - ${message.month}`,
+        `Date: ${new Date().toUTCString()}`,`Message-ID: <${crypto.randomUUID()}@aphasia-kb.app>`,
+        'MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64'];
+      await env.MAIL.send(new EmailMessage(env.FROM, env.MONTHLY_TO, headers.join('\r\n')+'\r\n\r\n'+b64(message.body)));
+    });
+  },
   async fetch(request, env) {
     if (request.method !== 'POST') return new Response('POST only', { status: 405 });
     let data;
