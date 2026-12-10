@@ -1,5 +1,85 @@
 [
   {
+    "id": "monthly-48493993716-q1_lesion_impairment",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q1_lesion_impairment",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab])",
+    "hits": 4502,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q1b_language_lesion_mapping",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q1b_language_lesion_mapping",
+    "query": "(alexi*[tiab] OR dyslexi*[tiab] OR agraphi*[tiab] OR dysgraphi*[tiab] OR agrammati*[tiab] OR paraphasi*[tiab] OR \"language comprehension\"[tiab] OR \"speech comprehension\"[tiab] OR \"sentence comprehension\"[tiab] OR \"auditory comprehension\"[tiab] OR \"verbal fluency\"[tiab] OR \"speech fluency\"[tiab] OR \"speech production\"[tiab] OR naming[tiab] OR \"semantic processing\"[tiab] OR \"semantic cognition\"[tiab] OR \"phonological processing\"[tiab] OR \"speech perception\"[tiab] OR \"Language\"[Mesh] OR \"Speech\"[Mesh] OR language[tiab] OR prosod*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"symptom mapping\"[tiab] OR VLSM[tiab] OR \"voxel-based lesion*\"[tiab] OR \"lesion-symptom\"[tiab] OR \"lesion symptom\"[tiab] OR \"lesion-behavio*\"[tiab] OR \"lesion-deficit\"[tiab] OR \"lesion mapping\"[tiab] OR \"lesion analys*\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion load\"[tiab] OR \"lesion stud*\"[tiab] OR \"lesion pattern*\"[tiab] OR \"lesion-based\"[tiab] OR disconnect*[tiab] OR tractograph*[tiab] OR \"white matter\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel based\"[tiab] OR \"lesion loci\"[tiab] OR \"lesion locus\"[tiab])",
+    "hits": 2167,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q1c_cognition_prosody_lesion",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q1c_cognition_prosody_lesion",
+    "query": "(((\"Cognition\"[Mesh] OR \"Cognitive Dysfunction\"[Mesh] OR \"Executive Function\"[Mesh] OR cogniti*[tiab] OR executive[tiab] OR \"working memory\"[tiab] OR \"short-term memory\"[tiab] OR \"cognitive control\"[tiab] OR \"processing speed\"[tiab] OR \"decision making\"[tiab] OR \"problem solving\"[tiab] OR reasoning[tiab] OR \"attentional control\"[tiab] OR prosod*[tiab] OR \"emotion recognition\"[tiab]) AND (\"symptom mapping\"[tiab] OR VLSM[tiab] OR \"voxel-based lesion*\"[tiab] OR \"voxel-wise lesion*\"[tiab] OR \"lesion-symptom\"[tiab] OR \"lesion symptom\"[tiab] OR \"lesion-behavio*\"[tiab] OR \"lesion-deficit\"[tiab] OR \"lesion mapping\"[tiab] OR \"lesion analys*\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion loci\"[tiab] OR \"lesion locus\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion load\"[tiab] OR \"lesion network mapping\"[tiab] OR \"strategic infarct*\"[tiab] OR \"infarct location*\"[tiab] OR disconnectom*[tiab] OR \"lesion-based\"[tiab] OR \"lesion pattern*\"[tiab])) OR ((prosod*[tiab] OR aprosodi*[tiab] OR \"emotion recognition\"[tiab] OR \"tone of voice\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab]))) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab])",
+    "hits": 1054,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q2b_therapy_response_neural",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q2b_therapy_response_neural",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"Transcranial Direct Current Stimulation\"[Mesh] OR \"Transcranial Magnetic Stimulation\"[Mesh] OR therap*[tiab] OR treatment*[tiab] OR rehabilit*[tiab] OR intervention*[tiab] OR training[tiab] OR tDCS[tiab] OR rTMS[tiab] OR \"brain stimulation\"[tiab] OR pharmacotherap*[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion volume\"[tiab] OR \"lesion size\"[tiab] OR \"lesion mapping\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR DTI[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR connectivity[tiab] OR \"neural correlate*\"[tiab] OR fMRI[tiab] OR \"functional MRI\"[tiab] OR \"functional magnetic\"[tiab] OR perfusion[tiab] OR neuroimaging[tiab] OR \"Neuronal Plasticity\"[Mesh]) AND ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) OR (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"aphasia therapy\"[tiab] OR \"aphasia treatment\"[tiab] OR \"aphasia rehabilitation\"[tiab]))",
+    "hits": 1404,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q2c_therapy_response_patient_factors",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q2c_therapy_response_patient_factors",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"Transcranial Direct Current Stimulation\"[Mesh] OR \"Transcranial Magnetic Stimulation\"[Mesh] OR therap*[tiab] OR treatment*[tiab] OR rehabilit*[tiab] OR intervention*[tiab] OR training[tiab] OR tDCS[tiab] OR rTMS[tiab] OR \"brain stimulation\"[tiab] OR pharmacotherap*[tiab]) AND (respond*[tiab] OR responder*[tiab] OR \"treatment response\"[tiab] OR \"response to treatment\"[tiab] OR \"response to therapy\"[tiab] OR \"treatment outcome*\"[tiab] OR \"treatment-induced\"[tiab] OR \"treatment gains\"[tiab] OR \"therapy gains\"[tiab] OR generali*[tiab] OR \"treatment effect*\"[tiab] OR improvement*[tiab] OR gain*[tiab] OR benefit*[tiab] OR \"therapy outcome*\"[tiab] OR \"treatment success\"[tiab] OR \"therapy success\"[tiab]) AND (\"Prognosis\"[Mesh] OR predict*[tiab] OR prognos*[tiab] OR moderat*[tiab] OR determinant*[tiab] OR \"individual differences\"[tiab] OR \"individual variability\"[tiab] OR \"patient characteristics\"[tiab] OR \"patient factors\"[tiab] OR \"patient-related\"[tiab] OR \"baseline characteristics\"[tiab] OR \"baseline severity\"[tiab] OR \"factors associated\"[tiab] OR responsiveness[tiab] OR \"who benefit*\"[tiab] OR \"who respond*\"[tiab]) AND ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) OR (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"aphasia therapy\"[tiab] OR \"aphasia treatment\"[tiab] OR \"aphasia rehabilitation\"[tiab]))",
+    "hits": 1152,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q3_predictor_outcome",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q3_predictor_outcome",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Prognosis\"[Mesh] OR \"Recovery of Function\"[Mesh] OR \"Longitudinal Studies\"[Mesh] OR predict*[tiab] OR prognos*[tiab] OR recover*[tiab] OR longitudinal[tiab] OR determinant*[tiab] OR \"risk factor*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab])",
+    "hits": 2064,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q4_synthesis",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q4_synthesis",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND ((\"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR meta-analy*[tiab] OR \"scoping review\"[tiab]) OR ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab]) AND (\"Review\"[pt])))",
+    "hits": 1730,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
+    "id": "monthly-48493993716-q5_recruitment_meta",
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "strategy": "q5_recruitment_meta",
+    "query": "(\"Language\"[Mesh] OR language[tiab] OR naming[tiab] OR semantic*[tiab] OR phonolog*[tiab] OR syntax[tiab] OR syntactic[tiab] OR \"speech production\"[tiab] OR \"sentence comprehension\"[tiab] OR \"word production\"[tiab] OR reading[tiab]) AND (\"Meta-Analysis\"[pt] OR meta-analy*[tiab] OR \"activation likelihood\"[tiab] OR \"coordinate-based\"[tiab] OR MKDA[tiab]) AND (\"Magnetic Resonance Imaging\"[Mesh] OR fMRI[tiab] OR \"functional magnetic resonance\"[tiab] OR \"positron emission\"[tiab] OR neuroimaging[tiab])",
+    "hits": 929,
+    "retrieved": 0,
+    "notes": "Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query."
+  },
+  {
     "id": "monthly-48484000511-q1_lesion_impairment",
     "database": "pubmed",
     "date": "2026-12-10",
