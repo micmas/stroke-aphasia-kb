@@ -48,7 +48,7 @@ def poll(workspace, limit=20):
         with urllib.request.urlopen('http://localhost:11434/api/ps',timeout=10) as response:
             if json.load(response).get('models'):
                 print('Local models busy; retry on next poll.'); return
-        runs=json.loads(subprocess.check_output(['gh','run','list','--repo',REPO,'--workflow','monthly-search.yml','--status','success','--limit','30','--json','databaseId,event,headBranch'],text=True))
+        runs=json.loads(subprocess.check_output(['gh','run','list','--repo',REPO,'--workflow','monthly-search.yml','--status','completed','--limit','30','--json','databaseId,event,headBranch'],text=True))
         model=model_config.resolve('screen',None)['model']
         done=0
         for run in reversed(runs):
@@ -57,7 +57,9 @@ def poll(workspace, limit=20):
             if (folder/'complete').exists(): continue
             if not (folder/'candidates.json').exists():
                 folder.mkdir(exist_ok=True)
-                subprocess.run(['gh','run','download',str(run['databaseId']),'--repo',REPO,'--name','monthly-search-results','--dir',str(folder)],check=True)
+                downloaded = subprocess.run(['gh','run','download',str(run['databaseId']),'--repo',REPO,'--name','monthly-search-results','--dir',str(folder)], capture_output=True)
+                if downloaded.returncode:
+                    print(f"Run {run['databaseId']}: results unavailable; retry later."); continue
             rows=json.loads((folder/'candidates.json').read_text())
             target=folder/'suggestions.json'
             suggestions=json.loads(target.read_text()) if target.exists() else {}

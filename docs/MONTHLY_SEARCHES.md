@@ -23,7 +23,7 @@ Incomplete retrievals fail visibly and retain the last successful state. The
 `monthly-search-state` branch contains only PMIDs, query fingerprints and successful
 search dates. GitHub artifacts contain PubMed candidate metadata/abstracts and a
 coverage report, retained for 90 days. No licensed database exports are uploaded.
-The local worker downloads completed main-branch runs hourly while the Mac is on,
+The local worker downloads artifacts from completed main-branch runs (including partial search failures) hourly while the Mac is on,
 writes resumable suggestions outside the repository, and never executes downloaded
 code. It uses the configured local screening model, defers while another model is
 loaded, and marks missing abstracts unsure. Suggestions never change decisions.
