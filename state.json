@@ -4505,7 +4505,7 @@
       "43144338",
       "43157212"
     ],
-    "last_success": "2026-12-10T06:01:44.669437+00:00"
+    "last_success": "2026-12-10T07:15:17.653904+00:00"
   },
   "aphasia:q1b_language_lesion_mapping": {
     "fingerprint": "f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85",
@@ -6678,7 +6678,7 @@
       "43137439",
       "43157754"
     ],
-    "last_success": "2026-12-10T06:02:39.322648+00:00"
+    "last_success": "2026-12-10T07:15:59.000809+00:00"
   },
   "aphasia:q1c_cognition_prosody_lesion": {
     "fingerprint": "42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b",
@@ -7738,7 +7738,7 @@
       "43134193",
       "43134717"
     ],
-    "last_success": "2026-12-10T06:03:09.458921+00:00"
+    "last_success": "2026-12-10T07:16:21.670882+00:00"
   },
   "aphasia:q2b_therapy_response_neural": {
     "fingerprint": "076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80",
@@ -9148,7 +9148,7 @@
       "43101276",
       "43157212"
     ],
-    "last_success": "2026-12-10T06:03:25.539342+00:00"
+    "last_success": "2026-12-10T07:16:33.726883+00:00"
   },
   "aphasia:q2c_therapy_response_patient_factors": {
     "fingerprint": "731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5",
@@ -10306,7 +10306,7 @@
       "43134489",
       "43147743"
     ],
-    "last_success": "2026-12-10T06:03:43.565927+00:00"
+    "last_success": "2026-12-10T07:16:48.822572+00:00"
   },
   "aphasia:q3_predictor_outcome": {
     "fingerprint": "78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661",
@@ -12376,7 +12376,7 @@
       "43144338",
       "43157212"
     ],
-    "last_success": "2026-12-10T06:04:04.235816+00:00"
+    "last_success": "2026-12-10T07:17:02.170080+00:00"
   },
   "aphasia:q4_synthesis": {
     "fingerprint": "cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556",
@@ -14112,7 +14112,7 @@
       "43157212",
       "43159817"
     ],
-    "last_success": "2026-12-10T06:04:32.554507+00:00"
+    "last_success": "2026-12-10T07:17:22.210372+00:00"
   },
   "aphasia:q5_recruitment_meta": {
     "fingerprint": "5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813",
@@ -15047,7 +15047,7 @@
       "43148336",
       "43150260"
     ],
-    "last_success": "2026-12-10T06:04:55.160370+00:00"
+    "last_success": "2026-12-10T07:17:40.508702+00:00"
   },
   "dysphagia:stroke_swallowing": {
     "fingerprint": "df1538d8d3c2fef39c07ec8f502d55437ac6bab10bc27a4befa8c7303a406643",
@@ -19839,7 +19839,7 @@
       "43157338",
       "43160529"
     ],
-    "last_success": "2026-12-10T06:05:10.072966+00:00"
+    "last_success": "2026-12-10T07:17:51.718508+00:00"
   },
   "practice:q2": {
     "fingerprint": "8b3856886e3db8a42d21e286a0333eee961d1683888eb005d9d5e41eaf7ed16d",
@@ -20644,7 +20644,7 @@
       "9870810",
       "9972439"
     ],
-    "last_success": "2026-12-10T06:06:40.936947+00:00"
+    "last_success": "2026-12-10T07:18:54.770460+00:00"
   },
   "practice:q1": {
     "fingerprint": "5515766cc954c7b89a273f508f4a6d1c18efda8e5e780a8ba04965c9feb42dab",
@@ -22791,6 +22791,6 @@
       "9846241",
       "9863683"
     ],
-    "last_success": "2026-12-10T06:06:14.045956+00:00"
+    "last_success": "2026-12-10T07:18:33.352488+00:00"
   }
 }
