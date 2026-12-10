@@ -707,7 +707,10 @@ def prisma_counts(rows: list[dict], searches: list[dict]) -> dict:
     the KB's own stages after inclusion. `rows` are enrich()ed candidates."""
     by_db = collections.Counter()
     for s in searches:
-        by_db[str(s.get("database") or "other")] += int(s.get("retrieved") or s.get("hits") or 0)
+        # An explicit zero is a complete retrieval with no new records, not a
+        # missing count. Monthly re-queries retain the full hit count for audit.
+        retrieved = s.get("retrieved")
+        by_db[str(s.get("database") or "other")] += int((s.get("hits") if retrieved is None else retrieved) or 0)
     by_kind = collections.Counter()
     for r in rows:
         if r["arm"] == "other":

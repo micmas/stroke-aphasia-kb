@@ -50,3 +50,13 @@ def test_monthly_candidate_survives_queue_cap(monkeypatch,tmp_path):
     bundle=P.screening_bundle(tmp_path,ta_limit=1)
     assert [r['id'] for r in bundle['candidates']]==['C2']
     assert bundle['candidates'][0]['abstract']=='Private source text'
+
+
+def test_zero_new_records_does_not_add_full_query_hits_to_coverage():
+    before = S.prisma_counts([], [{'database':'pubmed','retrieved':100,'hits':100}])
+    after = S.prisma_counts([], [{'database':'pubmed','retrieved':100,'hits':100},
+                                {'database':'pubmed','retrieved':0,'hits':4502}])
+    assert before == after
+    # Older imports without an explicit retrieved count still use recorded hits.
+    fallback = S.prisma_counts([], [{'database':'pubmed','hits':100}])
+    assert before == fallback
