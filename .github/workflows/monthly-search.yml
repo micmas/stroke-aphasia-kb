@@ -1,0 +1,85 @@
+name: Monthly bibliographic searches
+on:
+  schedule:
+    # 23:00 UTC on month-end = 09:00 Brisbane on the first. Guard below.
+    - cron: '0 23 28-31 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: monthly-bibliographic-search
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check Brisbane calendar
+        id: calendar
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(TZ=Australia/Brisbane date +%d)" = 01 ]; then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.calendar.outputs.run == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.calendar.outputs.run == 'true'
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        if: steps.calendar.outputs.run == 'true'
+        with:
+          node-version: '22'
+      - name: Install search dependencies
+        if: steps.calendar.outputs.run == 'true'
+        run: pip install PyYAML pandas
+      - name: Load identifier-only search state
+        if: steps.calendar.outputs.run == 'true'
+        run: |
+          mkdir -p search-state
+          if git ls-remote --exit-code --heads origin monthly-search-state; then
+            git fetch origin monthly-search-state
+            git show FETCH_HEAD:state.json > search-state/state.json
+          fi
+      - name: Retrieve PubMed references
+        if: steps.calendar.outputs.run == 'true'
+        id: retrieve
+        continue-on-error: true
+        run: python scripts/monthly_search.py --output monthly-results --state search-state/state.json
+      - name: Save results for local screening
+        if: always() && steps.calendar.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-search-results
+          path: monthly-results/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Persist successful searches only
+        if: steps.calendar.outputs.run == 'true' && hashFiles('search-state/state.json') != ''
+        run: |
+          cp search-state/state.json "$RUNNER_TEMP/state.json"
+          git config user.name micmas
+          git config user.email michelemt8@gmail.com
+          if git show-ref --verify --quiet refs/remotes/origin/monthly-search-state; then
+            git worktree add "$RUNNER_TEMP/search-state" origin/monthly-search-state
+          elif git ls-remote --exit-code --heads origin monthly-search-state; then
+            git fetch origin monthly-search-state:refs/remotes/origin/monthly-search-state
+            git worktree add "$RUNNER_TEMP/search-state" origin/monthly-search-state
+          else
+            git worktree add --detach "$RUNNER_TEMP/search-state"
+            cd "$RUNNER_TEMP/search-state"
+            git checkout --orphan monthly-search-state
+            git rm -rf .
+          fi
+          cd "$RUNNER_TEMP/search-state"
+          cp "$RUNNER_TEMP/state.json" state.json
+          git add state.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update monthly PubMed identifier state'
+            git push origin HEAD:monthly-search-state
+          fi
+      - name: Report coverage
+        if: always() && steps.calendar.outputs.run == 'true'
+        run: |
+          cat monthly-results/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          test '${{ steps.retrieve.outcome }}' = success
