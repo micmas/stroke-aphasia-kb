@@ -52,7 +52,7 @@ def anchor_region(card, catalog):
         if norm(card.get('entity_id')) in labels or norm(card.get('name', '')) in labels:
             matches.add(key)
     identifier = card.get('entity_id', '')
-    if any(identifier.startswith(key + '_') for key in catalog if identifier != key):
+    if identifier not in catalog and any(identifier.startswith(key + '_') for key in catalog):
         return ['outcome_specific_region_slug']
     if len(matches) > 1:
         return ['region_anchor_ambiguous']

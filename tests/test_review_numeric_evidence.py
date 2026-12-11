@@ -56,3 +56,25 @@ def test_cardinal_components_are_not_separate_reported_values():
     assert not source_contains_number('Negative thirty-six', '36')
     assert not source_contains_number('Thirty-six and a half', '36')
     assert source_contains_number('Thirty-six patients and six controls', '6')
+
+
+def test_signed_ci_pairs_and_separate_statistics_preserve_every_minus():
+    from decimal import Decimal
+    from review_numeric_evidence import numbers, source_contains_number
+    assert numbers('95% CI −0.61, −0.12') == {Decimal(95),Decimal('-.61'),Decimal('-.12')}
+    for text in ('r=0.32, −0.45', 'r=0.32 -0.45', 'r=0.32; –0.45'):
+        assert numbers(text) == {Decimal('.32'),Decimal('-.45')}
+        assert not source_contains_number(text, '.45')
+    assert numbers('12-24 months; 1 - 7 days; 2–8 weeks') == {Decimal(n) for n in (12,24,1,7,2,8)}
+    assert numbers('n=1,234; r=-0.45') == {Decimal(1234),Decimal('-.45')}
+
+
+def test_source_ci_sign_reversal_is_rejected_even_when_reviewer_approves():
+    quote='The adjusted estimate had a 95% CI −0.61, −0.12 in the final model.'
+    fm={'findings':[{'id':'f1','citation':'@Paper','statistics':{'upper':'.12'}}]}
+    row=dict(finding_id='f1',field='statistics.upper',claim_number='.12',source_number='.12',matches=True,page=1,source_quote=quote)
+    problems=validate({'overall_verdict':'approve','numeric_evidence':[row]},fm,'=== PAGE 1 ===\n'+quote)
+    assert problems and problems[0]['code']=='numeric_evidence_invalid'
+    fm['findings'][0]['statistics']['upper']='-.12'
+    row.update(claim_number='-.12',source_number='-.12')
+    assert not validate({'overall_verdict':'approve','numeric_evidence':[row]},fm,'=== PAGE 1 ===\n'+quote)

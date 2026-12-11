@@ -274,7 +274,7 @@ def _approve_locked(args):
             problem = acknowledgement_problem(triage, ack)
             if problem:
                 raise ValueError(problem)
-            blocker_resolution = dict(ack) if ack and triage["state"] == "focused_1" else None
+            blocker_resolution = {key: ack[key] for key in ("code", "fingerprint", "confirmed", "note") if key in ack} if ack and triage["state"] == "focused_1" else None
 
     # 1. Validate
     issues = []

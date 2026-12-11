@@ -800,6 +800,8 @@ def _one_llm_pass(prompt: str, model: str, host: str, expected_ids: list[str],
         parsed = None
 
     problems = _validate_llm_payload(parsed, expected_ids)
+    if fallback:
+        problems.append('Uncalibrated non-thinking fallback; retained for inspection, not a valid approval vote')
     if res.get("truncated_output"):
         problems.append("response truncated at num_predict")
     if res.get("truncated_input"):

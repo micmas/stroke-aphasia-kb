@@ -146,7 +146,12 @@ def prepare_card(card,unit,evidence,catalog=None):
     if card['bucket'] != bucket:
         holds.append('route_conflict:kind_bucket')
     if catalog is not None:
+        original_id = card.get('entity_id')
         holds.extend(anchor_region(card, catalog))
+        if card.get('entity_id') != original_id:
+            changes.append({'field': 'entity_id', 'original': original_id,
+                            'replacement': card['entity_id'], 'action': 'canonical_anchor',
+                            'reason': 'Unique exact canonical name or alias match; no inferred anatomical mapping'})
     if card.get('quantity_kind') == 'spatial_overlap':
         holds.append('quantity_kind:spatial_overlap_not_behavioral_association')
     if holds:
@@ -155,14 +160,17 @@ def prepare_card(card,unit,evidence,catalog=None):
     # An image correction supersedes the damaged text for number grounding,
     # while the original quotation remains unchanged in the exported draft.
     selected=[]
+    sample_evidence=[]
     for p in card['passages']:
         sid=p['source_id'];visual=evidence.get('visual_readings',{}).get(sid)
         if visual and visual.get('status')!='agreed_model_transcription':continue
-        selected.append(visual['transcription'] if visual else byid[sid]['source']['text'])
+        reading = visual['transcription'] if visual else byid[sid]['source']['text']
+        selected.append(reading)
+        if p['supports'] == 'sample':
+            sample_evidence.append(reading)
     selected=' '.join(selected)
     n=card['sample_n']
-    own_text=' '.join(byid[sid]['source']['text'] for sid in unit['evidence_ids'] if sid in byid)
-    if n is not None and (n<1 or not number_present(n,own_text)):
+    if n is not None and (n<1 or not number_present(n,' '.join(sample_evidence))):
         changes.append({'field':'sample.n','original':n,'action':'not_transcribed','reason':'Not supported by selected quotations'})
         card['sample_n']=None;card['optional_pending'].append('Sample size requires source confirmation; it has not been transcribed.')
     for field,flag in [('population','sample.population'),('timing','sample.time_post_onset')]:

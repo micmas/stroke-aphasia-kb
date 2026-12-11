@@ -113,9 +113,14 @@ def caveat_problems(old, fixed):
         if isinstance(before, str):
             return isinstance(after, str) and before.strip() in after
         return type(before) is type(after) and before == after
-    return ['Existing source caveat removed from '+field+'; retain it for human review'
-            for field in ('notes', 'author_limitations', 'contradictions', 'confounders_not_controlled')
-            if old.get(field) and not retained(old[field], fixed.get(field))]
+    problems = ['Existing source caveat removed from '+field+'; retain it for human review'
+                for field in ('notes', 'author_limitations', 'contradictions', 'confounders_not_controlled')
+                if old.get(field) and not retained(old[field], fixed.get(field))]
+    for field in ('population', 'time_post_onset'):
+        before = (old.get('sample') or {}).get(field)
+        if before and not retained(before, (fixed.get('sample') or {}).get(field)):
+            problems.append('Existing source caveat removed from sample.'+field+'; retain it for human review')
+    return problems
 
 
 def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None):

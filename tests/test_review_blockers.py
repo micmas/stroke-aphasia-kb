@@ -150,7 +150,7 @@ def test_promotion_rechecks_ack_and_retains_resolution(tmp_path):
         with pytest.raises(ValueError, match='Confirm'):
             P.cmd_approve(args)
         ack = {'fingerprint': B.classify_draft_file(draft, tmp_path)['blockers'][0]['fingerprint'], 'code': 'agent_authored', 'confirmed': True, 'note': 'Checked source page 3, caveats retained.'}
-        fm['portal_reviews'] = [{'by': args.reviewer, 'verdict': 'approve', 'blocker_digest': review_digest(fm), 'blocker_ack': ack}]
+        fm['portal_reviews'] = [{'by': args.reviewer, 'verdict': 'approve', 'blocker_digest': review_digest(fm), 'blocker_ack': {**ack, 'surplus_source_note': 'Must not enter canonical review metadata'}}]
         write(); P.cmd_approve(args)
         canonical = next((tmp_path / 'predictors').glob('*.md'))
         approved, _ = AR.parse_markdown(canonical)
@@ -228,3 +228,41 @@ def test_unreadable_model_report_is_unresolved_provenance(tmp_path):
     out=classify(report=loaded,draft_sha256='current')
     assert out['state']=='hold_infra'
     assert 'model_review_stale' in out['auto_remaining']
+
+
+@pytest.mark.parametrize('code,detail', [
+    ('numeric_evidence_missing','numeric source evidence missing'),
+    ('numeric_evidence_invalid','claimed number differs from source'),
+    ('numeric_evidence_invalid','numeric source quote not found on its cited page'),
+    ('numeric_evidence_invalid','not every number was checked'),
+])
+def test_numeric_only_failed_approvals_never_look_ready_or_agree(code,detail):
+    vote={'parsed':{'overall_verdict':'approve'},'problems':[detail],
+          'numeric_problems':[{'code':code,'detail':detail}],'incomplete':False}
+    run={'draft_sha256':'current','llm_review':{'model':'reviewer:1','independent':True,'vote_reviews':[copy.deepcopy(vote) for _ in range(3)]}}
+    out=classify(report={'runs':[run]},draft_sha256='current')
+    assert out['state']=='hold_infra' and not out['verified']
+    assert out['model_opinion']['agree']==0
+    assert any(b['code']==code and detail in b['detail'] for b in out['blockers'])
+
+
+def test_preflight_hold_does_not_erase_prior_current_scientific_concern():
+    prior={'draft_sha256':'current','llm_review':{'independent':True,'model':'reviewer:1','vote_reviews':[{'parsed':{'overall_verdict':'defer','rationale':'Check selected outcome','per_finding':[{'numbers_match':False}]}}]}}
+    hold={'draft_sha256':'current','llm_review':{'preflight_hold':True}}
+    out=classify(report={'runs':[prior,hold]},draft_sha256='current')
+    assert out['state']=='focused_1' and out['blockers'][0]['code']=='model_concern'
+    assert classify(report={'runs':[hold]},draft_sha256='current')['state']=='hold_infra'
+
+
+def test_successful_non_thinking_fallback_is_not_a_validated_vote():
+    run={'draft_sha256':'current','llm_review':{'independent':True,'model':'reviewer:1','vote_reviews':[{'parsed':{'overall_verdict':'approve'},'thinking_fallback':'thinking budget exhausted'}]}}
+    out=classify(report={'runs':[run]},draft_sha256='current')
+    assert out['state']=='hold_infra' and not out['verified']
+    assert out['model_opinion']['agree']==0
+    assert 'uncalibrated' in out['model_opinion']['summary']
+
+
+def test_malformed_current_report_payload_is_held_not_ready():
+    run={'draft_sha256':'current','llm_review':'malformed payload'}
+    out=classify(report={'runs':[run]},draft_sha256='current')
+    assert out['state']=='hold_infra' and not out['verified']

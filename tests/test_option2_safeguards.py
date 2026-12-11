@@ -214,3 +214,19 @@ def test_unknown_author_preflight_cannot_make_ready_lane():
     report={'runs':[dict(draft_sha256='current',llm_review=dict(preflight_hold=True,independent=False,vote_reviews=[]))]}
     triage=classify(fm,report=report,draft_sha256='current')
     assert triage['state']=='focused_1' and triage['blockers'][0]['code']=='agent_authored'
+
+
+def test_structurally_valid_thinking_fallback_remains_incomplete(monkeypatch):
+    import ollama_client as client
+    import model_config
+    monkeypatch.setattr(model_config,'review_profile',lambda *a:dict(think=True,think_budget=2,answer_budget=50))
+    calls=[]
+    def chat(*args,**kwargs):
+        calls.append(kwargs)
+        if len(calls)==1:raise client.ThinkingBudgetExceeded('budget exhausted')
+        return {'text':json.dumps({'overall_verdict':'approve'})}
+    monkeypatch.setattr(client,'chat',chat)
+    monkeypatch.setattr(ar,'_validate_llm_payload',lambda *a:[])
+    result=ar._one_llm_pass('paper','reviewer:1','http://localhost:11434',['f1'],0,123)
+    assert result['parsed']['overall_verdict']=='approve'
+    assert result['incomplete'] and any('not a valid approval vote' in p for p in result['problems'])

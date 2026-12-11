@@ -156,6 +156,7 @@ def _latest_report_run(report: dict | None, draft_sha256: str | None) -> dict | 
     if not isinstance(report, dict) or not draft_sha256:
         return None
     runs = report.get("runs") or []
+    latest_hold = None
     for run in reversed(runs):
         if not isinstance(run, dict):
             continue
@@ -163,8 +164,12 @@ def _latest_report_run(report: dict | None, draft_sha256: str | None) -> dict | 
             continue
         if run.get("draft_sha256") not in ({draft_sha256} if isinstance(draft_sha256, str) else draft_sha256):
             continue
+        if isinstance(run['llm_review'], dict) and run['llm_review'].get('preflight_hold'):
+            if latest_hold is None:
+                latest_hold = run
+            continue  # A skipped model call cannot clear a substantive reading.
         return run
-    return None
+    return latest_hold
 
 
 def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, list[tuple[str, str]]]:
@@ -173,7 +178,7 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
         return None, False, []
     llm = report_run.get("llm_review")
     if not isinstance(llm, dict) or not llm:
-        return None, False, []
+        return {"summary": "Model review payload is unreadable"}, True, []
 
     vote_reviews = llm.get("vote_reviews") or []
     guardrails = [str(g) for g in (llm.get("guardrails") or [])]
@@ -190,12 +195,14 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
         )
 
     if llm.get("preflight_hold"):
-        return {"summary": "Automatic review held before model calls; source or author review required"}, False, []
+        return {"summary": "Automatic review held before model calls; no completed model reading"}, False, []
 
     if not vote_reviews:
         return {"summary": "Model review has no completed votes"}, True, []
 
     vote_verdicts: list[str | None] = []
+    agree = 0
+    fallbacks = []
     failing_keys: dict[str, list[str]] = {}
     has_incomplete_vote = llm.get("independent") is not True or bool(llm.get("incomplete")) or any(
         any(token in g.lower() for token in ("no paper text", "no source text", "paper text unavailable"))
@@ -211,9 +218,17 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
             has_incomplete_vote = True
             continue
         probs = [str(p) for p in (vote.get("problems") or [])]
-        if probs and not (vote.get('numeric_problems') and not vote.get('incomplete')
-                          and len(probs) == len(vote['numeric_problems'])):
+        numeric = vote.get('numeric_problems') or []
+        damage_only = bool(numeric) and all(isinstance(p, dict) and p.get('code') == 'numeric_text_layer_damaged' for p in numeric)
+        if vote.get('incomplete') or vote.get('thinking_fallback') or (numeric and not damage_only) or (probs and not (damage_only and len(probs) == len(numeric))):
             has_incomplete_vote = True
+        if vote.get('thinking_fallback'):
+            fallbacks.append(str(vote['thinking_fallback']))
+        failed_checks = any(isinstance(pf, dict) and any(pf.get(k) is False for k in
+            ('passage_present', 'passage_supports_field', 'relationship_faithful', 'strength_fair', 'numbers_match', 'limitations_captured'))
+            for pf in (parsed or {}).get('per_finding') or [])
+        if verdict == 'approve' and not probs and not numeric and not vote.get('incomplete') and not vote.get('thinking_fallback') and not failed_checks:
+            agree += 1
         if parsed:
             vote_concerns = {}
             rationale = str(parsed.get("rationale") or "").strip()
@@ -246,21 +261,21 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
     if any("response was not a JSON object" in g or "truncated" in g.lower() for g in guardrails):
         has_incomplete_vote = True
 
-    agree = sum(1 for v in vote_verdicts if v == "approve")
     opinion = {
         "model": llm.get("model"),
         "agree": agree,
         "total": len(vote_reviews),
         "verdicts": vote_verdicts,
+        "thinking_fallbacks": fallbacks,
         "summary": (
-            f"{agree} of {len(vote_reviews)} recorded model readings agreed ({llm.get('model')}) — an opinion, not an approval"
+            f"{agree} of {len(vote_reviews)} recorded model readings passed the source checks and agreed ({llm.get('model')}) — an opinion, not an approval"
             if llm.get("model") and vote_reviews
             else "Model review recorded"
         ),
     }
 
-    if has_incomplete_vote:
-        return opinion, True, []
+    if fallbacks:
+        opinion['summary'] += '; uncalibrated non-thinking fallback retained for inspection, not counted as a valid vote'
 
     concern_items: list[tuple[str, str]] = []
     if failing_keys:
@@ -270,7 +285,7 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
         else:
             for k, notes in sorted(failing_keys.items()):
                 concern_items.append((f"model_concern:{k}", notes[0]))
-    return opinion, False, concern_items
+    return opinion, has_incomplete_vote, concern_items
 
 
 def _map_repair_problems(
@@ -514,12 +529,22 @@ def classify(
     if report_run is None and any(isinstance(run, dict) and run.get("llm_review") and run.get("mode") != "manual_review" for run in (report or {}).get("runs", [])):
         auto_remaining.append("model_review_stale")
     model_opinion, incomplete_review, concern_items = _extract_model_opinion(report_run)
-    for vote in ((report_run or {}).get('llm_review') or {}).get('vote_reviews') or []:
+    llm_run = (report_run or {}).get("llm_review")
+    llm_run = llm_run if isinstance(llm_run, dict) else {}
+    if llm_run.get("preflight_hold") and not blockers:
+        incomplete_review = True  # A hold without a current explicit obligation is not ready.
+    for vote in llm_run.get('vote_reviews') or []:
+        if not isinstance(vote, dict):
+            continue
         for problem in vote.get('numeric_problems') or []:
-            if problem.get('code') == 'numeric_text_layer_damaged':
-                _add_blocker(blockers, code='numeric_text_layer_damaged', kind='human',
-                             detail=problem.get('detail', ''), field=problem.get('field'),
-                             page=problem.get('page'), quote=problem.get('source_quote', ''))
+            if not isinstance(problem, dict):
+                continue
+            damage = problem.get('code') == 'numeric_text_layer_damaged'
+            _add_blocker(blockers, code=problem.get('code') or 'numeric_evidence_invalid',
+                         kind='human' if damage else 'infra',
+                         label=_LABELS['numeric_text_layer_damaged'] if damage else 'Numeric source check failed; complete the source review',
+                         detail=problem.get('detail', ''), field=problem.get('field'),
+                         page=problem.get('page'), quote=problem.get('source_quote', ''))
     if incomplete_review:
         auto_remaining.append("review_incomplete")
         _add_blocker(blockers, code="review_incomplete", kind="infra", detail=(model_opinion or {}).get("summary") or "Incomplete model review run", page=claim_page, quote=claim_quote)

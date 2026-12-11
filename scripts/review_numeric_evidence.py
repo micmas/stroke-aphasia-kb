@@ -6,9 +6,13 @@ from quote_check import PaperText, grade_quote, FOUND
 
 def numbers(value):
     if isinstance(value,bool) or value is None:return set()
-    text=str(value).replace('\u2212','-').replace('–','-').replace('—','-').replace(',','')
-    # A separator between positive endpoints is not a unary minus.
-    text=re.sub(r'(?<=\d)\s*-\s*(?=\d)', ' to ', text)
+    text=str(value)
+    # Recognize ranges BEFORE punctuation normalization. A comma or a space
+    # followed by a signed value is a list separator, never a range delimiter.
+    text=re.sub(r'(?<=\d)(?:[–—]|-|\s+-\s+)(?=\d)', ' to ', text)
+    text=text.replace('\u2212','-').replace('–','-').replace('—','-')
+    # Strip only conventional thousands separators; preserve statistic/CI lists.
+    text=re.sub(r'(?<=\d),(?=\d{3}(?:\D|$))', '', text)
     return {Decimal(n) for n in re.findall(r'(?<![\w.])[+-]?(?:\d+(?:\.\d+)?|\.\d+)',text)}
 
 
