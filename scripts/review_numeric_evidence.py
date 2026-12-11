@@ -47,9 +47,19 @@ def scientific_text(value):
                 return text, True
             continue
         if match['bridge']:
-            if re.match(r'\s*(?:[+-]|\d|\.\d)', tail) or _tail_exposes_signed_number(tail):
-                return text, True
-            continue
+            prefix = text[:match.start()]
+            hyphen_word = (
+                not match['gap']
+                and re.fullmatch(r'-[A-Za-z]+', match['bridge'])
+                and (not tail or re.match(r'[A-Za-z]|\s+[A-Za-z]|[,.;:)\]]', tail))
+            )
+            ident_word = (
+                bool(re.search(r'[A-Za-z_]$', prefix))
+                and not re.match(r'\s*(?:[+-]|\d|\.\d)', tail)
+            )
+            if (hyphen_word or ident_word) and not re.match(r'\s*(?:[+-]|\d|\.\d)', tail):
+                continue
+            return text, True
         prefix = text[:match.start()]
         if re.search(r'(?:[\w.]|[\d.]\s+|[\d.][+*/^-]\s*|[+-]\s*[+-]\s*)$', prefix):
             return text, True

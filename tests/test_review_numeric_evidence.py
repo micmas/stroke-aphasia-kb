@@ -188,7 +188,7 @@ def test_long_e_prefixed_prose_does_not_require_combinatorial_backtracking():
 
 def test_whitespace_split_contaminated_exponents_are_quarantined_end_to_end():
     from review_numeric_evidence import numbers, scientific_text
-    for token in ['1 ex x-3', '1 ex x -3', '1 ex x - .3', '1 ex a b -3', '1xe x-3', '1xe.5']:
+    for token in ['1 ex x-3', '1 ex x -3', '1 ex x - .3', '1 ex a b -3', '1xe x-3', '1xe.5', '1xe', '1xe x.5', '1xe x 5']:
         assert scientific_text(token)[1], token
         assert numbers(token) == set(), token
     for quote in [
@@ -202,6 +202,10 @@ def test_whitespace_split_contaminated_exponents_are_quarantined_end_to_end():
         )
         problems = validate({'overall_verdict': 'approve', 'numeric_evidence': [row]}, fm, '=== PAGE 1 ===\n' + quote)
         assert problems and problems[0]['code'] == 'numeric_text_layer_damaged'
+    for bad_claim in ['1xe', '1xe x.5']:
+        fm = {'findings': [{'id': 'f1', 'citation': '@Paper', 'claim': bad_claim}]}
+        problems = validate({'overall_verdict': 'approve', 'numeric_evidence': []}, fm, '=== PAGE 1 ===\nNo numbers here at all in the passage.')
+        assert any(p['code'] == 'numeric_claim_malformed' and p['field'] == 'claim' for p in problems), bad_claim
 
 
 def test_hyphenated_words_and_identifiers_keep_numeric_obligations():
@@ -209,10 +213,12 @@ def test_hyphenated_words_and_identifiers_keep_numeric_obligations():
     from review_numeric_evidence import malformed_fields, numbers, scientific_text
     for text, expected in [
         ('the 3-week training period', {Decimal(3)}),
+        ('3-week change was -3 points', {Decimal(3), Decimal(-3)}),
         ('1-syllable words compared to 3-syllable words', {Decimal(1), Decimal(3)}),
         ('In a 4-predictor model', {Decimal(4)}),
         ('in Val66Met carriers', set()),
         ('T1-weighted tissue concentration', set()),
+        ('T1-weighted signal was -3', {Decimal(-3)}),
         ('LRSEx2/Ex1 was significantly higher', set()),
     ]:
         assert not scientific_text(text)[1], text
