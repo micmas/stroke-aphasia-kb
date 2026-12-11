@@ -1066,5 +1066,463 @@
       "expires": "2027-12-10",
       "status": "active"
     }
-  ]
+  ],
+  "coverage": {
+    "applies_from": "2026-12-11",
+    "checked": "2026-12-11",
+    "core_databases": [
+      "pubmed",
+      "scopus",
+      "psycinfo",
+      "embase",
+      "cinahl",
+      "web_of_science"
+    ],
+    "chapters": {
+      "aphasia": {
+        "complete": false,
+        "searched": 3,
+        "required": 6,
+        "databases": [
+          {
+            "database": "pubmed",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1_lesion_impairment",
+                "state": "connected"
+              },
+              {
+                "strategy": "q1b_language_lesion_mapping",
+                "state": "connected"
+              },
+              {
+                "strategy": "q1c_cognition_prosody_lesion",
+                "state": "connected"
+              },
+              {
+                "strategy": "q2b_therapy_response_neural",
+                "state": "connected"
+              },
+              {
+                "strategy": "q2c_therapy_response_patient_factors",
+                "state": "connected"
+              },
+              {
+                "strategy": "q3_predictor_outcome",
+                "state": "connected"
+              },
+              {
+                "strategy": "q4_synthesis",
+                "state": "connected"
+              },
+              {
+                "strategy": "q5_recruitment_meta",
+                "state": "connected"
+              }
+            ]
+          },
+          {
+            "database": "scopus",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "all_questions",
+                "state": "active",
+                "alert_id": "aphasia-scopus",
+                "expires": null,
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "psycinfo",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "all_questions",
+                "state": "active",
+                "alert_id": "aphasia-psycinfo",
+                "expires": "2027-12-10",
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "embase",
+            "searched": false,
+            "searches": [
+              {
+                "strategy": "all_questions",
+                "state": "draft",
+                "alert_id": "aphasia-embase",
+                "expires": null
+              }
+            ]
+          },
+          {
+            "database": "cinahl",
+            "searched": false,
+            "searches": [
+              {
+                "strategy": "all_questions",
+                "state": "draft",
+                "alert_id": "aphasia-cinahl",
+                "expires": null
+              }
+            ]
+          },
+          {
+            "database": "web_of_science",
+            "searched": false,
+            "searches": [
+              {
+                "strategy": "all_questions",
+                "state": "draft",
+                "alert_id": "aphasia-web-of-science",
+                "expires": null
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "database": "embase",
+            "strategy": "all_questions",
+            "state": "draft"
+          },
+          {
+            "database": "cinahl",
+            "strategy": "all_questions",
+            "state": "draft"
+          },
+          {
+            "database": "web_of_science",
+            "strategy": "all_questions",
+            "state": "draft"
+          }
+        ],
+        "unconfirmed": [
+          {
+            "database": "scopus",
+            "strategy": "all_questions",
+            "alert_id": "aphasia-scopus"
+          },
+          {
+            "database": "psycinfo",
+            "strategy": "all_questions",
+            "alert_id": "aphasia-psycinfo"
+          }
+        ],
+        "additional": []
+      },
+      "dysphagia": {
+        "complete": true,
+        "searched": 6,
+        "required": 6,
+        "databases": [
+          {
+            "database": "pubmed",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "stroke_swallowing",
+                "state": "connected"
+              }
+            ]
+          },
+          {
+            "database": "scopus",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "stroke_swallowing",
+                "state": "active",
+                "alert_id": "dysphagia-scopus",
+                "expires": null,
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "psycinfo",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "stroke_swallowing",
+                "state": "active",
+                "alert_id": "dysphagia-psycinfo",
+                "expires": "2027-12-10",
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "embase",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "stroke_swallowing",
+                "state": "active",
+                "alert_id": "dysphagia-embase",
+                "expires": null,
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "cinahl",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "stroke_swallowing",
+                "state": "active",
+                "alert_id": "dysphagia-cinahl",
+                "expires": "2027-12-10",
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "web_of_science",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "stroke_swallowing",
+                "state": "active",
+                "alert_id": "dysphagia-web-of-science",
+                "expires": null,
+                "received": false
+              }
+            ]
+          }
+        ],
+        "gaps": [],
+        "unconfirmed": [
+          {
+            "database": "scopus",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-scopus"
+          },
+          {
+            "database": "psycinfo",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-psycinfo"
+          },
+          {
+            "database": "embase",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-embase"
+          },
+          {
+            "database": "cinahl",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-cinahl"
+          },
+          {
+            "database": "web_of_science",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-web-of-science"
+          }
+        ],
+        "additional": [
+          {
+            "database": "central",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-central",
+            "state": "not_set_up"
+          },
+          {
+            "database": "cdsr",
+            "strategy": "stroke_swallowing",
+            "alert_id": "dysphagia-cdsr",
+            "state": "not_set_up"
+          }
+        ]
+      },
+      "practice": {
+        "complete": true,
+        "searched": 6,
+        "required": 6,
+        "databases": [
+          {
+            "database": "pubmed",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1",
+                "state": "connected"
+              },
+              {
+                "strategy": "q2",
+                "state": "connected"
+              }
+            ]
+          },
+          {
+            "database": "scopus",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1",
+                "state": "active",
+                "alert_id": "practice-scopus-q1",
+                "expires": null,
+                "received": false
+              },
+              {
+                "strategy": "q2",
+                "state": "active",
+                "alert_id": "practice-scopus-q2",
+                "expires": null,
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "psycinfo",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1",
+                "state": "active",
+                "alert_id": "practice-psycinfo-q1",
+                "expires": "2027-12-10",
+                "received": false
+              },
+              {
+                "strategy": "q2",
+                "state": "active",
+                "alert_id": "practice-psycinfo-q2",
+                "expires": "2027-12-10",
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "embase",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1",
+                "state": "active",
+                "alert_id": "practice-embase-q1",
+                "expires": null,
+                "received": false
+              },
+              {
+                "strategy": "q2",
+                "state": "active",
+                "alert_id": "practice-embase-q2",
+                "expires": null,
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "cinahl",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1",
+                "state": "active",
+                "alert_id": "practice-cinahl-q1",
+                "expires": "2027-12-10",
+                "received": false
+              },
+              {
+                "strategy": "q2",
+                "state": "active",
+                "alert_id": "practice-cinahl-q2",
+                "expires": "2027-12-10",
+                "received": false
+              }
+            ]
+          },
+          {
+            "database": "web_of_science",
+            "searched": true,
+            "searches": [
+              {
+                "strategy": "q1",
+                "state": "active",
+                "alert_id": "practice-web-of-science-q1",
+                "expires": null,
+                "received": true
+              },
+              {
+                "strategy": "q2",
+                "state": "active",
+                "alert_id": "practice-web-of-science-q2",
+                "expires": null,
+                "received": false
+              }
+            ]
+          }
+        ],
+        "gaps": [],
+        "unconfirmed": [
+          {
+            "database": "scopus",
+            "strategy": "q1",
+            "alert_id": "practice-scopus-q1"
+          },
+          {
+            "database": "scopus",
+            "strategy": "q2",
+            "alert_id": "practice-scopus-q2"
+          },
+          {
+            "database": "psycinfo",
+            "strategy": "q1",
+            "alert_id": "practice-psycinfo-q1"
+          },
+          {
+            "database": "psycinfo",
+            "strategy": "q2",
+            "alert_id": "practice-psycinfo-q2"
+          },
+          {
+            "database": "embase",
+            "strategy": "q1",
+            "alert_id": "practice-embase-q1"
+          },
+          {
+            "database": "embase",
+            "strategy": "q2",
+            "alert_id": "practice-embase-q2"
+          },
+          {
+            "database": "cinahl",
+            "strategy": "q1",
+            "alert_id": "practice-cinahl-q1"
+          },
+          {
+            "database": "cinahl",
+            "strategy": "q2",
+            "alert_id": "practice-cinahl-q2"
+          },
+          {
+            "database": "web_of_science",
+            "strategy": "q2",
+            "alert_id": "practice-web-of-science-q2"
+          }
+        ],
+        "additional": [
+          {
+            "database": "medline",
+            "strategy": "q1",
+            "alert_id": "practice-medline-q1",
+            "state": "active"
+          },
+          {
+            "database": "medline",
+            "strategy": "q2",
+            "alert_id": "practice-medline-q2",
+            "state": "active"
+          }
+        ]
+      }
+    }
+  }
 }

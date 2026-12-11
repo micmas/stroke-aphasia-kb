@@ -10,11 +10,16 @@ def test_baseline_new_records_and_no_repeat(tmp_path):
     state=tmp_path/'state.json'
     def fetch(ids): return lambda *a,**kw: ([{'pmid':x,'title':'Test'} for x in ids],len(ids))
     m.collect(tmp_path/'one',state,fetch(['1']),[SPEC])
-    assert json.loads((tmp_path/'one/candidates.json').read_text())==[]
+    assert [r['pmid'] for r in json.loads((tmp_path/'one/candidates.json').read_text())]==['1']
+    first=json.loads((tmp_path/'one/report.json').read_text())[0]
+    assert first['new_unique'] is None and first['reconciliation']
+    assert first['staged_unique']==first['reconciliation_unique']==1
     m.collect(tmp_path/'two',state,fetch(['1','2']),[SPEC])
     assert [x['pmid'] for x in json.loads((tmp_path/'two/candidates.json').read_text())]==['2']
     m.collect(tmp_path/'three',state,fetch(['1','2']),[SPEC])
     assert json.loads((tmp_path/'three/candidates.json').read_text())==[]
+    last=json.loads((tmp_path/'three/report.json').read_text())[0]
+    assert not last['reconciliation'] and last['new_unique']==last['staged_unique']==0
 
 def test_incomplete_does_not_advance_state(tmp_path):
     state=tmp_path/'state.json';state.write_text('{}')
@@ -24,8 +29,29 @@ def test_incomplete_does_not_advance_state(tmp_path):
 def test_changed_query_is_new_baseline(tmp_path):
     state=tmp_path/'state.json'
     m.collect(tmp_path/'one',state,lambda *a,**k:([{'pmid':'1'}],1),[SPEC])
-    m.collect(tmp_path/'two',state,lambda *a,**k:([{'pmid':'2'}],1),[dict(SPEC,query='different')])
-    assert json.loads((tmp_path/'two/candidates.json').read_text())==[]
+    m.collect(tmp_path/'two',state,lambda *a,**k:([{'pmid':'1'},{'pmid':'2'}],2),[dict(SPEC,query='different')])
+    assert [r['pmid'] for r in json.loads((tmp_path/'two/candidates.json').read_text())]==['1','2']
+    report=json.loads((tmp_path/'two/report.json').read_text())[0]
+    assert report['status']=='baseline' and report['new_unique'] is None and report['reconciliation_unique']==2
+
+def test_legacy_state_reconciled_once_after_complete_retrieval(tmp_path):
+    state=tmp_path/'state.json'
+    m.collect(tmp_path/'one',state,lambda *a,**k:([{'pmid':'1'}],1),[SPEC])
+    legacy=json.loads(state.read_text())
+    del legacy['aphasia:q1']['reconciliation_version']
+    state.write_text(json.dumps(legacy))
+    assert m.collect(tmp_path/'partial',state,lambda *a,**k:([{'pmid':'1'}],2),[SPEC])==1
+    assert json.loads(state.read_text())==legacy
+    def fetch(*args,**kwargs):
+        return [{'pmid':'1'},{'pmid':'2'}],2
+    m.collect(tmp_path/'backfill',state,fetch,[SPEC])
+    assert [r['pmid'] for r in json.loads((tmp_path/'backfill/candidates.json').read_text())]==['1','2']
+    report=json.loads((tmp_path/'backfill/report.json').read_text())[0]
+    assert report['status']=='complete' and report['new_unique']==1
+    assert report['reconciliation'] and report['reconciliation_unique']==report['staged_unique']==2
+    assert json.loads(state.read_text())['aphasia:q1']['reconciliation_version']==1
+    m.collect(tmp_path/'repeat',state,fetch,[SPEC])
+    assert json.loads((tmp_path/'repeat/candidates.json').read_text())==[]
 
 def test_missing_abstract_never_excluded():
     assert local.suggest({'abstract':''},'unused')['decision']=='unsure'

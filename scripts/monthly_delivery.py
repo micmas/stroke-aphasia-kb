@@ -240,13 +240,21 @@ def register(chapter,r2,root):
         rows.extend(part)
     return rows
 
+def search_identity(query,run_id):
+    return query.get('id') or f'monthly-{run_id}-{query["strategy"]}'
+
+def monitoring_count(query):
+    # Full reconciliation includes papers already counted in the historical register.
+    # Only its newly admitted records contribute additional PRISMA occurrences.
+    return (query.get('reconciled_added') if query.get('reconciliation') else query.get('new_unique')) or 0
+
 def delivered_searches(history,chapter):
     """Successful search rows of a chapter, newest run first, each saved-alert batch once."""
     seen=set()
     for run in history['runs']:
         for query in run['chapters'].get(chapter,{}).get('searches',[]):
-            if query.get('status') not in ('complete','partial'): continue
-            sid=query.get('id') if query.get('alert_id') else f'monthly-{run["run_id"]}-{query["strategy"]}'
+            if query.get('status') not in ('complete','partial') and not (query.get('status')=='baseline' and query.get('reconciliation')): continue
+            sid=search_identity(query,run['run_id'])
             if sid in seen: continue
             seen.add(sid);yield sid,query
 
@@ -275,6 +283,17 @@ def deliver(output,run_id,root=ROOT,storage=R2,kind='full',alerts_file=None,aler
     pubmed=kind!='alerts'
     candidates=(read(output/'candidates.json',[]) if pubmed else [])+staged
     report=(read(output/'report.json',[]) if pubmed else [])+list(alerts.get('searches') or [])
+    for query in report:
+        query.setdefault('id',search_identity(query,run_id))
+    # Search metadata must survive a failed publication as well as its candidate records.
+    # Preserve stable original search IDs when a later daily run recovers those records.
+    metadata=storage(PRIVATE_BUCKET)
+    metadata_key=f'monthly/runs/{run_id}/searches.json'
+    known={q['id'] for q in report}
+    for query in metadata.get(metadata_key,[]) or []:
+        if query['id'] not in known:
+            report.append(dict(query));known.add(query['id'])
+    metadata.put(metadata_key,report)
     dates=[r['date'] for r in report if r.get('date') and not r.get('alert_id')]+([alerts['collected_at']] if alerts.get('collected_at') else [])
     date=max(dates,key=when) if dates else dt.datetime.now(dt.timezone.utc).isoformat()
     # Every configured feed address, so none can reach Git whatever its path looks like.
@@ -286,6 +305,17 @@ def deliver(output,run_id,root=ROOT,storage=R2,kind='full',alerts_file=None,aler
     summaries={};delivered={}
     for chapter,bucket in BUCKETS.items():
         r2=storage(bucket);previous=r2.get('monthly/records.json',[])
+        pending=[r for r in previous if r.get('discovery_run') and str(r['discovery_run']) not in finalized]
+        source_ids={s.get('search') for r in pending for s in r.get('sources',[])}
+        for original in sorted({str(r['discovery_run']) for r in pending}):
+            for query in metadata.get(f'monthly/runs/{original}/searches.json',[]) or []:
+                sid=search_identity(query,original)
+                # Reconciliation counts can be reconstructed from admitted records. An old
+                # incremental new_unique count also includes rows already in the baseline;
+                # replaying it here alongside a fresh delta would count those hits twice.
+                recoverable=query.get('reconciliation') or query.get('alert_id')
+                if recoverable and query.get('chapter')==chapter and sid in source_ids and sid not in known:
+                    report.append(dict(query,id=sid));known.add(sid)
         existing=register(chapter,r2,root)
         by_id={r['id']:r for r in existing}
         committed={r['id'] for r in read(root/'screening/monthly-candidates.json',[])} if chapter=='aphasia' else None
@@ -311,6 +341,19 @@ def deliver(output,run_id,root=ROOT,storage=R2,kind='full',alerts_file=None,aler
                 r['recovered_from_run']=str(r['discovery_run']);r['discovery_run']=str(run_id)
             current.setdefault(r['id'],r)
         for rid,r in current.items(): delivered.setdefault(rid,candidate_row(r,chapter))
+        counted=set()
+        reconciliation=[q for q in report if q.get('chapter')==chapter and q.get('reconciliation')]
+        # A fresh full retry can rediscover the same not-yet-published records. Credit their
+        # original searches first, once per strategy, rather than counting both run IDs.
+        reconciliation.sort(key=lambda q: (not q.get('reconciled_added'), search_identity(q,run_id)==f'monthly-{run_id}-{q["strategy"]}'))
+        for query in reconciliation:
+            search_id=search_identity(query,run_id)
+            admitted={r['id'] for r in current.values() if any(s.get('search')==search_id for s in r.get('sources',[]))}
+            query['reconciled_added']=sum((query['strategy'],rid) not in counted for rid in admitted)
+            counted.update((query['strategy'],rid) for rid in admitted)
+        # Write recovered metadata before changing discovery_run in the private records: a
+        # second failed publication must still leave the next retry its original provenance.
+        metadata.put(metadata_key,report)
         r2.put('monthly/records.json',monthly)
         if chapter=='aphasia':
             write(root/'screening/monthly-candidates.json',[public_row(r,clean) for r in monthly])
@@ -329,20 +372,30 @@ def deliver(output,run_id,root=ROOT,storage=R2,kind='full',alerts_file=None,aler
             for chapter,part in earlier['chapters'].items():
                 if part.get('pdf') and chapter in summaries: summary['chapters'][chapter]['pdf']=part['pdf']
     history['runs']=[summary]+[r for r in history['runs'] if r['run_id']!=str(run_id)]
-    history['alerts']=A.public_registry(A.load_registry(root if (root/A.REGISTRY).exists() else ROOT))
+    registry_root=root if (root/A.REGISTRY).exists() else ROOT
+    registry,policy=A.load_registry(registry_root),A.load_policy(registry_root)
+    history['alerts']=A.public_registry(registry)
+    # Common-core audit on what has actually been delivered: a draft, unset, expired or absent
+    # core database is named in the scope of this run, on Coverage and in the email.
+    ran,received=A.history_evidence(history)
+    required=[(chapter,sid) for chapter,found in policy['pubmed_searches'].items() for sid in found]
+    history['coverage']=A.coverage_audit(registry,policy,{key:ran.get(key,'not_run') for key in required},received,when(date).date().isoformat())
+    summary['scope']=' '.join([SCOPE,*A.coverage_lines(history['coverage'])])
+    if any(r.get('reconciliation') for r in report):
+        summary['scope']+=' This run reconciles previously seen PubMed results against the KB. Added papers may predate monitoring; they are newly queued, not necessarily newly published.'
     strategies=S.load_strategies(root);searches=[]
     for sid,query in delivered_searches(history,'aphasia'):
         try: targets=list(S.strategy(strategies,query['strategy']).get('for') or [])
         except KeyError: targets=[]
         alert=bool(query.get('alert_id'))
         searches.append(dict(id=sid,database=query['database'] if alert else 'pubmed',date=query['date'][:10],strategy=query['strategy'],
-            query=query.get('query',''),hits=query.get('hits'),retrieved=query.get('new_unique') or 0,**({'for':targets} if targets else {}),
+            query=query.get('query',''),hits=query.get('hits'),retrieved=monitoring_count(query),**({'for':targets} if targets else {}),
             notes=('Saved-alert monitoring: retrieved counts the records this alert delivered'+(' (partial: a full export is still needed).' if query.get('truncated') else '.')) if alert
-                  else 'Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query.'))
+                  else 'Baseline reconciliation: retrieved counts newly admitted records after matching the existing KB.' if query.get('reconciliation') else 'Incremental monitoring: retrieved counts newly detected PMIDs, not the full re-query.'))
     # Everything committed to Git goes through the public-safe projection.
     write(root/'screening/monthly-searches.json',public_safe(searches,clean))
     for chapter,bucket in BUCKETS.items():
-        occurrences=sum(query.get('new_unique') or 0 for _,query in delivered_searches(history,chapter))
+        occurrences=sum(monitoring_count(query) for _,query in delivered_searches(history,chapter))
         storage(bucket).put('monthly/progress.json',dict(records=occurrences,added=summaries[chapter]['total_added']))
     write(root/'explorer/monthly-search.json',public_safe(history,clean));write(output/'delivery.json',summary);write(output/'screening-candidates.json',delivered)
     # The complete copy, licensed abstracts included, lives only in the private bucket.
