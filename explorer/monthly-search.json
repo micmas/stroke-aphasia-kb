@@ -10,13 +10,27 @@
           "added": 0,
           "already_present": 0,
           "total_added": 0,
-          "searches": []
+          "searches": [],
+          "pdf": {
+            "attempted": 0,
+            "available": 0,
+            "not_found": 0,
+            "retry": 0,
+            "excluded": 0
+          }
         },
         "dysphagia": {
           "added": 0,
           "already_present": 0,
           "total_added": 0,
-          "searches": []
+          "searches": [],
+          "pdf": {
+            "attempted": 0,
+            "available": 0,
+            "not_found": 0,
+            "retry": 0,
+            "excluded": 0
+          }
         },
         "practice": {
           "added": 0,
@@ -42,7 +56,14 @@
               "new_unique": 1,
               "outside_window": 0
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 0,
+            "available": 0,
+            "not_found": 0,
+            "retry": 0,
+            "excluded": 0
+          }
         }
       },
       "added": 0,
@@ -54,7 +75,8 @@
         "quarantined": 0,
         "failed": 0,
         "truncated": []
-      }
+      },
+      "pdf_updated": "2026-12-11T03:49:48.581477+00:00"
     },
     {
       "run_id": "48493993716",
