@@ -67,6 +67,12 @@
    "object": "pdf/C0164_fulltext.pdf",
    "sha256": "6f87e4b48eb6114330f6e209da5c17f72fd7dc5ad859f256944904caf77028c3"
   },
+  "C0181": {
+   "bytes": 2940373,
+   "file": "C0181_Li2026.pdf",
+   "object": "pdf/C0181_fulltext.pdf",
+   "sha256": "1dfc844340bfef34633fc031854b36aed00139674dff9309d3631af6d17ea29c"
+  },
   "C0306": {
    "bytes": 16514433,
    "file": "C0306_Huygelier2025.pdf",
@@ -78,6 +84,12 @@
    "file": "C0321_Kielar2026.pdf",
    "object": "pdf/C0321_fulltext.pdf",
    "sha256": "dc012e8a79648a8f4cb59585c6721245291af5860a62d13080af82e6cf5658af"
+  },
+  "C0381": {
+   "bytes": 7344867,
+   "file": "C0381_Yu2026.pdf",
+   "object": "pdf/C0381_fulltext.pdf",
+   "sha256": "47ec217ab03a7e7b47f2e701537de19f7f6f8588b8bda9d3444c83b19cc65791"
   },
   "C0409": {
    "bytes": 800330,
@@ -117,7 +129,7 @@
   },
   "C0769": {
    "bytes": 1920985,
-   "file": "C0769_Osa2024.pdf",
+   "file": "C0769_OsaGarcia2024.pdf",
    "object": "pdf/C0769_fulltext.pdf",
    "sha256": "97879f7958c0ed026714653549c73608c5240d1562ec101c151d0b9631e19637"
   },
@@ -145,11 +157,29 @@
    "object": "pdf/C10379_fulltext.pdf",
    "sha256": "12c9b29a2669a02c0c94a609a822e1388639acd0279a93a973b87ca8679c8d56"
   },
+  "C10676": {
+   "bytes": 445538,
+   "file": "C10676_Chenausky2020.pdf",
+   "object": "pdf/C10676_fulltext.pdf",
+   "sha256": "dbd5d6c604b918c4471b7131a031e4692d6cdf13cb4196a93efda064fdb8cc70"
+  },
   "C1104": {
    "bytes": 1999103,
    "file": "C1104_Sihvonen2023.pdf",
    "object": "pdf/C1104_fulltext.pdf",
    "sha256": "aaab897ab9d07b2387431d61d6c66a900eb8ca34b6ae3b988c48bf1c3611063f"
+  },
+  "C1224": {
+   "bytes": 3572267,
+   "file": "C1224_Schneider2022.pdf",
+   "object": "pdf/C1224_fulltext.pdf",
+   "sha256": "1aa11701b086ecf3e3cac85596cee9678210b06cd437a6c503f80d8d658f5824"
+  },
+  "C1225": {
+   "bytes": 603556,
+   "file": "C1225_Bae2022.pdf",
+   "object": "pdf/C1225_fulltext.pdf",
+   "sha256": "62851e19c141710ee65a3621d282135d0f130b998fd53d964e3babce3130b95a"
   },
   "C1231": {
    "bytes": 4309270,
@@ -186,6 +216,12 @@
    "file": "C12496_Turken2011.pdf",
    "object": "pdf/C12496_fulltext.pdf",
    "sha256": "f79f75dc45d0a3f7277b1c4a7329ba40a57ddb327a1fcac2a820e05e4c00e7f4"
+  },
+  "C1251": {
+   "bytes": 4206628,
+   "file": "C1251_Braun2022.pdf",
+   "object": "pdf/C1251_fulltext.pdf",
+   "sha256": "efe85ca1aebeb56eab0cb0b1799ba4f3c9c50524279f33bdf494d5193ffc61c9"
   },
   "C1271": {
    "bytes": 1160197,
@@ -270,6 +306,12 @@
    "file": "C1763_Lee2020.pdf",
    "object": "pdf/C1763_fulltext.pdf",
    "sha256": "210de3ee4755d82665bd1b5027c9a8e76a81072242001ccf129fca2edc708f2d"
+  },
+  "C1768": {
+   "bytes": 1110277,
+   "file": "C1768_Hula2020.pdf",
+   "object": "pdf/C1768_fulltext.pdf",
+   "sha256": "e6e9f799cdcc7ceb4197a6ccaa6b71c0b73058f122d4927a50367c10cd1b5fad"
   },
   "C1770": {
    "bytes": 3542484,
@@ -367,6 +409,12 @@
    "object": "pdf/C2409_fulltext.pdf",
    "sha256": "901f864834499b7f7770847dd968c6e82bf01cdb5e627e6f3fbe0a68460fe6c6"
   },
+  "C2600": {
+   "bytes": 1219215,
+   "file": "C2600_Geva2015.pdf",
+   "object": "pdf/C2600_fulltext.pdf",
+   "sha256": "de0199480d1d79a96ad8305d45e26ccc0d3a798493a222ea6ff3d1fc36993606"
+  },
   "C2861": {
    "bytes": 1077105,
    "file": "C2861_Wang2013.pdf",
@@ -397,6 +445,12 @@
    "object": "pdf/C4574_fulltext.pdf",
    "sha256": "786754000f69c5d6e4f66b0447debd7e80776ca58852ac9c38cfb8f4a5664066"
   },
+  "C4605": {
+   "bytes": 879482,
+   "file": "C4605_Martin2025.pdf",
+   "object": "pdf/C4605_fulltext.pdf",
+   "sha256": "de65334af23a595e41c0a57b2d19bc012fe0b0879db295bb802b392f04ce335b"
+  },
   "C4831": {
    "bytes": 896280,
    "file": "C4831_Riccardi2022.pdf",
@@ -408,6 +462,12 @@
    "file": "C5206_Hope2016.pdf",
    "object": "pdf/C5206_fulltext.pdf",
    "sha256": "958d8a86be14388bc200ab86e3f946d0fca7e82b3d3240be9a3e00369cbd5848"
+  },
+  "C5401": {
+   "bytes": 945185,
+   "file": "C5401_Papoutsi2011.pdf",
+   "object": "pdf/C5401_fulltext.pdf",
+   "sha256": "4a09ed5583749afd4e984d363e139cbca5dcd3909838928b3c6fc26a09be7748"
   },
   "C6024": {
    "bytes": 372014,
@@ -426,6 +486,12 @@
    "file": "C7406_Riley2021.pdf",
    "object": "pdf/C7406_fulltext.pdf",
    "sha256": "c692b1c38bf63a3cd745f21f7a29fb3c962cfbd79ced781ca245540010642491"
+  },
+  "C7445": {
+   "bytes": 2802282,
+   "file": "C7445_Zhang2021Correlations.pdf",
+   "object": "pdf/C7445_fulltext.pdf",
+   "sha256": "129b4a1cf598f37c7a10225ea40b2f76adf87923b59c83e3786a214cf9478ed1"
   },
   "C8930": {
    "bytes": 1799137,
@@ -2234,8 +2300,10 @@
    "@Pendlebury2009",
    "@Lo2019",
    "@Weaver2021",
+   "@Li2026",
    "@Huygelier2025",
    "@Kielar2026",
+   "@Yu2026",
    "@Ren2026",
    "@Desjardins2026",
    "@Haldin2026",
@@ -2246,7 +2314,7 @@
    "@Jiang2025",
    "@Matchin2024",
    "@Biondo2024",
-   "@Osa2024",
+   "@OsaGarcia2024",
    "@Moore2024",
    "@Yu2024",
    "@Stockbridge2024",
@@ -2257,9 +2325,12 @@
    "@Teghipco2023",
    "@Noh2021",
    "@Akkad2023",
+   "@Chenausky2020",
    "@Sihvonen2023",
    "@Zevgolatakou2022",
    "@Soliman2023",
+   "@Schneider2022",
+   "@Bae2022",
    "@Tang2022",
    "@Billot2022",
    "@Walker2011",
@@ -2267,6 +2338,7 @@
    "@Wilson2011",
    "@Turken2011",
    "@Johnson2022",
+   "@Braun2022",
    "@Yu2022",
    "@Matchin2022",
    "@Adezati2022",
@@ -2288,6 +2360,7 @@
    "@Lukic2021",
    "@Keser2020",
    "@Lee2020",
+   "@Hula2020",
    "@Yao2020",
    "@BlomSmink2020",
    "@Thye2021",
@@ -2319,6 +2392,7 @@
    "@Griffis2017",
    "@Koyama2016",
    "@Yang2017",
+   "@Geva2015",
    "@Basilakos2014",
    "@Han2016",
    "@Rosso2015",
@@ -2330,17 +2404,20 @@
    "@Thothathiri2012",
    "@Tyler2011",
    "@Sihvonen2026",
+   "@Martin2025",
    "@Riccardi2022",
    "@Sheppard2022",
    "@Hope2016",
+   "@Papoutsi2011",
    "@Demeyere2024",
    "@Bi2015",
    "@Valinejad2024",
    "@Brady2022Dosage",
    "@Riley2021",
    "@Ali2021",
+   "@Zhang2021Correlations",
    "@Radusheva2025"
   ]
  },
- "synced": "2026-12-11T15:19"
+ "synced": "2026-12-11T16:31"
 }

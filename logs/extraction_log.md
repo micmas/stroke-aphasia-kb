@@ -901,3 +901,5 @@ add an `EXTRACTED` line for every run.
 2026-12-11 | PORTAL-APPLIED | — | 78 record(s) | screen 78 | by: michele
 2026-12-11 | PORTAL-APPLIED | — | 16 record(s) | screen 16 | by: michele
 2026-12-11 | REGISTERED | — | screening → citations.md | 14 entries appended, 0 linked to existing keys
+2026-12-11 | PORTAL-APPLIED | — | 11 record(s) | pdf 11 | by: michele
+2026-12-11 | REGISTERED | — | screening → citations.md | 0 entries appended, 0 linked to existing keys
