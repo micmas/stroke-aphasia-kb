@@ -7,33 +7,38 @@ import {reviewAids} from '../../portal/lib/review-aids.js';
 import {uploads} from './uploads.js';
 import {verifyAccessJwt} from '../../staging/dysphagia/functions/_middleware.js';
 import {onRequest as decisions,liveExclusions} from '../../staging/dysphagia/functions/api/decisions.js';
-import {serveOpenAccess,syncOaDecisions} from '../../portal/lib/open-access.js';
+import {serveOpenAccess,syncOaDecisions,invalidateDecisionReadiness} from '../../portal/lib/open-access.js';
 export default {
  async scheduled(controller,env){
   try{await flushSubmissions(env);}catch{console.warn('Review delivery is pending; retry on the next scheduled run.');}
-  let caughtUp=true;
-  for(const stage of ['title_abstract','full_text']){
-  const cursorKey=stage==='title_abstract'?'open-access/decision-cursor.json':'open-access/fulltext-cursor.json';
-  const progress=await env.PRIVATE.get(cursorKey);
-  const cursor=progress?await progress.json():{};
-  // Follow append-only changes, reading each record's current value. A correction
-  // is handled next even if the reviewer has already screened thousands of papers.
-  const rows=await env.SCREENING.prepare(`SELECT e.rowid AS event_id,CAST(j.key AS INTEGER) AS item_index,e.reviewer,d.value
-   FROM ${stage==='title_abstract'?'decision_events':'fulltext_events'} e,json_each(e.changes) j
-   JOIN ${stage==='title_abstract'?'screening_decisions':'fulltext_decisions'} d ON d.reviewer=e.reviewer AND d.record_id=json_extract(j.value,'$.id')
-   WHERE e.rowid > ? OR (e.rowid = ? AND CAST(j.key AS INTEGER) > ?)
-   ORDER BY e.rowid,CAST(j.key AS INTEGER) LIMIT 100`).bind(cursor.event||0,cursor.event||0,cursor.item??-1).all();
-  const groups=new Map();
-  for(const row of rows.results){const value=JSON.parse(row.value);if(!groups.has(row.reviewer))groups.set(row.reviewer,new Map());groups.get(row.reviewer).set(value.id,value);}
-  for(const [reviewer,items]of groups)await syncOaDecisions(env.PRIVATE,reviewer,[...items.values()]);
-  const last=rows.results.at(-1);
-  if(last)await env.PRIVATE.put(cursorKey,JSON.stringify({event:last.event_id,item:last.item_index}));
-  if(rows.results.length===100){
-   caughtUp=false;
-   await env.PRIVATE.delete('open-access/decisions-ready.json');
+  try{
+   let caughtUp=true;
+   for(const stage of ['title_abstract','full_text']){
+    const cursorKey=stage==='title_abstract'?'open-access/decision-cursor.json':'open-access/fulltext-cursor.json';
+    const progress=await env.PRIVATE.get(cursorKey);
+    const cursor=progress?await progress.json():{};
+    // Follow append-only changes, reading each record's current value. A correction
+    // is handled next even if the reviewer has already screened thousands of papers.
+    const rows=await env.SCREENING.prepare(`SELECT e.rowid AS event_id,CAST(j.key AS INTEGER) AS item_index,e.reviewer,d.value
+     FROM ${stage==='title_abstract'?'decision_events':'fulltext_events'} e,json_each(e.changes) j
+     JOIN ${stage==='title_abstract'?'screening_decisions':'fulltext_decisions'} d ON d.reviewer=e.reviewer AND d.record_id=json_extract(j.value,'$.id')
+     WHERE e.rowid > ? OR (e.rowid = ? AND CAST(j.key AS INTEGER) > ?)
+     ORDER BY e.rowid,CAST(j.key AS INTEGER) LIMIT 100`).bind(cursor.event||0,cursor.event||0,cursor.item??-1).all();
+    const groups=new Map();
+    for(const row of rows.results){const value=JSON.parse(row.value);if(!groups.has(row.reviewer))groups.set(row.reviewer,new Map());groups.get(row.reviewer).set(value.id,value);}
+    for(const [reviewer,items]of groups)await syncOaDecisions(env.PRIVATE,reviewer,[...items.values()]);
+    const last=rows.results.at(-1);
+    if(last)await env.PRIVATE.put(cursorKey,JSON.stringify({event:last.event_id,item:last.item_index}));
+    if(rows.results.length===100){
+     caughtUp=false;
+     await env.PRIVATE.delete('open-access/decisions-ready.json');
+    }
+   }
+   if(caughtUp)await env.PRIVATE.put('open-access/decisions-ready.json',JSON.stringify({version:2,at:new Date().toISOString()}));
+  }catch(error){
+   await invalidateDecisionReadiness(env.PRIVATE);
+   throw error;
   }
-  }
-  if(caughtUp)await env.PRIVATE.put('open-access/decisions-ready.json',JSON.stringify({version:2,at:new Date().toISOString()}));
  },
  async fetch(request,env){
   const url=new URL(request.url);

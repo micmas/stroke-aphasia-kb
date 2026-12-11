@@ -1,5 +1,5 @@
 import {monthlyRecords,monthlyManifest} from '../../portal/lib/monthly-records.js';
-import {serveOpenAccess,syncOaDecisions} from '../../portal/lib/open-access.js';
+import {serveOpenAccess,syncOaDecisions,invalidateDecisionReadiness} from '../../portal/lib/open-access.js';
 import {verifyAccessJwt} from '../../staging/dysphagia/functions/_middleware.js';
 export const stages=['title_abstract','full_text','evidence_review'];
 const fields=['claim','passage','locator','perspective','limitations','appraisal','source_url'];
@@ -45,24 +45,29 @@ export async function decisions(request,env,reviewer){
  if(!results[1].meta.changes)return Response.json({error:'Concurrent save: reload before retrying.'},{status:409});
  for(const d of changes)saved[d.stage+':'+d.id]=d;
  let oaWarning;
- try{await syncOaDecisions(env.PRIVATE,reviewer,changes);}catch{oaWarning='Decisions saved. PDF removal or retrieval will be retried automatically.';}
+ try{await syncOaDecisions(env.PRIVATE,reviewer,changes);}catch{await invalidateDecisionReadiness(env.PRIVATE);oaWarning='Decisions saved. PDF removal or retrieval will be retried automatically.';}
  return Response.json({ok:true,sha:revision+1,decisions:saved,...(oaWarning?{oaWarning}:{})},{headers:{'Cache-Control':'no-store'}});
 }
 export async function reconcileOpenAccess(env){
- const object=await env.PRIVATE.get('open-access/decision-cursor.json');
- const cursor=object?await object.json():{};
- const rows=await env.SCREENING.prepare(`SELECT e.rowid AS event_id,CAST(j.key AS INTEGER) AS item_index,e.reviewer,d.value
-  FROM decision_events e,json_each(e.changes) j
-  JOIN practice_decisions d ON d.reviewer=e.reviewer AND d.record_id=json_extract(j.value,'$.id') AND d.stage=json_extract(j.value,'$.stage')
-  WHERE e.rowid > ? OR (e.rowid = ? AND CAST(j.key AS INTEGER) > ?)
-  ORDER BY e.rowid,CAST(j.key AS INTEGER) LIMIT 100`).bind(cursor.event||0,cursor.event||0,cursor.item??-1).all();
- const groups=new Map();
- for(const row of rows.results){const d=JSON.parse(row.value);if(!groups.has(row.reviewer))groups.set(row.reviewer,new Map());groups.get(row.reviewer).set(d.stage+':'+d.id,d);}
- for(const [reviewer,items]of groups)await syncOaDecisions(env.PRIVATE,reviewer,[...items.values()]);
- const last=rows.results.at(-1);
- if(last)await env.PRIVATE.put('open-access/decision-cursor.json',JSON.stringify({event:last.event_id,item:last.item_index}));
- if(rows.results.length<100)await env.PRIVATE.put('open-access/decisions-ready.json',JSON.stringify({at:new Date().toISOString()}));
- else await env.PRIVATE.delete('open-access/decisions-ready.json');
+ try{
+  const object=await env.PRIVATE.get('open-access/decision-cursor.json');
+  const cursor=object?await object.json():{};
+  const rows=await env.SCREENING.prepare(`SELECT e.rowid AS event_id,CAST(j.key AS INTEGER) AS item_index,e.reviewer,d.value
+   FROM decision_events e,json_each(e.changes) j
+   JOIN practice_decisions d ON d.reviewer=e.reviewer AND d.record_id=json_extract(j.value,'$.id') AND d.stage=json_extract(j.value,'$.stage')
+   WHERE e.rowid > ? OR (e.rowid = ? AND CAST(j.key AS INTEGER) > ?)
+   ORDER BY e.rowid,CAST(j.key AS INTEGER) LIMIT 100`).bind(cursor.event||0,cursor.event||0,cursor.item??-1).all();
+  const groups=new Map();
+  for(const row of rows.results){const d=JSON.parse(row.value);if(!groups.has(row.reviewer))groups.set(row.reviewer,new Map());groups.get(row.reviewer).set(d.stage+':'+d.id,d);}
+  for(const [reviewer,items]of groups)await syncOaDecisions(env.PRIVATE,reviewer,[...items.values()]);
+  const last=rows.results.at(-1);
+  if(last)await env.PRIVATE.put('open-access/decision-cursor.json',JSON.stringify({event:last.event_id,item:last.item_index}));
+  if(rows.results.length<100)await env.PRIVATE.put('open-access/decisions-ready.json',JSON.stringify({at:new Date().toISOString()}));
+  else await env.PRIVATE.delete('open-access/decisions-ready.json');
+ }catch(error){
+  await invalidateDecisionReadiness(env.PRIVATE);
+  throw error;
+ }
 }
 export async function openAccess(request,env){
  const url=new URL(request.url);

@@ -1,5 +1,5 @@
 // Isolated staging D1 database with per-reviewer state and append-only audit events.
-import {syncOaDecisions,serveOpenAccess} from '../../../../portal/lib/open-access.js';
+import {syncOaDecisions,serveOpenAccess,invalidateDecisionReadiness} from '../../../../portal/lib/open-access.js';
 export const BRANCH = 'feat/dysphagia-screening-staging';
 export async function liveExclusions(db,id){
   const rows=await db.prepare('SELECT reviewer,value FROM screening_decisions WHERE record_id = ? UNION ALL SELECT reviewer,value FROM fulltext_decisions WHERE record_id = ?').bind(id,id).all();
@@ -56,7 +56,7 @@ export async function onRequest({request,env,data}, stage = 'title_abstract') {
     if(!results[1].meta.changes) return Response.json({error:'Another save arrived first. Reload before saving; pending choices are retained.'},{status:409});
     let oaWarning;
     try { await syncOaDecisions(env.PRIVATE,email,body.decisions.map(d=>saved[d.id])); }
-    catch { oaWarning='Decisions saved. PDF removal will be retried automatically.'; }
+    catch { await invalidateDecisionReadiness(env.PRIVATE); oaWarning='Decisions saved. PDF removal will be retried automatically.'; }
     return Response.json({ok:true,sha:revision+1,decisions:saved,...(oaWarning?{oaWarning}:{})});
   } catch(e) { return Response.json({error:'Unable to save or load decisions. Your browser backup is retained.'},{status:502}); }
 }

@@ -66,7 +66,14 @@ function oaNote(id,onChange){
   });
 }
 async function loadOaPdfs(){
-  state.oaListUnavailable=!await loadAvailablePdfs(api,oaPdfs);
+  if(!await loadAvailablePdfs(api,oaPdfs)){
+    // Per-paper checks still work while the bulk list is unavailable.
+    window.setTimeout(async()=>{
+      if(await loadAvailablePdfs(api,oaPdfs) && ['screen','pdfs'].includes(parseRoute()[0])){
+        render({preserveScroll:true});
+      }
+    },30000);
+  }
 }
 
 const state = { me: null, manifest: null, kb: null, bindings: {}, bindingProblem: '', screening: null, screeningIndex: [], mine: { inbox: [], applied: [] }, uploads: [], uploadsOk: false, pdfjs: null, zoom: 1, sel: null, docs: new Map() };
@@ -890,9 +897,9 @@ function screenView(stage) {
     const dec = decided[c.id] || {};
     const pdf = c.key ? paperPdf(c.key) : null;
     const sourcePdf = state.manifest?.fulltext?.[c.id];
-    const have = candidateHasPdf(c);
     const up = uploadFor(c.id, c.key);
-    const gated = stage === 'ft' && !have && !up;        // a full-text decision needs the paper
+    const needsPdf = () => stage === 'ft' && !candidateHasPdf(c) && !up;
+    const gated = needsPdf();        // a full-text decision needs the paper
     const pdfLine = () => pdf ? h('span', {}, h('a', { href: pdf.annotated, target: '_blank', rel: 'noopener', text: 'annotated PDF' }))
       : sourcePdf?.object ? h('a', { href: sourcePdf.object, target: '_blank', rel: 'noopener', text: 'Open PDF' })
       : oaPdfs.has(c.id) ? h('a',{href:oaPdfs.get(c.id).url,target:'_blank',rel:'noopener',text:'Open collected PDF'})
@@ -906,7 +913,15 @@ function screenView(stage) {
       h('p', { class: 'small muted' }, [c.year, c.journal, (c.authors || '').slice(0, 120)].filter(Boolean).join(' · '), c.doi ? [' · ', h('a', { href: `https://doi.org/${c.doi}`, target: '_blank', rel: 'noopener', text: c.doi })] : null, c.pmid ? [' · PMID ', h('a', { href: `https://pubmed.ncbi.nlm.nih.gov/${c.pmid}`, target: '_blank', rel: 'noopener', text: String(c.pmid) })] : null,
         c.for?.length ? ` · for ${c.for.join(', ')}` : '', c.history?.length ? ` · ${c.history.map((x) => `${x.stage === 'title_abstract' ? 'T/A' : 'FT'}: ${x.decision} (${x.by})`).join('; ')}` : ''),
       h('p', { class: 'small pdfline' }, pdfStatus, up ? [' · ', h('a', { href: `api/upload?file=${encodeURIComponent(up.id)}`, target: '_blank', rel: 'noopener', text: 'Open uploaded PDF' })] : null),
-      oaNote(c.id,()=>pdfStatus.replaceChildren(pdfLine())), sourceRecords(c),
+      oaNote(c.id,()=>{
+        pdfStatus.replaceChildren(pdfLine());
+        const disabled=needsPdf();
+        card.classList.toggle('gated',disabled);
+        for(const radio of card.querySelectorAll('.dec input[type=radio]')){
+          radio.disabled=disabled;
+          radio.parentElement.title=disabled?'Upload the PDF first':'';
+        }
+      }), sourceRecords(c),
       DYSPHAGIA?instrumentalLabels(c).map(label=>h('span',{class:'badge',text:label+' priority'})):null,
       h('p', { class: 'ab', text: c.abstract || '(no abstract available)' }),
       c.suggestion?.decision ? h('p', { class: 'sug', text: `Model suggests ${c.suggestion.decision}${c.suggestion.reason && c.suggestion.reason !== 'none' ? ` (${c.suggestion.reason})` : ''} — a suggestion, not a decision.` }) : null,
@@ -1388,7 +1403,6 @@ function render({ preserveScroll = false } = {}) {
     else view = h('p', { class: 'error', text: `Unknown page: ${head}` });
   } catch (err) { console.error(err); view = h('p', { class: 'error', text: `This page could not be rendered: ${err.message}` }); }
   main.replaceChildren(view);
-  if(state.oaListUnavailable)main.prepend(h('p',{class:'notice'},'Collected PDF list unavailable. ',h('button',{class:'btn',text:'Retry',onclick:async e=>{e.target.disabled=true;await loadOaPdfs();render({preserveScroll:true});}})));
   if(state.oaWarning)main.prepend(h('p',{class:'notice',text:state.oaWarning}));
   for (const a of document.querySelectorAll('.nav a')) { if (a.getAttribute('href') === `#${current}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   if (scroll) window.scrollTo(scroll);

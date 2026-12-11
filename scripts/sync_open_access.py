@@ -100,13 +100,16 @@ def sync_chapter(chapter,destination,papers,execute=False,limit=None):
     print(f'{chapter.title()}: checking collected copies and saved screening decisions…',flush=True)
     store=oa.R2(oa.BUCKETS[chapter]);index=store.get(oa.PREFIX+'index.json',{})
     available={id:s for id,s in index.items() if oa.ID.fullmatch(id) and s.get('status')=='available'}
+    for id in oa.present_pdfs(store)-available.keys():
+        receipt=store.get(f'{oa.PREFIX}status/{id}.json')
+        if receipt and receipt.get('status')=='available': available[id]=receipt
     grouped={}
     for item in store.entries(oa.PREFIX+'decisions/'):
         d=store.decision(item);id=d.get('id') or item['key'].split('/')[2];grouped.setdefault(id,[]).append(d)
     if chapter!='aphasia':
         available={id:s for id,s in available.items() if kept({'id':id},grouped.get(id,[]))}
     rows=oa.candidates(chapter,store) if available else []
-    selected=[r for r in rows if r['id'] in available and kept(r,grouped.get(r['id'],[]))]
+    selected=[r for r in rows if r['id'] in available and not r.get('reconciliation_error') and kept(r,grouped.get(r['id'],[]))]
     eligible_ids={r['id'] for r in selected}
     if limit is not None:selected=selected[:limit]
     folder=destination/chapter;ledger_path=folder/'.open-access-sync.json'

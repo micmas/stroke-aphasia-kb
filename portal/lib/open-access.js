@@ -3,6 +3,10 @@ export const OA = 'open-access/';
 export const validId = id => /^(?:C\d+|U[a-f0-9]{32}|(?:DYS|PLE)-[a-f0-9]{16})$/.test(id || '');
 export const pdfKey = id => `${OA}pdf/${id}.pdf`;
 const hash = async value => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)))].map(x => x.toString(16).padStart(2,'0')).join('');
+export async function invalidateDecisionReadiness(bucket) {
+  try { await bucket.delete(OA+'decisions-ready.json'); }
+  catch { /* A storage outage can also prevent invalidation. */ }
+}
 export async function excluded(bucket, id) {
   let cursor;
   do {
@@ -55,7 +59,9 @@ export async function serveOpenAccess(request,bucket) {
       do{
         const page=await bucket.list({prefix:OA+prefix,cursor,include:['customMetadata']});
         for(const item of page.objects){
-          if(prefix==='pdf/')present.add(item.key.slice((OA+prefix).length).replace(/\.pdf$/,''));
+          if(prefix==='pdf/'){
+            if(item.key.endsWith('.pdf'))present.add(item.key.slice((OA+prefix).length,-4));
+          }
           else{
             const row=item.customMetadata?.decision?item.customMetadata:await (await bucket.get(item.key)).json();
             if(row.decision==='exclude')blocked.add(row.id);
@@ -64,7 +70,17 @@ export async function serveOpenAccess(request,bucket) {
         cursor=page.truncated?page.cursor:undefined;
       }while(cursor);
     }
-    return Response.json({papers:Object.fromEntries(Object.entries(index).filter(([key,value])=>validId(key)&&value.status==='available'&&present.has(key)&&!blocked.has(key)).map(([key,value])=>[key,{source:value.source}]))},{headers});
+    const papers={};
+    for(const id of present){
+      if(!validId(id)||blocked.has(id))continue;
+      let status=index[id];
+      if(status?.status!=='available'){
+        const receipt=await bucket.get(OA+'status/'+id+'.json');
+        status=receipt && await receipt.json();
+      }
+      if(status?.status==='available')papers[id]={source:status.source};
+    }
+    return Response.json({papers},{headers});
   }
   if (!validId(id)) return Response.json({error:'Invalid record.'},{status:400,headers});
   const blocked=await excluded(bucket,id);

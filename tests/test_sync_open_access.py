@@ -77,13 +77,21 @@ def test_local_exclusion_vetoes_remote_include_for_same_stage():
     excluded=dict(ROW,screening=[*ROW['screening'],{'stage':'title_abstract','decision':'exclude'}])
     assert not sync.kept(excluded,[{'stage':'title_abstract','decision':'include'}])
 
+@pytest.mark.parametrize('indexed',[None,'not_found','available'])
 @pytest.mark.parametrize('chapter,id',[('aphasia','C8'),('practice','PLE-0123456789abcdef'),('dysphagia','DYS-0123456789abcdef')])
-def test_kept_monthly_only_record_syncs_from_each_collection(chapter,id,tmp_path,monkeypatch):
+def test_kept_monthly_only_record_syncs_from_each_collection(chapter,id,indexed,tmp_path,monkeypatch):
     row=dict(id=id,title='Monthly paper',authors=['de la Cruz, Ana'],year=2024)
     receipt=dict(id=id,stage='title_abstract',decision='include')
     class MonthlyStore(Store):
+        def keys(self,prefix):
+            assert prefix=='open-access/pdf/'
+            return [prefix+id+'.pdf',prefix+'invalid.pdf',prefix+'nested/C9.pdf']
         def get(self,key,default=None):
-            return {'open-access/index.json':{id:STATUS},'open-access/decisions-ready.json':{'version':2,'at':'now'},
+            if key.startswith('open-access/status/'):
+                assert indexed!='available' and key==f'open-access/status/{id}.json'
+                return STATUS
+            index={} if not indexed else {id:dict(STATUS,status=indexed)}
+            return {'open-access/index.json':index,'open-access/decisions-ready.json':{'version':2,'at':'now'},
                     'screening/records.json':{'chunks':['base']},'screening/base':[],'monthly/records.json':[row]}.get(key,default)
         def entries(self,prefix):return [{'key':f'open-access/decisions/{id}/ta.json','custom_metadata':receipt}]
     store=MonthlyStore()

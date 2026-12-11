@@ -82,3 +82,17 @@ test('per-paper status clears an earlier positive for exclusions, misses and out
  }
  response=new Response('unavailable',{status:503});assert.equal(await lookup(),null);
 });
+
+test('bulk list reads receipts only for valid, present, unblocked PDFs missing an available index entry',async()=>{
+ const b=bucket(),source={provider:'Europe PMC',licence:'cc0'};
+ await b.put('open-access/index.json',JSON.stringify({C1:{status:'not_found'},C2:{status:'available',source}}));
+ for(const id of ['C1','C2','C3','C4','C5','invalid'])await b.put(pdfKey(id),'PDF');
+ for(const id of ['C1','C3','C5','C6'])await b.put('open-access/status/'+id+'.json',JSON.stringify({status:'available',source}));
+ await b.put('open-access/pdf/C7','wrong suffix');
+ await b.put('open-access/decisions/C3/review.json',JSON.stringify({id:'C3',decision:'exclude'}));
+ const reads=[],get=b.get;
+ b.get=async key=>{if(key.startsWith('open-access/status/'))reads.push(key);return get(key);};
+ const res=await serveOpenAccess(new Request('https://review/api/open-access?available=1'),b);
+ assert.deepEqual((await res.json()).papers,{C1:{source},C2:{source},C5:{source}});
+ assert.deepEqual(reads.sort(),['C1','C4','C5'].map(id=>'open-access/status/'+id+'.json'));
+});

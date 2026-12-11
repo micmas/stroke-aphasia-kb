@@ -35,6 +35,10 @@ test('scheduled reconciliation resumes audit events and honours a later correcti
  assert.equal(await excluded(bucket,id),false);assert.ok(files.has(`open-access/retry/${id}.json`));
  files.delete(`open-access/retry/${id}.json`);await worker.scheduled({},env);
  assert.equal(files.has(`open-access/retry/${id}.json`),false);assert.ok(files.has('open-access/decisions-ready.json'));
+ const get=bucket.get;
+ bucket.get=async key=>{if(key.endsWith('fulltext-cursor.json'))throw Error('cursor unavailable');return get(key);};
+ await assert.rejects(worker.scheduled({},env),/cursor unavailable/);
+ assert.equal(files.has('open-access/decisions-ready.json'),false);
  db.close();
 });
 test('missing identity cannot reach private R2 or assets',async()=>{

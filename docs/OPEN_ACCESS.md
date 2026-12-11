@@ -52,9 +52,8 @@ budget. Only records due for a lookup are attempted. For a shorter run:
 
 Use `--chapter aphasia`, `--chapter dysphagia` or `--chapter practice` for one
 collection. Keep the computer awake and terminal open. Ctrl+C stops the run and
-flushes completed checkpoints. Run the same command again to resume. Stop older
-collector versions before using the monthly collector because older versions
-replace the entire index.
+flushes completed checkpoints. Run the same command again to resume. Use the
+updated full collector to pick up PDFs found by monthly runs.
 
 Example progress:
 
@@ -92,10 +91,17 @@ python scripts/collect_open_access.py --candidates-file monthly-results/screenin
 
 This checks only the listed IDs, including recent misses. A stored available PDF
 counts as available after a presence and exclusion check. The report counts an
-attempt when retrieval starts. Missing decision readiness, temporary failures and
-unfinished candidates are reported as `retry` with a nonzero exit. An empty list
-writes a zero-count report without contacting Cloudflare. Targeted runs leave the
-backlog summary to the regular collector.
+attempt when retrieval starts. A completed worklist exits successfully even when
+individual papers are marked `retry` or `not_found`. Invalid input, missing
+decision readiness, chapter or report failures, and limits that leave work
+unfinished produce a nonzero exit. An empty list writes a zero-count report
+without contacting Cloudflare.
+
+With the standard Cloudflare token, monthly collection writes only individual
+PDFs, status receipts and unique history entries. The portal and local sync can
+use these receipts immediately. The next full collection incorporates them into
+the chapter index before scheduling downloads. Only the full collector writes
+the chapter progress summary.
 
 Normal collection and local sync read the Aphasia monthly overlay and both private
 chapter overlays alongside the base registers. In a regular collection, queued
@@ -204,19 +210,15 @@ licence, version, date, page count, size and checksum are retained under
 remain their own licences; the project's non-commercial licence does not replace
 them. NLM PMC copies are credited and labelled as downloaded snapshots.
 
-Each collector verifies conditional storage operations before writing. Checkpoints
-merge changed IDs into the current index using its ETag and retry conflicts.
-Per-record receipts and PDF presence resolve overlapping attempts. History keys
-are unique, and a completed lookup clears only the retry marker it observed.
-When conditional deletion is unavailable, the collector records the handled
-marker ETag and leaves the marker in place. If the Cloudflare management endpoint
-ignores conditional writes, install `boto3` in the collector environment and set
-`R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` to an R2 object-read/write key for
-the selected buckets. This sends conditional writes through the S3 API while
-retaining the existing Wrangler or API-token access for listing and ordinary
-operations. Regular progress summaries count committed index entries and reject
-older progress updates. Dysphagia requires the version 2 readiness receipt after both screening
-event streams catch up.
+The R2 management endpoint ignores conditional writes. With REST credentials,
+run one full collector per bucket at a time. Monthly per-record runs can overlap it.
+To enable conditional checkpoints across full collectors, install `boto3` and
+configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` with object read/write
+access to the selected buckets. The collector verifies S3 ETag reads and
+conditional writes before using them. It merges changes into the latest index
+and records handled retry markers by ETag. Listing and ordinary operations still
+use the existing Wrangler or API token. Dysphagia requires the version 2 readiness
+receipt after both screening event streams catch up.
 
 The same publication can have a record and PDF copy in several collections.
 Copies are currently retrieved and stored independently, without merging screening

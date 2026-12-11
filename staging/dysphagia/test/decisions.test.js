@@ -74,3 +74,20 @@ test('an unsynchronised D1 exclusion blocks an otherwise available collected cop
   assert.equal((await save()).status,200);
  }finally{storage.db.close();}
 });
+
+test('a saved exclusion invalidates the old readiness marker if its OA receipt fails',async()=>{
+ const storage=database(),ready='open-access/decisions-ready.json',files=new Set([ready]);
+ const env={GITHUB_BRANCH:BRANCH,SCREENING:storage,PRIVATE:{
+  async get(){throw Error('receipt unavailable');},async delete(key){files.delete(key);}
+ }};
+ try{
+  const request=new Request('https://preview/api/decisions',{method:'POST',body:JSON.stringify({
+   sha:0,decisions:[{...d,decision:'exclude',reason:'wrong_question'}]
+  })});
+  const res=await onRequest({request,env,data:{reviewer:{email:'test@example.org'}}});
+  assert.equal(res.status,200);
+  assert.match((await res.json()).oaWarning,/saved/);
+  assert.equal(files.has(ready),false);
+  assert.equal(JSON.parse(storage.db.prepare('SELECT value FROM screening_decisions').get().value).decision,'exclude');
+ }finally{storage.db.close();}
+});

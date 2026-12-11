@@ -93,9 +93,15 @@ test('reconciliation repairs interrupted PDF removal using current stage values 
  const {db,env}=fixture(),pdf='open-access/pdf/'+id+'.pdf',original=env.PRIVATE.put;
  try{
   await env.PRIVATE.put(pdf,'PDF');
+  const ready='open-access/decisions-ready.json';
+  await original(ready,JSON.stringify({at:'stale'}));
   env.PRIVATE.put=async()=>{throw Error('temporary storage outage');};
   const res=await decisions(req({sha:0,decisions:[choice('title_abstract',{decision:'exclude',reason:'wrong population'})]}),env,'a@example.test');
   assert.equal(res.status,200);assert.match((await res.json()).oaWarning,/saved/);
+  assert.equal(await env.PRIVATE.head(ready),null);
+  await original(ready,JSON.stringify({at:'stale'}));
+  await assert.rejects(reconcileOpenAccess(env),/temporary storage outage/);
+  assert.equal(await env.PRIVATE.head(ready),null);
   env.PRIVATE.put=original;await reconcileOpenAccess(env);
   assert.equal(await env.PRIVATE.head(pdf),null);
   assert.ok(await env.PRIVATE.head('open-access/decisions-ready.json'));

@@ -78,7 +78,11 @@ def get_json(url):
     return json.loads(public_get(url)[0])
 
 def normal_text(value):
-    return re.sub(r'[^a-z0-9]+','',unicodedata.normalize('NFKD',re.sub(r'<[^>]+>','',str(value or ''))).encode('ascii','ignore').decode().lower())
+    text=re.sub(r'<[^>]+>','',str(value or '')).casefold().translate(str.maketrans({'ø':'o','ł':'l','đ':'d'}))
+    text=unicodedata.normalize('NFKC',text)
+    if any(c.isalpha() and 'LATIN' not in unicodedata.name(c,'') for c in text):
+        return ''.join(c for c in text if c.isalnum() or unicodedata.category(c).startswith('M'))
+    return ''.join(c for c in unicodedata.normalize('NFKD',text) if c.isalnum())
 
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/'
 OPENALEX = 'https://api.openalex.org/works'
@@ -86,7 +90,7 @@ OPENALEX = 'https://api.openalex.org/works'
 
 def first_family(record):
     authors=record.get('authors') or []
-    author=authors[0] if isinstance(authors,list) and authors else str(authors).split(';')[0]
+    author=next(iter(authors),'') if isinstance(authors,list) else str(authors).split(';')[0]
     if isinstance(author,dict):
         return author.get('family') or author.get('lastName') or ''
     name=str(record.get('first_author') or author or '')
@@ -102,6 +106,13 @@ def pmid(value):
 def openalex_url(path='', **query):
     if os.getenv('OPENALEX_API_KEY'): query['api_key']=os.environ['OPENALEX_API_KEY']
     return OPENALEX+path+('?' + U.urlencode(query) if query else '')
+
+
+def openalex_json(url):
+    try: return get_json(url)
+    except urllib.error.HTTPError as exc:
+        if not os.getenv('OPENALEX_API_KEY') and exc.code in (401,403,429): return {}
+        raise
 
 
 def identify(record):
@@ -122,7 +133,7 @@ def identify(record):
     ]
     failures=[]
     for provider,url in urls:
-        try: data=get_json(url)
+        try: data=openalex_json(url) if provider=='OpenAlex' else get_json(url)
         except (urllib.error.URLError,TimeoutError,ConnectionError) as exc:
             if temporary(exc): failures.append(exc)
             continue
@@ -136,15 +147,22 @@ def identify(record):
         else:
             rows=data.get('results',[])
             total=data.get('meta',{}).get('count',len(rows))
-        if int(total)>len(rows): continue
+        if provider!='Crossref' and int(total)>len(rows): continue
         matches=[]
         for row in rows:
             if provider=='Europe PMC':
+                if row.get('source')!='MED': continue
+                pub_types=(row.get('pubTypeList') or {}).get('pubType') or []
+                if isinstance(pub_types,str): pub_types=[pub_types]
+                types=[normal_text(t) for t in [row.get('pubType'),*pub_types]]
+                if any('abstract' in t and any(tag in t for tag in ('conference','meeting','congress')) for t in types):
+                    continue
                 author=(row.get('authorList',{}).get('author') or [{}])[0]
                 name=author.get('lastName') or first_family({'first_author':row.get('authorString','').split(',')[0]})
                 t,y=row.get('title'),row.get('pubYear')
-                d,p=row.get('doi'),row.get('id') if row.get('source')=='MED' else None
+                d,p=row.get('doi'),row.get('id')
             elif provider=='Crossref':
+                if row.get('type')!='journal-article': continue
                 name=(row.get('author') or [{}])[0].get('family')
                 date=row.get('published') or row.get('issued') or {}
                 y=(date.get('date-parts') or [[None]])[0][0]
@@ -191,6 +209,7 @@ class R2:
         self.token=os.environ.get('CLOUDFLARE_API_TOKEN')
         self.wrangler=os.environ.get('STROKE_KB_WRANGLER')
         self.token_checked=0
+        self.conditional_writes=False
         self.conditional_delete=False
         self.s3=None
     def auth_token(self,force=False):
@@ -252,26 +271,25 @@ class R2:
             if code==404 and method=='GET': return (None,None) if with_etag else None
             raise
     def verify_conditions(self):
-        # The management API and S3 API are distinct. Verify this transport
-        # rejects stale writes before entrusting shared objects to it.
-        if os.environ.get('R2_ACCESS_KEY_ID') and os.environ.get('R2_SECRET_ACCESS_KEY'):
-            import boto3
-            self.s3=boto3.client('s3',region_name='auto',
-                endpoint_url=f"https://{os.environ['CLOUDFLARE_ACCOUNT_ID']}.r2.cloudflarestorage.com",
-                aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'])
+        # The bearer management endpoint accepts stale writes. It cannot be used
+        # for CAS, and monthly REST-only runs must not write even a probe key.
+        if not (os.environ.get('R2_ACCESS_KEY_ID') and os.environ.get('R2_SECRET_ACCESS_KEY')):
+            return False
+        import boto3
+        self.s3=boto3.client('s3',region_name='auto',
+            endpoint_url=f"https://{os.environ['CLOUDFLARE_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+            aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'])
         key=f'{PREFIX}conditions/{uuid.uuid4().hex}.json'
-        self.put(key,{})
+        self.put_if_match(key,{},None)
         try:
-            for etag in (None,'0'*32):
-                try: self.call('PUT',key,b'{}',headers=match_header(etag))
+            value,etag=self.get_with_etag(key)
+            if value!={} or not etag: raise RuntimeError('R2 conditional read probe failed')
+            self.put_if_match(key,{'updated':True},etag)
+            for stale in (None,etag):
+                try: self.put_if_match(key,{},stale)
                 except PreconditionFailed: continue
-                raise RuntimeError('R2 ignored a conditional PUT. Configure the R2 S3 credentials described in docs/OPEN_ACCESS.md.')
-            # Conditional DELETE is optional. Acknowledged ETags in the index
-            # prevent reprocessing on transports without conditional deletion.
-            if not self.s3:
-                try: self.call('DELETE',key,headers=match_header('0'*32))
-                except PreconditionFailed: self.conditional_delete=True
-                except RuntimeError: self.conditional_delete=False
+                raise RuntimeError('R2 S3 ignored a conditional PUT')
+            return True
         finally: self.delete(key)
     def get_with_etag(self,key,default=None):
         raw,etag=self.call('GET',key,with_etag=True)
@@ -316,9 +334,28 @@ def same_paper(a,b):
     shared=[x==y for x,y in pairs if x and y]
     if shared: return all(shared)
     if a==b: return True
-    left=(normal_text(a.get('title')),str(a.get('year') or ''),normal_text(first_family(a)))
-    right=(normal_text(b.get('title')),str(b.get('year') or ''),normal_text(first_family(b)))
-    return all(left) and left==right
+    left_title=' '.join(str(a.get('title') or '').casefold().split())
+    right_title=' '.join(str(b.get('title') or '').casefold().split())
+    title=normal_text(left_title)
+    title_matches=(title and title==normal_text(right_title)) or (left_title and left_title==right_title)
+    year=(str(a.get('year') or ''),str(b.get('year') or ''))
+    family=(normal_text(first_family(a)),normal_text(first_family(b)))
+    if any(x or y for x,y in pairs):
+        if title_matches and all(year) and year[0]==year[1] and all(family) and family[0]==family[1]: return True
+    elif title_matches and all(not x or not y or x==y for x,y in (year,family)): return True
+    # Some older discoveries name only a file. A shared export filename alone
+    # cannot corroborate a different or missing record number.
+    def discoveries(record):
+        keys=set()
+        for source in record.get('sources') or []:
+            if not isinstance(source,dict) or not source.get('search'): continue
+            for field in ('record','file'):
+                value=source.get(field)
+                if value is not None and str(value).strip():
+                    keys.add((str(source['search']),field,str(value)))
+                    break
+        return keys
+    return bool(discoveries(a) & discoveries(b))
 
 
 def candidates(chapter,store,extra=()):
@@ -333,7 +370,7 @@ def candidates(chapter,store,extra=()):
             for row in rows:
                 old=by_id.setdefault(row['id'],row)
                 if old is not row and not same_paper(old,row):
-                    raise ValueError(f"Conflicting papers for {row['id']}")
+                    old['reconciliation_error']=f"Conflicting papers for {row['id']}"
         return list(by_id.values())
 
     data=yaml.load((ROOT/'screening/candidates.yaml').read_text(),Loader=getattr(yaml,'CSafeLoader',yaml.SafeLoader))
@@ -344,7 +381,7 @@ def candidates(chapter,store,extra=()):
         for row in json.loads(monthly.read_text()): by_id.setdefault(row['id'],row)
     for row in extra:
         old=by_id.setdefault(row['id'],dict(row))
-        if not same_paper(old,row): raise ValueError(f"Conflicting papers for {row['id']}")
+        if not same_paper(old,row): old['reconciliation_error']=f"Conflicting papers for {row['id']}"
     events=[]
     for path in sorted((ROOT/'logs/portal/inbox').glob('*_screen_*.json')):
         event=json.loads(path.read_text())
@@ -435,10 +472,15 @@ def jats_licence(pmcid,record):
         if typ=='doi' and record.get('doi') and doi(value)!=doi(record['doi']): return None
         if typ=='pmid' and record.get('pmid') and value!=str(record['pmid']): return None
     for node in meta.findall('{*}permissions/{*}license'):
-        links=[node,*node.findall('.//{*}license_ref'),*node.findall('.//{*}ext-link'),*node.findall('.//{*}uri')]
-        for link in links:
-            for raw in (link.get('{http://www.w3.org/1999/xlink}href'),''.join(link.itertext()).strip()):
-                if licence(raw): return raw
+        href=node.get('{http://www.w3.org/1999/xlink}href')
+        if licence(href): return href
+        ref_tags={node.tag.removesuffix('license')+'license_ref','license_ref',
+                  '{http://www.niso.org/schemas/ali/1.0/}license_ref',
+                  '{http://www.niso.org/schemas/ali/1.0}license_ref'}
+        for ref in node:
+            if ref.tag not in ref_tags or len(ref): continue
+            raw=(ref.text or '').strip()
+            if licence(raw): return raw
     return None
 
 
@@ -476,7 +518,7 @@ def openalex_locations(record):
     d,p=doi(record.get('doi')),pmid(record.get('pmid'))
     if not d and not p: return []
     path='/doi:'+U.quote(d,safe='/') if d else '/pmid:'+p
-    data=get_json(openalex_url(path))
+    data=openalex_json(openalex_url(path))
     ids=data.get('ids') or {}
     if not identifiers_match(record,data.get('doi') or ids.get('doi'),ids.get('pmid')) or (data.get('open_access') or {}).get('is_oa') is not True:
         return []
@@ -511,7 +553,10 @@ def verify_pdf(content):
         with pymupdf.open(stream=content,filetype='pdf') as doc:
             if doc.is_encrypted or doc.page_count<1: raise ValueError('Unreadable PDF')
             return doc.page_count
-    except pymupdf.FileDataError as exc: raise ValueError('Unreadable PDF') from exc
+    except MemoryError: raise
+    except Exception as exc:
+        # PyMuPDF may raise a format-specific MuPDF exception during open or page access.
+        raise ValueError('Unreadable PDF') from exc
 
 
 def temporary(exc):
@@ -538,6 +583,7 @@ def retrieve(record):
                 pages=verify_pdf(content)
                 return content,dict(location,final_url=final_url,pages=pages,bytes=len(content),sha256=hashlib.sha256(content).hexdigest(),identifier_match=record.get('identifier_match')),errors
             except Exception as exc:
+                if isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403): continue
                 if temporary(exc): errors.append(f"{location['provider']} PDF: {type(exc).__name__}")
     return None,None,errors
 
@@ -557,7 +603,12 @@ def collect_one(store,record,old=None,on_attempt=None):
     if content is None: return dict(status,status='retry' if errors else 'not_found',errors=errors)
     if store.blocked(id): return remove(source)
     try:
-        store.call('PUT',pdf,content,content_type='application/pdf',headers=match_header(None))
+        if store.conditional_writes:
+            store.call('PUT',pdf,content,content_type='application/pdf',headers=match_header(None))
+        elif store.exists(pdf):
+            raise PreconditionFailed(pdf)
+        else:
+            store.call('PUT',pdf,content,content_type='application/pdf')
     except PreconditionFailed:
         # A concurrent upload may be between its byte and receipt writes. Never
         # overwrite it or attach this lookup's provenance to different bytes.
@@ -583,7 +634,12 @@ def priority(row,retry):
     return (row['id'] not in retry,not row.get('kept'),not bool(discovered),-timestamp(discovered),row['id'])
 
 
-def conditional_update(store,key,default,update):
+def update_object(store,key,default,update):
+    if not store.conditional_writes:
+        current=store.get(key,default)
+        value=update(current)
+        if current!=value: store.put(key,value)
+        return value
     for attempt in range(6):
         current,etag=store.get_with_etag(key,default)
         value=update(current)
@@ -608,6 +664,11 @@ def resolve_status(store,id,original,intended,indexed,receipt,blocked):
             if source: result['source']=source
         return result
 
+    if intended.get('reconciliation_error'):
+        return intended
+    if receipt==intended and indexed==original and intended['status']!='available':
+        if timestamp(intended.get('checked_at'))>timestamp((indexed or {}).get('checked_at')):
+            return intended
     copies=[s for s in candidates if s.get('status')=='available']
     if copies and store.exists(pdf):
         checksums={(s.get('source') or {}).get('sha256') for s in copies}
@@ -625,6 +686,16 @@ def resolve_status(store,id,original,intended,indexed,receipt,blocked):
     return intended
 
 
+def commit_status(store,id,original,intended,live,local_exclusions):
+    def reconcile(receipt):
+        blocked=id in local_exclusions or store.blocked(id)
+        resolved=resolve_status(store,id,original,intended,live,receipt,blocked)
+        if intended.get('handled_retry') and resolved['status'] in ('available','not_found'):
+            resolved=dict(resolved,handled_retry=intended['handled_retry'])
+        return resolved
+    return update_object(store,f'{PREFIX}status/{id}.json',None,reconcile)
+
+
 def commit_index(store,dirty,local_exclusions=()):
     """Rebase this checkpoint's changed IDs on each fresh index and receipt."""
     def merge(current):
@@ -633,16 +704,9 @@ def commit_index(store,dirty,local_exclusions=()):
             live=current.get(id)
             if original is not None and live is None and id not in local_exclusions and not store.blocked(id):
                 continue  # A concurrent deletion wins over the stale writer.
-            key=f'{PREFIX}status/{id}.json'
-            def reconcile(receipt):
-                blocked=id in local_exclusions or store.blocked(id)
-                resolved=resolve_status(store,id,original,intended,live,receipt,blocked)
-                if intended.get('handled_retry') and resolved['status'] in ('available','not_found'):
-                    resolved=dict(resolved,handled_retry=intended['handled_retry'])
-                return resolved
-            merged[id]=conditional_update(store,key,None,reconcile)
+            merged[id]=commit_status(store,id,original,intended,live,local_exclusions)
         return merged
-    index=conditional_update(store,PREFIX+'index.json',{},merge)
+    index=update_object(store,PREFIX+'index.json',{},merge)
     dirty.clear()
     return index
 
@@ -655,7 +719,7 @@ def publish_summary(store,summary,revision):
             if counts==previous.get('counts'): return previous
             return dict(previous,revision=previous['revision']+1,counts=counts)
         return dict(summary,revision=revision,counts=counts)
-    return conditional_update(store,PREFIX+'summary.json',{},update)
+    return update_object(store,PREFIX+'summary.json',{},update)
 
 
 def save_history(store,status):
@@ -664,9 +728,15 @@ def save_history(store,status):
 
 
 def clear_retry(store,id,etag):
-    if etag is not None:
+    if store.conditional_writes and etag is not None:
         try: store.delete_if_match(f'{PREFIX}retry/{id}.json',etag)
         except PreconditionFailed: pass  # A fresh include queued another attempt.
+
+
+def present_pdfs(store):
+    prefix=PREFIX+'pdf/'
+    return {id for key in store.keys(prefix) if key.endswith('.pdf')
+            and ID.fullmatch(id:=key[len(prefix):-4])}
 
 
 def run(chapter,max_records,deadline,target=None,report=None):
@@ -680,7 +750,16 @@ def run(chapter,max_records,deadline,target=None,report=None):
         rows=[{**item,**registered[item['id']]} for item in target]
     else: rows=candidates(chapter,store)
     rows=[r for r in rows if ID.fullmatch(str(r.get('id','')))]
-    index=store.get(PREFIX+'index.json',{})
+    store.conditional_writes=store.verify_conditions()
+    per_record=targeted and not store.conditional_writes
+    if per_record:
+        print(f'{chapter}: monthly collection uses per-record storage.',flush=True)
+    elif not store.conditional_writes:
+        print(f'Warning: {chapter} uses single-writer REST checkpoints. Run only one full collector for this bucket.',flush=True)
+    index={} if per_record else store.get(PREFIX+'index.json',{})
+    legacy_index=None
+    dirty={}
+    receipts={}
     blocked=set();kept=set()
     if not targeted:
         for item in store.entries(PREFIX+'decisions/'):
@@ -691,19 +770,29 @@ def run(chapter,max_records,deadline,target=None,report=None):
         # A saved exclusion may refer to an ID already removed from the register.
         known={r['id'] for r in rows}
         rows.extend({'id':id} for id in blocked-known if ID.fullmatch(id))
-        present={Path(key).stem for key in store.keys(PREFIX+'pdf/')}
+        present=present_pdfs(store)
+        for id in present:
+            original=index.get(id)
+            receipt=store.get(f'{PREFIX}status/{id}.json')
+            if receipt and (not original or timestamp(receipt.get('checked_at'))>timestamp(original.get('checked_at'))):
+                receipts[id]=receipt
+                dirty[id]=(original,receipt)
+            elif not receipt and original:
+                dirty[id]=(original,original)
         retries={}
         for item in store.entries(PREFIX+'retry/'):
             id=Path(item['key']).stem
             etag=item.get('etag')
-            if etag is None: _,etag=store.get_with_etag(item['key'])
+            if etag is None:
+                if store.conditional_writes: _,etag=store.get_with_etag(item['key'])
+                else: etag=hashlib.sha256(json.dumps(store.get(item['key']),sort_keys=True).encode()).hexdigest()
             if not etag or str(etag).strip('"')!=index.get(id,{}).get('handled_retry'):
                 retries[id]=etag
     else:
         present=set();retries={}
 
     local_exclusions={r['id'] for r in rows if r.get('excluded')}
-    dirty={};markers={};processed=0;todo=[];finished=set()
+    markers={};processed=0;todo=[];finished=set()
     def checkpoint(running):
         nonlocal index
         revision=time.time_ns()
@@ -711,7 +800,12 @@ def run(chapter,max_records,deadline,target=None,report=None):
             for id in finished:
                 old=index.get(id)
                 if old and old['status']=='available': dirty.setdefault(id,(old,old))
-        index=commit_index(store,dirty,local_exclusions)
+        if per_record:
+            for id,(original,intended) in dirty.items():
+                index[id]=commit_status(store,id,original,intended,None,local_exclusions)
+            dirty.clear()
+        else:
+            index=commit_index(store,dirty,local_exclusions)
         for id,etag in markers.items():
             if index.get(id,{}).get('status') in ('available','not_found'): clear_retry(store,id,etag)
         markers.clear()
@@ -726,36 +820,58 @@ def run(chapter,max_records,deadline,target=None,report=None):
                      remaining_this_pass=len(todo)-processed,running=running)
         return publish_summary(store,summary,revision)
 
-    conditions_verified=False
     try:
         for row in rows:
             if targeted and time.monotonic()>=deadline: break
-            id=row['id'];original=index.get(id)
-            old=(store.get(f'{PREFIX}status/{id}.json') if targeted else None) or original or {}
+            id=row['id']
+            if targeted:
+                receipt=store.get(f'{PREFIX}status/{id}.json')
+                if receipt:
+                    if per_record: index[id]=receipt
+                    else: receipts[id]=receipt
+            original=index.get(id)
+            old=receipts.get(id) or original or {}
+            prior_identity=original or {}
+            if per_record and not old and (row.get('doi') or row.get('pmid')):
+                # Older indexes can carry identifiers even when a receipt is absent.
+                # Consult them only for identity, never for monthly cache hits.
+                if legacy_index is None: legacy_index=store.get(PREFIX+'index.json',{})
+                prior_identity=legacy_index.get(id,{})
             if row.get('excluded') or ((id in blocked or targeted) and store.blocked(id)):
                 status=collect_one(store,dict(row,excluded=True),old)
-                dirty[id]=(index.get(id),status);finished.add(id)
+                dirty[id]=(original,status);finished.add(id)
                 continue
-            if targeted and any(old.get(k) and row.get(k) and str(old[k]).lower()!=str(row[k]).lower() for k in ('doi','pmid')):
-                raise ValueError(f'Conflicting collected identifiers for {id}')
+            conflict=row.get('reconciliation_error')
+            if any(previous.get(k) and row.get(k) and form(previous[k])!=form(row[k])
+                   for previous in (old,prior_identity) for k,form in (('doi',doi),('pmid',str))):
+                conflict=f'Conflicting collected identifiers for {id}'
+            if conflict:
+                print(f'{chapter}: {conflict}; retry after identity reconciliation.',flush=True)
+                status=dict(old or prior_identity,id=id,status='retry',checked_at=now(),reconciliation_error=conflict)
+                save_history(store,status)
+                dirty[id]=(original,status)
+                finished.add(id)
+                continue
             if id in kept: row['kept']=True
-            if old.get('status')=='available' and id not in retries and (store.exists(f'{PREFIX}pdf/{id}.pdf') if targeted else id in present):
+            if old.get('status')=='available' and (store.exists(f'{PREFIX}pdf/{id}.pdf') if targeted else id in present):
+                if id in retries and retries[id] is not None:
+                    dirty[id]=(original,dict(old,handled_retry=str(retries[id]).strip('"')))
+                    markers[id]=retries[id]
                 if targeted:
                     dirty[id]=(original,old);finished.add(id)
                 continue
             if (targeted or id in retries or old.get('status') in (None,'excluded','available')
                 or time.time()-timestamp(old.get('checked_at'))>(86400 if old['status']=='retry' else 30*86400)):
                 todo.append(row)
-        store.verify_conditions()
-        conditions_verified=True
         todo.sort(key=lambda row:priority(row,retries))
         print(f'{chapter.title()}: {len(rows):,} candidates; {len(todo):,} due.',flush=True)
         for row in todo:
             used=report['chapters'][chapter]['attempted'] if targeted else processed
             if used>=max_records or time.monotonic()>=deadline: break
-            id=row['id'];old=index.get(id)
+            id=row['id'];original=index.get(id);old=receipts.get(id) or original
             if targeted:
-                _,etag=store.get_with_etag(f'{PREFIX}retry/{id}.json')
+                etag=None
+                if store.conditional_writes: _,etag=store.get_with_etag(f'{PREFIX}retry/{id}.json')
                 def started(): report['chapters'][chapter]['attempted']+=1
                 status=collect_one(store,row,old,started)
             else:
@@ -763,7 +879,7 @@ def run(chapter,max_records,deadline,target=None,report=None):
                 status=collect_one(store,row,old)
             if etag is not None and status['status'] not in ('retry','excluded'):
                 status['handled_retry']=str(etag).strip('"')
-            dirty[id]=(old,status)
+            dirty[id]=(original,status)
             finished.add(id)
             save_history(store,status)
             if status['status'] not in ('retry','excluded'): markers[id]=etag
@@ -771,8 +887,10 @@ def run(chapter,max_records,deadline,target=None,report=None):
             print(f"[{chapter} {processed}/{min(max_records,len(todo))}] {id} — {status['status']}",flush=True)
             if processed%10==0: checkpoint(True)
     finally:
-        summary=checkpoint(False) if conditions_verified else None
+        summary=checkpoint(False)
         if summary: print(json.dumps(summary),flush=True)
+    if targeted and len(finished)<len(rows):
+        raise RuntimeError(f'{len(rows)-len(finished)} candidates unfinished at the record or time limit')
     return summary
 
 
@@ -847,7 +965,7 @@ def run_targeted(rows,path,max_records,deadline):
             report['chapters'][result['chapter']][result['status']]+=1
         report['updated']=now()
         write_report(path,report)
-    return failed or any(counts['retry'] for counts in report['chapters'].values())
+    return failed
 
 
 def main():

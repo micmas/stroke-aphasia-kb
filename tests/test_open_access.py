@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import collect_open_access as oa
 
 class Store:
+    conditional_writes=True
     def __init__(self,blocks):self.blocks=iter(blocks);self.files={};self.deleted=[]
     def blocked(self,id):return next(self.blocks)
     def delete(self,key):self.deleted.append(key);self.files.pop(key,None)
@@ -114,6 +115,7 @@ def test_interrupted_collection_saves_records_before_the_ten_record_checkpoint(m
 
 
 class MemoryStore:
+    conditional_writes=True
     def __init__(self,files=None):
         self.files=copy.deepcopy(files or {})
         self.versions={key:1 for key in self.files}
@@ -142,7 +144,7 @@ class MemoryStore:
         if method=='GET': return self.get(key)
         assert method=='PUT'
         self.put(key,data)
-    def verify_conditions(self): pass
+    def verify_conditions(self): return self.conditional_writes
 
 
 CHAPTER_IDS={'aphasia':'C101','dysphagia':'DYS-0123456789abcdef','practice':'PLE-0123456789abcdef'}
@@ -176,7 +178,8 @@ def test_monthly_remote_merge_preserves_base_and_detects_collision(chapter):
                        'screening/base':[base],'monthly/records.json':[dict(base,title='Formatting change'),monthly]})
     assert oa.candidates(chapter,store)==[base,monthly]
     store.put('monthly/records.json',[dict(base,doi='10.1234/different')])
-    with pytest.raises(ValueError,match='Conflicting papers'):oa.candidates(chapter,store)
+    collision,=oa.candidates(chapter,store)
+    assert collision['reconciliation_error']==f'Conflicting papers for {id}'
 
 def test_validates_whole_worklist_before_r2_and_writes_empty_summary(tmp_path,monkeypatch):
     path=tmp_path/'in.json';out=tmp_path/'out.json'
@@ -339,17 +342,17 @@ def test_openalex_locations_check_supplied_ids_licence_and_location_oa(monkeypat
     assert not oa.openalex_locations(record)
 
 @pytest.mark.parametrize('provider',['Crossref','OpenAlex'])
-def test_compound_family_exact_title_lookup_rejects_ambiguous_and_truncated(provider,monkeypatch):
+def test_compound_family_exact_title_lookup_with_ambiguous_and_truncated_results(provider,monkeypatch):
     record={'authors':['de la Cruz, Ana'],'title':'An exact article title with enough words','year':2024}
     url_part='crossref.org' if provider=='Crossref' else 'openalex.org'
     if provider=='Crossref':
-        hit={'title':[record['title']],'published':{'date-parts':[[2024]]},'author':[{'family':'de la Cruz'}],'DOI':'10.1234/test'}
+        hit={'type':'journal-article','title':[record['title']],'published':{'date-parts':[[2024]]},'author':[{'family':'de la Cruz'}],'DOI':'10.1234/test'}
         response=lambda rows,count:{'message':{'items':rows,'total-results':count}}
     else:
         hit={'title':record['title'],'publication_year':2024,'authorships':[{'author':{'display_name':'Ana de la Cruz'}}],
              'ids':{'doi':'https://doi.org/10.1234/test'}}
         response=lambda rows,count:{'results':rows,'meta':{'count':count}}
-    for rows,total,expected in [([hit],1,True),([hit,hit],2,False),([hit],2,False)]:
+    for rows,total,expected in [([hit],1,True),([hit,hit],2,False),([hit],2,provider=='Crossref')]:
         monkeypatch.setattr(oa,'get_json',lambda url:response(rows,total) if url_part in url else {})
         found=oa.identify(record)
         if expected: assert found['doi']=='10.1234/test' and found['identifier_match']['provider']==provider
@@ -394,16 +397,12 @@ def test_normal_cleanup_removes_orphans_and_reappearing_excluded_pdfs(monkeypatc
         assert store.get(INDEX)[id]['status']==store.get(f'open-access/status/{id}.json')['status']=='excluded'
     assert store.get(INDEX)['C1']['source']==store.get(INDEX)['C2']['source']==source
 
-def test_transport_that_ignores_conditions_cannot_write_the_index(monkeypatch):
+def test_rest_only_does_not_probe_or_assume_conditions(monkeypatch):
     monkeypatch.setenv('CLOUDFLARE_ACCOUNT_ID','test')
     monkeypatch.delenv('R2_ACCESS_KEY_ID',raising=False)
-    store=oa.R2('test');files={INDEX:'preserve'}
-    def call(method,key,data=None,**options):
-        if method=='PUT':files[key]=data
-        if method=='DELETE':files.pop(key,None)
-    monkeypatch.setattr(store,'call',call)
-    with pytest.raises(RuntimeError,match='ignored a conditional PUT'):store.verify_conditions()
-    assert files=={INDEX:'preserve'}
+    store=oa.R2('test')
+    monkeypatch.setattr(store,'call',lambda *a,**kw:pytest.fail('Unexpected REST probe'))
+    assert store.verify_conditions() is False
 
 def test_unpaywall_does_not_bridge_a_conflicting_pmid(monkeypatch):
     article=dict(doi='10.1234/test',is_oa=True,oa_locations=[dict(url_for_pdf='https://publisher.test/p.pdf',license='cc-by')])
@@ -457,3 +456,193 @@ def test_concurrent_per_id_exclusion_deletes_late_bytes_even_if_index_lags():
     store=MemoryStore({INDEX:{'C1':old},'open-access/status/C1.json':excluded,'open-access/pdf/C1.pdf':b'late'})
     result=oa.commit_index(store,{'C1':(old,dict(old,status='available'))})
     assert result['C1']==excluded and not store.exists('open-access/pdf/C1.pdf')
+
+
+def test_monthly_rest_only_writes_records_then_full_run_folds_receipts(tmp_path,monkeypatch,capsys):
+    rows=[dict(id=f'C{n}',chapter='aphasia',title=f'Paper {n}') for n in range(1,14)]
+    aphasia_register(tmp_path,[],rows)
+    monkeypatch.setattr(oa,'ROOT',tmp_path)
+    source={'provider':'PMC','licence':'cc-by','sha256':oa.hashlib.sha256(b'PDF').hexdigest()}
+    cached=dict(id='C1',status='available',source=source,checked_at=oa.now())
+    files={INDEX:{'C1':dict(status='not_found'),'C3':dict(cached,id='C3')},
+           SUMMARY:{'running':True},'open-access/status/C1.json':cached,
+           'open-access/pdf/C1.pdf':b'PDF','open-access/pdf/C3.pdf':b'PDF',
+           'open-access/decisions/C13/a':dict(decision='exclude'),
+           'open-access/pdf/C13.pdf':b'blocked','open-access/retry/C1.json':{'at':'saved'}}
+    class RestStore(MemoryStore):
+        conditional_writes=False
+        def get_with_etag(self,*args):pytest.fail('REST ETag read')
+        def put_if_match(self,*args):pytest.fail('REST conditional write')
+        def delete_if_match(self,*args):pytest.fail('REST conditional delete')
+    store=RestStore(files)
+    monkeypatch.setattr(oa,'R2',lambda _:store)
+    downloaded=[]
+    def retrieve(row):
+        downloaded.append(row['id'])
+        return b'PDF',source,[]
+    monkeypatch.setattr(oa,'retrieve',retrieve)
+    out=tmp_path/'pdf-summary.json'
+    target=[row for row in rows if row['id']!='C3']
+    assert not oa.run_targeted(target,out,20,oa.time.monotonic()+60)
+    assert sorted(downloaded)==sorted(f'C{n}' for n in [2,*range(4,13)])
+    assert json.loads(out.read_text())['chapters']['aphasia']==dict(
+        attempted=10,available=11,not_found=0,retry=0,excluded=1)
+    assert store.get(INDEX)==files[INDEX] and store.get(SUMMARY)==files[SUMMARY]
+    assert store.versions[INDEX]==store.versions[SUMMARY]==1
+    changed={key for key,version in store.versions.items() if version!=1 or key not in files}
+    assert all(oa.re.fullmatch(r'open-access/(?:pdf/C\d+\.pdf|status/C\d+\.json|history/C\d+/[^/]+\.json)',k) for k in changed)
+    assert len(store.keys('open-access/history/'))==10
+    assert not store.exists('open-access/pdf/C13.pdf')
+    monkeypatch.setattr(oa,'retrieve',lambda row:pytest.fail('Unexpected refetch'))
+    oa.run('aphasia',20,oa.time.monotonic()+60)
+    assert store.get(INDEX)['C1']==dict(cached,handled_retry='1')
+    assert store.get(INDEX)['C2']==store.get('open-access/status/C2.json')
+    assert store.get('open-access/status/C3.json')==files[INDEX]['C3']
+    assert store.get(SUMMARY)['counts']==dict(available=12,excluded=1)
+    assert 'single-writer' in capsys.readouterr().out
+
+@pytest.mark.parametrize('kwargs,compatible',[
+    ({'year':2022},True),({'year':2021},False),
+    ({'first_author':'Sørensen'},True),({'first_author':'Other'},False),
+])
+def test_sparse_title_match_still_checks_supplied_fields(kwargs,compatible):
+    base=dict(title='Aphasia after stroke',year=2022,first_author='Sorensen')
+    assert oa.same_paper(base,dict(title='Aphasia after stroke.',**kwargs))==compatible
+
+def test_non_latin_title_and_discovery_provenance_reconciliation():
+    assert oa.same_paper({'title':'  脳卒中   失語症'}, {'title':'脳卒中 失語症'})
+    assert not oa.same_paper({'title':'脳卒中'}, {'title':'失語症'})
+    assert not oa.same_paper({'title':'दिन'}, {'title':'दीन'})
+    a={'title':'A', 'sources':[dict(search='S2',file='export',record=12)]}
+    b={'title':'B', 'sources':[dict(search='S2',file='export',record='12')]}
+    assert oa.same_paper(a,b)
+    assert not oa.same_paper(dict(a,doi='10.1/one'),dict(b,doi='10.1/two'))
+    b['sources'][0]['record']=13
+    assert not oa.same_paper(a,b)
+    del b['sources'][0]['record']
+    assert not oa.same_paper(a,b)
+    del a['sources'][0]['record']
+    assert oa.same_paper(a,b)
+    del b['sources'][0]['file']
+    assert not oa.same_paper(a,b)
+
+@pytest.mark.parametrize('conditional',[True,False])
+def test_monthly_cli_reports_record_conflicts_and_lookup_retries_but_completes(conditional,tmp_path,monkeypatch,capsys):
+    base=[dict(id='C1',doi='10.123/wrong'),dict(id='C2',title='失語症'),dict(id='C3',title='Title only')]
+    aphasia_register(tmp_path,base,[])
+    rows=[dict(row,chapter='aphasia') for row in base]
+    rows[0]['doi']='10.123/other'
+    rows.append(dict(chapter='aphasia',id='C4',pmid='111'))
+    store=MemoryStore({'open-access/status/C4.json':dict(id='C4',pmid='222',status='not_found')})
+    store.conditional_writes=conditional
+    monkeypatch.setattr(oa,'ROOT',tmp_path)
+    monkeypatch.setattr(oa,'R2',lambda _:store)
+    seen=[]
+    def retrieve(row):
+        seen.append(row['id'])
+        return None,None,['temporary error'] if row['id']=='C2' else []
+    monkeypatch.setattr(oa,'retrieve',retrieve)
+    path=tmp_path/'input.json';path.write_text(json.dumps(rows))
+    out=tmp_path/'pdf-summary.json'
+    monkeypatch.setattr(sys,'argv',['collect','--candidates-file',str(path),'--summary-out',str(out)])
+    oa.main()
+    assert seen==['C2','C3']
+    assert json.loads(out.read_text())['chapters']['aphasia']==dict(attempted=2,available=0,excluded=0,not_found=1,retry=3)
+    log=capsys.readouterr().out
+    assert 'Conflicting papers for C1' in log and 'Conflicting collected identifiers for C4' in log
+    assert store.get('open-access/status/C4.json')['pmid']=='222'
+    assert store.get('open-access/status/C4.json')['status']=='retry'
+
+@pytest.mark.parametrize('markup,expected',[
+    ('<license_ref>cc-by</license_ref>','cc-by'),
+    ('<ali:license_ref>cc0</ali:license_ref>','cc0'),
+    ('<ext-link xlink:href="https://creativecommons.org/licenses/by/4.0/"/>',None),
+    ('<uri>cc-by</uri>',None),('<ref:license_ref xmlns:ref="urn:unrelated">cc-by</ref:license_ref>',None),('<p><license_ref>cc-by</license_ref></p>',None),('cc-by',None),
+])
+def test_jats_accepts_only_article_licence_attributes_or_direct_references(markup,expected,monkeypatch):
+    xml=f'<article xmlns:ali="http://www.niso.org/schemas/ali/1.0/" xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><permissions><license>{markup}</license></permissions></article-meta></front></article>'
+    monkeypatch.setattr(oa,'public_get',lambda url:(xml.encode(),url))
+    assert oa.jats_licence('PMC123',{})==expected
+
+@pytest.mark.parametrize('code',[401,403])
+def test_denied_pdf_is_a_location_miss(code,monkeypatch):
+    for name in ('pmc_locations','europe_pmc_locations','openalex_locations'):
+        monkeypatch.setattr(oa,name,lambda r:[])
+    monkeypatch.setattr(oa,'unpaywall_locations',lambda r:[dict(url='https://publisher/p',provider='Unpaywall')])
+    def denied(url,limit):raise oa.urllib.error.HTTPError(url,code,'denied',{},None)
+    monkeypatch.setattr(oa,'public_get',denied)
+    assert oa.retrieve({'pmid':'123'})==(None,None,[])
+
+@pytest.mark.parametrize('code',[401,403,429])
+def test_openalex_without_key_skips_denied_metadata_and_identification(code,monkeypatch):
+    monkeypatch.delenv('OPENALEX_API_KEY',raising=False)
+    def responses(url):
+        if 'api.openalex.org' in url:raise oa.urllib.error.HTTPError(url,code,'denied',{},None)
+        return {}
+    monkeypatch.setattr(oa,'get_json',responses)
+    unidentified=dict(title='Exact title of a sufficiently long study',year=2022,first_author='Smith')
+    assert oa.retrieve({'doi':'10.1234/one'})==(None,None,[])
+    assert oa.identify(unidentified)==unidentified
+    monkeypatch.setenv('OPENALEX_API_KEY','test')
+    assert oa.retrieve({'doi':'10.1234/one'})[2]
+    with pytest.raises(oa.urllib.error.HTTPError):oa.identify(unidentified)
+
+def test_identifier_lookup_filters_epmc_source_conference_and_crossref_type(monkeypatch):
+    record=dict(title='An exact title of a research study',year=2022,first_author='Sørensen')
+    assert oa.normal_text('ØŁßĐ')=='olssd'
+    med=dict(title=record['title'],id='123',source='MED',pubYear='2022',authorString='Sorensen A',doi='10.1234/wrong')
+    epmc=[dict(med,source='PPR'),dict(med,pubTypeList={'pubType':['Conference Abstract']})]
+    hit={'type':'journal-article','title':[record['title']],'author':[{'family':'Sorensen'}],
+         'issued':{'date-parts':[[2022]]},'DOI':'10.1234/right'}
+    results=[dict(hit,type='proceedings-article'),dict(hit,author=[{'family':'Other'}]),hit]
+    def data(url):
+        if 'crossref.org' in url:return {'message':{'total-results':900,'items':results}}
+        if 'ebi.ac.uk' in url:return {'resultList':{'result':epmc}}
+        return {}
+    monkeypatch.setattr(oa,'get_json',data)
+    assert oa.identify(record)['doi']==hit['DOI']
+    results.append(dict(hit,DOI='10.1234/ambiguous'))
+    assert oa.identify(record)==record
+    results.clear()
+    assert oa.identify(record)==record
+
+def test_mupdf_parser_errors_are_location_misses(monkeypatch):
+    import pymupdf
+    def corrupt(**kw):raise RuntimeError('corrupt page tree')
+    monkeypatch.setattr(pymupdf,'open',corrupt)
+    with pytest.raises(ValueError,match='Unreadable PDF'):oa.verify_pdf(b'%PDF-'+b'x'*1024)
+
+def test_s3_probe_checks_etag_reads_and_rejects_stale_writes(monkeypatch):
+    from types import SimpleNamespace
+    for key in ('CLOUDFLARE_ACCOUNT_ID','R2_ACCESS_KEY_ID','R2_SECRET_ACCESS_KEY'):
+        monkeypatch.setenv(key,'test')
+    monkeypatch.setitem(sys.modules,'boto3',SimpleNamespace(client=lambda *a,**kw:object()))
+    store=oa.R2('test');objects=MemoryStore();reads=[]
+    def read(key):
+        reads.append(key)
+        return objects.get_with_etag(key)
+    monkeypatch.setattr(store,'put_if_match',objects.put_if_match)
+    monkeypatch.setattr(store,'get_with_etag',read)
+    monkeypatch.setattr(store,'delete',objects.delete)
+    assert store.verify_conditions() and len(reads)==1 and not objects.files
+    monkeypatch.setattr(store,'get_with_etag',lambda key:({},None))
+    with pytest.raises(RuntimeError,match='read probe'):store.verify_conditions()
+    assert not objects.files
+
+    monkeypatch.setattr(store,'get_with_etag',read)
+    monkeypatch.setattr(store,'put_if_match',lambda key,value,etag:objects.put(key,value))
+    with pytest.raises(RuntimeError,match='ignored a conditional PUT'):store.verify_conditions()
+    assert not objects.files
+
+def test_rest_only_legacy_index_blocks_conflicting_identifier_without_receipt(monkeypatch,tmp_path):
+    id=CHAPTER_IDS['practice']
+    index={id:dict(id=id,doi='10.123/old',status='available')}
+    store=MemoryStore({INDEX:index,READY:dict(at='ready'),f'open-access/pdf/{id}.pdf':b'legacy'})
+    store.conditional_writes=False
+    monkeypatch.setattr(oa,'R2',lambda _:store)
+    monkeypatch.setattr(oa,'retrieve',lambda _:pytest.fail('Attempted conflicting download'))
+    out=tmp_path/'pdf-summary.json'
+    assert not oa.run_targeted([dict(id=id,chapter='practice',doi='10.123/new')],out,10,oa.time.monotonic()+60)
+    assert json.loads(out.read_text())['records'][id]['status']=='retry'
+    assert store.get(f'open-access/status/{id}.json')['doi']=='10.123/old'
+    assert store.get(INDEX)==index and store.versions[INDEX]==1
