@@ -906,3 +906,4 @@ add an `EXTRACTED` line for every run.
 2026-12-11 | REGISTERED | — | screening → citations.md | 0 entries appended, 0 linked to existing keys
 2026-12-12 | SCREENED | — | full_text:include 43 | 43 decisions | by: michele
 2026-12-12 | REGISTERED | — | screening → citations.md | 33 entries appended, 0 linked to existing keys
+2026-12-12 | SCREENED | — | full_text:include 35, title_abstract:include 35 | 70 decisions | by: michele

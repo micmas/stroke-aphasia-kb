@@ -23,7 +23,19 @@ candidates:
   - search: S015
   - search: S016
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 543
+    note: Included by michele for extracted paper batch (@Baldo2006)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 544
+    note: Included by michele for extracted paper batch (@Baldo2006)
   benchmark: true
   legacy:
     decisions:
@@ -452,7 +464,19 @@ candidates:
   - search: S022
   - search: S023
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 507
+    note: Included by michele for extracted paper batch (@Robson2019)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 508
+    note: Included by michele for extracted paper batch (@Robson2019)
   benchmark: true
   legacy:
     decisions:
@@ -568,7 +592,19 @@ candidates:
   - search: S011
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 535
+    note: Included by michele for extracted paper batch (@Dresang2022)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 536
+    note: Included by michele for extracted paper batch (@Dresang2022)
   benchmark: true
   legacy:
     decisions:
@@ -803,7 +839,19 @@ candidates:
   - search: S022
   - search: S023
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 537
+    note: Included by michele for extracted paper batch (@White2024)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 538
+    note: Included by michele for extracted paper batch (@White2024)
   benchmark: true
   legacy:
     decisions:
@@ -1147,7 +1195,19 @@ candidates:
   - search: S008
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 561
+    note: Included by michele for extracted paper batch (@Hosomi2009)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 562
+    note: Included by michele for extracted paper batch (@Hosomi2009)
   benchmark: true
   legacy:
     decisions:
@@ -1192,7 +1252,19 @@ candidates:
   - search: S020
   - search: S021
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 567
+    note: Included by michele for extracted paper batch (@Schwartz2009)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 568
+    note: Included by michele for extracted paper batch (@Schwartz2009)
   benchmark: true
   legacy:
     decisions:
@@ -1268,7 +1340,19 @@ candidates:
   - search: S008
   - search: S009
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 563
+    note: Included by michele for extracted paper batch (@Buchsbaum2011)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 564
+    note: Included by michele for extracted paper batch (@Buchsbaum2011)
   benchmark: true
   legacy:
     decisions:
@@ -1310,7 +1394,19 @@ candidates:
   - search: S019
   - search: S020
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 551
+    note: Included by michele for extracted paper batch (@Walker2011)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 552
+    note: Included by michele for extracted paper batch (@Walker2011)
   pmid: '21459427'
   journal: Brain and language
   doc_type: journal
@@ -1579,7 +1675,19 @@ candidates:
   - search: S004
   - search: S011
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 531
+    note: Included by michele for extracted paper batch (@vanderMeulen2012)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 532
+    note: Included by michele for extracted paper batch (@vanderMeulen2012)
   benchmark: true
   legacy:
     decisions:
@@ -1699,7 +1807,19 @@ candidates:
   - search: S012
   - search: S023
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 503
+    note: Included by michele for extracted paper batch (@Pedersen2004)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 504
+    note: Included by michele for extracted paper batch (@Pedersen2004)
   benchmark: true
   legacy:
     decisions:
@@ -1816,7 +1936,19 @@ candidates:
   - search: S009
   - search: S016
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 557
+    note: Included by michele for extracted paper batch (@Leff2009)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 558
+    note: Included by michele for extracted paper batch (@Leff2009)
   benchmark: true
   legacy:
     decisions:
@@ -1899,7 +2031,19 @@ candidates:
   - search: S019
   - search: S020
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 533
+    note: Included by michele for extracted paper batch (@Hillis2007)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 534
+    note: Included by michele for extracted paper batch (@Hillis2007)
   pmid: '17620554'
   journal: Neurology
   doc_type: journal
@@ -1917,7 +2061,19 @@ candidates:
     note: citations.md [extracted] — Seed references (not yet cited)
   - search: S015
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 569
+    note: Included by michele for extracted paper batch (@Dronkers1996)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 570
+    note: Included by michele for extracted paper batch (@Dronkers1996)
   benchmark: true
   legacy:
     decisions:
@@ -2543,7 +2699,19 @@ candidates:
   - search: S015
   - search: S016
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 501
+    note: Included by michele for extracted paper batch (@Dronkers2004)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 502
+    note: Included by michele for extracted paper batch (@Dronkers2004)
   benchmark: true
   legacy:
     decisions:
@@ -2574,7 +2742,19 @@ candidates:
   - search: S008
   - search: S015
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 541
+    note: Included by michele for extracted paper batch (@Hillis2004)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 542
+    note: Included by michele for extracted paper batch (@Hillis2004)
   benchmark: true
   legacy:
     decisions:
@@ -3296,7 +3476,19 @@ candidates:
     note: citations.md [seed] — Seed references (added 2026-10-20)
   - search: S013
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 547
+    note: Included by michele for extracted paper batch (@Zumbansen2014)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 548
+    note: Included by michele for extracted paper batch (@Zumbansen2014)
   benchmark: true
   legacy:
     decisions:
@@ -3438,7 +3630,19 @@ candidates:
   - search: S012
   - search: S023
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 565
+    note: Included by michele for extracted paper batch (@Thiel2013)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 566
+    note: Included by michele for extracted paper batch (@Thiel2013)
   benchmark: true
   legacy:
     decisions:
@@ -3480,7 +3684,19 @@ candidates:
   - search: S019
   - search: S022
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 509
+    note: Included by michele for extracted paper batch (@Meinzer2010)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 510
+    note: Included by michele for extracted paper batch (@Meinzer2010)
   benchmark: true
   legacy:
     decisions:
@@ -3835,7 +4051,19 @@ candidates:
   - search: S011
   - search: S023
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 539
+    note: Included by michele for extracted paper batch (@Billot2022)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 540
+    note: Included by michele for extracted paper batch (@Billot2022)
   benchmark: true
   legacy:
     decisions:
@@ -3868,7 +4096,19 @@ candidates:
   - search: S015
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 515
+    note: Included by michele for extracted paper batch (@Saur2006)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 516
+    note: Included by michele for extracted paper batch (@Saur2006)
   benchmark: true
   legacy:
     decisions:
@@ -3910,7 +4150,19 @@ candidates:
   - search: S020
   - search: S021
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 513
+    note: Included by michele for extracted paper batch (@Turkeltaub2011)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 514
+    note: Included by michele for extracted paper batch (@Turkeltaub2011)
   benchmark: true
   legacy:
     decisions:
@@ -4172,7 +4424,19 @@ candidates:
   - search: S018
   - search: S022
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 529
+    note: Included by michele for extracted paper batch (@Benjamin2014)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 530
+    note: Included by michele for extracted paper batch (@Benjamin2014)
   benchmark: true
   legacy:
     decisions:
@@ -4636,7 +4900,19 @@ candidates:
   - search: S017
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 521
+    note: Included by michele for extracted paper batch (@Rapcsak2009)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 522
+    note: Included by michele for extracted paper batch (@Rapcsak2009)
   benchmark: true
   legacy:
     decisions:
@@ -4837,7 +5113,19 @@ candidates:
   - search: S011
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 527
+    note: Included by michele for extracted paper batch (@Hillis2002)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 528
+    note: Included by michele for extracted paper batch (@Hillis2002)
   pmid: '11960898'
   journal: 'Brain : a journal of neurology'
   doc_type: journal
@@ -5080,7 +5368,19 @@ candidates:
   - search: S016
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 549
+    note: Included by michele for extracted paper batch (@Oeckel2021)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 550
+    note: Included by michele for extracted paper batch (@Oeckel2021)
   benchmark: true
   legacy:
     decisions:
@@ -5191,7 +5491,19 @@ candidates:
   - search: S009
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 555
+    note: Included by michele for extracted paper batch (@Ochfeld2010)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 556
+    note: Included by michele for extracted paper batch (@Ochfeld2010)
   benchmark: true
   legacy:
     decisions:
@@ -5263,7 +5575,19 @@ candidates:
   - search: S015
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 523
+    note: Included by michele for extracted paper batch (@Lazar2008)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 524
+    note: Included by michele for extracted paper batch (@Lazar2008)
   benchmark: true
   legacy:
     decisions:
@@ -5378,7 +5702,19 @@ candidates:
   - search: S015
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 525
+    note: Included by michele for extracted paper batch (@Pedersen1995)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 526
+    note: Included by michele for extracted paper batch (@Pedersen1995)
   benchmark: true
   legacy:
     decisions:
@@ -5536,7 +5872,19 @@ candidates:
     note: citations.md [seed] — Registered automatically
   - search: S022
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 545
+    note: Included by michele for extracted paper batch (@Godecke2021)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 546
+    note: Included by michele for extracted paper batch (@Godecke2021)
   benchmark: true
   legacy:
     decisions:
@@ -5777,7 +6125,19 @@ candidates:
   - search: S010
   - search: S016
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 511
+    note: Included by michele for extracted paper batch (@Ross2008)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 512
+    note: Included by michele for extracted paper batch (@Ross2008)
   benchmark: true
   legacy:
     decisions:
@@ -6297,7 +6657,19 @@ candidates:
   - search: S003
   - search: S010
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 517
+    note: Included by michele for extracted paper batch (@Biesbroek2017)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 518
+    note: Included by michele for extracted paper batch (@Biesbroek2017)
   benchmark: true
   legacy:
     decisions:
@@ -6374,7 +6746,19 @@ candidates:
   - search: S010
   - search: S017
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 553
+    note: Included by michele for extracted paper batch (@Sheppard2020)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 554
+    note: Included by michele for extracted paper batch (@Sheppard2020)
   benchmark: true
   legacy:
     decisions:
@@ -6407,7 +6791,19 @@ candidates:
   - search: S009
   - search: S010
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 505
+    note: Included by michele for extracted paper batch (@Zhao2018)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 506
+    note: Included by michele for extracted paper batch (@Zhao2018)
   benchmark: true
   legacy:
     decisions:
@@ -6439,7 +6835,19 @@ candidates:
   - search: S009
   - search: S010
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 559
+    note: Included by michele for extracted paper batch (@Rost2022)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 560
+    note: Included by michele for extracted paper batch (@Rost2022)
   pmid: '35420911'
   journal: Circulation research
   doc_type: journal
@@ -6582,7 +6990,19 @@ candidates:
   - search: S016
   - search: S017
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 519
+    note: Included by michele for extracted paper batch (@Weaver2021)
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 520
+    note: Included by michele for extracted paper batch (@Weaver2021)
   pmid: '33901427'
   journal: The Lancet. Neurology
   doc_type: journal
