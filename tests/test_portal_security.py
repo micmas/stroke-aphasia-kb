@@ -407,7 +407,12 @@ class _FakeAutoReview:
         REJECT = "auto_reject"
 
     def __init__(self):
+        import auto_review
+        self.real = auto_review
         self.calls, self.raise_next, self.result = [], 0, "auto_approve"
+
+    def __getattr__(self, name):
+        return getattr(self.real, name)
 
     def apply_manual_verdict(self, path, **kw):
         self.calls.append((Path(path).name, kw.get("verdict_override"), kw.get("reviewer")))
@@ -663,7 +668,8 @@ class ReviewBinding(unittest.TestCase):
         (PI.ROOT / "drafts" / "regions" / "broken__X.md").write_text("---\nfindings: [\"\"x\"]\n---\n", encoding="utf-8")
         b = self.RB.drafts_bindings(PI.ROOT)
         self.assertEqual(list(b), [REL])
-        self.assertEqual(b[REL], self.RB.binding(self.fm()))
+        self.assertIn("triage", b[REL])
+        self.assertEqual({k: v for k, v in b[REL].items() if k != "triage"}, self.RB.binding(self.fm()))
         self.assertEqual(b[REL]["findings"], ["f1", "f2"])
 
     def test_binding_ignores_opinions_but_not_content(self):

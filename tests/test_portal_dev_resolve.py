@@ -46,7 +46,7 @@ class PortalDevResolveTests(unittest.TestCase):
             inbox = tmp_path / "inbox"
             applied = tmp_path / "applied"
             with patch.object(PD, "DIST", dist), patch.object(PD, "INBOX", inbox), patch.object(PD, "APPLIED", applied):
-                srv = ThreadingHTTPServer(("127.0.0.1", 0), PD.make_handler("michele@uq.edu.au", "Michele"))
+                srv = ThreadingHTTPServer(("127.0.0.1", 0), PD.make_handler("reviewer@example.test", "Test Reviewer"))
                 thread = threading.Thread(target=srv.serve_forever, daemon=True)
                 thread.start()
                 base = f"http://127.0.0.1:{srv.server_address[1]}"
@@ -119,6 +119,18 @@ class PortalDevResolveTests(unittest.TestCase):
                     self.assertEqual(len(gout["inbox"]), 2)
                     self.assertEqual(len(gout["review_receipts"]), 1)
                     self.assertEqual(gout["review_receipts"][0]["id"], "drafts/predictors/x.md")
+                    # Repeated kinds in one send never overwrite each other.
+                    code, out = self._post(base, {"records": [
+                        {"kind": "mark", "id": "drafts/predictors/x.md", "page": 1, "quote": "first"},
+                        {"kind": "mark", "id": "drafts/predictors/x.md", "page": 2, "quote": "second"},
+                        {"kind": "verdict", "id": "drafts/predictors/x.md", "draft_digest": DIGEST, "finding_ids": ["f1"], "verdict": "agree_defer"},
+                    ]})
+                    self.assertEqual(code, 200)
+                    self.assertEqual(len(set(out["files"])), 3)
+                    records = [json.loads((inbox / Path(name).name).read_text()) for name in out["files"]]
+                    self.assertEqual(len({r["submitted"] for r in records}), 1)
+                    self.assertEqual([r["portal"] for r in records], ["local"] * 3)
+                    self.assertEqual(len(list(inbox.glob("*.json"))), 5)
                 finally:
                     srv.shutdown()
                     srv.server_close()

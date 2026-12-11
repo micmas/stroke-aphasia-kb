@@ -1,7 +1,10 @@
 // Queue selection is a convenience for reviewers, never an approval decision.
-export function selectDrafts(drafts, { query = '', filter = 'all', page = 0, pageSize = 25, paper = '', citations = {} } = {}) {
+export function selectDrafts(drafts, { query = '', filter = 'all', page = 0, pageSize = 25, paper = '', citations = {}, triage = {} } = {}) {
   const q = query.trim().toLowerCase();
   const matches = drafts.filter(d => {
+    const t = triage[d.path];
+    if (filter === 'ready' && !(t?.verified && t.state === 'ready_0')) return false;
+    if (filter === 'one' && !(t?.verified && t.state === 'focused_1')) return false;
     if (paper && d.citation !== paper) return false;
     if (filter === 'target' && !d.findings.some(f => f.target_audit?.status === 'needs_source_review')) return false;
     if (filter === 'measurement' && !d.findings.some(f => f.outcome_measurement?.status !== 'identified')) return false;

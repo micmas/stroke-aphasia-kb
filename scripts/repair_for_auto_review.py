@@ -15,7 +15,7 @@ import yaml
 import auto_review as ar
 from chapter_auto_review import source_checks
 
-PREPARATION_FLAGS = {'core_profile_machine_prepared','core_text_check_only','pdf_visual_review_pending','agent_source_repair_pending_human_review'}
+PREPARATION_FLAGS = {'core_profile_machine_prepared','core_text_check_only','pdf_visual_review_pending'}
 
 
 def repairable(flag):

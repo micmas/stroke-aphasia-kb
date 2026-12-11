@@ -1,7 +1,7 @@
 // Report only whether this browser has work; sending an assessment remains explicit.
 export function hasReviewWork(r){
  if(!r)return false;
- if(r.verdict||r.rationale||r.marks?.length||Object.values(r.comments||{}).some(Boolean)||Object.values(r.resolutions||{}).some(x=>x.confirmed||x.note))return true;
+ if(r.blocker_ack?.note||r.blocker_ack?.confirmed||r.verdict||r.rationale||r.marks?.length||Object.values(r.comments||{}).some(Boolean)||Object.values(r.resolutions||{}).some(x=>x.confirmed||x.note))return true;
  return Object.values(r.findings||{}).some(f=>f.verdict||f.concern||Object.values(f.passages||{}).some(Boolean)||Object.keys(f.passageEdits||{}).length||f.added?.length||Object.keys(f.edits||{}).length);
 }
 export function workReporter({api,store,onStatus=()=>{}}){

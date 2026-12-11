@@ -254,6 +254,22 @@ def _approve_locked(args):
     fm, body, _ = _read(draft)
     bucket = _bucket_for(draft)
 
+    # Focused portal acknowledgements are opinions until checked against current state.
+    blocker_resolution = None
+    if args.reviewer.startswith("human:"):
+        from review_blockers import classify_draft_file, acknowledgement_problem
+        from review_binding import review_digest
+        triage = classify_draft_file(draft, ROOT)
+        records = [r for r in fm.get("portal_reviews") or [] if isinstance(r, dict)
+                   and r.get("by") == args.reviewer and r.get("verdict") == "approve"]
+        latest = records[-1] if records else {}
+        ack = latest.get("blocker_ack") if not latest.get("stale") and latest.get("blocker_digest") == review_digest(fm) else None
+        if triage["state"] == "focused_1" or ack is not None:
+            problem = acknowledgement_problem(triage, ack)
+            if problem:
+                raise ValueError(problem)
+            blocker_resolution = dict(ack) if ack else None
+
     # 1. Validate
     issues = []
     _validate_v2_entry(fm, str(draft), issues)
@@ -277,7 +293,7 @@ def _approve_locked(args):
         sys.exit(1)
     if not isinstance(fm.get("findings"), list) or not fm["findings"]:
         raise ValueError("Cannot approve an empty entry")
-    fm.pop("reviewer_marks", None)   # the register of marks stays in the draft's history, not in the KB
+    resolved_source_checks = fm.pop("reviewer_marks", [])
 
     # 1b. Policy checks (docs/GOVERNANCE.md §2–§3)
     problems = validate_review_args(args.reviewer, args.tier,
@@ -336,6 +352,12 @@ def _approve_locked(args):
         review_block["extractor"] = extractor
     for f in fm.get("findings") or []:
         f["review"] = dict(review_block)
+        if resolved_source_checks:
+            f["review"]["source_checks"] = [dict(m, status="done", resolved_by=args.reviewer)
+                                            if automatic_source_mark(m, args.reviewer) else m
+                                            for m in resolved_source_checks]
+        if blocker_resolution:
+            f["review"]["blocker_resolution"] = blocker_resolution
 
     # 3. Merge or move
     canonical = _canonical_path_for(fm, bucket)

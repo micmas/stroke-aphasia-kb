@@ -410,13 +410,13 @@ function draftsList() {
   const results = h('div');
   const search = h('input', { type: 'search', value: prefs.query, placeholder: 'Search paper, behaviour or test…', 'aria-label': 'Search drafts', oninput: e => { prefs.query = e.target.value; prefs.page = 0; update(); } });
   const filter = h('select', { 'aria-label': 'Filter draft queue', onchange: e => { prefs.filter = e.target.value; prefs.page = 0; update(); } },
-    [['all', 'All drafts'], ['target', 'Outcome definition needs attention'], ['measurement', 'Measurement needs checking'], ['high', 'High extractor confidence']].map(([v, t]) => h('option', { value: v, selected: prefs.filter === v ? '' : null, text: t })));
+    [['all', 'All drafts'], ['ready', 'Ready to confirm'], ['one', 'One thing to check'], ['target', 'Outcome definition needs attention'], ['measurement', 'Measurement needs checking'], ['high', 'High extractor confidence']].map(([v, t]) => h('option', { value: v, selected: prefs.filter === v ? '' : null, text: t })));
   const order = h('select', { 'aria-label': 'Paper order', onchange: e => { prefs.order = e.target.value; prefs.page = 0; update(); } },
     [['priority', 'Topic relevance'], ['az', 'Paper A–Z']].map(([v, t]) => h('option', { value: v, selected: (prefs.order || 'priority') === v ? '' : null, text: t })));
   function openPaper(citation) { prefs.paper = citation; prefs.page = 0; update(); window.scrollTo(0, 0); }
   function update() {
     const ranked = rankPapers(drafts, reviewPaperTitles(), prefs.order, prefs.topic);
-    const matching = selectDrafts(ranked.flatMap(p => p.drafts), { ...prefs, citations: state.kb.citations, page: 0, pageSize: Math.max(1, drafts.length) }).items;
+    const matching = selectDrafts(ranked.flatMap(p => p.drafts), { ...prefs, triage: Object.fromEntries(Object.entries(state.bindings || {}).map(([path, b]) => [path, b.triage])), citations: state.kb.citations, page: 0, pageSize: Math.max(1, drafts.length) }).items;
     const paths = new Set(matching.map(d => d.path));
     const papers = ranked.map(p => ({ ...p, matching: p.drafts.filter(d => paths.has(d.path)) })).filter(p => p.matching.length);
     const paperDrafts = pendingFirst(matching, d => draftProgress(d).complete);
@@ -428,13 +428,14 @@ function draftsList() {
     const rows = prefs.paper ? selected.items.map((d, index) => {
       const f = d.findings[0];
       const progress = draftProgress(d);
+      const triage = state.bindings?.[d.path]?.triage;
       const needsTarget = d.findings.some(x => x.target_audit?.status === 'needs_source_review');
       const section = index === 0 || draftProgress(selected.items[index - 1]).complete !== progress.complete;
       return [section ? h('tr', { class: 'review-section' }, h('th', { colspan: 4, scope: 'colgroup', text: progress.complete ? 'Review submitted — available to revisit' : 'Still needs review' })) : null,
         h('tr', { class: progress.complete ? 'review-sent' : null },
         h('td', {}, h('a', { href: draftHref(d.path), text: entryName(f.target) }), h('div', { class: 'small muted', text: entryName(d.entry) }), h('div', { class: 'small', text: String(f.claim || '').slice(0, 180) + (String(f.claim || '').length > 180 ? '…' : '') })),
         h('td', { class: 'small', text: measurementLabel(f) }),
-        h('td', { class: 'small', text: progress.complete ? `${progress.approvalRequested ? 'Approval requested — awaiting application' : 'Assessment submitted'} · ${progress.by.join(', ')}` : progress.decided ? `Partly reviewed · ${progress.decided} of ${progress.total} findings decided` : needsTarget ? 'Awaiting review · clarify outcome' : 'Awaiting review' }),
+        h('td', { class: 'small', text: progress.complete ? `${progress.approvalRequested ? 'Approval requested — awaiting application' : 'Assessment submitted'} · ${progress.by.join(', ')}` : progress.decided ? `Partly reviewed · ${progress.decided} of ${progress.total} findings decided` : triage?.verified && triage.state === 'focused_1' ? 'One thing to check' : triage?.verified && triage.state === 'ready_0' ? 'Ready to confirm' : needsTarget ? 'Awaiting review · clarify outcome' : 'Awaiting review' }),
         h('td', {}, h('a', { class: 'btn', href: draftHref(d.path), text: progress.complete ? 'Review again' : 'Review' })))];
     }) : papers.slice(selected.page * 10, (selected.page + 1) * 10).map(p => {
       const sent = p.drafts.filter(d => draftProgress(d).complete).length;
@@ -528,6 +529,14 @@ function draftLeft(d, r, save, pdf, path) {
     position>0?h('a',{class:'btn',href:draftHref(siblings[position-1].path),text:'← Previous finding'}):null,
     h('span',{class:'small muted',text:`Finding ${position+1} of ${siblings.length}`}),
     position+1<siblings.length?h('a',{class:'btn',href:draftHref(siblings[position+1].path),text:'Next finding →'}):null));
+  const triage = state.bindings?.[d.path]?.triage;
+  if (triage?.verified && triage.state === 'focused_1') {
+    const blocker = triage.blockers[0];
+    left.append(h('div', { class: 'notice' }, h('strong', { text: blocker.label }),
+      h('p', { text: blocker.detail }),
+      pdf && blocker.page ? h('button', { class: 'btn', text: 'Show in paper', onclick: () => goToPage(blocker.page, blocker.quote) }) : h('p', { text: 'Open the original source PDF to verify this concern.' }),
+      triage.model_opinion?.summary ? h('p', { class: 'small muted', text: triage.model_opinion.summary }) : null));
+  }
   for (const f of d.findings) left.append(findingCard(d, f, r, save, pdf));
   left.append(h('details', { open: r.marks.length ? '' : null }, h('summary', { text: `Evidence missing from this draft (${r.marks.length} marks)` }), marksPanel(r, save)));
   left.append(sourceFlagsPanel(d, r, save, pdf));
@@ -772,7 +781,7 @@ function verdictPanel(d, r, save) {
       for (const m of r.marks) records.push({ kind: 'mark', id: d.path, citation: d.citation, page: m.page, quote: m.quote, note: m.note || '' });
       // the verdict last: it is about the draft with this send's own edits and marks in it, and it
       // names the version reviewed (the import treats a verdict on a since-changed draft as an opinion)
-      if (perFinding.length || r.verdict) records.push({ kind: 'verdict', id: d.path, citation: d.citation, verdict: r.verdict || null, rationale: r.rationale || '', per_finding: perFinding, draft_digest: bound.digest, finding_ids: bound.findings });
+      if (perFinding.length || r.verdict) records.push({ kind: 'verdict', id: d.path, citation: d.citation, verdict: r.verdict || null, rationale: r.rationale || '', per_finding: perFinding, ...(r.blocker_ack?.code === bound.triage?.blockers?.[0]?.code && !resolutions.some(x => r.blocker_ack.code === `unresolved_mark:${x.id}`) ? { blocker_ack: r.blocker_ack } : {}), draft_digest: bound.digest, finding_ids: bound.findings });
       btn.textContent = 'Saving your review…';
       await sendAll(records);
       const receipt = records.find(x => x.kind === 'verdict');
@@ -793,7 +802,16 @@ function verdictPanel(d, r, save) {
     } catch (e) { toast(`Not sent: ${e.message}`, true); btn.disabled = false; btn.classList.remove('working'); btn.textContent = 'Submit review'; }
   } });
   bar.append(centralSaveControls(d,r), btn, h('span', { class: 'pending', text: `${pending} of ${total} findings decided · ${checked} of ${nPassages} passages checked${edits ? ` · ${edits} edited` : ''}${r.marks.length ? ` · ${r.marks.length} marks` : ''}` }), h('span', { class: 'small muted work-sync-status', text: 'Save work backs up unfinished edits privately. Submit review sends your assessment to GitHub. An authorised approval publishes after the source-version and review checks pass.' }));
+  const triage = state.bindings?.[d.path]?.triage;
+  const blocker = triage?.verified && triage.state === 'focused_1' ? triage.blockers[0] : null;
+  const updateAck = (key, value) => {
+    r.blocker_ack = { ...(r.blocker_ack?.code === blocker.code ? r.blocker_ack : {}), code: blocker.code, [key]: value };
+    save(); refreshApproval(d, r, save);
+  };
   return frag(h('div', { class: 'verdict' }, h('h4', { text: 'Overall' }),
+    blocker ? h('div', { class: 'notice' },
+      h('label', {}, blocker.label, h('textarea', { rows: 2, oninput: e => updateAck('note', e.target.value), placeholder: 'What did you verify in the PDF? Include pages and any remaining caveats.' }, r.blocker_ack?.code === blocker.code ? r.blocker_ack.note || '' : '')),
+      h('label', {}, h('input', { type: 'checkbox', checked: r.blocker_ack?.code === blocker.code && r.blocker_ack.confirmed ? '' : null, onchange: e => updateAck('confirmed', e.target.checked) }), ' I checked this concern against the source PDF.')) : null,
     h('div', { class: 'row' }, h('span', { class: 'muted', text: 'This draft should be' }), ['approve', 'agree_defer', 'reject'].map((v) => {
       const disabled = v === 'approve' && approvalBlocked;
       return h('label', { class: disabled ? 'approval-unavailable' : null, title: disabled ? approvalReason : null, tabindex: disabled ? '0' : null, 'aria-describedby': disabled ? 'approval-unavailable-reason' : null },

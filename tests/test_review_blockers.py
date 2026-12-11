@@ -1,0 +1,194 @@
+import copy
+import hashlib
+import sys
+from pathlib import Path
+from unittest.mock import patch
+import pytest
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import auto_review as AR
+import review_blockers as B
+from review_binding import review_digest
+
+
+def entry():
+    return {'id': 'age', 'created_by': 'agent:model:1', 'findings': [{
+        'id': 'f1', 'strength': 'weak', 'evidence_quality': 'cohort',
+        'provenance': {'confidence': 'high', 'flags': []},
+        'source_passages': [{'page': 2, 'quote': 'A source quote', 'supports': 'claim'}]}]}
+
+
+def classify(fm=None, **kwargs):
+    checks = [AR.Check('schema_valid', True, True, []), AR.Check('pdf_quote_match', True, True, ['matched 1/1 quotes (100%) — exact 1'])]
+    with patch.object(B, '_repair_phase_problem', return_value=None):
+        return B.classify(fm or entry(), Path('/tmp/kb/drafts/predictors/age.md'), Path('/tmp/kb'), checks=kwargs.pop('checks', checks), **kwargs)
+
+
+def test_only_current_completed_checks_are_ready():
+    assert classify()['state'] == 'ready_0'
+    fm = entry(); fm['findings'][0]['provenance']['flags'] = ['not_transcribed:statistics']
+    out = classify(fm)
+    assert out['state'] == 'hold_infra' and not out['verified']
+    assert classify(checks=[])['state'] == 'hold_infra'
+
+
+def test_agent_hold_is_human_and_older_agent_marks_do_not_approve():
+    fm = entry(); fm['created_by'] = 'agent:source-repair/round3'
+    fm['findings'][0]['provenance']['flags'] = ['agent_source_repair_pending_human_review']
+    fm['reviewer_marks'] = [{'id': 'source-repair-round2', 'by': 'agent:source-repair', 'status': 'done'}]
+    before = copy.deepcopy(fm)
+    out = classify(fm)
+    assert out['state'] == 'focused_1'
+    assert out['blockers'][0]['code'] == 'agent_authored'
+    assert fm == before
+    assert not B.is_auto_prep_flag('agent_source_repair_pending_human_review')
+    from repair_for_auto_review import repairable
+    assert not repairable('agent_source_repair_pending_human_review')
+
+
+def test_unmapped_reasons_and_failed_consistency_stay_out_of_focused_lane():
+    with patch.object(AR, 'classify_tier', return_value=('B', ['new unknown rule'])):
+        assert classify()['state'] == 'multi'
+    checks = [AR.Check('schema_valid', True, True, []), AR.Check('pdf_quote_match', True, True, ['matched 1/1']), AR.Check('cross_finding_consistency', False, False, ['conflict'])]
+    assert classify(checks=checks)['state'] == 'multi'
+
+
+def test_incomplete_defer_is_infrastructure_not_scientific_concern():
+    run = {'draft_sha256': 'current', 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer'}, 'problems': ['response truncated']}]}}
+    out = classify(report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] == 'hold_infra'
+    assert classify(report={'runs': [run]}, draft_sha256='changed')['state'] == 'hold_infra'
+
+
+def test_two_distinct_scientific_concerns_are_not_one_blocker():
+    run = {'draft_sha256': 'current', 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer', 'per_finding': [{'numbers_match': False, 'limitations_captured': False, 'concern': 'Check table and caveat'}]}}]}}
+    out = classify(report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] == 'multi'
+    assert len(out['blockers']) == 2
+
+
+def test_ack_requires_exact_current_blocker_explicit_confirmation_and_note():
+    fm = entry(); fm['created_by'] = 'agent:source-repair'
+    triage = classify(fm)
+    good = {'code': 'agent_authored', 'confirmed': True, 'note': 'Checked page 2.'}
+    assert B.acknowledgement_problem(triage, good) is None
+    for ack in (None, {}, {**good, 'code': 'other'}, {**good, 'confirmed': False}, {**good, 'note': ' '}):
+        assert B.acknowledgement_problem(triage, ack)
+    assert B.acknowledgement_problem(classify(), good) is None
+
+
+def test_stored_pdf_checks_are_never_reused_for_changed_source(tmp_path):
+    draft = tmp_path / 'drafts/predictors/age.md'; draft.parent.mkdir(parents=True)
+    draft.write_text('---\n' + yaml.safe_dump(entry()) + '---\n')
+    report = {'runs': [{'draft_sha256': hashlib.sha256(draft.read_bytes()).hexdigest(), 'checks': [{'name': 'pdf_quote_match', 'passed': True, 'details': ['matched 1/1']}]}]}
+    with patch.object(B, '_load_report', return_value=report), patch.object(AR, 'check_pdf_quote_match', return_value=AR.Check('pdf_quote_match', False, True, ['absent'])) as pdf, patch.object(AR, 'screening_block', return_value=None):
+        out = B.classify_draft_file(draft, tmp_path)
+    pdf.assert_called_once()
+    assert any(b['code'] == 'quote_absent' for b in out['blockers'])
+
+
+@pytest.mark.parametrize('operation', ['comment', 'opinion', 'resolve'])
+def test_review_metadata_does_not_hide_matching_model_concern(tmp_path, operation):
+    import portal_import as PI
+    from review_binding import finding_ids
+    fm = entry(); fm['reviewer_marks'] = [{'id': 'm1', 'by': 'human:test', 'status': 'pending', 'note': 'Check table'}]
+    draft = tmp_path / 'drafts/predictors/age.md'; draft.parent.mkdir(parents=True)
+    original = '---\n' + yaml.safe_dump(fm) + '---\n'; draft.write_text(original)
+    report = {'runs': [{'draft_sha256': hashlib.sha256(original.encode()).hexdigest(), 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer', 'rationale': 'Check numbers', 'per_finding': [{'numbers_match': False}]}}]}}]}
+    rec = {'id': 'drafts/predictors/age.md', 'draft_digest': review_digest(fm), 'finding_ids': finding_ids(fm)}
+    with patch.object(PI, 'ROOT', tmp_path), patch.object(B, '_load_report', return_value=report), patch.object(AR, 'check_pdf_quote_match', return_value=AR.Check('pdf_quote_match', True, True, ['matched 1/1'])), patch.object(AR, 'screening_block', return_value=None):
+        if operation == 'comment':
+            PI.apply_comment({**rec, 'text': 'Check the source'}, 'test-reviewer', True, {})
+        elif operation == 'opinion':
+            PI.apply_verdict({**rec, 'verdict': 'agree_defer'}, 'test-reviewer', True, True, False, {})
+        else:
+            PI.apply_resolution({**rec, 'resolutions': [{'id': 'm1', 'confirmed': True, 'note': 'Checked table'}]}, 'test-reviewer', True, True, {})
+        out = B.classify_draft_file(draft, tmp_path)
+        assert any(b['code'] == 'model_concern' for b in out['blockers'])
+        # Scientific edits break the lineage, even with an unchanged report sidecar.
+        changed, body = PI.parse_markdown(draft); changed['findings'][0]['claim'] = 'A different claim'
+        PI._write(draft, changed, body)
+        out = B.classify_draft_file(draft, tmp_path)
+        assert out['state'] == 'hold_infra'
+        assert 'model_review_stale' in out['auto_remaining']
+
+
+def test_import_recomputes_blocker_before_calling_promotion(tmp_path):
+    import portal_import as PI
+    from review_binding import finding_ids
+    from test_schema_v28 import ENTRY
+    fm = copy.deepcopy(ENTRY); fm['created_by'] = 'agent:source-repair'
+    fm['findings'][0]['relationship'] = 'correlational'
+    draft = tmp_path / 'drafts/predictors/age.md'; draft.parent.mkdir(parents=True)
+    draft.write_text('---\n' + yaml.safe_dump(fm) + '---\n')
+    rec = {'id': 'drafts/predictors/age.md', 'verdict': 'approve', 'draft_digest': review_digest(fm), 'finding_ids': finding_ids(fm), 'per_finding': [{'id': 'f1', 'verdict': 'agree'}]}
+    pdf = AR.Check('pdf_quote_match', True, True, ['matched 1/1'])
+    with patch.object(PI, 'ROOT', tmp_path), patch.object(AR, 'check_pdf_quote_match', return_value=pdf), patch.object(AR, 'screening_block', return_value=None), patch.object(AR, 'apply_manual_verdict', return_value=(AR.Verdict.APPROVE, [])) as promote:
+        assert PI.apply_verdict(rec, 'test-reviewer', True, False, True, {}).status == 'blocked'
+        promote.assert_not_called()
+        rec['blocker_ack'] = {'code': 'agent_authored', 'confirmed': True, 'note': 'Checked the source page.'}
+        assert PI.apply_verdict(rec, 'test-reviewer', True, True, True, {}).status == 'applied'
+        promote.assert_called_once()
+        saved, _ = PI.parse_markdown(draft)
+        assert saved['portal_reviews'][-1]['blocker_digest'] == review_digest(saved)
+
+
+def test_promotion_rechecks_ack_and_retains_resolution(tmp_path):
+    import promote as P
+    from types import SimpleNamespace
+    from test_schema_v28 import ENTRY
+    fm = copy.deepcopy(ENTRY); fm['created_by'] = 'agent:source-repair'
+    fm['findings'][0]['relationship'] = 'correlational'
+    draft = tmp_path / 'drafts/predictors/age.md'; draft.parent.mkdir(parents=True)
+    args = SimpleNamespace(approve=str(draft), reviewer='human:test-reviewer', tier='B', extractor=None)
+    pdf = AR.Check('pdf_quote_match', True, True, ['matched 1/1'])
+    def write():
+        draft.write_text('---\n' + yaml.safe_dump(fm) + '---\n')
+    write()
+    with patch.object(P, 'ROOT', tmp_path), patch.object(P, 'LOG', tmp_path / 'audit.md'), patch.object(AR, 'check_pdf_quote_match', return_value=pdf), patch.object(AR, 'screening_block', return_value=None):
+        with pytest.raises(ValueError, match='Confirm'):
+            P.cmd_approve(args)
+        ack = {'code': 'agent_authored', 'confirmed': True, 'note': 'Checked source page 3, caveats retained.'}
+        fm['portal_reviews'] = [{'by': args.reviewer, 'verdict': 'approve', 'blocker_digest': review_digest(fm), 'blocker_ack': ack}]
+        write(); P.cmd_approve(args)
+        canonical = next((tmp_path / 'predictors').glob('*.md'))
+        approved, _ = AR.parse_markdown(canonical)
+        assert approved['findings'][0]['review']['blocker_resolution'] == ack
+        issues = []; AR._validate_v2_entry(approved, str(canonical), issues)
+        assert not issues
+        assert not draft.exists()
+
+
+def test_independent_pending_marks_are_multiple_real_obligations():
+    fm = entry(); fm['reviewer_marks'] = [{'id': 'a', 'by': 'human:test'}, {'id': 'b', 'by': 'human:test'}]
+    out = classify(fm)
+    assert out['state'] == 'multi'
+    assert len(out['blockers']) == 2
+
+
+def test_approve_label_cannot_hide_failed_scientific_check():
+    run = {'draft_sha256': 'current', 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'approve', 'per_finding': [{'numbers_match': False}]}}]}}
+    assert classify(report={'runs': [run]}, draft_sha256='current')['state'] == 'focused_1'
+
+
+def test_completed_approvals_ignore_positive_free_text_and_empty_defers_block():
+    run = {'draft_sha256':'current', 'llm_review': {'model':'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict':'approve', 'rationale':'All supported', 'per_finding':[{'omissions':'None material', 'concern':'None material'}]}}]}}
+    report = {'runs':[run, {'draft_sha256':'current', 'mode':'deterministic'}]}
+    assert classify(report=report,draft_sha256='current')['state'] == 'ready_0'
+    run['llm_review']['vote_reviews'][0]['parsed'] = {'overall_verdict':'defer'}
+    assert classify(report=report,draft_sha256='current')['state'] == 'focused_1'
+
+
+@pytest.mark.parametrize('extra', [{'independent':False}, {'guardrails':['no paper text available']}, {'guardrails':['discarded a pass: invalid output']}])
+def test_ineligible_model_readings_remain_infrastructure_holds(extra):
+    run={'draft_sha256':'current','llm_review':{'vote_reviews':[{'parsed':{'overall_verdict':'approve'}}],**extra}}
+    assert classify(report={'runs':[run]},draft_sha256='current')['state'] == 'hold_infra'
+
+
+def test_phase_check_failure_is_not_silently_ready():
+    with patch.object(B, '_repair_phase_problem', side_effect=ImportError('missing phase module')):
+        checks=[AR.Check('schema_valid',True,True,[]),AR.Check('pdf_quote_match',True,True,['matched 1/1'])]
+        out=B.classify(entry(),Path('/tmp/kb/drafts/predictors/age.md'),Path('/tmp/kb'),checks=checks)
+    assert out['state']=='hold_infra'
+    assert 'phase_check_failed' in out['auto_remaining']

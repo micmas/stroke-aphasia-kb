@@ -114,12 +114,12 @@ def make_handler(email: str, name: str):
             self.end_headers()
             self.wfile.write(body)
 
-        def _record(self, body: dict, kind: str, cid: str) -> str:
-            now = dt.datetime.now(dt.timezone.utc)
-            stamp = now.strftime("%Y%m%dT%H%M%SZ") + f"{now.microsecond // 1000:03d}"
+        def _record(self, body: dict, kind: str, cid: str, now=None, index=0) -> str:
+            now = now or dt.datetime.now(dt.timezone.utc)
+            stamp = now.strftime("%Y%m%dT%H%M%SZ") + f"{now.microsecond:06d}"
             rec = {**body, "kind": kind, "id": cid, "reviewer": email, "reviewer_name": name,
-                   "submitted": now.isoformat(timespec="seconds"), "portal": "local"}
-            fname = f"{stamp}_{kind}_{_slug(email.split('@')[0])}_{_slug(cid.replace('drafts/', '').replace('.md', ''))}.json"
+                   "submitted": now.isoformat(timespec="microseconds"), "portal": "local"}
+            fname = f"{stamp}-{index:03d}_{kind}_{_slug(email.split('@')[0])}_{_slug(cid.replace('drafts/', '').replace('.md', ''))}.json"
             INBOX.mkdir(parents=True, exist_ok=True)
             (INBOX / fname).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             return f"logs/portal/inbox/{fname}"
@@ -238,7 +238,8 @@ def make_handler(email: str, name: str):
                 err = validate_record(rec)
                 if err:
                     return self._json({"error": err}, 413 if err == "record too large" else 400)
-            files = [self._record(rec, str(rec["kind"]), str(rec["id"])) for rec in batch]
+            now = dt.datetime.now(dt.timezone.utc)
+            files = [self._record(rec, str(rec["kind"]), str(rec["id"]), now, i) for i, rec in enumerate(batch)]
             return self._json({"ok": True, "file": files[0], "files": files, "commit": "local"})
 
         def _upload(self):
