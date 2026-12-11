@@ -2421,3 +2421,115 @@ Treatment of verb tense morphology in agrammatic aphasia: A systematic review.
 doi:10.1016/j.jneuroling.2021.101045
 
 > Registered automatically from the PDF's DOI via Crossref on 2026-12-04 (file: screening C17210). Included by the screening register (C17210; docs/SCREENING.md). Check the entry.
+
+## @Li2026  [seed]
+Li C, Liu L, Wang L, Zhang W, Liu L, Xie Q, Liu Y.
+Venlafaxine modulates white matter integrity in dorsal and ventral language pathways after subcortical stroke: a longitudinal TBSS study.
+*Brain Injury*. 2026.
+doi:10.1080/02699052.2026.2748375
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0181). Included by the screening register (C0181; docs/SCREENING.md). Check the entry.
+
+## @Yu2026  [seed]
+Yu Q, Sun Y, Ju X, Liu K, Feng Q, Xu X.
+High-frequency rTMS applied to the right hemisphere promotes aphasia recovery and brain microstructural changes in subacute stroke.
+*Brain Research Bulletin*. 2026;238:111851.
+doi:10.1016/j.brainresbull.2026.111851
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0381). Included by the screening register (C0381; docs/SCREENING.md). Check the entry.
+
+## @Yu2025  [seed]
+Yu Q, Sun Y, Ye T, Liu K.
+Microstructural integrity of the dual-stream fiber pathways significantly affects language performance of individuals with subacute post-stroke aphasia.
+*NeuroImage: Clinical*. 2025;48:103909.
+doi:10.1016/j.nicl.2025.103909
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0499). Included by the screening register (C0499; docs/SCREENING.md). Check the entry.
+
+## @Pracar2025  [seed]
+Pracar AL, Biondo N, Dronkers NF, Ivanova MV.
+The neuroanatomy of Broca's aphasia.
+*Front. Lang. Sci.*. 2025;4.
+doi:10.3389/flang.2025.1496209
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0726). Included by the screening register (C0726; docs/SCREENING.md). Check the entry.
+
+## @Schevenels2022  [seed]
+Schevenels K, Gerrits R, Lemmens R, De Smedt B, Zink I, Vandermosten M.
+Early white matter connectivity and plasticity in post stroke aphasia recovery.
+*NeuroImage: Clinical*. 2022;36:103271.
+doi:10.1016/j.nicl.2022.103271
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1153). Included by the screening register (C1153; docs/SCREENING.md). Check the entry.
+
+## @Schneider2022  [seed]
+Schneider HR, Wawrzyniak M, Stockert A, Klingbeil J, Saur D.
+fMRI informed voxel-based lesion analysis to identify lesions associated with right-hemispheric activation in aphasia recovery.
+*NeuroImage: Clinical*. 2022;36:103169.
+doi:10.1016/j.nicl.2022.103169
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1224). Included by the screening register (C1224; docs/SCREENING.md). Check the entry.
+
+## @Bae2022  [seed]
+Bae CR, Na Y, Cho M, Hwang YM, Tae WS, Pyun SB.
+Structural Changes in the Arcuate Fasciculus and Recovery of Post-stroke Aphasia: A 6-Month Follow-up Study using Diffusion Tensor Imaging.
+*Neurorehabil Neural Repair*. 2022;36(9):633-644.
+doi:10.1177/15459683221121752
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1225). Included by the screening register (C1225; docs/SCREENING.md). Check the entry.
+
+## @Braun2022  [seed]
+Braun EJ, Billot A, Meier EL, Pan Y, Parrish TB, Kurani AS, Kiran S.
+White matter microstructural integrity pre- and post-treatment in individuals with chronic post-stroke aphasia.
+*Brain and Language*. 2022;232:105163.
+doi:10.1016/j.bandl.2022.105163
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1251). Included by the screening register (C1251; docs/SCREENING.md). Check the entry.
+
+## @Hula2020  [seed]
+Hula WD, Panesar S, Gravier ML, Yeh FC, Dresang HC, Dickey MW, Fernandez-Miranda JC.
+Structural white matter connectometry of word production in aphasia: an observational study.
+*Brain*. 2020;143(8):2532-2544.
+doi:10.1093/brain/awaa193
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1768). Included by the screening register (C1768; docs/SCREENING.md). Check the entry.
+
+## @Geva2015  [seed]
+Geva S, Correia MM, Warburton EA.
+Contributions of bilateral white matter to chronic aphasia symptoms as assessed by diffusion tensor MRI.
+*Brain and Language*. 2015;150:117-128.
+doi:10.1016/j.bandl.2015.09.001
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C2600). Included by the screening register (C2600; docs/SCREENING.md). Check the entry.
+
+## @Martin2025  [seed]
+Martin RC, Ding J, Alwani AI, Fung SH, Schnur TT.
+Recovery of Verbal Working Memory Depends on Left Hemisphere White Matter Tracts.
+*Neurobiology of Language*. 2025;6.
+doi:10.1162/nol.a.20
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C4605). Included by the screening register (C4605; docs/SCREENING.md). Check the entry.
+
+## @Papoutsi2011  [seed]
+Papoutsi M, Stamatakis EA, Griffiths J, Marslen-Wilson WD, Tyler LK.
+Is left fronto-temporal connectivity essential for syntax? Effective connectivity, tractography and performance in left-hemisphere damaged patients.
+*NeuroImage*. 2011;58(2):656-664.
+doi:10.1016/j.neuroimage.2011.06.036
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C5401). Included by the screening register (C5401; docs/SCREENING.md). Check the entry.
+
+## @Zhang2021Correlations  [seed]
+Zhang J, Zhong S, Zhou L, Yu Y, Tan X, Wu M, Sun P, Zhang W, Li J, Cheng R, Wu Y, Yu Y, et al.
+Correlations between Dual-Pathway White Matter Alterations and Language Impairment in Patients with Aphasia: A Systematic Review and Meta-analysis.
+*Neuropsychol Rev*. 2021;31(3):402-418.
+doi:10.1007/s11065-021-09482-8
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C7445). Included by the screening register (C7445; docs/SCREENING.md). Check the entry.
+
+## @Chenausky2020  [seed]
+Chenausky K, Paquette S, Norton A, Schlaug G.
+Apraxia of speech involves lesions of dorsal arcuate fasciculus and insula in patients with aphasia.
+*Neur Clin Pract*. 2020;10(2):162-169.
+doi:10.1212/cpj.0000000000000699
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C10676). Included by the screening register (C10676; docs/SCREENING.md). Check the entry.
