@@ -10,10 +10,52 @@ MINUS_SIGNS = DASHES + '−'
 PLUS_SIGNS = '+﹢＋'
 
 
+def scientific_text(value):
+    """Normalize whole scientific expressions, or quarantine the entire text.
+
+    A failed lexical token is not searched again for numeric suffixes. Spaces
+    around e and its sign are readable; repeated markers, contaminated/truncated
+    exponents and split numeric components require source inspection.
+    """
+    text = str(value).translate(str.maketrans(
+        {**{c: '-' for c in MINUS_SIGNS}, **{c: '+' for c in PLUS_SIGNS}}))
+    mantissa = r'(?:\d+(?:\.\d+)?|\.\d+)'
+    marker = re.compile('(' + mantissa + r')(?P<bridge>[A-DF-Za-df-z+*/^-]*|\s*[+*/^-]\s*)'
+                        r'(?P<gap>\s*)[eE]')
+    replacements = []
+    for match in marker.finditer(text):
+        tail = text[match.end():]
+        # Ordinary prose such as "36 English speakers" or "3 examples" is
+        # not an exponent. Attached forms (1ex-3) are damaged numeric tokens.
+        if match['gap'] and not match['bridge'] and re.match(r'[A-Za-z_]|\.g\.', tail):
+            continue
+        if match['bridge']:
+            return text, True
+        prefix = text[:match.start()]
+        if re.search(r'(?:[\w.]|[\d.]\s+|[\d.][+*/^-]\s*|[+-]\s*[+-]\s*)$', prefix):
+            return text, True
+        exponent = re.match(r'\s*([+-]?)\s*(\d+)', tail)
+        if not exponent:
+            return text, True
+        remainder = tail[exponent.end():]
+        if (re.match(r'[\w+*/^-]|\.\d', remainder)
+                or re.match(r'\s+(?:\d|\.\d|[eE](?![A-Za-z_]))', remainder)):
+            return text, True
+        replacements.append((match.start(), match.end() + exponent.end(),
+                             match[1] + 'e' + exponent[1] + exponent[2]))
+    original = str(value).translate(str.maketrans({c: '+' for c in PLUS_SIGNS}))
+    for start, end, replacement in reversed(replacements):
+        original = original[:start] + replacement + original[end:]
+    text = original
+    return text, False
+
+
 def numbers(value):
     if isinstance(value, bool) or value is None:
         return set()
-    text = str(value).translate(str.maketrans({char: '+' for char in PLUS_SIGNS}))
+    text, damaged = scientific_text(value)
+    if damaged:
+        return set()
     # Recognize conventional ranges before normalizing signs. A comma/space
     # pair followed by a unary sign stays signed. Mathematical minus is never
     # converted into a range separator.
@@ -50,6 +92,7 @@ def numbers(value):
 def source_contains_number(quote, value):
     """Match an exact numeral or an English cardinal from zero to ninety-nine."""
     value=Decimal(value)
+    if scientific_text(quote)[1]:return False
     if value in numbers(quote):return True
     if value!=value.to_integral_value() or not 0<=value<100:return False
     units=['zero','one','two','three','four','five','six','seven','eight','nine','ten',
@@ -134,6 +177,10 @@ def validate(parsed,fm,paper_text):
             if item.get('matches') is not True or claimed!=sourced:
                 problem('claimed number differs from the source: '+str(key));continue
             quote=item.get('source_quote','')
+            if scientific_text(quote)[1]:
+                problem('malformed or ambiguous scientific notation; inspect the original source',
+                        'numeric_text_layer_damaged')
+                continue
             endpoint = r'(?:\d+(?:\.\d+)?|\.\d+)(?:[eE]\s*[+−-]?\s*\d+)?'
             ambiguous_ranges = re.finditer('(' + endpoint + r')\s+[' + re.escape(DASHES) +
                                            r']\s*[' + re.escape(MINUS_SIGNS) + r'+]?\s*(' + endpoint + ')', quote)

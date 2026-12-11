@@ -128,3 +128,38 @@ def test_range_decimal_and_punctuation_metamorphisms():
             assert numbers(a + punctuation + '− ' + b) == {Decimal('.32'), Decimal('-.45')}
     assert numbers('n=1,234; 45%; p=.001; r=−.32.') == {
         Decimal(1234), Decimal(45), Decimal('.001'), Decimal('-.32')}
+
+
+def test_scientific_damage_quarantines_entire_quote_not_just_first_match():
+    from decimal import Decimal
+    from review_numeric_evidence import numbers, scientific_text
+    damaged = ['1e-3e-2', '1e -x-3', '1e-', '1e--3', '1e+-3', '1e-3.5',
+               '1e -3 e -2', '1e -3 e x-2', '1e -3 4', '1xe-3', '1+e-3',
+               '4.x5e-1', '4 .5e-1', '4. 5e-1']
+    for token in damaged:
+        quote = 'The value was ' + token + '; a separate count was 36.'
+        assert scientific_text(quote)[1], token
+        assert numbers(quote) == set(), token
+    assert numbers('−4.5 e −1') == {Decimal('-.45')}
+    assert numbers('36 English speakers and 3 examples') == {Decimal(36), Decimal(3)}
+    assert numbers('36 e.g. participants') == {Decimal(36)}
+
+
+def test_inserting_whitespace_or_operators_cannot_expose_scientific_fragments():
+    from decimal import Decimal
+    from review_numeric_evidence import numbers, scientific_text
+    token = '4.5e-1'
+    for gap in [' ', '\n', '\t', '\u00a0']:
+        for position in range(len(token) + 1):
+            mutated = token[:position] + gap + token[position:]
+            assert numbers(mutated) <= {Decimal('.45')}, mutated
+    from itertools import product
+    for gaps in product(['', ' '], repeat=len(token) + 1):
+        mutated = gaps[0] + ''.join(c + gap for c, gap in zip(token, gaps[1:]))
+        assert numbers(mutated) <= {Decimal('.45')}, mutated
+    # Internal insertions damage this token; they must not create a new number.
+    for inserted in ['+', '-', '−', '/', '*', '^', 'e', 'E', 'x']:
+        for position in range(1, len(token)):
+            mutated = token[:position] + inserted + token[position:]
+            assert scientific_text(mutated)[1], mutated
+            assert numbers(mutated) == set(), mutated

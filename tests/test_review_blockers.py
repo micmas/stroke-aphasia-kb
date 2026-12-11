@@ -330,3 +330,24 @@ def test_exponent_fragments_never_reach_verified_agreement(token, claimed):
     out = classify(fm, report={'runs': [run]}, draft_sha256='current')
     assert out['state'] != 'ready_0'
     assert out['model_opinion']['agree'] == 0
+
+
+@pytest.mark.parametrize('token,claimed', [
+    ('1e-3e-2', '-2'), ('1e -x-3', '-3'), ('−4.5 e −1', '-1'),
+    ('1e-', '36'), ('1e--3', '36'), ('1e-3 e-2', '36'), ('4.x5e-1', '4'),
+])
+def test_scientific_damage_is_a_whole_evidence_hold(token, claimed):
+    from review_numeric_evidence import validate
+    quote = f'The coefficient was {token}; a separate sample count was 36 participants.'
+    fm = entry(); fm['findings'][0]['statistics'] = {'coefficient': claimed}
+    parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
+        finding_id='f1', field='statistics.coefficient', claim_number=claimed,
+        source_number=claimed, matches=True, page=1, source_quote=quote)]}
+    problems = validate(parsed, fm, '=== PAGE 1 ===\n' + quote)
+    assert problems
+    vote = {'parsed': parsed, 'numeric_problems': problems, 'problems': [p['detail'] for p in problems]}
+    run = {'draft_sha256': 'current', 'llm_review': {
+        'independent': True, 'model': 'reviewer:1', 'vote_reviews': [vote]}}
+    out = classify(fm, report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] != 'ready_0'
+    assert out['model_opinion']['agree'] == 0
