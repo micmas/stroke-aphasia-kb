@@ -20,7 +20,11 @@ def batch(root):
     for name in NAMES:
         target = root / 'regions' / (name + '.md')
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((REPO / 'regions' / (name + '.md')).read_bytes())
+        fixture = REPO / 'regions' / (name + '.md')
+        if not fixture.exists():
+            fixture = REPO / 'impairments' / (name + '.md')
+        fm, body = cm.parse_markdown(fixture)
+        target.write_text(cm.serialize(dict(fm, kind='network'), body))
     for name in NAMES:
         proposals.append(cm.plan(root, dict(source=f'regions/{name}.md',
             destination=f'impairments/{name}.md', kind='impairment', finding_ids={'f1': 'f1'},
