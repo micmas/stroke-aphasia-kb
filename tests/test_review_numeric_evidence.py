@@ -95,3 +95,36 @@ def test_spaced_and_attached_signs_and_scientific_notation():
     assert numbers('r = − + 0.45') == set()
     assert numbers('1e-3') == {Decimal('.001')}
     assert numbers('1e-') == set()
+
+
+def test_exponents_are_whole_tokens_across_glyph_and_spacing_variants():
+    from decimal import Decimal
+    from itertools import product
+    from review_numeric_evidence import numbers, MINUS_SIGNS, PLUS_SIGNS
+    for mantissa, marker, sign, gap, inner, prefix, suffix in product(
+            ['.45', '0.45', '4.5'], ['e', 'E'], MINUS_SIGNS + PLUS_SIGNS,
+            ['', ' ', '\u00a0'], ['', ' ', '\n'], ['', 'r=', '('], ['', '%', ')', ';']):
+        text = prefix + mantissa + marker + gap + sign + inner + '3' + suffix
+        exponent = '-3' if sign in MINUS_SIGNS else '+3'
+        assert numbers(text) == {Decimal(mantissa + 'e' + exponent)}, text
+    for text in ['1e −3', '−4.5e −1', 'r1e −3', '1e −', '1e − −3',
+                 '1e + -3', '1e-3.5', '1e-3e2', '1e -x3']:
+        assert Decimal('-3') not in numbers(text), text
+        assert Decimal('-1') not in numbers(text), text
+    assert numbers('1e −3') == {Decimal('.001')}
+    assert numbers('−4.5e −1') == {Decimal('-.45')}
+    for text in ['r1e −3', '1e −', '1e − −3', '1e + -3', '1e-3.5', '1e-3e2', '1e -x3']:
+        assert numbers(text) == set(), text
+
+
+def test_range_decimal_and_punctuation_metamorphisms():
+    from decimal import Decimal
+    from itertools import product
+    from review_numeric_evidence import numbers
+    for a, b, dash in product(['0.32', '.32'], ['0.45', '.45'], ['-', '–', '—']):
+        assert numbers(a + dash + b) == {Decimal('.32'), Decimal('.45')}
+        assert numbers('−' + a + dash + '−' + b) == {Decimal('-.32'), Decimal('-.45')}
+        for punctuation in [', ', '; ', ' ']:
+            assert numbers(a + punctuation + '− ' + b) == {Decimal('.32'), Decimal('-.45')}
+    assert numbers('n=1,234; 45%; p=.001; r=−.32.') == {
+        Decimal(1234), Decimal(45), Decimal('.001'), Decimal('-.32')}

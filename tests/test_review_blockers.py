@@ -292,9 +292,10 @@ def test_source_sign_validation_reaches_classifier(fragment):
 
 
 @pytest.mark.parametrize('claimed', ['.45', '-.45'])
-def test_ambiguous_decimal_range_requires_explicit_source_check(claimed):
+@pytest.mark.parametrize('pair', ['0.32 – 0.45', '.32 – .45', '0.32 – .45', '.32 – 0.45', '−.32 – −.45'])
+def test_ambiguous_decimal_range_requires_explicit_source_check(claimed, pair):
     from review_numeric_evidence import validate
-    quote = 'The reported correlations were 0.32 – 0.45 in the adjusted model.'
+    quote = f'The reported correlations were {pair} in the adjusted model.'
     fm = entry(); fm['findings'][0]['statistics'] = {'r': claimed}
     parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
         finding_id='f1', field='statistics.r', claim_number=claimed, source_number=claimed,
@@ -307,4 +308,25 @@ def test_ambiguous_decimal_range_requires_explicit_source_check(claimed):
     out = classify(fm, report={'runs': [run]}, draft_sha256='current')
     assert out['state'] == 'focused_1'
     assert out['blockers'][0]['code'] == 'numeric_text_layer_damaged'
+    assert out['model_opinion']['agree'] == 0
+
+
+@pytest.mark.parametrize('token,claimed', [
+    ('1e −3', '-3'), ('−4.5e −1', '-1'), ('1E - 3', '-3'),
+    ('1e − −3', '-3'), ('1e-3.5', '-3.5'), ('r1e −3', '-3'),
+])
+def test_exponent_fragments_never_reach_verified_agreement(token, claimed):
+    from review_numeric_evidence import validate
+    quote = f'The adjusted regression coefficient was {token} in the final model.'
+    fm = entry(); fm['findings'][0]['statistics'] = {'coefficient': claimed}
+    parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
+        finding_id='f1', field='statistics.coefficient', claim_number=claimed,
+        source_number=claimed, matches=True, page=1, source_quote=quote)]}
+    problems = validate(parsed, fm, '=== PAGE 1 ===\n' + quote)
+    assert problems
+    vote = {'parsed': parsed, 'numeric_problems': problems, 'problems': [p['detail'] for p in problems]}
+    run = {'draft_sha256': 'current', 'llm_review': {
+        'independent': True, 'model': 'reviewer:1', 'vote_reviews': [vote]}}
+    out = classify(fm, report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] != 'ready_0'
     assert out['model_opinion']['agree'] == 0

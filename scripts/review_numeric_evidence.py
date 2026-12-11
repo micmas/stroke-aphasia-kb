@@ -7,33 +7,43 @@ from quote_check import PaperText, grade_quote, FOUND
 # PDF text layers use these glyphs for both unary signs and range punctuation.
 DASHES = '-‐‑‒–—﹘﹣－'
 MINUS_SIGNS = DASHES + '−'
+PLUS_SIGNS = '+﹢＋'
 
 
 def numbers(value):
     if isinstance(value, bool) or value is None:
         return set()
-    text = str(value)
+    text = str(value).translate(str.maketrans({char: '+' for char in PLUS_SIGNS}))
     # Recognize conventional ranges before normalizing signs. A comma/space
     # pair followed by a unary sign stays signed. Mathematical minus is never
     # converted into a range separator.
-    text = re.sub(r'(?<=\d)[' + re.escape(DASHES) + r'](?=\d)', ' to ', text)
+    text = re.sub(r'(?<=\d)[' + re.escape(DASHES) + r'](?=[' + re.escape(MINUS_SIGNS) + r'+]?(?:\d|\.\d))', ' to ', text)
     text = re.sub(r'(?<![\w.])(\d+)\s+[' + re.escape(DASHES) +
                   r']\s+(?=\d+(?![\d.]))', r'\1 to ', text)
     text = text.translate(str.maketrans({char: '-' for char in MINUS_SIGNS}))
     text = re.sub(r'(?<=\d),(?=\d{3}(?:\D|$))', '', text)
-    text = re.sub(r'([+-])\s*\(\s*((?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)\s*\)', r'\1\2', text)
+    text = re.sub(r'([+-])\s*\(\s*((?:\d+(?:\.\d+)?|\.\d+)(?:[eE](?:\s*[+-])*\s*\d*)?)\s*\)', r'\1\2', text)
     # Consume the sign even when attached to a label (r−0.45) or separated
     # from its magnitude. Consume damaged sign clusters without recovering a
     # positive suffix. Exponents belong to the same value, never separate N's.
-    pattern = (r'(?:(?P<sign>[+-](?:\s*[+-])*\s*)|(?<![\w.+-]))'
-               r'(?P<magnitude>(?:\d+(?:\.\d+)?|\.\d+)'
-               r'(?:[eE][+-]?\s*\d+)?)(?!\w|\.\d|[eE][+-])')
+    # Scan entire lexical tokens, including damaged exponents. Rejecting a
+    # token must not make its exponent/sign available as an independent value.
+    pattern = (r'(?P<sign>[+-](?:\s*[+-])*\s*)?'
+               r'(?P<magnitude>(?:\d+(?:\.\d+)?|\.\d+))'
+               r'(?P<exponent>[eE](?:\s*[+-])*\s*\d*)?')
     result = set()
     for match in re.finditer(pattern, text):
         sign = re.sub(r'\s+', '', match['sign'] or '')
-        if len(sign) > 1:
+        exponent = re.sub(r'\s+', '', match['exponent'] or '')
+        before = text[:match.start()]
+        after = text[match.end():]
+        if len(sign) > 1 or (exponent and not re.fullmatch(r'[eE][+-]?\d+', exponent)):
             continue
-        result.add(Decimal(sign + re.sub(r'\s+', '', match['magnitude'])))
+        if not sign and before and re.search(r'[\w.+-]$', before):
+            continue
+        if re.match(r'\w|\.\d', after):
+            continue
+        result.add(Decimal(sign + match['magnitude'] + exponent))
     return result
 
 
@@ -124,9 +134,11 @@ def validate(parsed,fm,paper_text):
             if item.get('matches') is not True or claimed!=sourced:
                 problem('claimed number differs from the source: '+str(key));continue
             quote=item.get('source_quote','')
-            ambiguous_ranges = re.finditer(r'(\d+(?:\.\d+)?)\s+[' + re.escape(DASHES) +
-                                           r']\s+(\d+(?:\.\d+)?)', quote)
-            if any('.' in m[1] or '.' in m[2] for m in ambiguous_ranges):
+            endpoint = r'(?:\d+(?:\.\d+)?|\.\d+)(?:[eE]\s*[+−-]?\s*\d+)?'
+            ambiguous_ranges = re.finditer('(' + endpoint + r')\s+[' + re.escape(DASHES) +
+                                           r']\s*[' + re.escape(MINUS_SIGNS) + r'+]?\s*(' + endpoint + ')', quote)
+            if any('.' in m[1] or '.' in m[2] or 'e' in m[1].lower() or 'e' in m[2].lower()
+                   for m in ambiguous_ranges):
                 problem('spaced dash between decimal values could be a range or a unary sign; inspect the source',
                         'numeric_text_layer_damaged')
                 continue
