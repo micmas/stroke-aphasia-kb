@@ -468,7 +468,7 @@
    "kind": "impairment",
    "name": "acute prospective memory deficit",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "age": {
@@ -495,7 +495,7 @@
    "name": "Age and time post-stroke",
    "predictor_type": "demographic",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "anodal_tdcs": {
@@ -619,7 +619,7 @@
    "kind": "impairment",
    "name": "canonical vs non-canonical sentence comprehension association",
    "review_tier": "A",
-   "reviewer": "model:qwen4:latest",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "communicative_shaping": {
@@ -668,6 +668,16 @@
    "kind": "impairment",
    "name": "Fluency (speech fluency)",
    "reviewer": "michele",
+   "status": "approved"
+  },
+  "fluency_comprehension_map_correlation": {
+   "bucket": "predictors",
+   "id": "fluency_comprehension_map_correlation",
+   "kind": "predictor",
+   "name": "fluency and auditory comprehension VLSM map correlation",
+   "predictor_type": "imaging_metric",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "form_to_articulation": {
@@ -750,8 +760,8 @@
    "kind": "predictor",
    "name": "Initial aphasia severity (acute WAB composite)",
    "predictor_type": "behavioural",
-   "review_tier": "legacy",
-   "reviewer": "auto-reviewer",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
    "status": "approved",
    "units": "score 0–30 (lower = more severe)"
   },
@@ -836,8 +846,8 @@
    "id": "left_arcuate_fasciculus_slf",
    "kind": "tract",
    "name": "Left Arcuate Fasciculus and Superior Longitudinal Fascicle (Dorsal Language Pathway)",
-   "review_tier": "legacy",
-   "reviewer": "claude-cowork",
+   "review_tier": "B",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "left_extreme_capsule": {
@@ -891,8 +901,8 @@
    "id": "left_ifg_pars_opercularis",
    "kind": "classical",
    "name": "Left IFG Pars Opercularis (Broca's area, dorsal stream hub)",
-   "review_tier": "legacy",
-   "reviewer": "auto-reviewer",
+   "review_tier": "B",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "left_ifg_pars_triangularis": {
@@ -1253,7 +1263,7 @@
    "name": "Phonology PCA factor",
    "predictor_type": "behavioural",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "posterior_superior_temporal_lobe_ifg_pars_triangularis": {
@@ -1300,7 +1310,7 @@
    "name": "Semantic component (PCA Factor 4)",
    "predictor_type": "behavioural",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "status": "approved"
   },
   "semantic_factor_cluster": {
@@ -1389,6 +1399,26 @@
    "status": "approved",
    "units": "categorical: female | male | other | not_reported"
   },
+  "slt_dosage_auditory_comprehension": {
+   "bucket": "predictors",
+   "id": "slt_dosage_auditory_comprehension",
+   "kind": "predictor",
+   "name": "SLT dosage for auditory comprehension",
+   "predictor_type": "clinical",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
+   "status": "approved"
+  },
+  "slt_frequency_moderate_severe_aphasia": {
+   "bucket": "predictors",
+   "id": "slt_frequency_moderate_severe_aphasia",
+   "kind": "predictor",
+   "name": "SLT frequency (moderate-severe aphasia)",
+   "predictor_type": "clinical",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
+   "status": "approved"
+  },
   "stroke_severity_sss": {
    "aliases": [
     "Scandinavian Stroke Scale",
@@ -1446,7 +1476,8 @@
    "kind": "predictor",
    "name": "Time post-stroke onset",
    "predictor_type": "clinical",
-   "reviewer": "human:michele",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
    "status": "approved",
    "units": "days or months (specify per finding)"
   },
@@ -1546,7 +1577,7 @@
    "name": "Words per minute (WPM)",
    "predictor_type": "behavioural",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "status": "approved"
   }
  },
@@ -1592,7 +1623,7 @@
    },
    "lm_analysis": "not_reported",
    "lm_correction": "not_reported",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -1890,6 +1921,343 @@
    "time_post_onset": "at least 12 months post-stroke; concurrent imaging and assessment"
   },
   {
+   "citation": "@Bates2003",
+   "claim": "In this chronic-stroke cohort, the authors reported that Broca’s area was not especially important for fluency after accounting for lesion status of the central anterior-insula voxel.",
+   "cohort": null,
+   "cohort_group": "@Bates2003",
+   "cohort_source": null,
+   "confidence": "medium",
+   "confounders_controlled": [
+    "lesion state of the anterior insula (as covariate in ANCOVA)"
+   ],
+   "confounders_not_controlled": [
+    "diaschitic effects involving highly correlated lesions some distance away"
+   ],
+   "design_cautions": [
+    "lesion-volume control not stated",
+    "multiple-comparison correction not stated"
+   ],
+   "direction": "no_effect",
+   "evidence_quality": "cohort",
+   "flags": [
+    "human_approval_pending",
+    "paper_completeness_pending"
+   ],
+   "id": "f2",
+   "imaging_details": {
+    "atlases_used": [],
+    "reference_space": "not_reported"
+   },
+   "lm_analysis": "region_based",
+   "lm_correction": "not_reported",
+   "lm_n": "not_reported",
+   "lm_orientation": null,
+   "lm_source": "stated",
+   "lm_volume_correction": "not_reported",
+   "method": "VLSM",
+   "notes": "Four anatomically selected central voxels represented the a priori regions; intact-versus-lesioned status of each central voxel was entered as a covariate in separate voxelwise ANCOVAs. This is not adjustment for whole-ROI lesion overlap or a general absence of a Broca contribution.",
+   "outcome_measurement": {
+    "instruments": [
+     {
+      "name": "Western Aphasia Battery (WAB) fluency subtest"
+     }
+    ],
+    "note": "Fluency scores reflect a combination of articulatory, word-finding and sentence-production skills.",
+    "status": "identified"
+   },
+   "phase": "chronic",
+   "phase_source": "stated",
+   "population": "left-hemisphere-injured stroke patients who showed some degree of speech or language impairment",
+   "region_definition": {
+    "description": "Central voxels in an a priori ROI for Broca's area based on anatomical criteria.",
+    "kind": "not_reported"
+   },
+   "relationship": "correlational",
+   "review": {
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
+    "tier": "A"
+   },
+   "review_kind": "human",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
+   "sample": {
+    "n": 101,
+    "phase": "chronic",
+    "population": "left-hemisphere-injured stroke patients who showed some degree of speech or language impairment",
+    "time_post_onset": "at least one year after stroke"
+   },
+   "sample_n": 101,
+   "source_check": {
+    "analysis_identity": {
+     "analysis_label": "post-hoc ROI analysis",
+     "approved": false,
+     "candidate_discovery": {
+      "code_sha256": "758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872",
+      "model": "gemma4:31b",
+      "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+      "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+      "source_review": "_compare/relationships-2026-11-16/review-current/Akkad2023",
+      "source_status_sha256": "15ad6658b87971a6e568f6ae98cd0be730493d4704512aa6376c56a31606b3df",
+      "version": "candidate-inventory-v1"
+     },
+     "context_ids": [],
+     "evidence_ids": [
+      "P5-S3-C6"
+     ],
+     "exposure": {
+      "text": "lesion load in Broca’s area (BA44/45)"
+     },
+     "flags": [
+      "new_model_candidate_not_verified"
+     ],
+     "id": "R005",
+     "outcome": {
+      "text": "non-linguistic scores (executive functions PCA factor)"
+     },
+     "qualifier_ids": [
+      "P5-S3-C3",
+      "P5-S3-C4",
+      "P5-S3-C5"
+     ],
+     "relation": "association",
+     "status": "requires_source_review",
+     "table_ids": []
+    },
+    "approved": false,
+    "binding": {
+     "approved": false,
+     "checker_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+     "checker_model": "qwen3.8:27b",
+     "code_sha256": "c4650d24fa3e36e6f317cb65cc7626277a28936a7cdf5d07248d4b1e5bfa09aa",
+     "converter_sha256": "048f1e35905528676837a00b1b2406b1c97cb1eb47c48d63f121a5c00cc0afeb",
+     "host": "http://localhost:11434",
+     "mapper_budget": 2500,
+     "model": "gemma4:31b",
+     "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+     "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+     "profile": "core",
+     "review_sha256": "c4a369558853c060aa4c2265d603cef97efe695659c60a271361fed977cacee2",
+     "reviewer_budget": 1600,
+     "source_helpers_sha256": "e0e0f295e5efa1fdb4e9e8c84ca491d062df3aefe8ca8b4d9ca85fcb6d4c9082",
+     "table_helpers_sha256": "78e562e9725fc484d6a12279ea710856dfd1d9aa13ee178d0358e9c0acdd2c8c",
+     "version": "core-source-check-v3",
+     "visual": {
+      "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+      "digests": [
+       "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+       "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+      ],
+      "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+      "models": [
+       "gemma4:31b",
+       "qwen3.8:27b"
+      ]
+     }
+    },
+    "core_review": {
+     "checks": {
+      "analysis_identity": {
+       "answer": "fits",
+       "reason": "The draft correctly identifies the analysis as a post-hoc ROI correlation between lesion load in Broca's area and non-linguistic executive function scores, matching the source description in P5-S3-C3 and P5-S3-C4.",
+       "source_ids": [
+        "P5-S3-C3",
+        "P5-S3-C4",
+        "P5-S3-C6"
+       ]
+      },
+      "construct": {
+       "answer": "fits",
+       "reason": "The exposure is correctly defined as lesion load in BA44/45 (Broca's area), calculated as the sum of lesioned voxels. The outcome is the non-linguistic scores loading on the executive functions PCA factor. The method is a Pearson's correlation (LSM/ROI analysis).",
+       "source_ids": [
+        "P5-S3-C4",
+        "P5-S3-C5",
+        "P5-S1-C12"
+       ]
+      },
+      "direction": {
+       "answer": "fits",
+       "reason": "The source states a negative correlation (r = -0.37) for non-linguistic scores, which is significant. The draft's claim of a negative correlation aligns with this. The distinction between significant non-linguistic and non-significant linguistic results is preserved.",
+       "source_ids": [
+        "P5-S3-C6"
+       ]
+      },
+      "missing_material_caveat": {
+       "answer": "fits",
+       "reason": "The draft includes the small sample size limitation. No other material caveats specific to this post-hoc analysis appear to be missing from the provided source window that would change the interpretation of the correlation itself.",
+       "source_ids": [
+        "P7-S4-C2"
+       ]
+      },
+      "qualifications": {
+       "answer": "fits",
+       "reason": "The draft includes the qualification that the relationship was significant for non-linguistic but not linguistic scores, and that it was a post-hoc analysis. These are material qualifiers present in the source.",
+       "source_ids": [
+        "P5-S3-C3",
+        "P5-S3-C6"
+       ]
+      }
+     },
+     "material_issues": [],
+     "optional_pending": [],
+     "own_result_source_ids": [
+      "P5-S3-C6"
+     ],
+     "patient_measurement": "template_lesion_overlap",
+     "reason": "All five core checks fit the source.",
+     "result_status": "detected",
+     "source_result": "Lesion load in Broca's area (BA44/45) correlated negatively with non-linguistic scores (r = -0.37, p = 0.025), a relationship that was significant, whereas the correlation with linguistic scores was not significant (r = -0.32, p = 0.056). This was a post-hoc ROI analysis.",
+     "verdict": "draft"
+    },
+    "normalizations": [],
+    "paper_complete": false,
+    "pending_details": [
+     "Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.",
+     "Recovery phase is not classified; use the reported timing words.",
+     "Evidence-strength rating is a conservative draft placeholder pending human review."
+    ],
+    "profile": "core",
+    "remaining": [
+     "Human PDF review and approval",
+     "Pending metadata enrichment",
+     "Main Results, figures and tables completeness check"
+    ],
+    "scope": "Independent model text review of core meaning; not human approval or complete PDF verification",
+    "visual_prose_readings": {
+     "P2-S4-C13": {
+      "anchor_text": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+      "binding": {
+       "anchor_sha256": "b3894ed65716081e656ea53426688baf088bd8a15459f0767970950aa8621012",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 2,
+       "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+       "source_id": "P2-S4-C13",
+       "text_layer_sha256": "b3894ed65716081e656ea53426688baf088bd8a15459f0767970950aa8621012",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "389fece24d2b6ee70faf586994c29fcb753c6b172965700250110e1e574166a6",
+      "original_text": "Participants \nThirty-six English speakers with chronic aphasia following a single \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion \noverlap map, Table 1 for demographic and clinical data).",
+      "status": "agreed_model_transcription",
+      "transcription": "Participants\n\nThirty-six English speakers with chronic aphasia following a single left-hemisphere stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1 for demographic and clinical data)"
+     },
+     "P2-S5-C2": {
+      "anchor_text": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+      "binding": {
+       "anchor_sha256": "c22156d87c55423ee8bec3fa25951a8c512de06836c10704e946943bf7bd61c7",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 2,
+       "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
+       "source_id": "P2-S5-C2",
+       "text_layer_sha256": "c22156d87c55423ee8bec3fa25951a8c512de06836c10704e946943bf7bd61c7",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "f86a78ad69cd11503fd200e3e8728974421f5c68a4897a3646b295bf9cf59d94",
+      "original_text": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
+      "status": "agreed_model_transcription",
+      "transcription": ". All were at\nleast 12 months post-stroke and at the time of scanning and assessment,\nhad normal hearing, normal or corrected-to-normal visual acuity and no\nprevious history of significant neurological or psychiatric disease"
+     }
+    }
+   },
+   "source_id": "brocas_area",
+   "source_kind": "region",
+   "source_passages": [
+    {
+     "page": 3,
+     "quote": "These maps\nshowed that the anterior insula is critical for fluency, independent\nof Broca’s area (Fig. 2a), whereas Broca’s area is not especially\nimportant for fluency once lesions to the insula have been\naccounted for (Fig. 2b).",
+     "section": "Original source P3-S1-C6",
+     "supports": "claim"
+    },
+    {
+     "page": 3,
+     "quote": "Based\non anatomical criteria, we identified central voxels in four a priori\nROIs: Broca’s area, the anterior insula, Wernicke’s area and the\nmiddle temporal gyrus.",
+     "section": "Original source P3-S1-C4",
+     "supports": "method"
+    },
+    {
+     "page": 3,
+     "quote": "We constructed four maps factoring out\nthe effects of these voxels by carrying out analyses of covariance\n(ANCOVAs) at all other voxels using the state (intact or lesioned)\nof each voxel of interest as the covariates (Fig. 2).",
+     "section": "Original source P3-S1-C5",
+     "supports": "method"
+    },
+    {
+     "page": 2,
+     "quote": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+     "section": "Original source P2-S1-C11",
+     "supports": "sample"
+    },
+    {
+     "page": 2,
+     "quote": "Patients were tested\nat least one year after stroke.",
+     "section": "Original source P2-S2-C6",
+     "supports": "sample"
+    },
+    {
+     "page": 2,
+     "quote": "For this reason, we focused on\nthe fluency and auditory comprehension subtests of a standard\nassessment tool, the Western Aphasia Battery (WAB)6.",
+     "section": "Original source P2-S1-C13",
+     "supports": "method"
+    },
+    {
+     "page": 3,
+     "quote": "In lesion studies, an area may emerge as relevant either because\nit has a direct causal role or because of a diaschitic effect involving\nhighly correlated lesions some distance away.",
+     "section": "Original source P3-S1-C1",
+     "supports": "confounders"
+    },
+    {
+     "page": 2,
+     "quote": "One-tailed P-values are plotted.",
+     "section": "Figure 2 Legend",
+     "supports": "statistics"
+    }
+   ],
+   "source_path": "regions/brocas_area.md",
+   "source_status": "approved",
+   "stages": [
+    "chronic"
+   ],
+   "stat_effect_size": null,
+   "stat_threshold": "one-tailed P-values",
+   "statistics": {
+    "threshold": "one-tailed P-values"
+   },
+   "strength": "weak",
+   "target": "speech_fluency",
+   "target_audit": {
+    "audited_on": "2026-11-25",
+    "category": "behaviour_or_language_construct",
+    "original_target": "speech_fluency",
+    "reason": "Label names a behaviour or language construct; its exact operational definition and measurement still need source review.",
+    "scope": "Published metadata and linked excerpts; no new model pass or human approval",
+    "status": "behaviour_label_present"
+   },
+   "target_kind": "impairment",
+   "time_post_onset": "at least one year after stroke"
+  },
+  {
    "author_limitations": [
     "Small sample size"
    ],
@@ -1930,7 +2298,7 @@
    },
    "lm_analysis": "not_reported",
    "lm_correction": "not_reported",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -2371,7 +2739,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "fwe",
-   "lm_n": 131.0,
+   "lm_n": 131,
    "lm_orientation": "specificity",
    "lm_source": "stated",
    "lm_volume_correction": "covariate",
@@ -2520,7 +2888,7 @@
    },
    "lm_analysis": "not_reported",
    "lm_correction": "bonferroni",
-   "lm_n": 129.0,
+   "lm_n": 129,
    "lm_orientation": "specificity",
    "lm_source": "stated",
    "lm_volume_correction": "none",
@@ -2539,14 +2907,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
-    "tier": "A"
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
+    "tier": "B"
    },
-   "review_kind": "model",
-   "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "review_kind": "human",
+   "review_tier": "B",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "Biondo2024",
     "n": 129,
@@ -2636,8 +3003,11 @@
    "time_post_onset": "at least 6 months"
   },
   {
+   "author_limitations": [
+    "The authors explicitly state that these results do not discount a role for IFG or insula in speech production in general."
+   ],
    "citation": "@Basilakos2015",
-   "claim": "Damage to the inferior frontal gyrus pars opercularis (IFGpo) did not predict the severity of speech errors characteristic of apraxia of speech (AOS).",
+   "claim": "IFG pars opercularis contributed only 0.05% of the AOS-related statistical cluster (0.14% of the ROI), compared with 2.23% of the aphasia-related cluster (33.69% of the ROI), in analyses accounting for the other error-severity measure. The authors did not replicate a prominent IFG pars opercularis contribution to AOS.",
    "cohort": "University of South Carolina",
    "cohort_group": "University of South Carolina",
    "cohort_source": "stated",
@@ -2648,7 +3018,7 @@
    "design_cautions": [
     "lesion volume not controlled"
    ],
-   "direction": "no_effect",
+   "direction": "mixed",
    "evidence_quality": "cohort",
    "flags": [
     "human_approval_pending",
@@ -2665,12 +3035,12 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "permutation_fwe",
-   "lm_n": 43.0,
+   "lm_n": 43,
    "lm_orientation": "specificity",
    "lm_source": "stated",
    "lm_volume_correction": "none",
    "method": "LSM",
-   "notes": "The IFGpo was found to be a significant predictor for speech errors that can occur in aphasia, but not for those characteristic of AOS.",
+   "notes": "The percentages in the claim describe spatial overlap, not behavioural effect sizes or percentages of patients. The limited IFG pars opercularis contribution to the AOS map does not establish a general absence of a role in speech production.",
    "outcome_timing": {
     "interval": "chronic",
     "type": "single_point"
@@ -2684,14 +3054,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
-    "tier": "A"
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
+    "tier": "B"
    },
-   "review_kind": "model",
-   "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "review_kind": "human",
+   "review_tier": "B",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "University of South Carolina",
     "n": 43,
@@ -2763,10 +3132,10 @@
    "stages": [
     "chronic"
    ],
-   "stat_effect_size": "IFGpo accounted for 0.05% of the AOS cluster and 0.14% of the ROI was damaged",
+   "stat_effect_size": "not_reported",
    "stat_threshold": "P<0.05",
    "statistics": {
-    "effect_size": "IFGpo accounted for 0.05% of the AOS cluster and 0.14% of the ROI was damaged",
+    "effect_size": "not_reported",
     "threshold": "P<0.05"
    },
    "strength": "moderate",
@@ -2816,7 +3185,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -3286,7 +3655,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -3627,7 +3996,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -4302,7 +4671,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -5010,7 +5379,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -5364,7 +5733,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 50.0,
+   "lm_n": 50,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -5715,7 +6084,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -6117,7 +6486,7 @@
    },
    "lm_analysis": "not_reported",
    "lm_correction": "not_reported",
-   "lm_n": 50.0,
+   "lm_n": 50,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -6465,7 +6834,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -6798,7 +7167,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -7489,7 +7858,8 @@
      "AAL",
      "Harvard-Oxford subcortical atlas"
     ],
-    "reference_space": "MNI"
+    "reference_space": "other",
+    "reference_space_detail": "MNI; specific template not reported in this record. Imaging is not used for this behavioural group comparison."
    },
    "lm_analysis": null,
    "lm_correction": null,
@@ -7518,14 +7888,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "Full recruited stroke cohort n=58; Table 2 outcome-specific stroke denominators range from 54 to 56 and control denominators from 46 to 47. The full cohort count is not the analysed denominator for every comparison.",
     "n": 58,
@@ -7903,19 +8272,18 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen4:latest",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen4:latest",
+   "reviewer": "human:Michele",
    "sample": {
     "n": 23,
     "phase": "mixed",
     "population": "right-handed native Mandarin speakers with subacute single left-hemisphere strokes and aphasia",
-    "time_post_onset": "1-6 months (mean 9.4 weeks)"
+    "time_post_onset": "4–20 weeks post-stroke; mean 9.4 weeks, SD 4.7. Eligibility: within six months."
    },
    "sample_n": 23,
    "source_check": {
@@ -8174,7 +8542,7 @@
     "status": "behaviour_label_present"
    },
    "target_kind": "impairment",
-   "time_post_onset": "1-6 months (mean 9.4 weeks)"
+   "time_post_onset": "4–20 weeks post-stroke; mean 9.4 weeks, SD 4.7. Eligibility: within six months."
   },
   {
    "citation": "@Alyahya2018NounVerb",
@@ -9206,7 +9574,7 @@
    "lm_source": null,
    "lm_volume_correction": null,
    "method": "behavioral_only",
-   "notes": "The improvement was observed from a mean BNT score of 34.8 to 40.5.",
+   "notes": "The improvement was observed from a mean BNT score of 34.8 to 40.5. Participants received naming therapy, with mixed tDCS/sham exposure. This group change is not an estimate of untreated natural recovery or a causal treatment effect.",
    "outcome_timing": {
     "interval": "approximately 1 month",
     "type": "longitudinal"
@@ -9233,7 +9601,7 @@
     "n": 10,
     "phase": "mixed",
     "population": "participants with aphasia due to first-ever left-hemisphere stroke",
-    "time_post_onset": "within 3 months"
+    "time_post_onset": "First naming assessment: 17–62 days after stroke (mean 39.4). Second: 50–96 days (mean 72.8). Enrolment was within 3 months."
    },
    "sample_n": 10,
    "source_check": {
@@ -9376,7 +9744,7 @@
    "strength": "moderate",
    "target": "anomia",
    "target_kind": "impairment",
-   "time_post_onset": "within 3 months"
+   "time_post_onset": "First naming assessment: 17–62 days after stroke (mean 39.4). Second: 50–96 days (mean 72.8). Enrolment was within 3 months."
   },
   {
    "author_limitations": [
@@ -9410,7 +9778,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "fwe",
-   "lm_n": 36.0,
+   "lm_n": 36,
    "lm_orientation": "specificity",
    "lm_source": "stated",
    "lm_volume_correction": "covariate",
@@ -9429,14 +9797,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "not_reported",
     "n": 36,
@@ -10282,21 +10649,312 @@
    "time_post_onset": "post-stroke"
   },
   {
+   "citation": "@Bates2003",
+   "claim": "Across voxels, fluency and auditory-comprehension VLSM t-statistic maps were positively correlated (r = 0.59; approximately 35% shared variance) in this 101-person chronic-stroke cohort.",
+   "cohort": null,
+   "cohort_group": "@Bates2003",
+   "cohort_source": null,
+   "confidence": "medium",
+   "design_cautions": [
+    "lesion-volume control not stated",
+    "multiple-comparison correction not stated"
+   ],
+   "direction": "likely",
+   "evidence_quality": "cohort",
+   "flags": [
+    "human_approval_pending",
+    "paper_completeness_pending"
+   ],
+   "id": "f1",
+   "imaging_details": {
+    "atlases_used": [],
+    "reference_space": "other"
+   },
+   "lm_analysis": "not_reported",
+   "lm_correction": "not_reported",
+   "lm_n": "not_reported",
+   "lm_orientation": null,
+   "lm_source": "stated",
+   "lm_volume_correction": "not_reported",
+   "method": "VLSM",
+   "notes": "Correlation of 0.59 between voxel-wise t-scores of fluency and auditory comprehension maps, reflecting approximately 35% overlap in variance. Authors’ interpretation: these areas might support core language functions common to both measures. This is map similarity, not individual prognosis.",
+   "outcome_measurement": {
+    "instruments": [
+     {
+      "name": "Western Aphasia Battery (WAB) fluency subtest"
+     },
+     {
+      "name": "Western Aphasia Battery (WAB) auditory comprehension subtest"
+     }
+    ],
+    "note": "The outcome is the correlation between the resulting VLSM maps of these two subtests.",
+    "status": "not_applicable"
+   },
+   "phase": "chronic",
+   "phase_source": "stated",
+   "population": "left-hemisphere-injured stroke patients with some degree of speech or language impairment",
+   "region_definition": {
+    "description": "not-applicable: voxel-wise whole-brain analysis",
+    "kind": "not_reported"
+   },
+   "relationship": "correlational",
+   "review": {
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
+    "tier": "A"
+   },
+   "review_kind": "human",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
+   "sample": {
+    "n": 101,
+    "phase": "chronic",
+    "population": "left-hemisphere-injured stroke patients with some degree of speech or language impairment",
+    "time_post_onset": "at least one year after stroke"
+   },
+   "sample_n": 101,
+   "source_check": {
+    "analysis_identity": {
+     "analysis_label": "Correlation of VLSM maps",
+     "approved": false,
+     "candidate_discovery": {
+      "code_sha256": "758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872",
+      "model": "gemma4:31b",
+      "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+      "pdf_sha256": "ad741c4c3a6e952e4b8f7e42179c0d026428ac91e5f90ef9b8a348743ec7a8ef",
+      "source_review": "_compare/relationships-2026-11-16/review-current/Bates2003",
+      "source_status_sha256": "f8eb707439102f6f3860d9e5ef9775333b899952c7645dc3259e9b9c7399557a",
+      "version": "candidate-inventory-v1"
+     },
+     "context_ids": [],
+     "evidence_ids": [
+      "P3-S1-C9"
+     ],
+     "exposure": {
+      "text": "fluency map"
+     },
+     "flags": [
+      "new_model_candidate_not_verified"
+     ],
+     "id": "R014",
+     "outcome": {
+      "text": "auditory comprehension map"
+     },
+     "qualifier_ids": [],
+     "relation": "association",
+     "status": "requires_source_review",
+     "table_ids": []
+    },
+    "approved": false,
+    "binding": {
+     "approved": false,
+     "checker_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+     "checker_model": "qwen3.8:27b",
+     "code_sha256": "c4650d24fa3e36e6f317cb65cc7626277a28936a7cdf5d07248d4b1e5bfa09aa",
+     "converter_sha256": "048f1e35905528676837a00b1b2406b1c97cb1eb47c48d63f121a5c00cc0afeb",
+     "host": "http://localhost:11434",
+     "mapper_budget": 2500,
+     "model": "gemma4:31b",
+     "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+     "pdf_sha256": "ad741c4c3a6e952e4b8f7e42179c0d026428ac91e5f90ef9b8a348743ec7a8ef",
+     "profile": "core",
+     "review_sha256": "122eb2239d758cf4fd30a7b0161cd5230c041b310b08b626103af44fcc986ef7",
+     "reviewer_budget": 1600,
+     "source_helpers_sha256": "e0e0f295e5efa1fdb4e9e8c84ca491d062df3aefe8ca8b4d9ca85fcb6d4c9082",
+     "table_helpers_sha256": "78e562e9725fc484d6a12279ea710856dfd1d9aa13ee178d0358e9c0acdd2c8c",
+     "version": "core-source-check-v3",
+     "visual": {
+      "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+      "digests": [
+       "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+       "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+      ],
+      "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+      "models": [
+       "gemma4:31b",
+       "qwen3.8:27b"
+      ]
+     }
+    },
+    "core_review": {
+     "checks": {
+      "analysis_identity": {
+       "answer": "fits",
+       "reason": "The selected analysis is the correlation of VLSM maps (fluency vs. auditory comprehension) as described in P3-S1-C8 and P3-S1-C9. The draft correctly identifies this as a correlation between voxel-wise t-scores.",
+       "source_ids": [
+        "P3-S1-C8",
+        "P3-S1-C9"
+       ]
+      },
+      "construct": {
+       "answer": "fits",
+       "reason": "The exposure is the fluency map and the outcome is the auditory comprehension map. The measurement is template_lesion_overlap (VLSM overlays patient lesions on a template to generate voxel-wise statistics). The draft correctly identifies the construct as a correlation between these two imaging-derived maps.",
+       "source_ids": [
+        "P3-S1-C8",
+        "P3-S1-C9",
+        "P2-S1-C11"
+       ]
+      },
+      "direction": {
+       "answer": "fits",
+       "reason": "The source reports a positive correlation (0.59). The draft claims a positive association. The direction is preserved.",
+       "source_ids": [
+        "P3-S1-C9",
+        "P3-S1-C10"
+       ]
+      },
+      "missing_material_caveat": {
+       "answer": "fits",
+       "reason": "The draft includes the limitation that the results suggest areas might support core language functions common to both measures (P3-S1-C11). No other material caveats from the source passages (such as the diaschitic effect mentioned in P3-S1-C1/C2) are omitted in a way that changes the interpretation of this specific correlation result, as those caveats apply more broadly to the VLSM method's causal interpretation rather than the specific statistical correlation value itself. The draft is a qualitative summary and does not claim causality.",
+       "source_ids": [
+        "P3-S1-C11",
+        "P3-S1-C1"
+       ]
+      },
+      "qualifications": {
+       "answer": "fits",
+       "reason": "The draft includes the qualification that the correlation reflects approximately 35% overlap in variance, which is explicitly stated in P3-S1-C10. This is a material qualifier regarding the strength of the association.",
+       "source_ids": [
+        "P3-S1-C10"
+       ]
+      }
+     },
+     "material_issues": [],
+     "optional_pending": [
+      "Specific p-value or significance threshold for the correlation coefficient",
+      "Details of the Supplementary Fig. 1 referenced in P3-S1-C9"
+     ],
+     "own_result_source_ids": [
+      "P3-S1-C9"
+     ],
+     "patient_measurement": "template_lesion_overlap",
+     "reason": "All five core checks fit the source.",
+     "result_status": "detected",
+     "source_result": "A correlation of 0.59 was obtained between the VLSM statistical maps for speech fluency and auditory comprehension, reflecting approximately 35% overlap in variance.",
+     "verdict": "draft"
+    },
+    "normalizations": [],
+    "paper_complete": false,
+    "pending_details": [
+     "Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.",
+     "Recovery phase is not classified; use the reported timing words.",
+     "Evidence-strength rating is a conservative draft placeholder pending human review.",
+     "Specific p-value or significance threshold for the correlation coefficient",
+     "Details of the Supplementary Fig. 1 referenced in P3-S1-C9"
+    ],
+    "profile": "core",
+    "remaining": [
+     "Human PDF review and approval",
+     "Pending metadata enrichment",
+     "Main Results, figures and tables completeness check"
+    ],
+    "scope": "Independent model text review of core meaning; not human approval or complete PDF verification",
+    "visual_prose_readings": {
+     "P2-S1-C11": {
+      "anchor_text": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+      "binding": {
+       "anchor_sha256": "ca8d26393c134b7cfe3652914629c70e87de72c3a14f51e08d20a53c1b6bb508",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 2,
+       "pdf_sha256": "ad741c4c3a6e952e4b8f7e42179c0d026428ac91e5f90ef9b8a348743ec7a8ef",
+       "source_id": "P2-S1-C11",
+       "text_layer_sha256": "ca8d26393c134b7cfe3652914629c70e87de72c3a14f51e08d20a53c1b6bb508",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "2ea8fd07b1e41e932da5e75ee3a458051ec5fce1fc6fc6f2776d9a1e6427032d",
+      "original_text": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+      "status": "agreed_model_transcription",
+      "transcription": "We analyzed data on speech fluency and language comprehension for 101 left-hemisphere-injured stroke patients who showed some degree of speech or language impairment"
+     }
+    }
+   },
+   "source_id": "fluency_comprehension_map_correlation",
+   "source_kind": "predictor",
+   "source_passages": [
+    {
+     "page": 3,
+     "quote": "When fluency and auditory comprehension\nwere compared in this manner, a correlation of 0.59 was obtained\n(see Supplementary Fig. 1 online).",
+     "section": "Original source P3-S1-C9",
+     "supports": "claim"
+    },
+    {
+     "page": 3,
+     "quote": "This correlation reflects approx-\nimately 35% overlap in the variance and suggests that areas asso-\nciated with performance on one measure can, to some extent,\npredict areas associated with the other.",
+     "section": "Original source P3-S1-C10",
+     "supports": "claim"
+    },
+    {
+     "page": 3,
+     "quote": "With VLSM, similarity between statistical maps can be assessed\nby calculating the correlation between t-scores on two tasks, treat-\ning voxels as subjects.",
+     "section": "Original source P3-S1-C8",
+     "supports": "method"
+    },
+    {
+     "page": 2,
+     "quote": "We analyzed data on speech fluency and language comprehen-\nsion for 101 left-hemisphere-injured stroke patients who showed\nsome degree of speech or language impairment.",
+     "section": "Original source P2-S1-C11",
+     "supports": "sample"
+    },
+    {
+     "page": 2,
+     "quote": "Patients were tested\nat least one year after stroke.",
+     "section": "Original source P2-S2-C6",
+     "supports": "sample"
+    },
+    {
+     "page": 2,
+     "quote": "For this reason, we focused on\nthe fluency and auditory comprehension subtests of a standard\nassessment tool, the Western Aphasia Battery (WAB)6.",
+     "section": "Original source P2-S1-C13",
+     "supports": "method"
+    }
+   ],
+   "source_path": "predictors/fluency_comprehension_map_correlation.md",
+   "source_status": "approved",
+   "stages": [
+    "chronic"
+   ],
+   "stat_effect_size": null,
+   "stat_threshold": "not_reported",
+   "statistics": {
+    "threshold": "not_reported"
+   },
+   "strength": "weak",
+   "target": "auditory_comprehension_map",
+   "target_audit": {
+    "audited_on": "2026-11-25",
+    "category": "non_behaviour_or_methodological",
+    "original_target": "auditory_comprehension_map",
+    "reason": "The target is a statistical map (predictor), not a behavioral outcome.",
+    "scope": "Published metadata and linked excerpts",
+    "status": "approved"
+   },
+   "target_kind": "predictor",
+   "time_post_onset": "at least one year after stroke"
+  },
+  {
    "author_limitations": [
     "single center study",
     "in-sample analysis",
     "missing data reduced sample size to one-third of eligible patients"
    ],
    "citation": "@Benghanem2019",
-   "claim": "A multivariate model combining the Aphasia Rapid Test at day 7 and a combined imaging variable (infarct volume ≥ 50 ml or intersection index ≥ 20% in the left temporo-parietal white matter) correctly classified 89% of patients for good aphasia outcome (AHS 0-2) at 3 months.",
+   "claim": "In the 73-person development cohort, a stepwise logistic-regression model combining ART at day 7 with MRI-derived infarct volume ≥50 mL or temporoparietal white-matter intersection ≥20% correctly classified 89% of patients as having good (AHS 0–2) versus poor aphasia outcome at three months. This was in-sample performance.",
    "cohort": "Pitié-Salpêtrière Hospital",
    "cohort_group": "Pitié-Salpêtrière Hospital",
    "cohort_source": "stated",
    "confidence": "medium",
-   "confounders_controlled": [
-    "Aphasia Rapid Test at day 7",
-    "infarct volume ≥ 50 ml or intersection index ≥ 20%"
-   ],
    "confounders_not_controlled": [
     "amount of Speech and Language Therapy"
    ],
@@ -10320,8 +10978,11 @@
    "lm_orientation": null,
    "lm_source": null,
    "lm_volume_correction": null,
-   "method": "behavioral_only",
-   "notes": "The model explained 62.8% of the variance.",
+   "method": [
+    "behavioral_only",
+    "structural_MRI"
+   ],
+   "notes": "Stepwise logistic regression with clinical and MRI predictors: ART at day 7 and the combined imaging variable. These predictors are not a general confounder-adjustment set. The model explained 62.8% of variance. Overall classification: 41/46 good plus 24/27 poor outcomes (65/73). The paper internally differs: Table 1 gives 47 good outcomes while the model paragraph gives 46; this discrepancy is retained, not reconciled by assumption. Independent validation is needed.",
    "outcome_timing": {
     "interval": "3 months",
     "type": "follow-up"
@@ -10335,14 +10996,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "Pitié-Salpêtrière Hospital",
     "n": 73,
@@ -10836,7 +11496,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -11169,7 +11829,7 @@
    },
    "lm_analysis": "not_reported",
    "lm_correction": "not_reported",
-   "lm_n": 50.0,
+   "lm_n": 50,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -11470,7 +12130,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -11880,7 +12540,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -12243,14 +12903,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "not_reported",
     "n": 36,
@@ -12425,14 +13084,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "not_reported",
     "n": 36,
@@ -12557,6 +13215,651 @@
   },
   {
    "author_limitations": [
+    "Reflects change from RCT baseline to first follow-up only",
+    "Predominantly English-speaking participants",
+    "Reflects highly selected participants",
+    "Hypothesis generating approach carries a risk of false negative and positive findings",
+    "Pre-randomization SLT and language change data were unavailable"
+   ],
+   "citation": "@Brady2022",
+   "claim": "Working-age participants' auditory comprehension gains were greatest for 20–50 SLT-h (with similar gains for 14–20 h), while older participants' significant gains were only observed for >20 SLT-h.",
+   "cohort": null,
+   "cohort_group": "@Brady2022",
+   "cohort_source": null,
+   "confidence": "medium",
+   "confounders_controlled": [
+    "age",
+    "sex",
+    "aphasia severity",
+    "time post-onset"
+   ],
+   "confounders_not_controlled": [
+    "concurrent impairment",
+    "comorbidities"
+   ],
+   "design_cautions": [],
+   "direction": "likely",
+   "evidence_quality": "meta-analysis",
+   "flags": [
+    "human_approval_pending",
+    "paper_completeness_pending"
+   ],
+   "id": "f1",
+   "imaging_details": {
+    "atlases_used": [],
+    "reference_space": "not_reported"
+   },
+   "lm_analysis": null,
+   "lm_correction": null,
+   "lm_n": null,
+   "lm_orientation": null,
+   "lm_source": null,
+   "lm_volume_correction": null,
+   "method": "meta-analysis",
+   "notes": "Exposure measurement: Total hours of speech and language therapy (SLT) received, categorized into dosage groups (e.g., 14-20h, 20-50h, >50h). Working-age defined as <= 65 years; Older defined as > 65 years. Analysis adjusted for age, sex, aphasia severity, and time post-onset. Table 1 estimates for auditory comprehension: working-age (<=65y) 20-to-50 SLT-h: 6.1 [1.8, 10.4], IPD 59(6); older (>65y) 20-to-50 SLT-h: 5.8 [1.3, 10.2], IPD 34(7). Measurement window: from baseline to first post-intervention follow-up. Human-audit clarification: 550 is the overall auditory-comprehension dataset, not either age-by-dose cell. This treatment finding remains on the human-review route.",
+   "outcome_measurement": {
+    "definition_source": {
+     "basis": "Published source passage",
+     "citation": "@Brady2022",
+     "page": 4,
+     "quote": "Anchor measures comprised the Western aphasia battery-aphasia quotient (WAB-AQ)22 for overall-language ability; the Aachen Aphasia test-token test (AAT-TT) scored positively for auditory comprehension;23 and the Aachen Aphasia test-spontaneous speech communication (AAT-SSC) rating domain score for functional communication.23"
+    },
+    "instruments": [
+     {
+      "name": "Aachen Aphasia test-token test (AAT-TT)"
+     }
+    ],
+    "metric": "Change from baseline expressed on the meta-analysis anchor scale",
+    "note": "Measurement metadata identified from source evidence; finding remains unapproved. Harmonized anchor scale: contributing studies may have used other instruments. Not a claim that every participant received this test.",
+    "status": "identified"
+   },
+   "phase": "mixed",
+   "phase_source": "stated",
+   "population": "people with stroke-related aphasia",
+   "region_definition": {
+    "description": "not-applicable; analysis based on clinical subgroups",
+    "kind": "not_reported"
+   },
+   "relationship": "correlational",
+   "review": {
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
+    "tier": "A"
+   },
+   "review_kind": "human",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
+   "sample": {
+    "denominator_note": "Overall auditory-comprehension outcome dataset (16 RCTs); not the individual age-by-dose subgroup denominators. Table 1: 20-to-50 SLT-h, working-age n=59 (6 RCTs), older n=34 (7 RCTs).",
+    "n": "550",
+    "phase": "mixed",
+    "population": "people with stroke-related aphasia",
+    "time_post_onset": "not_reported"
+   },
+   "sample_n": "550",
+   "source_check": {
+    "analysis_identity": {
+     "analysis_label": "Age and SLT Dosage",
+     "approved": false,
+     "candidate_discovery": {
+      "code_sha256": "758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872",
+      "model": "gemma4:31b",
+      "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+      "pdf_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+      "source_review": "_compare/relationships-2026-11-16/review-current/Brady2022",
+      "source_status_sha256": "293de3f879f6ad3a5c594ea25f2aa2c552e7da2bf2c71e9c94fc49b877cb38c8",
+      "version": "candidate-inventory-v1"
+     },
+     "context_ids": [],
+     "evidence_ids": [
+      "P5-S3-C2"
+     ],
+     "exposure": {
+      "text": "SLT dosage (total hours)"
+     },
+     "flags": [
+      "new_model_candidate_not_verified"
+     ],
+     "id": "R008",
+     "outcome": {
+      "text": "auditory comprehension"
+     },
+     "qualifier_ids": [
+      "P6-S1-C3"
+     ],
+     "relation": "association",
+     "status": "requires_source_review",
+     "table_ids": []
+    },
+    "approved": false,
+    "binding": {
+     "approved": false,
+     "checker_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+     "checker_model": "qwen3.8:27b",
+     "code_sha256": "c4650d24fa3e36e6f317cb65cc7626277a28936a7cdf5d07248d4b1e5bfa09aa",
+     "converter_sha256": "048f1e35905528676837a00b1b2406b1c97cb1eb47c48d63f121a5c00cc0afeb",
+     "host": "http://localhost:11434",
+     "mapper_budget": 2500,
+     "model": "gemma4:31b",
+     "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+     "pdf_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+     "profile": "core",
+     "review_sha256": "2c072f1d3d6796096337485830f5b0eb82f8afa37a43f0c8c71305987f9164d6",
+     "reviewer_budget": 1600,
+     "source_helpers_sha256": "e0e0f295e5efa1fdb4e9e8c84ca491d062df3aefe8ca8b4d9ca85fcb6d4c9082",
+     "table_helpers_sha256": "78e562e9725fc484d6a12279ea710856dfd1d9aa13ee178d0358e9c0acdd2c8c",
+     "version": "core-source-check-v3",
+     "visual": {
+      "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+      "digests": [
+       "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+       "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+      ],
+      "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+      "models": [
+       "gemma4:31b",
+       "qwen3.8:27b"
+      ]
+     }
+    },
+    "core_review": {
+     "checks": {
+      "analysis_identity": {
+       "answer": "fits",
+       "reason": "The source P5-S3-C2 describes the dosage analysis for auditory comprehension in age subgroups, matching the proposed analysis label and exposure/outcome.",
+       "source_ids": [
+        "P5-S3-C2",
+        "P5-S2-C13"
+       ]
+      },
+      "construct": {
+       "answer": "fits",
+       "reason": "Exposure is SLT dosage (total hours), outcome is auditory comprehension (measured via AAT-TT as per P4-S2-C6), and the population is stroke-related aphasia. The measurement is non-imaging (clinical test scores).",
+       "source_ids": [
+        "P5-S3-C2",
+        "P4-S2-C6",
+        "P2-S1-C4"
+       ]
+      },
+      "direction": {
+       "answer": "fits",
+       "reason": "The source explicitly states that gains were 'greatest' for specific dosage ranges in working-age participants and 'significant' for >20h in older participants, supporting the 'likely' positive association direction in the draft.",
+       "source_ids": [
+        "P5-S3-C2"
+       ]
+      },
+      "missing_material_caveat": {
+       "answer": "fits",
+       "reason": "The draft includes limitations regarding the timing (baseline to first follow-up) and language (predominantly English). No material caveats from the source passages are omitted that would change the interpretation of the dosage association.",
+       "source_ids": [
+        "P9-S2-C8",
+        "P9-S3-C6"
+       ]
+      },
+      "qualifications": {
+       "answer": "fits",
+       "reason": "The draft correctly includes the age definitions (<=65 vs >65) and the adjustment covariates (age, sex, severity, time post-onset) as described in the methods (P5-S1-C4, P5-S1-C7).",
+       "source_ids": [
+        "P5-S1-C4",
+        "P5-S1-C7",
+        "P5-S3-C2"
+       ]
+      }
+     },
+     "material_issues": [],
+     "optional_pending": [
+      "Sample size for the specific dosage subgroups (e.g., IPD count for 20-50h vs >20h) is not transcribed in the draft but is available in Table 1/Supplemental Material H referenced in P5-S3-C2.",
+      "Specific confidence intervals or effect sizes for the dosage comparisons are not transcribed."
+     ],
+     "own_result_source_ids": [
+      "P5-S3-C2"
+     ],
+     "patient_measurement": "non_imaging",
+     "reason": "All five core checks fit the source.",
+     "result_status": "detected",
+     "source_result": "Working-age participants' auditory comprehension gains were greatest for 20–50 SLT-h (with similar gains for 14–20 h); older participants' significant gains were only observed for >20 SLT-h.",
+     "verdict": "draft"
+    },
+    "normalizations": [
+     {
+      "action": "not_transcribed",
+      "field": "sample.n",
+      "original": 550,
+      "reason": "Not supported by selected quotations"
+     }
+    ],
+    "paper_complete": false,
+    "pending_details": [
+     "Sample size requires source confirmation; it has not been transcribed.",
+     "Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.",
+     "Recovery phase is not classified; use the reported timing words.",
+     "Evidence-strength rating is a conservative draft placeholder pending human review.",
+     "Sample size for the specific dosage subgroups (e.g., IPD count for 20-50h vs >20h) is not transcribed in the draft but is available in Table 1/Supplemental Material H referenced in P5-S3-C2.",
+     "Specific confidence intervals or effect sizes for the dosage comparisons are not transcribed."
+    ],
+    "profile": "core",
+    "remaining": [
+     "Human PDF review and approval",
+     "Pending metadata enrichment",
+     "Main Results, figures and tables completeness check"
+    ],
+    "scope": "Independent model text review of core meaning; not human approval or complete PDF verification",
+    "visual_prose_readings": {
+     "P5-S1-C7": {
+      "anchor_text": "We dichoto-\nmized IPD based on key demographic and clinical data; \nmales and females, median age (working age ⩽ 65 years \nand older > 65 years; rehabilitation timing after aphasia \nonset (early ⩽ 3 months and late > 3 months); moderate–\nsevere and mild–moderate groups based on the overall \nmedian language modality score.\nWe considered clustering by dataset distinguishing IPD \nfrom dataset-based interactions.15,21 Where > 20% of a \ndataset variable was missing, we excluded it from that net-\nwork analysis. Patterns of loss were checked; we compared \nmissing data to demographic and other variables using the \nt-test or Mann–Whitney U test. In the absence of evidence \nof influence, we studied the data missing at random. We \nexcluded any data not missing at random. For risk of bias \nand heterogeneity checking, see Supplemental Material B.\nResults\nFiltering by available demographic, language, intervention \ndata, and time points, 959 IPD (25 RCTs; Supplemental \nMaterial C to F) informed a prespecified IPD subgroup net-\nwork meta-analysis of therapy regimen and language out-\ncomes: overall-language ability (WAB-AQ 482 IPD; 11 \nRCTs); functional communication (AAT-SSC 533 IPD; 14 \nRCTs); and auditory comprehension (AAT-TT 550 IPD; 16 \nRCTs). Participants experienced predominantly left hemi-\nsphere (683 IPD; 97.7%); ischemic first strokes (685 IPD; \n88.9%) with English predominant across languages repre-",
+      "binding": {
+       "anchor_sha256": "6de35c02a64a2a8972a70da0c0df730f7fc5ed0aa71541242045e7b771e8a4b7",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 5,
+       "pdf_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+       "source_id": "P5-S1-C7",
+       "text_layer_sha256": "888608cc4fa778adaa7e2f2ceac20183a778d7995d811171a34d1ae71d013fed",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "0af4a94d5fe13413a90b64ea20f733e6a0102bc93b2b9d1d74b028b44480a4a3",
+      "original_text": "We dichoto-\nmized IPD based on key demographic and clinical data; \nmales and females, median age (working age ⩽ 65 years \nand older > 65 years; rehabilitation timing after aphasia \nonset (early ⩽ 3 months and late > 3 months); moderate–\nsevere and mild–moderate groups based on the overall \nmedian language modality score.\nWe considered clustering by dataset distinguishing IPD \nfrom dataset-based interactions.15,21 Where > 20% of a \ndataset variable was missing, we excluded it from that net-\nwork analysis. Patterns of loss were checked; we compared \nmissing data to demographic and other variables using the \nt-test or Mann–Whitney U test. In the absence of evidence \nof influence, we studied the data missing at random. We \nexcluded any data not missing at random. For risk of bias \nand heterogeneity checking, see Supplemental Material B.\nResults\nFiltering by available demographic, language, intervention \ndata, and time points, 959 IPD (25 RCTs; Supplemental \nMaterial C to F) informed a prespecified IPD subgroup net-\nwork meta-analysis of therapy regimen and language out-\ncomes: overall-language ability (WAB-AQ 482 IPD; 11 \nRCTs); functional communication (AAT-SSC 533 IPD; 14 \nRCTs); and auditory comprehension (AAT-TT 550 IPD; 16 \nRCTs). Participants experienced predominantly left hemi-\nsphere (683 IPD; 97.7%); ischemic first strokes (685 IPD; \n88.9%) with English predominant across languages repre-\n",
+      "status": "held"
+     }
+    }
+   },
+   "source_id": "slt_dosage_auditory_comprehension",
+   "source_kind": "predictor",
+   "source_passages": [
+    {
+     "page": 5,
+     "quote": "Working-age participants’ auditory comprehension \ngains were greatest for 20–50 SLT-h (with similar gains for \n14–20 h); older participants’ significant gains were only \nobserved for > 20 SLT-h.",
+     "section": "Original source P5-S3-C2",
+     "supports": "claim"
+    },
+    {
+     "page": 5,
+     "quote": "Filtering by available demographic, language, intervention \ndata, and time points, 959 IPD (25 RCTs; Supplemental \nMaterial C to F) informed a prespecified IPD subgroup net-\nwork meta-analysis of therapy regimen and language out-\ncomes: overall-language ability (WAB-AQ 482 IPD; 11 \nRCTs); functional communication (AAT-SSC 533 IPD; 14 \nRCTs); and auditory comprehension (AAT-TT 550 IPD; 16 \nRCTs).",
+     "section": "Original source P5-S1-C7",
+     "supports": "sample"
+    },
+    {
+     "page": 4,
+     "quote": "Anchor measures comprised the \nWestern aphasia battery-aphasia quotient (WAB-AQ)22 for \noverall-language ability; the Aachen Aphasia test-token test \n(AAT-TT) scored positively for auditory comprehension;23 \nand the Aachen Aphasia test-spontaneous speech commu-\nnication (AAT-SSC) rating domain score for functional \ncommunication.23",
+     "section": "Original source P4-S2-C6",
+     "supports": "method"
+    },
+    {
+     "page": 5,
+     "quote": "We included prespecified potential confounders in the \nbase model (age, sex, aphasia severity, and time post-onset)",
+     "section": "Original source P5-S1-C4",
+     "supports": "confounders"
+    },
+    {
+     "page": 9,
+     "quote": "Language gains observed reflect the change from RCT \nbaseline to the first follow-up only.",
+     "section": "Original source P9-S2-C8",
+     "supports": "limitation"
+    },
+    {
+     "page": 9,
+     "quote": "Our exploratory IPD meta-anal-ysis reflects highly selected participants, interventions, lan-guage outcomes, and the availability of sufficiently detailed records within included RCTs.",
+     "section": "Original source P9-S2-C11",
+     "supports": "limitation"
+    },
+    {
+     "page": 9,
+     "quote": "Our statistical inferencing, hypothesis generating approach carries a risk of false nega-tive and positive findings.",
+     "section": "Original source P9-S2-C13",
+     "supports": "limitation"
+    },
+    {
+     "page": 9,
+     "quote": "Pre-randomization SLT and language change data were unavailable.",
+     "section": "Original source P9-S2-C14",
+     "supports": "limitation"
+    }
+   ],
+   "source_path": "predictors/slt_dosage_auditory_comprehension.md",
+   "source_status": "approved",
+   "stages": [],
+   "stat_effect_size": null,
+   "stat_threshold": "not_transcribed",
+   "statistics": {
+    "threshold": "not_transcribed"
+   },
+   "strength": "weak",
+   "target": "auditory_comprehension",
+   "target_audit": {
+    "audited_on": "2026-11-25",
+    "category": "behaviour_or_language_construct",
+    "original_target": "auditory_comprehension",
+    "reason": "Label names a behaviour or language construct; its exact operational definition and measurement still need source review.",
+    "scope": "Published metadata and linked excerpts; no new model pass or human approval",
+    "status": "behaviour_label_present"
+   },
+   "target_kind": "impairment",
+   "therapy": {
+    "id": "slt",
+    "name": "speech and language therapy"
+   },
+   "time_post_onset": "not_reported"
+  },
+  {
+   "author_limitations": [
+    "reflects change from RCT baseline to first follow-up only",
+    "predominantly English-speaking participants"
+   ],
+   "citation": "@Brady2022",
+   "claim": "Among participants with moderate-to-severe aphasia, the greatest functional communication gains occurred when SLT was delivered 4 days/week.",
+   "cohort": null,
+   "cohort_group": "@Brady2022",
+   "cohort_source": null,
+   "confidence": "medium",
+   "confounders_controlled": [
+    "age",
+    "sex",
+    "aphasia severity",
+    "time post-onset"
+   ],
+   "confounders_not_controlled": [
+    "concurrent impairment",
+    "comorbidities"
+   ],
+   "design_cautions": [],
+   "direction": "likely",
+   "evidence_quality": "meta-analysis",
+   "flags": [
+    "human_approval_pending",
+    "paper_completeness_pending"
+   ],
+   "id": "f1",
+   "imaging_details": {
+    "atlases_used": [],
+    "reference_space": "not_reported"
+   },
+   "lm_analysis": null,
+   "lm_correction": null,
+   "lm_n": null,
+   "lm_orientation": null,
+   "lm_source": null,
+   "lm_volume_correction": null,
+   "method": "meta-analysis",
+   "notes": "Exposure measurement: Speech and language therapy (SLT) frequency measured as days per week of intervention. Finding specific to the moderate-to-severe aphasia subgroup. The authors characterize the study as exploratory.",
+   "outcome_measurement": {
+    "definition_source": {
+     "basis": "Published source passage",
+     "citation": "@Brady2022",
+     "page": 4,
+     "quote": "Anchor measures comprised the ... Aachen Aphasia test-spontaneous speech communication (AAT-SSC) rating domain score for functional communication.23"
+    },
+    "instruments": [
+     {
+      "name": "Aachen Aphasia Test (AAT-SSC) rating domain score for functional communication"
+     }
+    ],
+    "metric": "Mean difference (MD) from baseline to first post-intervention follow-up",
+    "note": "Anchor scale used for meta-analysis; minority measures were transformed to match the anchor measure's range and format.",
+    "status": "identified"
+   },
+   "phase": "mixed",
+   "phase_source": "stated",
+   "population": "individuals with stroke-related aphasia",
+   "region_definition": {
+    "description": "Not applicable; behavioral outcome. Participants were predominantly left hemisphere (97.7%).",
+    "kind": "not_reported"
+   },
+   "relationship": "correlational",
+   "review": {
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
+    "tier": "A"
+   },
+   "review_kind": "human",
+   "review_tier": "A",
+   "reviewer": "human:Michele",
+   "sample": {
+    "n": "55",
+    "phase": "mixed",
+    "population": "individuals with stroke-related aphasia",
+    "time_post_onset": "from baseline to first post-intervention follow-up"
+   },
+   "sample_n": "55",
+   "source_check": {
+    "analysis_identity": {
+     "analysis_label": "Severity and SLT Frequency",
+     "approved": false,
+     "candidate_discovery": {
+      "code_sha256": "758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872",
+      "model": "gemma4:31b",
+      "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+      "pdf_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+      "source_review": "_compare/relationships-2026-11-16/review-current/Brady2022",
+      "source_status_sha256": "293de3f879f6ad3a5c594ea25f2aa2c552e7da2bf2c71e9c94fc49b877cb38c8",
+      "version": "candidate-inventory-v1"
+     },
+     "context_ids": [],
+     "evidence_ids": [
+      "P8-S1-C8",
+      "P8-S1-C10"
+     ],
+     "exposure": {
+      "text": "SLT frequency (days/week)"
+     },
+     "flags": [
+      "new_model_candidate_not_verified"
+     ],
+     "id": "R021",
+     "outcome": {
+      "text": "functional communication"
+     },
+     "qualifier_ids": [
+      "P6-S1-C3",
+      "P7-S1-C1"
+     ],
+     "relation": "association",
+     "status": "requires_source_review",
+     "table_ids": []
+    },
+    "approved": false,
+    "binding": {
+     "approved": false,
+     "checker_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+     "checker_model": "qwen3.8:27b",
+     "code_sha256": "c4650d24fa3e36e6f317cb65cc7626277a28936a7cdf5d07248d4b1e5bfa09aa",
+     "converter_sha256": "048f1e35905528676837a00b1b2406b1c97cb1eb47c48d63f121a5c00cc0afeb",
+     "host": "http://localhost:11434",
+     "mapper_budget": 2500,
+     "model": "gemma4:31b",
+     "model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+     "pdf_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+     "profile": "core",
+     "review_sha256": "2c072f1d3d6796096337485830f5b0eb82f8afa37a43f0c8c71305987f9164d6",
+     "reviewer_budget": 1600,
+     "source_helpers_sha256": "e0e0f295e5efa1fdb4e9e8c84ca491d062df3aefe8ca8b4d9ca85fcb6d4c9082",
+     "table_helpers_sha256": "78e562e9725fc484d6a12279ea710856dfd1d9aa13ee178d0358e9c0acdd2c8c",
+     "version": "core-source-check-v3",
+     "visual": {
+      "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+      "digests": [
+       "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+       "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+      ],
+      "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+      "models": [
+       "gemma4:31b",
+       "qwen3.8:27b"
+      ]
+     }
+    },
+    "core_review": {
+     "checks": {
+      "analysis_identity": {
+       "answer": "fits",
+       "reason": "The selected analysis corresponds to the 'Aphasia severity and language rehabilitation' section, specifically the frequency analysis for the moderate-severe subgroup. The source P8-S1-C8 explicitly states that for this group, the greatest gains across outcomes (including functional communication) occurred at 4 days/week.",
+       "source_ids": [
+        "P8-S1-C7",
+        "P8-S1-C8"
+       ]
+      },
+      "construct": {
+       "answer": "fits",
+       "reason": "The exposure is SLT frequency (days/week) and the outcome is functional communication. The source confirms the use of AAT-SSC for functional communication (P4-S2-C6) and the analysis of frequency subgroups (P8-S1-C7). The patient measurement is non-imaging (clinical language assessment), not imaging-based.",
+       "source_ids": [
+        "P4-S2-C6",
+        "P8-S1-C8"
+       ]
+      },
+      "direction": {
+       "answer": "fits",
+       "reason": "The claim states that the greatest functional communication gains occurred at 4 days/week for the moderate-severe group. This matches the source text in P8-S1-C8 which identifies 4 days/week as the point of greatest gain for this subgroup. The direction (association of frequency with gain magnitude) is preserved.",
+       "source_ids": [
+        "P8-S1-C8"
+       ]
+      },
+      "missing_material_caveat": {
+       "answer": "fits",
+       "reason": "The draft includes the key limitation that results reflect change from baseline to first follow-up only (P9-S2-C8) and the language restriction (P9-S3-C6). No material caveats regarding the specific subgroup analysis or the nature of the 'greatest gain' finding appear to be omitted that would change the interpretation of the core relationship.",
+       "source_ids": [
+        "P9-S2-C8",
+        "P9-S3-C6"
+       ]
+      },
+      "qualifications": {
+       "answer": "fits",
+       "reason": "The draft correctly qualifies the finding to the 'moderate-to-severe aphasia' subgroup. It also includes limitations regarding the timing (baseline to first follow-up) and population (predominantly English-speaking), which are supported by P9-S2-C8 and P9-S3-C6. The distinction between moderate-severe and mild-moderate groups is maintained as per P8-S1-C10.",
+       "source_ids": [
+        "P8-S1-C8",
+        "P8-S1-C10",
+        "P9-S2-C8",
+        "P9-S3-C6"
+       ]
+      }
+     },
+     "material_issues": [],
+     "optional_pending": [
+      "Specific sample size for the moderate-severe functional communication frequency analysis is not transcribed in the provided source window, though P5-S1-C7 mentions 533 IPD for the overall functional communication outcome.",
+      "Exact confidence intervals or p-values for the 4 days/week comparison in the moderate-severe group are not transcribed."
+     ],
+     "own_result_source_ids": [
+      "P8-S1-C8",
+      "P8-S1-C10"
+     ],
+     "patient_measurement": "non_imaging",
+     "reason": "All five core checks fit the source.",
+     "result_status": "detected",
+     "source_result": "In the aphasia severity subgroup analysis, participants with moderate-severe aphasia experienced the greatest functional communication gains when SLT was delivered 4 days/week. In contrast, the mild-moderate group's greatest functional communication gains occurred for >= 6 SLT-days/week.",
+     "verdict": "draft"
+    },
+    "normalizations": [
+     {
+      "action": "not_transcribed",
+      "field": "sample.n",
+      "original": 533,
+      "reason": "Not supported by selected quotations"
+     }
+    ],
+    "paper_complete": false,
+    "pending_details": [
+     "Sample size requires source confirmation; it has not been transcribed.",
+     "Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.",
+     "Recovery phase is not classified; use the reported timing words.",
+     "Evidence-strength rating is a conservative draft placeholder pending human review.",
+     "Specific sample size for the moderate-severe functional communication frequency analysis is not transcribed in the provided source window, though P5-S1-C7 mentions 533 IPD for the overall functional communication outcome.",
+     "Exact confidence intervals or p-values for the 4 days/week comparison in the moderate-severe group are not transcribed."
+    ],
+    "profile": "core",
+    "remaining": [
+     "Human PDF review and approval",
+     "Pending metadata enrichment",
+     "Main Results, figures and tables completeness check"
+    ],
+    "scope": "Independent model text review of core meaning; not human approval or complete PDF verification",
+    "visual_prose_readings": {
+     "P5-S1-C7": {
+      "anchor_text": "We dichoto-\nmized IPD based on key demographic and clinical data; \nmales and females, median age (working age ⩽ 65 years \nand older > 65 years; rehabilitation timing after aphasia \nonset (early ⩽ 3 months and late > 3 months); moderate–\nsevere and mild–moderate groups based on the overall \nmedian language modality score.\nWe considered clustering by dataset distinguishing IPD \nfrom dataset-based interactions.15,21 Where > 20% of a \ndataset variable was missing, we excluded it from that net-\nwork analysis. Patterns of loss were checked; we compared \nmissing data to demographic and other variables using the \nt-test or Mann–Whitney U test. In the absence of evidence \nof influence, we studied the data missing at random. We \nexcluded any data not missing at random. For risk of bias \nand heterogeneity checking, see Supplemental Material B.\nResults\nFiltering by available demographic, language, intervention \ndata, and time points, 959 IPD (25 RCTs; Supplemental \nMaterial C to F) informed a prespecified IPD subgroup net-\nwork meta-analysis of therapy regimen and language out-\ncomes: overall-language ability (WAB-AQ 482 IPD; 11 \nRCTs); functional communication (AAT-SSC 533 IPD; 14 \nRCTs); and auditory comprehension (AAT-TT 550 IPD; 16 \nRCTs). Participants experienced predominantly left hemi-\nsphere (683 IPD; 97.7%); ischemic first strokes (685 IPD; \n88.9%) with English predominant across languages repre-",
+      "binding": {
+       "anchor_sha256": "6de35c02a64a2a8972a70da0c0df730f7fc5ed0aa71541242045e7b771e8a4b7",
+       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
+       "exclusions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+       "host": "http://localhost:11434",
+       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
+       "model_digests": [
+        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+       ],
+       "models": [
+        "gemma4:31b",
+        "qwen3.8:27b"
+       ],
+       "page": 5,
+       "pdf_sha256": "e949dbbd260ec0b118b5f7b73f911fb02f061b9e14e4b1cc7810746cb96f4f3b",
+       "source_id": "P5-S1-C7",
+       "text_layer_sha256": "888608cc4fa778adaa7e2f2ceac20183a778d7995d811171a34d1ae71d013fed",
+       "version": "prose-images-v14"
+      },
+      "excluded_fragments": [],
+      "image_sha256": "0af4a94d5fe13413a90b64ea20f733e6a0102bc93b2b9d1d74b028b44480a4a3",
+      "original_text": "We dichoto-\nmized IPD based on key demographic and clinical data; \nmales and females, median age (working age ⩽ 65 years \nand older > 65 years; rehabilitation timing after aphasia \nonset (early ⩽ 3 months and late > 3 months); moderate–\nsevere and mild–moderate groups based on the overall \nmedian language modality score.\nWe considered clustering by dataset distinguishing IPD \nfrom dataset-based interactions.15,21 Where > 20% of a \ndataset variable was missing, we excluded it from that net-\nwork analysis. Patterns of loss were checked; we compared \nmissing data to demographic and other variables using the \nt-test or Mann–Whitney U test. In the absence of evidence \nof influence, we studied the data missing at random. We \nexcluded any data not missing at random. For risk of bias \nand heterogeneity checking, see Supplemental Material B.\nResults\nFiltering by available demographic, language, intervention \ndata, and time points, 959 IPD (25 RCTs; Supplemental \nMaterial C to F) informed a prespecified IPD subgroup net-\nwork meta-analysis of therapy regimen and language out-\ncomes: overall-language ability (WAB-AQ 482 IPD; 11 \nRCTs); functional communication (AAT-SSC 533 IPD; 14 \nRCTs); and auditory comprehension (AAT-TT 550 IPD; 16 \nRCTs). Participants experienced predominantly left hemi-\nsphere (683 IPD; 97.7%); ischemic first strokes (685 IPD; \n88.9%) with English predominant across languages repre-\n",
+      "status": "held"
+     }
+    }
+   },
+   "source_id": "slt_frequency_moderate_severe_aphasia",
+   "source_kind": "predictor",
+   "source_passages": [
+    {
+     "page": 8,
+     "quote": "When SLT was 4 days/week, participants with \nmoderate–severe aphasia experienced the greatest overall-\nlanguage, auditory comprehension, and functional commu-\nnication gains.",
+     "section": "Results - Aphasia severity and language rehabilitation",
+     "supports": "claim"
+    },
+    {
+     "page": 7,
+     "quote": "Severe–moderate aphasia | 4 | 1.0 [0.5, 1.5] | IPD 55 (2)",
+     "section": "Table 1",
+     "supports": "statistics"
+    },
+    {
+     "page": 5,
+     "quote": "We included prespecified potential confounders in the \nbase model (age, sex, aphasia severity, and time post-onset)",
+     "section": "Methods - IPD network meta-analysis",
+     "supports": "confounders"
+    }
+   ],
+   "source_path": "predictors/slt_frequency_moderate_severe_aphasia.md",
+   "source_status": "approved",
+   "stages": [],
+   "stat_effect_size": null,
+   "stat_threshold": "MD 1.0 [95% CI 0.5, 1.5]",
+   "statistics": {
+    "threshold": "MD 1.0 [95% CI 0.5, 1.5]"
+   },
+   "strength": "weak",
+   "target": "functional_communication",
+   "target_audit": {
+    "audited_on": "2026-11-25",
+    "category": "behaviour_or_language_construct",
+    "original_target": "functional_communication",
+    "reason": "Label names a behaviour or language construct; its exact operational definition and measurement still need source review.",
+    "scope": "Published metadata and linked excerpts; no new model pass or human approval",
+    "status": "behaviour_label_present"
+   },
+   "target_kind": "impairment",
+   "therapy": {
+    "id": "slt",
+    "name": "speech and language therapy"
+   },
+   "time_post_onset": "from baseline to first post-intervention follow-up"
+  },
+  {
+   "author_limitations": [
     "unable to account for spontaneous recovery",
     "several potentially important covariates were inconsistently available across datasets"
    ],
@@ -12604,14 +13907,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "RELEASE RCT auditory-comprehension subgroup",
     "n": 243,
@@ -12745,7 +14047,7 @@
    },
    "lm_analysis": "univariate",
    "lm_correction": "not_reported",
-   "lm_n": 48.0,
+   "lm_n": 48,
    "lm_orientation": null,
    "lm_source": "inferred",
    "lm_volume_correction": "not_reported",
@@ -13077,14 +14379,13 @@
    },
    "relationship": "correlational",
    "review": {
-    "extractor": "model:gemma4:31b",
-    "reviewed_on": "2026-12-07",
-    "reviewer": "model:qwen3.8:27b",
+    "reviewed_on": "2026-12-08",
+    "reviewer": "human:Michele",
     "tier": "A"
    },
-   "review_kind": "model",
+   "review_kind": "human",
    "review_tier": "A",
-   "reviewer": "model:qwen3.8:27b",
+   "reviewer": "human:Michele",
    "sample": {
     "cohort": "AphasiaBank",
     "n": 247,
@@ -15575,6 +16876,24 @@
      "middle_frontal_gyrus"
     ]
    },
+   "brocas_area": {
+    "basis": "Akkad2023 computes lesion load within BA44/45 (p5) and names Broca's area as pars triangularis and pars opercularis (p7); Bates2003 uses an a priori anatomical Broca ROI. Left by sample. Gyral parcels approximate the Brodmann areas, not the study masks.",
+    "review": true,
+    "side": "left",
+    "units": [
+     "ifg_pars_opercularis",
+     "ifg_pars_triangularis"
+    ]
+   },
+   "brocas_area_executive_function": {
+    "basis": "Same BA44/45 lesion-load ROI and source sentence as brocas_area (Akkad2023 p5); separate entry only because the outcome differs (queued for governed consolidation in Option 2).",
+    "review": true,
+    "side": "left",
+    "units": [
+     "ifg_pars_opercularis",
+     "ifg_pars_triangularis"
+    ]
+   },
    "corpus_callosum": {
     "basis": "Only the callosal forceps are labelled in JHU (units.yaml, forceps).",
     "review": true,
@@ -15847,6 +17166,14 @@
     "side": "left",
     "units": [
      "parietal_operculum"
+    ]
+   },
+   "left_parietal_phonology_cluster": {
+    "basis": "Akkad2023 Table 3, single peak in left superior parietal lobe (-34 -54 58), 175 voxels, Harvard-Oxford labels. Intraparietal sulcus has no label; inferior parietal extent is prose only and not mapped.",
+    "review": true,
+    "side": "left",
+    "units": [
+     "superior_parietal_lobule"
     ]
    },
    "left_planum_temporale": {
@@ -16148,6 +17475,16 @@
      "uncinate_fasciculus"
     ]
    },
+   "lifc_executive_cluster": {
+    "basis": "Akkad2023 Table 3, one 1563-voxel cluster with Harvard-Oxford peaks in left IFG pars triangularis, pars orbitalis and middle frontal gyrus (DLPFC). Association weakened when lesion volume was covaried (p6).",
+    "review": true,
+    "side": "left",
+    "units": [
+     "ifg_pars_triangularis",
+     "ifg_pars_orbitalis",
+     "middle_frontal_gyrus"
+    ]
+   },
    "right_anterior_middle_temporal_gyrus": {
     "basis": "Same structure, right hemisphere.",
     "side": "right",
@@ -16251,12 +17588,41 @@
      "precentral_gyrus"
     ]
    },
+   "semantic_factor_cluster": {
+    "basis": "Akkad2023 Table 3, Harvard-Oxford peaks in superior/middle temporal pole (209 voxels) and superior/middle temporal gyrus (2343 voxels). Anterior/posterior divisions not stated, so whole STG and MTG are used; insula extent is prose only and not mapped.",
+    "review": true,
+    "side": "left",
+    "units": [
+     "temporal_pole",
+     "stg_anterior",
+     "stg_posterior",
+     "mtg_anterior",
+     "mtg_posterior"
+    ]
+   },
    "superior_tip_precentral_gyrus_insula": {
     "basis": "Hillis2004 names the superior tip of the left precentral gyrus of the insula, explicitly referring to the previously reported apraxia region. Inherits the existing whole-insula approximation; the superior tip is not separately labelled.",
     "review": true,
     "side": "left",
     "units": [
      "insula"
+    ]
+   },
+   "verb_comprehension_cluster": {
+    "basis": "Alyahya2018NounVerb Table 5, verb-over-noun comprehension contrast, 1347 voxels, Harvard-Oxford peaks in left postcentral gyrus and anterior supramarginal gyrus. Anterior arcuate label describes a T1 cluster and is not mapped.",
+    "review": true,
+    "side": "left",
+    "units": [
+     "postcentral_gyrus",
+     "smg_anterior"
+    ]
+   },
+   "verbal_working_memory_cluster": {
+    "basis": "Akkad2023 Table 3, 5262-voxel cluster; cortical peak in left posterior STG (Harvard-Oxford). SLF and posterior thalamic radiation peaks are not mapped (authors note scans were not optimised for white matter).",
+    "review": true,
+    "side": "left",
+    "units": [
+     "stg_posterior"
     ]
    }
   },
@@ -16834,7 +18200,15 @@
    "left_perisylvian_network": "A network, not a single anatomical structure.",
    "left_posterior_middle_temporal_white_matter": "White matter under the posterior middle temporal gyrus; no tract label.",
    "left_posterior_temporal_bottleneck": "As left_frontal_white_matter_bottleneck.",
-   "posterior_bottleneck_cluster": "Study-defined posterior white-matter bottleneck; whole tract labels do not reproduce the convergence region. Requires the source ROI mask or a separately reviewed spatial definition."
+   "naming_vs_comprehension_cluster": "Alyahya2018NounVerb study-defined contrast cluster across parietal, temporal and frontal cortex (11,607 + 441 voxels, seven peaks). Requires the source cluster mask or a separately reviewed spatial definition, not the union of whole structures.",
+   "noun_verb_comprehension_accuracy": "Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool.",
+   "noun_verb_comprehension_network": "Alyahya2018NounVerb overlap of two whole-brain maps across temporo-parietal, occipito-temporal and precuneus tissue (Dice 0.43); a network, not a single anatomical structure.",
+   "noun_verb_naming_error_type": "Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool.",
+   "noun_verb_naming_overlap": "Alyahya2018NounVerb overlap of two whole-brain maps from angular gyrus to temporal pole with white matter (Dice 0.77); a network, not a single anatomical structure.",
+   "posterior_bottleneck_cluster": "Study-defined posterior white-matter bottleneck; whole tract labels do not reproduce the convergence region. Requires the source ROI mask or a separately reviewed spatial definition.",
+   "posterior_superior_temporal_lobe_ifg_pars_triangularis": "Adezati2022 p4 mass-univariate VLSM cluster (4142 voxels across posterior superior temporal lobe and a smaller IFG pars triangularis cluster) is described in prose and Fig. 2 only, with no peak coordinate table. Requires the source cluster mask or a separately reviewed spatial definition.",
+   "sentence_comprehension_sccan_cluster": "Adezati2022 p4 sparse multivariate SCCAN solution spanning posterior superior temporal cortex, IFG pars triangularis and corona radiata, described in prose and Fig. 2 only with no peak table (same sample and outcome as the VLSM entry). Requires the source spatial map rather than a union of whole structures.",
+   "word_class_comprehension": "Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool."
   }
  },
  "portal": {
@@ -21010,12 +22384,15 @@
     ],
     "id": "C0110",
     "kb": {
-     "approved_findings": 0,
+     "approved_findings": 2,
      "draft_rejected": 0,
      "drafts": 6,
-     "entries": [],
+     "entries": [
+      "predictors/fluency_comprehension_map_correlation",
+      "regions/brocas_area"
+     ],
      "pdf": false,
-     "state": "in_review",
+     "state": "in_kb",
      "tag": "seed"
     },
     "key": "@Bates2003",
@@ -21701,12 +23078,15 @@
     "id": "C0127",
     "journal": "International journal of stroke : official journal of the International Stroke Society",
     "kb": {
-     "approved_findings": 0,
+     "approved_findings": 2,
      "draft_rejected": 0,
      "drafts": 35,
-     "entries": [],
+     "entries": [
+      "predictors/slt_dosage_auditory_comprehension",
+      "predictors/slt_frequency_moderate_severe_aphasia"
+     ],
      "pdf": false,
-     "state": "in_review",
+     "state": "in_kb",
      "tag": "seed"
     },
     "key": "@Brady2022",
@@ -29435,7 +30815,7 @@
     "suggested": []
    },
    {
-    "approved_findings": 11,
+    "approved_findings": 13,
     "areas": [],
     "candidates": [
      "C0003",
@@ -29495,7 +30875,7 @@
     ],
     "found": 6056,
     "id": "q2_therapy_response",
-    "in_kb": 3,
+    "in_kb": 4,
     "included": 42,
     "kind": null,
     "need": null,
@@ -29612,7 +30992,7 @@
     "suggested": []
    },
    {
-    "approved_findings": 1,
+    "approved_findings": 3,
     "areas": [],
     "candidates": [
      "C0039",
@@ -29636,7 +31016,7 @@
     ],
     "found": 3963,
     "id": "q4_synthesis",
-    "in_kb": 1,
+    "in_kb": 2,
     "included": 17,
     "kind": null,
     "need": null,
@@ -29708,11 +31088,11 @@
     }
    },
    "included": {
-    "approvedFindings": 22,
+    "approvedFindings": 26,
     "kb": {
      "awaiting_extraction": 18,
-     "in_kb": 10,
-     "in_review": 137,
+     "in_kb": 12,
+     "in_review": 135,
      "no_pdf": 0,
      "not_registered": 0,
      "refused": 0,
@@ -30382,6 +31762,150 @@
     "run_by": "michele",
     "sha256": "09bc491eec8b38d703387906f6674d198703a7d888394dd8e3f7401e1cbd2b35",
     "strategy": "q2c_therapy_response_patient_factors"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 4502,
+    "id": "monthly-48493993716-q1_lesion_impairment",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab])",
+    "retrieved": 0,
+    "strategy": "q1_lesion_impairment"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 2167,
+    "id": "monthly-48493993716-q1b_language_lesion_mapping",
+    "query": "(alexi*[tiab] OR dyslexi*[tiab] OR agraphi*[tiab] OR dysgraphi*[tiab] OR agrammati*[tiab] OR paraphasi*[tiab] OR \"language comprehension\"[tiab] OR \"speech comprehension\"[tiab] OR \"sentence comprehension\"[tiab] OR \"auditory comprehension\"[tiab] OR \"verbal fluency\"[tiab] OR \"speech fluency\"[tiab] OR \"speech production\"[tiab] OR naming[tiab] OR \"semantic processing\"[tiab] OR \"semantic cognition\"[tiab] OR \"phonological processing\"[tiab] OR \"speech perception\"[tiab] OR \"Language\"[Mesh] OR \"Speech\"[Mesh] OR language[tiab] OR prosod*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"symptom mapping\"[tiab] OR VLSM[tiab] OR \"voxel-based lesion*\"[tiab] OR \"lesion-symptom\"[tiab] OR \"lesion symptom\"[tiab] OR \"lesion-behavio*\"[tiab] OR \"lesion-deficit\"[tiab] OR \"lesion mapping\"[tiab] OR \"lesion analys*\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion load\"[tiab] OR \"lesion stud*\"[tiab] OR \"lesion pattern*\"[tiab] OR \"lesion-based\"[tiab] OR disconnect*[tiab] OR tractograph*[tiab] OR \"white matter\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel based\"[tiab] OR \"lesion loci\"[tiab] OR \"lesion locus\"[tiab])",
+    "retrieved": 0,
+    "strategy": "q1b_language_lesion_mapping"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1054,
+    "id": "monthly-48493993716-q1c_cognition_prosody_lesion",
+    "query": "(((\"Cognition\"[Mesh] OR \"Cognitive Dysfunction\"[Mesh] OR \"Executive Function\"[Mesh] OR cogniti*[tiab] OR executive[tiab] OR \"working memory\"[tiab] OR \"short-term memory\"[tiab] OR \"cognitive control\"[tiab] OR \"processing speed\"[tiab] OR \"decision making\"[tiab] OR \"problem solving\"[tiab] OR reasoning[tiab] OR \"attentional control\"[tiab] OR prosod*[tiab] OR \"emotion recognition\"[tiab]) AND (\"symptom mapping\"[tiab] OR VLSM[tiab] OR \"voxel-based lesion*\"[tiab] OR \"voxel-wise lesion*\"[tiab] OR \"lesion-symptom\"[tiab] OR \"lesion symptom\"[tiab] OR \"lesion-behavio*\"[tiab] OR \"lesion-deficit\"[tiab] OR \"lesion mapping\"[tiab] OR \"lesion analys*\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion loci\"[tiab] OR \"lesion locus\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion load\"[tiab] OR \"lesion network mapping\"[tiab] OR \"strategic infarct*\"[tiab] OR \"infarct location*\"[tiab] OR disconnectom*[tiab] OR \"lesion-based\"[tiab] OR \"lesion pattern*\"[tiab])) OR ((prosod*[tiab] OR aprosodi*[tiab] OR \"emotion recognition\"[tiab] OR \"tone of voice\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab]))) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab])",
+    "retrieved": 0,
+    "strategy": "q1c_cognition_prosody_lesion"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1404,
+    "id": "monthly-48493993716-q2b_therapy_response_neural",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"Transcranial Direct Current Stimulation\"[Mesh] OR \"Transcranial Magnetic Stimulation\"[Mesh] OR therap*[tiab] OR treatment*[tiab] OR rehabilit*[tiab] OR intervention*[tiab] OR training[tiab] OR tDCS[tiab] OR rTMS[tiab] OR \"brain stimulation\"[tiab] OR pharmacotherap*[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion volume\"[tiab] OR \"lesion size\"[tiab] OR \"lesion mapping\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR DTI[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR connectivity[tiab] OR \"neural correlate*\"[tiab] OR fMRI[tiab] OR \"functional MRI\"[tiab] OR \"functional magnetic\"[tiab] OR perfusion[tiab] OR neuroimaging[tiab] OR \"Neuronal Plasticity\"[Mesh]) AND ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) OR (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"aphasia therapy\"[tiab] OR \"aphasia treatment\"[tiab] OR \"aphasia rehabilitation\"[tiab]))",
+    "retrieved": 0,
+    "strategy": "q2b_therapy_response_neural"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1152,
+    "id": "monthly-48493993716-q2c_therapy_response_patient_factors",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"Transcranial Direct Current Stimulation\"[Mesh] OR \"Transcranial Magnetic Stimulation\"[Mesh] OR therap*[tiab] OR treatment*[tiab] OR rehabilit*[tiab] OR intervention*[tiab] OR training[tiab] OR tDCS[tiab] OR rTMS[tiab] OR \"brain stimulation\"[tiab] OR pharmacotherap*[tiab]) AND (respond*[tiab] OR responder*[tiab] OR \"treatment response\"[tiab] OR \"response to treatment\"[tiab] OR \"response to therapy\"[tiab] OR \"treatment outcome*\"[tiab] OR \"treatment-induced\"[tiab] OR \"treatment gains\"[tiab] OR \"therapy gains\"[tiab] OR generali*[tiab] OR \"treatment effect*\"[tiab] OR improvement*[tiab] OR gain*[tiab] OR benefit*[tiab] OR \"therapy outcome*\"[tiab] OR \"treatment success\"[tiab] OR \"therapy success\"[tiab]) AND (\"Prognosis\"[Mesh] OR predict*[tiab] OR prognos*[tiab] OR moderat*[tiab] OR determinant*[tiab] OR \"individual differences\"[tiab] OR \"individual variability\"[tiab] OR \"patient characteristics\"[tiab] OR \"patient factors\"[tiab] OR \"patient-related\"[tiab] OR \"baseline characteristics\"[tiab] OR \"baseline severity\"[tiab] OR \"factors associated\"[tiab] OR responsiveness[tiab] OR \"who benefit*\"[tiab] OR \"who respond*\"[tiab]) AND ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) OR (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"aphasia therapy\"[tiab] OR \"aphasia treatment\"[tiab] OR \"aphasia rehabilitation\"[tiab]))",
+    "retrieved": 0,
+    "strategy": "q2c_therapy_response_patient_factors"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 2064,
+    "id": "monthly-48493993716-q3_predictor_outcome",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Prognosis\"[Mesh] OR \"Recovery of Function\"[Mesh] OR \"Longitudinal Studies\"[Mesh] OR predict*[tiab] OR prognos*[tiab] OR recover*[tiab] OR longitudinal[tiab] OR determinant*[tiab] OR \"risk factor*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab])",
+    "retrieved": 0,
+    "strategy": "q3_predictor_outcome"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1730,
+    "id": "monthly-48493993716-q4_synthesis",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND ((\"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR meta-analy*[tiab] OR \"scoping review\"[tiab]) OR ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab]) AND (\"Review\"[pt])))",
+    "retrieved": 0,
+    "strategy": "q4_synthesis"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 929,
+    "id": "monthly-48493993716-q5_recruitment_meta",
+    "query": "(\"Language\"[Mesh] OR language[tiab] OR naming[tiab] OR semantic*[tiab] OR phonolog*[tiab] OR syntax[tiab] OR syntactic[tiab] OR \"speech production\"[tiab] OR \"sentence comprehension\"[tiab] OR \"word production\"[tiab] OR reading[tiab]) AND (\"Meta-Analysis\"[pt] OR meta-analy*[tiab] OR \"activation likelihood\"[tiab] OR \"coordinate-based\"[tiab] OR MKDA[tiab]) AND (\"Magnetic Resonance Imaging\"[Mesh] OR fMRI[tiab] OR \"functional magnetic resonance\"[tiab] OR \"positron emission\"[tiab] OR neuroimaging[tiab])",
+    "retrieved": 0,
+    "strategy": "q5_recruitment_meta"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 4502,
+    "id": "monthly-48484000511-q1_lesion_impairment",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab])",
+    "retrieved": 0,
+    "strategy": "q1_lesion_impairment"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 2167,
+    "id": "monthly-48484000511-q1b_language_lesion_mapping",
+    "query": "(alexi*[tiab] OR dyslexi*[tiab] OR agraphi*[tiab] OR dysgraphi*[tiab] OR agrammati*[tiab] OR paraphasi*[tiab] OR \"language comprehension\"[tiab] OR \"speech comprehension\"[tiab] OR \"sentence comprehension\"[tiab] OR \"auditory comprehension\"[tiab] OR \"verbal fluency\"[tiab] OR \"speech fluency\"[tiab] OR \"speech production\"[tiab] OR naming[tiab] OR \"semantic processing\"[tiab] OR \"semantic cognition\"[tiab] OR \"phonological processing\"[tiab] OR \"speech perception\"[tiab] OR \"Language\"[Mesh] OR \"Speech\"[Mesh] OR language[tiab] OR prosod*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"symptom mapping\"[tiab] OR VLSM[tiab] OR \"voxel-based lesion*\"[tiab] OR \"lesion-symptom\"[tiab] OR \"lesion symptom\"[tiab] OR \"lesion-behavio*\"[tiab] OR \"lesion-deficit\"[tiab] OR \"lesion mapping\"[tiab] OR \"lesion analys*\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion load\"[tiab] OR \"lesion stud*\"[tiab] OR \"lesion pattern*\"[tiab] OR \"lesion-based\"[tiab] OR disconnect*[tiab] OR tractograph*[tiab] OR \"white matter\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel based\"[tiab] OR \"lesion loci\"[tiab] OR \"lesion locus\"[tiab])",
+    "retrieved": 0,
+    "strategy": "q1b_language_lesion_mapping"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1054,
+    "id": "monthly-48484000511-q1c_cognition_prosody_lesion",
+    "query": "(((\"Cognition\"[Mesh] OR \"Cognitive Dysfunction\"[Mesh] OR \"Executive Function\"[Mesh] OR cogniti*[tiab] OR executive[tiab] OR \"working memory\"[tiab] OR \"short-term memory\"[tiab] OR \"cognitive control\"[tiab] OR \"processing speed\"[tiab] OR \"decision making\"[tiab] OR \"problem solving\"[tiab] OR reasoning[tiab] OR \"attentional control\"[tiab] OR prosod*[tiab] OR \"emotion recognition\"[tiab]) AND (\"symptom mapping\"[tiab] OR VLSM[tiab] OR \"voxel-based lesion*\"[tiab] OR \"voxel-wise lesion*\"[tiab] OR \"lesion-symptom\"[tiab] OR \"lesion symptom\"[tiab] OR \"lesion-behavio*\"[tiab] OR \"lesion-deficit\"[tiab] OR \"lesion mapping\"[tiab] OR \"lesion analys*\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion loci\"[tiab] OR \"lesion locus\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion load\"[tiab] OR \"lesion network mapping\"[tiab] OR \"strategic infarct*\"[tiab] OR \"infarct location*\"[tiab] OR disconnectom*[tiab] OR \"lesion-based\"[tiab] OR \"lesion pattern*\"[tiab])) OR ((prosod*[tiab] OR aprosodi*[tiab] OR \"emotion recognition\"[tiab] OR \"tone of voice\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab]))) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab])",
+    "retrieved": 0,
+    "strategy": "q1c_cognition_prosody_lesion"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1404,
+    "id": "monthly-48484000511-q2b_therapy_response_neural",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"Transcranial Direct Current Stimulation\"[Mesh] OR \"Transcranial Magnetic Stimulation\"[Mesh] OR therap*[tiab] OR treatment*[tiab] OR rehabilit*[tiab] OR intervention*[tiab] OR training[tiab] OR tDCS[tiab] OR rTMS[tiab] OR \"brain stimulation\"[tiab] OR pharmacotherap*[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR \"lesion location*\"[tiab] OR \"lesion site*\"[tiab] OR \"lesion volume\"[tiab] OR \"lesion size\"[tiab] OR \"lesion mapping\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR DTI[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR connectivity[tiab] OR \"neural correlate*\"[tiab] OR fMRI[tiab] OR \"functional MRI\"[tiab] OR \"functional magnetic\"[tiab] OR perfusion[tiab] OR neuroimaging[tiab] OR \"Neuronal Plasticity\"[Mesh]) AND ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) OR (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"aphasia therapy\"[tiab] OR \"aphasia treatment\"[tiab] OR \"aphasia rehabilitation\"[tiab]))",
+    "retrieved": 0,
+    "strategy": "q2b_therapy_response_neural"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1152,
+    "id": "monthly-48484000511-q2c_therapy_response_patient_factors",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"Transcranial Direct Current Stimulation\"[Mesh] OR \"Transcranial Magnetic Stimulation\"[Mesh] OR therap*[tiab] OR treatment*[tiab] OR rehabilit*[tiab] OR intervention*[tiab] OR training[tiab] OR tDCS[tiab] OR rTMS[tiab] OR \"brain stimulation\"[tiab] OR pharmacotherap*[tiab]) AND (respond*[tiab] OR responder*[tiab] OR \"treatment response\"[tiab] OR \"response to treatment\"[tiab] OR \"response to therapy\"[tiab] OR \"treatment outcome*\"[tiab] OR \"treatment-induced\"[tiab] OR \"treatment gains\"[tiab] OR \"therapy gains\"[tiab] OR generali*[tiab] OR \"treatment effect*\"[tiab] OR improvement*[tiab] OR gain*[tiab] OR benefit*[tiab] OR \"therapy outcome*\"[tiab] OR \"treatment success\"[tiab] OR \"therapy success\"[tiab]) AND (\"Prognosis\"[Mesh] OR predict*[tiab] OR prognos*[tiab] OR moderat*[tiab] OR determinant*[tiab] OR \"individual differences\"[tiab] OR \"individual variability\"[tiab] OR \"patient characteristics\"[tiab] OR \"patient factors\"[tiab] OR \"patient-related\"[tiab] OR \"baseline characteristics\"[tiab] OR \"baseline severity\"[tiab] OR \"factors associated\"[tiab] OR responsiveness[tiab] OR \"who benefit*\"[tiab] OR \"who respond*\"[tiab]) AND ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) OR (\"Language Therapy\"[Mesh] OR \"Speech Therapy\"[Mesh] OR \"aphasia therapy\"[tiab] OR \"aphasia treatment\"[tiab] OR \"aphasia rehabilitation\"[tiab]))",
+    "retrieved": 0,
+    "strategy": "q2c_therapy_response_patient_factors"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 2064,
+    "id": "monthly-48484000511-q3_predictor_outcome",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND (\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Prognosis\"[Mesh] OR \"Recovery of Function\"[Mesh] OR \"Longitudinal Studies\"[Mesh] OR predict*[tiab] OR prognos*[tiab] OR recover*[tiab] OR longitudinal[tiab] OR determinant*[tiab] OR \"risk factor*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab])",
+    "retrieved": 0,
+    "strategy": "q3_predictor_outcome"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 1730,
+    "id": "monthly-48484000511-q4_synthesis",
+    "query": "(\"Aphasia\"[Mesh] OR aphasi*[tiab] OR dysphasi*[tiab] OR anomi*[tiab] OR \"word finding\"[tiab] OR \"word retrieval\"[tiab] OR \"naming impairment*\"[tiab] OR \"naming deficit*\"[tiab] OR \"language impairment*\"[tiab] OR \"language deficit*\"[tiab] OR \"language disorder*\"[tiab] OR \"apraxia of speech\"[tiab] OR \"Dysarthria\"[Mesh] OR dysarthri*[tiab]) AND ((\"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR meta-analy*[tiab] OR \"scoping review\"[tiab]) OR ((\"Stroke\"[Mesh] OR \"Brain Infarction\"[Mesh] OR \"Intracranial Hemorrhages\"[Mesh] OR stroke*[tiab] OR poststroke[tiab] OR cerebrovascular[tiab] OR infarct*[tiab] OR \"intracerebral hemorrhage\"[tiab] OR \"intracerebral haemorrhage\"[tiab] OR \"brain damage*\"[tiab] OR \"brain-damaged\"[tiab] OR \"hemisphere damage*\"[tiab] OR \"left hemisphere lesion*\"[tiab] OR \"focal damage\"[tiab] OR \"focal lesion*\"[tiab]) AND (\"Brain Mapping\"[Mesh] OR \"Magnetic Resonance Imaging\"[Mesh] OR \"Diffusion Tensor Imaging\"[Mesh] OR \"Tomography, X-Ray Computed\"[Mesh] OR lesion*[tiab] OR \"symptom mapping\"[tiab] OR \"voxel-based\"[tiab] OR \"voxel-wise\"[tiab] OR VLSM[tiab] OR \"lesion load\"[tiab] OR tractograph*[tiab] OR \"diffusion tensor\"[tiab] OR \"white matter\"[tiab] OR fascicul*[tiab] OR disconnect*[tiab] OR connectom*[tiab] OR \"neural correlate*\"[tiab] OR neuroanatom*[tiab] OR \"brain region*\"[tiab] OR cortical[tiab] OR subcortical[tiab] OR MRI[tiab] OR fMRI[tiab] OR perfusion[tiab] OR hypoperfusion[tiab] OR \"Neuronal Plasticity\"[Mesh] OR reorgani*[tiab]) AND (\"Review\"[pt])))",
+    "retrieved": 0,
+    "strategy": "q4_synthesis"
+   },
+   {
+    "database": "pubmed",
+    "date": "2026-12-10",
+    "hits": 929,
+    "id": "monthly-48484000511-q5_recruitment_meta",
+    "query": "(\"Language\"[Mesh] OR language[tiab] OR naming[tiab] OR semantic*[tiab] OR phonolog*[tiab] OR syntax[tiab] OR syntactic[tiab] OR \"speech production\"[tiab] OR \"sentence comprehension\"[tiab] OR \"word production\"[tiab] OR reading[tiab]) AND (\"Meta-Analysis\"[pt] OR meta-analy*[tiab] OR \"activation likelihood\"[tiab] OR \"coordinate-based\"[tiab] OR MKDA[tiab]) AND (\"Magnetic Resonance Imaging\"[Mesh] OR fMRI[tiab] OR \"functional magnetic resonance\"[tiab] OR \"positron emission\"[tiab] OR neuroimaging[tiab])",
+    "retrieved": 0,
+    "strategy": "q5_recruitment_meta"
    }
   ],
   "sourceKinds": {
@@ -30405,19 +31929,19 @@
   }
  },
  "version": {
-  "commit": "322456c",
-  "contentDigest": "d00a4cb78b240b0d",
-  "date": "2026-12-07",
+  "commit": "d40393f",
+  "contentDigest": "32fe96651919bc90",
+  "date": "2026-12-10",
   "entries": {
    "impairments": 18,
-   "predictors": 21,
+   "predictors": 24,
    "regions": 35,
    "therapies": 0
   },
-  "exportedOn": "2026-12-07",
-  "findings": 38,
-  "findingsReviewed": 26,
-  "papers": 11,
+  "exportedOn": "2026-12-11",
+  "findings": 42,
+  "findingsReviewed": 40,
+  "papers": 13,
   "statuses": [
    "approved"
   ]
