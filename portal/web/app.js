@@ -42,7 +42,7 @@ import { rankChapterPapers, chapterTopics } from './review-priority.js';
 import { loadChapterDrafts } from './chapter-drafts.js?v=annotated-sources-1';
 import { pdfScrollTarget } from './pdf-navigation.js';
 import { loadExportText } from './load-export.js';
-import { openAccessNote } from './open-access.js';
+import { openAccessNote, loadAvailablePdfs } from './open-access.js';
 import {createDysphagiaReview} from './dysphagia-review.js';
 import {instrumentalLabels} from './dysphagia-priority.js';
 const DYSPHAGIA=document.documentElement.dataset.chapter==='dysphagia';
@@ -51,10 +51,30 @@ const rankPapers=(drafts,titles,order,topic)=>rankChapterPapers(drafts,titles,or
 const dysphagia=DYSPHAGIA?createDysphagiaReview(api):null;
 
 const oaPdfs=new Map();
-function oaNote(id){return openAccessNote(id,pdf=>{
-  const previous=oaPdfs.get(id);oaPdfs.set(id,pdf);
-  if(!previous && document.querySelector('.review-layout.ft')?.dataset.id===id)render({preserveScroll:true});
-});}
+const oaRequests=new Map();
+function oaNote(id,onChange){
+  const request=Symbol();
+  oaRequests.set(id,request);
+  return openAccessNote(id,pdf=>{
+    if(oaRequests.get(id)!==request)return;
+    const previous=oaPdfs.has(id);
+    if(pdf)oaPdfs.set(id,pdf);else oaPdfs.delete(id);
+    if(previous!==Boolean(pdf)){
+      onChange?.();
+      if(document.querySelector('.review-layout.ft')?.dataset.id===id)render({preserveScroll:true});
+    }
+  });
+}
+async function loadOaPdfs(){
+  if(!await loadAvailablePdfs(api,oaPdfs)){
+    // Per-paper checks still work while the bulk list is unavailable.
+    window.setTimeout(async()=>{
+      if(await loadAvailablePdfs(api,oaPdfs) && ['screen','pdfs'].includes(parseRoute()[0])){
+        render({preserveScroll:true});
+      }
+    },30000);
+  }
+}
 
 const state = { me: null, manifest: null, kb: null, bindings: {}, bindingProblem: '', screening: null, screeningIndex: [], mine: { inbox: [], applied: [] }, uploads: [], uploadsOk: false, pdfjs: null, zoom: 1, sel: null, docs: new Map() };
 const MAX_UPLOAD = 60 * 1024 * 1024;
@@ -96,7 +116,7 @@ async function api(path, init) {
 async function sendAll(records) {
   if (!records.length) return { files: [] };
   if(DYSPHAGIA){
-    if(records.every(r=>r.kind==='screen')){const out=await dysphagia.send(records);state.oaWarning=out.oaWarning||'';for(const r of records)if(r.decision==='exclude')oaPdfs.delete(r.id);return out;}
+    if(records.every(r=>r.kind==='screen')){const out=await dysphagia.send(records);state.oaWarning=out.oaWarning||'';for(const r of records)if(r.decision==='exclude'){oaRequests.delete(r.id);oaPdfs.delete(r.id);}return out;}
     const draft=state.draft;if(!draft||records.some(r=>r.id!==draft.path))throw new Error('Open the current finding before saving.');
     const previous=state.chapterReviews[draft.path];
     const sourceOnly=records.every(r=>r.kind==='resolve');
@@ -106,7 +126,7 @@ async function sendAll(records) {
   }
   const out = await api('reviews', { method: 'POST', body: JSON.stringify({ records }) });
   state.oaWarning=out.oaWarning||out.coverageWarning||'';
-  for(const r of records)if(r.kind==='screen'&&r.decision==='exclude')oaPdfs.delete(r.id);
+  for(const r of records)if(r.kind==='screen'&&r.decision==='exclude'){oaRequests.delete(r.id);oaPdfs.delete(r.id);}
   for (const f of out.files || [out.file]) state.mine.inbox.push(f.split('/').pop());
   return out;
 }
@@ -877,21 +897,31 @@ function screenView(stage) {
     const dec = decided[c.id] || {};
     const pdf = c.key ? paperPdf(c.key) : null;
     const sourcePdf = state.manifest?.fulltext?.[c.id];
-    const have = candidateHasPdf(c);
-    const up = have ? null : uploadFor(c.id, c.key);
-    const gated = stage === 'ft' && !have && !up;        // a full-text decision needs the paper
-    const pdfLine = pdf ? h('span', {}, h('a', { href: pdf.annotated, target: '_blank', rel: 'noopener', text: 'annotated PDF' }))
+    const up = uploadFor(c.id, c.key);
+    const needsPdf = () => stage === 'ft' && !candidateHasPdf(c) && !up;
+    const gated = needsPdf();        // a full-text decision needs the paper
+    const pdfLine = () => pdf ? h('span', {}, h('a', { href: pdf.annotated, target: '_blank', rel: 'noopener', text: 'annotated PDF' }))
       : sourcePdf?.object ? h('a', { href: sourcePdf.object, target: '_blank', rel: 'noopener', text: 'Open PDF' })
-      : have ? h('span', { class: 'small muted', text: 'PDF with the maintainer (not annotated yet)' })
+      : oaPdfs.has(c.id) ? h('a',{href:oaPdfs.get(c.id).url,target:'_blank',rel:'noopener',text:'Open collected PDF'})
+      : candidateHasPdf(c) ? h('span', { class: 'small muted', text: 'PDF with the maintainer (not annotated yet)' })
         : up ? uploadedNote(up)
           : !state.uploadsOk ? h('span', { class: 'notice', text: 'Upload status could not be checked. Reload before uploading this paper again.' })
           : h('span', { class: 'pdfask' }, h('span', { class: `small ${stage === 'ft' ? '' : 'muted'}`, text: stage === 'ft' ? 'No PDF of this paper anywhere yet — upload it to assess the full text: ' : 'No PDF yet; if you have it: ' }), uploadControl(c.id, c.key, { required: stage === 'ft' }));
+    const pdfStatus=h('span',{},pdfLine());
     const card = h('article', { class: `screen${dec.decision ? ' done' : ''}${gated ? ' gated' : ''}`, tabindex: '-1', 'data-id': c.id },
       h('p', { class: 't' }, h('span', { class: 'chip', text: c.id }), ' ', esc(c.title)),
       h('p', { class: 'small muted' }, [c.year, c.journal, (c.authors || '').slice(0, 120)].filter(Boolean).join(' · '), c.doi ? [' · ', h('a', { href: `https://doi.org/${c.doi}`, target: '_blank', rel: 'noopener', text: c.doi })] : null, c.pmid ? [' · PMID ', h('a', { href: `https://pubmed.ncbi.nlm.nih.gov/${c.pmid}`, target: '_blank', rel: 'noopener', text: String(c.pmid) })] : null,
         c.for?.length ? ` · for ${c.for.join(', ')}` : '', c.history?.length ? ` · ${c.history.map((x) => `${x.stage === 'title_abstract' ? 'T/A' : 'FT'}: ${x.decision} (${x.by})`).join('; ')}` : ''),
-      h('p', { class: 'small pdfline' }, pdfLine, up ? [' · ', h('a', { href: `api/upload?file=${encodeURIComponent(up.id)}`, target: '_blank', rel: 'noopener', text: 'Open uploaded PDF' })] : null),
-      oaNote(c.id), sourceRecords(c),
+      h('p', { class: 'small pdfline' }, pdfStatus, up ? [' · ', h('a', { href: `api/upload?file=${encodeURIComponent(up.id)}`, target: '_blank', rel: 'noopener', text: 'Open uploaded PDF' })] : null),
+      oaNote(c.id,()=>{
+        pdfStatus.replaceChildren(pdfLine());
+        const disabled=needsPdf();
+        card.classList.toggle('gated',disabled);
+        for(const radio of card.querySelectorAll('.dec input[type=radio]')){
+          radio.disabled=disabled;
+          radio.parentElement.title=disabled?'Upload the PDF first':'';
+        }
+      }), sourceRecords(c),
       DYSPHAGIA?instrumentalLabels(c).map(label=>h('span',{class:'badge',text:label+' priority'})):null,
       h('p', { class: 'ab', text: c.abstract || '(no abstract available)' }),
       c.suggestion?.decision ? h('p', { class: 'sug', text: `Model suggests ${c.suggestion.decision}${c.suggestion.reason && c.suggestion.reason !== 'none' ? ` (${c.suggestion.reason})` : ''} — a suggestion, not a decision.` }) : null,
@@ -1403,7 +1433,7 @@ async function init() {
       state.me=await api('me');state.manifest=await fetch('manifest.json',fresh).then(r=>r.json());state.kb={findings:[],entries:{},citations:{}};
       await refreshChapterDrafts();
       state.screening=await dysphagia.load();state.screeningIndex=state.screening.candidates;
-      const collected=await api('open-access?available=1');for(const [id,paper]of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
+      await loadOaPdfs();
       const uploads=await api('upload');state.uploads=uploads.uploads||[];state.uploadsOk=true;
       document.getElementById('who').textContent=state.me.email;document.getElementById('footerVersion').textContent='Dysphagia review · separate chapter workspace';
       await startWorkSync();restoreChapterPassages();window.addEventListener('hashchange',render);render();
@@ -1424,8 +1454,7 @@ async function init() {
     state.bindingProblem = consistent ? '' : 'The portal files loaded are not all from the same build: reload the page before sending a draft review.';
     state.screening = await fetch('screening.json', fresh).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     state.screeningIndex = await fetch('screening-index.json', fresh).then((r) => r.ok ? r.json() : null).then((x) => x?.candidates || []).catch(() => []);
-    const collected=await fetch('/api/open-access?available=1',fresh).then(r=>r.ok?r.json():{}).catch(()=>({}));
-    for(const [id,paper] of Object.entries(collected.papers||{}))oaPdfs.set(id,{url:`api/open-access?id=${encodeURIComponent(id)}&file=1`,label:'open-access PDF',source:paper.source});
+    await loadOaPdfs();
     store.set('screen:sent', pendingScreenReceipts(store.get('screen:sent', {}), state.screeningIndex));
     state.mine = await api('reviews').catch(() => ({ inbox: [], applied: [] }));
     const restoredChecks = store.get(sampleCacheKey(), { checks: {} });

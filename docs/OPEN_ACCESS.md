@@ -52,9 +52,8 @@ budget. Only records due for a lookup are attempted. For a shorter run:
 
 Use `--chapter aphasia`, `--chapter dysphagia` or `--chapter practice` for one
 collection. Keep the computer awake and terminal open. Ctrl+C stops the run and
-flushes completed checkpoints. Run the same command again to resume. If an older
-sequential collector is running, stop it before starting the parallel version.
-Never run two collectors for the same collection at the same time.
+flushes completed checkpoints. Run the same command again to resume. Use the
+updated full collector to pick up PDFs found by monthly runs.
 
 Example progress:
 
@@ -70,20 +69,52 @@ Running aphasia, dysphagia, practice together, one process per collection.
 | `retry` | A temporary lookup/download failure occurred. |
 | `excluded` | The collected copy is removed or withheld because of screening. |
 
-The collector uses NLM PMC's current cloud dataset and Unpaywall DOI lookup.
-When identifiers are missing, Europe PMC can supply them only for a single exact
-match on title, publication year and first author. Original reference records are
-unchanged. Explicit Creative Commons licences, identifiers, PDF format, readability,
-size and checksum are checked. Manuscripts and published copies are labelled
+The collector checks NLM PMC, Europe PMC, Unpaywall and OpenAlex. Europe PMC
+must confirm both open access and a PDF, match the supplied identifiers and
+report an article-level Creative Commons licence in the core record or JATS
+permissions. Only the named article PDF is read from the size-limited EBI archive.
+OpenAlex must identify a matching OA work with a licensed OA location and an
+HTTPS PDF. Set `OPENALEX_API_KEY` when the service requires an API key.
+Europe PMC, Crossref and OpenAlex can supply missing identifiers after a single
+exact title, year and first-author match. The original reference stays intact.
+Downloads pass URL, redirect, size and PDF readability checks before storage.
+Receipts retain the source, licence and SHA-256 checksum. Manuscripts and published copies are labelled
 separately. Subscription credentials and paywall bypasses are not used.
 
+The monthly search passes its newly admitted screening candidates directly to
+the collector. To repeat that step from the repository root, run
+
+```sh
+python scripts/collect_open_access.py --candidates-file monthly-results/screening-candidates.json \
+  --summary-out monthly-results/pdf-summary.json --minutes 30
+```
+
+This checks only the listed IDs, including recent misses. A stored available PDF
+counts as available after a presence and exclusion check. The report counts an
+attempt when retrieval starts. A completed worklist exits successfully even when
+individual papers are marked `retry` or `not_found`. Invalid input, missing
+decision readiness, chapter or report failures, and limits that leave work
+unfinished produce a nonzero exit. An empty list writes a zero-count report
+without contacting Cloudflare.
+
+With the standard Cloudflare token, monthly collection writes only individual
+PDFs, status receipts and unique history entries. The portal and local sync can
+use these receipts immediately. The next full collection incorporates them into
+the chapter index before scheduling downloads. Only the full collector writes
+the chapter progress summary.
+
+Normal collection and local sync read the Aphasia monthly overlay and both private
+chapter overlays alongside the base registers. In a regular collection, queued
+retries and kept papers come first, followed by the newest monthly discoveries.
 Temporary failures retry after a day; unsuccessful licensed-copy searches retry
 after 30 days. Saving an include requests a prioritised new attempt. Collection
 is not an eligibility assessment, extraction approval or published finding.
 
 References: [PMC Cloud Service](https://pmc.ncbi.nlm.nih.gov/tools/cloud/),
 [PMC dataset documentation](https://pmc-oa-opendata.s3.amazonaws.com/README.txt),
-[Unpaywall API](https://data.unpaywall.org/products/api).
+[Europe PMC REST API](https://europepmc.org/RestfulWebService),
+[Unpaywall API](https://data.unpaywall.org/products/api) and
+[OpenAlex works](https://developers.openalex.org/api-reference/works).
 
 ## 2. Sync kept papers locally
 
@@ -179,6 +210,16 @@ licence, version, date, page count, size and checksum are retained under
 remain their own licences; the project's non-commercial licence does not replace
 them. NLM PMC copies are credited and labelled as downloaded snapshots.
 
+The R2 management endpoint ignores conditional writes. With REST credentials,
+run one full collector per bucket at a time. Monthly per-record runs can overlap it.
+To enable conditional checkpoints across full collectors, install `boto3` and
+configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` with object read/write
+access to the selected buckets. The collector verifies S3 ETag reads and
+conditional writes before using them. It merges changes into the latest index
+and records handled retry markers by ETag. Listing and ordinary operations still
+use the existing Wrangler or API token. Dysphagia requires the version 2 readiness
+receipt after both screening event streams catch up.
+
 The same publication can have a record and PDF copy in several collections.
 Copies are currently retrieved and stored independently, without merging screening
 decisions across collections. Excluding a paper from one collection removes only
@@ -203,8 +244,8 @@ PDF** link when a copy is available, with source/licence/version details.
 The `open-access-papers` workflow is **manual only** while local collection is in
 use. In Actions → open-access-papers → Run workflow, select a collection or `all`.
 It uses the existing Cloudflare secrets, with up to 500 records per collection and
-a 45-minute budget by default. It does not use AI. Do not run it for a collection
-already being processed in your terminal. GitHub jobs share a concurrency group.
+a 45-minute budget by default. It does not use AI. GitHub jobs share a concurrency
+group.
 
 - **Cloudflare sign-in unavailable:** run Wrangler login, then resume the command.
 - **No local files synced:** save an include first; a licensed collected PDF must

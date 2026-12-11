@@ -1,3 +1,4 @@
+import {monthlyRecords} from '../../portal/lib/monthly-records.js';
 const PREFIX='uploads/';
 const LIMIT=60*1024*1024;
 export async function uploads(request,env,reviewer){
@@ -19,10 +20,12 @@ export async function uploads(request,env,reviewer){
  }
  if(request.method!=='POST')return new Response('Method not allowed',{status:405});
  if(Number(request.headers.get('Content-Length'))>LIMIT)return Response.json({error:'PDF exceeds 60 MB.'},{status:413});
- const manifest=await env.PRIVATE.get('screening/records.json');
- if(!manifest)return Response.json({error:'Screening records unavailable.'},{status:503});
- let known=false;
- for(const chunk of (await manifest.json()).chunks){const obj=await env.PRIVATE.get('screening/'+chunk);if(obj&&(await obj.json()).some(r=>r.id===id)){known=true;break;}}
+ let known=(await monthlyRecords(env.PRIVATE)).some(r=>r.id===id);
+ if(!known){
+  const manifest=await env.PRIVATE.get('screening/records.json');
+  if(!manifest)return Response.json({error:'Screening records unavailable.'},{status:503});
+  for(const chunk of (await manifest.json()).chunks){const obj=await env.PRIVATE.get('screening/'+chunk);if(obj&&(await obj.json()).some(r=>r.id===id)){known=true;break;}}
+ }
  if(!known)return Response.json({error:'Unknown screening record.'},{status:404});
  const bytes=await request.arrayBuffer();
  if(bytes.byteLength>LIMIT)return Response.json({error:'PDF exceeds 60 MB.'},{status:413});
