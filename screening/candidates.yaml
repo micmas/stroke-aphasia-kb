@@ -190,6 +190,11 @@ candidates:
     date: '2026-12-11'
     seq: 413
     record: 20261211T050356Z-50_screen_m-massontrottier_c0005.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 458
   benchmark: true
   legacy:
     decisions:
@@ -276,6 +281,11 @@ candidates:
     date: '2026-12-11'
     seq: 433
     record: 20261211T050356Z-70_screen_m-massontrottier_c0007.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 459
   benchmark: true
   legacy:
     decisions:
@@ -607,6 +617,11 @@ candidates:
     date: '2026-12-11'
     seq: 434
     record: 20261211T050356Z-71_screen_m-massontrottier_c0015.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 460
   benchmark: true
   legacy:
     decisions:
@@ -834,6 +849,11 @@ candidates:
     date: '2026-12-11'
     seq: 427
     record: 20261211T050356Z-64_screen_m-massontrottier_c0020.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 461
   benchmark: true
   legacy:
     decisions:
@@ -1042,6 +1062,11 @@ candidates:
     date: '2026-12-11'
     seq: 386
     record: 20261211T050356Z-23_screen_m-massontrottier_c0025.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 462
   benchmark: true
   legacy:
     decisions:
@@ -1712,6 +1737,11 @@ candidates:
     date: '2026-12-11'
     seq: 438
     record: 20261211T050356Z-75_screen_m-massontrottier_c0042.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 463
   benchmark: true
   legacy:
     decisions:
@@ -2587,6 +2617,11 @@ candidates:
     date: '2026-12-11'
     seq: 392
     record: 20261211T050356Z-29_screen_m-massontrottier_c0064.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 464
   benchmark: true
   legacy:
     decisions:
@@ -3494,6 +3529,11 @@ candidates:
     date: '2026-12-11'
     seq: 395
     record: 20261211T050356Z-32_screen_m-massontrottier_c0086.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 465
   benchmark: true
   legacy:
     decisions:
@@ -3538,6 +3578,11 @@ candidates:
     date: '2026-12-11'
     seq: 436
     record: 20261211T050356Z-73_screen_m-massontrottier_c0087.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 466
   benchmark: true
   legacy:
     decisions:
@@ -4641,6 +4686,11 @@ candidates:
     date: '2026-12-11'
     seq: 423
     record: 20261211T050356Z-60_screen_m-massontrottier_c0115.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 467
   benchmark: true
   legacy:
     decisions:
@@ -9262,9 +9312,15 @@ candidates:
     date: '2026-12-11'
     seq: 371
     record: 20261211T050356Z-08_screen_m-massontrottier_c0321.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 468
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0321_Kielar2026.pdf
+  key: '@Kielar2026'
 - id: C0322
   doi: 10.1080/13554794.2026.2682880
   pmid: '42228597'
@@ -10907,9 +10963,15 @@ candidates:
     date: '2026-12-11'
     seq: 375
     record: 20261211T050356Z-12_screen_m-massontrottier_c0409.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 469
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0409_Ren2026.pdf
+  key: '@Ren2026'
 - id: C0410
   doi: 10.1007/s11739-026-04313-1
   pmid: '41779088'
@@ -11705,9 +11767,15 @@ candidates:
     date: '2026-12-11'
     seq: 397
     record: 20261211T050356Z-34_screen_m-massontrottier_c0453.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 470
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0453_Jacobs2026.pdf
+  key: '@Jacobs2026'
 - id: C0454
   doi: 10.7759/cureus.99057
   pmid: '41527656'
@@ -18920,9 +18988,15 @@ candidates:
     date: '2026-12-11'
     seq: 400
     record: 20261211T050356Z-37_screen_m-massontrottier_c0851.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 471
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0851_Han2024.pdf
+  key: '@Han2024'
 - id: C0852
   doi: 10.4314/gmj.v58i2.9
   pmid: '40927064'
@@ -25965,9 +26039,14 @@ candidates:
     date: '2026-12-11'
     seq: 390
     record: 20261211T050356Z-27_screen_m-massontrottier_c1233.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 472
   doc_type: journal
   doc_type_raw: JOUR/Article
-  pdf_file: C1233_Billot2022.pdf
+  key: '@Billot2022Structural'
 - id: C1234
   doi: 10.1080/01616412.2022.2112369
   pmid: '35984244'
@@ -26048,9 +26127,15 @@ candidates:
     date: '2026-12-11'
     seq: 405
     record: 20261211T050356Z-42_screen_m-massontrottier_c1237.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 473
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1237_Zigiotto2022.pdf
+  key: '@Zigiotto2022'
 - id: C1238
   doi: 10.1016/j.neurobiolaging.2022.07.008
   pmid: '35970009'
@@ -26749,9 +26834,15 @@ candidates:
     date: '2026-12-11'
     seq: 378
     record: 20261211T050356Z-15_screen_m-massontrottier_c1271.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 474
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1271_Matchin2022.pdf
+  key: '@Matchin2022'
 - id: C1272
   doi: 10.3389/fnagi.2022.909733
   pmid: '35721014'
@@ -30097,9 +30188,15 @@ candidates:
     date: '2026-12-11'
     seq: 383
     record: 20261211T050356Z-20_screen_m-massontrottier_c1454.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 475
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1454_Gleichgerrcht2021.pdf
+  key: '@Gleichgerrcht2021'
 - id: C1455
   doi: 10.1016/j.neuchi.2021.09.002
   pmid: '34537210'
@@ -30445,9 +30542,15 @@ candidates:
     date: '2026-12-11'
     seq: 377
     record: 20261211T050356Z-14_screen_m-massontrottier_c1472.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 476
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1472_Chang2021.pdf
+  key: '@Chang2021'
 - id: C1473
   doi: 10.1097/md.0000000000026840
   pmid: '34397854'
@@ -32833,9 +32936,15 @@ candidates:
     date: '2026-12-11'
     seq: 402
     record: 20261211T050356Z-39_screen_m-massontrottier_c1605.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 477
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1605_Lee2021.pdf
+  key: '@Lee2021'
 - id: C1606
   doi: 10.3390/brainsci11030306
   pmid: '33671031'
@@ -34931,9 +35040,15 @@ candidates:
     date: '2026-12-11'
     seq: 406
     record: 20261211T050356Z-43_screen_m-massontrottier_c1726.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 478
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1726_Zhao2020.pdf
+  key: '@Zhao2020'
 - id: C1727
   doi: 10.1186/s12883-020-01927-6
   pmid: '32950057'
@@ -35663,9 +35778,15 @@ candidates:
     date: '2026-12-11'
     seq: 370
     record: 20261211T050356Z-07_screen_m-massontrottier_c1763.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 479
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1763_Lee2020.pdf
+  key: '@Lee2020'
 - id: C1764
   doi: 10.1212/wnl.0000000000010317
   pmid: '32727840'
@@ -35812,9 +35933,15 @@ candidates:
     date: '2026-12-11'
     seq: 366
     record: 20261211T050356Z-03_screen_m-massontrottier_c1770.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 480
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1770_Yao2020.pdf
+  key: '@Yao2020'
 - id: C1771
   doi: 10.2176/nmccrj.cr.2019-0205
   pmid: '32695556'
@@ -40553,9 +40680,15 @@ candidates:
     date: '2026-12-11'
     seq: 367
     record: 20261211T050356Z-04_screen_m-massontrottier_c2036.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 481
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2036_Geller2019.pdf
+  key: '@Geller2019'
 - id: C2037
   doi: 10.7916/d8rb8njc
   pmid: '30643669'
@@ -42507,9 +42640,15 @@ candidates:
     date: '2026-12-11'
     seq: 372
     record: 20261211T050356Z-09_screen_m-massontrottier_c2144.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 482
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2144_Tochadse2018.pdf
+  key: '@Tochadse2018'
 - id: C2145
   doi: 10.11604/pamj.2018.29.38.12253
   pmid: '29875920'
@@ -44565,9 +44704,14 @@ candidates:
     date: '2026-12-11'
     seq: 408
     record: 20261211T050356Z-45_screen_m-massontrottier_c2260.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 483
   doc_type: journal
   doc_type_raw: JOUR/Article
-  pdf_file: C2260_Griffis2017.pdf
+  key: '@Griffis2017Linking'
 - id: C2261
   doi: 10.3346/jkms.2017.32.11.1896
   pmid: '28960048'
@@ -45530,9 +45674,15 @@ candidates:
     date: '2026-12-11'
     seq: 393
     record: 20261211T050356Z-30_screen_m-massontrottier_c2313.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 484
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2313_McKinnon2017.pdf
+  key: '@McKinnon2017'
 - id: C2314
   doi: 10.4081/hr.2017.7012
   pmid: '28626543'
@@ -46438,8 +46588,8 @@ candidates:
 - id: C2363
   doi: 10.1159/000457810
   pmid: '28208139'
-  title: "MRI-Based Neuroanatomical Predictors of Dysphagia, Dysarthria, and Aphasia in Patients with
-    First Acute Ischemic Stroke "
+  title: "MRI-Based Neuroanatomical Predictors of Dysphagia, Dysarthria, and Aphasia in Patients with\
+    \ First Acute Ischemic Stroke "
   year: 2017
   first_author: Flowers
   authors: Flowers HL, AlHarbi MA, Mikulis D, Silver FL, Rochon E, Streiner D, Martino R
@@ -47020,9 +47170,14 @@ candidates:
     date: '2026-12-11'
     seq: 365
     record: 20261211T050356Z-02_screen_m-massontrottier_c2393.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 485
   doc_type: journal
   doc_type_raw: JOUR/Article
-  pdf_file: C2393_Griffis2017.pdf
+  key: '@Griffis2017Canonical'
 - id: C2394
   pmid: '27974938'
   title: >-
@@ -47321,7 +47476,13 @@ candidates:
     date: '2026-12-11'
     seq: 376
     record: 20261211T050356Z-13_screen_m-massontrottier_c2409.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 486
   pdf_file: C2409_Koyama2016.pdf
+  key: '@Koyama2016'
 - id: C2410
   doi: 10.1016/j.ajem.2016.10.068
   pmid: '27836320'
@@ -55228,9 +55389,15 @@ candidates:
     date: '2026-12-11'
     seq: 410
     record: 20261211T050356Z-47_screen_m-massontrottier_c2861.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 487
   doc_type: journal
   doc_type_raw: JOUR
   pdf_file: C2861_Wang2013.pdf
+  key: '@Wang2013'
 - id: C2862
   doi: 10.4103/0972-2327.120470
   pmid: '24339580'
@@ -59535,9 +59702,15 @@ candidates:
     date: '2026-12-11'
     seq: 401
     record: 20261211T050356Z-38_screen_m-massontrottier_c3115.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 488
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C3115_Magnusdottir2013.pdf
+  key: '@Magnusdottir2013'
 - id: C3116
   doi: 10.5535/arm.2011.35.6.949
   pmid: '22506227'
@@ -61480,9 +61653,15 @@ candidates:
     date: '2026-12-11'
     seq: 382
     record: 20261211T050356Z-19_screen_m-massontrottier_c3223.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 489
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C3223_Thothathiri2012.pdf
+  key: '@Thothathiri2012'
 - id: C3224
   doi: 10.1016/j.bbr.2011.08.008
   pmid: '21856336'
@@ -62826,9 +63005,15 @@ candidates:
     date: '2026-12-11'
     seq: 409
     record: 20261211T050356Z-46_screen_m-massontrottier_c3303.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 490
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C3303_Tyler2011.pdf
+  key: '@Tyler2011'
 - id: C3304
   doi: 10.1016/j.jstrokecerebrovasdis.2010.12.007
   pmid: '21277226'
@@ -83211,9 +83396,15 @@ candidates:
     date: '2026-12-11'
     seq: 407
     record: 20261211T050356Z-44_screen_m-massontrottier_c4574.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 491
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C4574_Sihvonen2026.pdf
+  key: '@Sihvonen2026'
 - id: C4575
   doi: 10.3390/brainsci16050529
   pmid: '42192841'
@@ -87568,9 +87759,15 @@ candidates:
     date: '2026-12-11'
     seq: 391
     record: 20261211T050356Z-28_screen_m-massontrottier_c4831.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 492
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C4831_Riccardi2022.pdf
+  key: '@Riccardi2022'
 - id: C4832
   doi: 10.1016/j.neuroimage.2022.119201
   pmid: '35405342'
@@ -88713,11 +88910,11 @@ candidates:
   title: Outcome after acute ischemic stroke is linked to sex-specific lesion patterns
   year: 2021
   first_author: Bonkhoff
-  authors: "Bonkhoff AK, Schirmer MD, Bretzner M, Hong S, Regenhardt RW, Brudfors M, Donahue KL, Nardin
-    MJ, Dalca AV, Giese AK, Etherton MR, Hancock BL, Mocking SJT, McIntosh EC, Attia J, Benavente OR,
-    Bevan S, Cole JW, Donatti A, Griessenauer CJ, Heitsch L, Holmegaard L, Jood K, Jimenez-Conde J, Kittner
-    SJ, Lemmens R, Levi CR, McDonough CW, Meschia JF, Phuah CL, Rolfs A, Ropele S, Rosand J, Roquer J,
-    Rundek "
+  authors: "Bonkhoff AK, Schirmer MD, Bretzner M, Hong S, Regenhardt RW, Brudfors M, Donahue KL, Nardin\
+    \ MJ, Dalca AV, Giese AK, Etherton MR, Hancock BL, Mocking SJT, McIntosh EC, Attia J, Benavente OR,\
+    \ Bevan S, Cole JW, Donatti A, Griessenauer CJ, Heitsch L, Holmegaard L, Jood K, Jimenez-Conde J,\
+    \ Kittner SJ, Lemmens R, Levi CR, McDonough CW, Meschia JF, Phuah CL, Rolfs A, Ropele S, Rosand J,\
+    \ Roquer J, Rundek "
   journal: Nature communications
   sources:
   - search: S002
@@ -122388,11 +122585,11 @@ candidates:
     for communication interventions across research and clinical settings
   year: 2025
   first_author: Volkmer
-  authors: "Volkmer A, Alves EV, Bar-Zeev H, Barbieri E, Battista P, Beales A, Beber BC, Brotherhood E,
-    Cadorio IR, Carthery-Goulart MT, Cartwright J, Crutch S, Croot K, Freitas MIDÁ, Gallée J, Grasso SM,
-    Haley K, Hendriksen H, Henderson S, Jiskoot L, Almeida IJ, Kindell J, Kingma R, Kwan-Chen LL, Lavoie
-    M, Lifshitz-Ben-Basat A, Jokel R, Mahut-Dubos A, Matias-Guiu JA, Masson-Trottier M, Meinzer M, McGowan
-    E, "
+  authors: "Volkmer A, Alves EV, Bar-Zeev H, Barbieri E, Battista P, Beales A, Beber BC, Brotherhood E,\
+    \ Cadorio IR, Carthery-Goulart MT, Cartwright J, Crutch S, Croot K, Freitas MIDÁ, Gallée J, Grasso\
+    \ SM, Haley K, Hendriksen H, Henderson S, Jiskoot L, Almeida IJ, Kindell J, Kingma R, Kwan-Chen LL,\
+    \ Lavoie M, Lifshitz-Ben-Basat A, Jokel R, Mahut-Dubos A, Matias-Guiu JA, Masson-Trottier M, Meinzer\
+    \ M, McGowan E, "
   journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
   sources:
   - search: S006
@@ -122732,9 +122929,15 @@ candidates:
     date: '2026-12-11'
     seq: 368
     record: 20261211T050356Z-05_screen_m-massontrottier_c7054.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 493
   doc_type: journal
   doc_type_raw: JOUR/Review
   pdf_file: C7054_Valinejad2024.pdf
+  key: '@Valinejad2024'
 - id: C7055
   doi: 10.5770/cgj.27.707
   pmid: '39234282'
@@ -130333,11 +130536,11 @@ candidates:
     meta-analysis, of complex speech-language therapy interventions for stroke-related aphasia
   year: 2020
   first_author: Brady
-  authors: "Brady MC, Ali M, VandenBerg K, Williams LJ, Williams LR, Abo M, Becker F, Bowen A, Brandenburg
-    C, Breitenstein C, Bruehl S, Copland DA, Cranfill TB, Pietro-Bachmann MD, Enderby P, Fillingham J,
-    Galli FL, Gandolfi M, Glize B, Godecke E, Hawkins N, Hilari K, Hinckley J, Horton S, Howard D, Jaecks
-    P, Jefferies E, Jesus LMT, Kambanaros M, Kang EK, Khedr EM, Kong AP, Kukkonen T, Laganaro M, Ralph
-    MAL, "
+  authors: "Brady MC, Ali M, VandenBerg K, Williams LJ, Williams LR, Abo M, Becker F, Bowen A, Brandenburg\
+    \ C, Breitenstein C, Bruehl S, Copland DA, Cranfill TB, Pietro-Bachmann MD, Enderby P, Fillingham\
+    \ J, Galli FL, Gandolfi M, Glize B, Godecke E, Hawkins N, Hilari K, Hinckley J, Horton S, Howard D,\
+    \ Jaecks P, Jefferies E, Jesus LMT, Kambanaros M, Kang EK, Khedr EM, Kong AP, Kukkonen T, Laganaro\
+    \ M, Ralph MAL, "
   journal: Aphasiology
   sources:
   - search: S006
@@ -131793,10 +131996,11 @@ candidates:
   title: Prevalence of amyloid-β pathology in distinct variants of primary progressive aphasia
   year: 2018
   first_author: Bergeron
-  authors: "Bergeron D, Gorno-Tempini ML, Rabinovici GD, Santos-Santos MA, Seeley W, Miller BL, Pijnenburg
-    Y, Keulen MA, Groot C, van Berckel BNM, van der Flier WM, Scheltens P, Rohrer JD, Warren JD, Schott
-    JM, Fox NC, Sanchez-Valle R, Grau-Rivera O, Gelpi E, Seelaar H, Papma JM, van Swieten JC, Hodges JR,
-    Leyton CE, Piguet O, Rogalski EJ, Mesulam MM, Koric L, Kristensen N, Pariente J, Dickerson B, Mackenzie "
+  authors: "Bergeron D, Gorno-Tempini ML, Rabinovici GD, Santos-Santos MA, Seeley W, Miller BL, Pijnenburg\
+    \ Y, Keulen MA, Groot C, van Berckel BNM, van der Flier WM, Scheltens P, Rohrer JD, Warren JD, Schott\
+    \ JM, Fox NC, Sanchez-Valle R, Grau-Rivera O, Gelpi E, Seelaar H, Papma JM, van Swieten JC, Hodges\
+    \ JR, Leyton CE, Piguet O, Rogalski EJ, Mesulam MM, Koric L, Kristensen N, Pariente J, Dickerson B,\
+    \ Mackenzie "
   journal: Annals of neurology
   sources:
   - search: S006
@@ -139906,10 +140110,11 @@ candidates:
   title: Large-scale analysis of structural brain asymmetries in schizophrenia via the ENIGMA consortium
   year: 2023
   first_author: Schijven
-  authors: "Schijven D, Postema MC, Fukunaga M, Matsumoto J, Miura K, de Zwarte SMC, van Haren NEM, Cahn
-    W, Hulshoff Pol HE, Kahn RS, Ayesa-Arriola R, Ortiz-García de la Foz V, Tordesillas-Gutierrez D, Vázquez-Bourgon
-    J, Crespo-Facorro B, Alnæs D, Dahl A, Westlye LT, Agartz I, Andreassen OA, Jönsson EG, Kochunov P,
-    Bruggemann JM, Catts SV, Michie PT, Mowry BJ, Quidé Y, Rasser PE, Schall U, Scott RJ, Carr VJ, "
+  authors: "Schijven D, Postema MC, Fukunaga M, Matsumoto J, Miura K, de Zwarte SMC, van Haren NEM, Cahn\
+    \ W, Hulshoff Pol HE, Kahn RS, Ayesa-Arriola R, Ortiz-García de la Foz V, Tordesillas-Gutierrez D,\
+    \ Vázquez-Bourgon J, Crespo-Facorro B, Alnæs D, Dahl A, Westlye LT, Agartz I, Andreassen OA, Jönsson\
+    \ EG, Kochunov P, Bruggemann JM, Catts SV, Michie PT, Mowry BJ, Quidé Y, Rasser PE, Schall U, Scott\
+    \ RJ, Carr VJ, "
   journal: Proceedings of the National Academy of Sciences of the United States of America
   sources:
   - search: S007
@@ -144578,10 +144783,11 @@ candidates:
     consortium
   year: 2017
   first_author: Walton
-  authors: "Walton E, Hibar DP, van Erp TG, Potkin SG, Roiz-Santiañez R, Crespo-Facorro B, Suarez-Pinilla
-    P, Van Haren NE, de Zwarte SM, Kahn RS, Cahn W, Doan NT, Jørgensen KN, Gurholt TP, Agartz I, Andreassen
-    OA, Westlye LT, Melle I, Berg AO, Mørch-Johnsen L, Faerden A, Flyckt L, Fatouros-Bergman H, Karolinska
-    Schizophrenia Project Consortium (KaSP), Jönsson EG, Hashimoto R, Yamamori H, Fukunaga M, Preda A, "
+  authors: "Walton E, Hibar DP, van Erp TG, Potkin SG, Roiz-Santiañez R, Crespo-Facorro B, Suarez-Pinilla\
+    \ P, Van Haren NE, de Zwarte SM, Kahn RS, Cahn W, Doan NT, Jørgensen KN, Gurholt TP, Agartz I, Andreassen\
+    \ OA, Westlye LT, Melle I, Berg AO, Mørch-Johnsen L, Faerden A, Flyckt L, Fatouros-Bergman H, Karolinska\
+    \ Schizophrenia Project Consortium (KaSP), Jönsson EG, Hashimoto R, Yamamori H, Fukunaga M, Preda\
+    \ A, "
   journal: Acta psychiatrica Scandinavica
   sources:
   - search: S007
@@ -152078,9 +152284,15 @@ candidates:
     date: '2026-12-11'
     seq: 364
     record: 20261211T050356Z-01_screen_m-massontrottier_c8930.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 494
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C8930_Radusheva2025.pdf
+  key: '@Radusheva2025'
 - id: C8931
   doi: 10.4103/aam.aam_699_25
   pmid: '41954232'
@@ -163042,10 +163254,11 @@ candidates:
   title: 'Brazilian practice guidelines for stroke rehabilitation: part II'
   year: 2022
   first_author: Minelli
-  authors: "Minelli, C., Luvizutto, G.J., de Oliveira Cacho, R., de Oliveira Neves, L., Magalhães, S.C.S.A.,
-    Pedatella, M.T.A., de Mendonça, L.I.Z., Ortiz, K.Z., Lange, M.C., Ribeiro, P.W., de Souza, L.A.P.S.,
-    Milani, C., da Cruz, D.M.C., da Costa, R.D.M., Conforto, A.B., Carvalho, F.M.M., Ciarlini, B.S., Frota,
-    N.A.F., Almeida, K.J., Schochat, E., de Paula Oliveira, T., Miranda, C., Piemonte, M.E.P., Lopes, "
+  authors: "Minelli, C., Luvizutto, G.J., de Oliveira Cacho, R., de Oliveira Neves, L., Magalhães, S.C.S.A.,\
+    \ Pedatella, M.T.A., de Mendonça, L.I.Z., Ortiz, K.Z., Lange, M.C., Ribeiro, P.W., de Souza, L.A.P.S.,\
+    \ Milani, C., da Cruz, D.M.C., da Costa, R.D.M., Conforto, A.B., Carvalho, F.M.M., Ciarlini, B.S.,\
+    \ Frota, N.A.F., Almeida, K.J., Schochat, E., de Paula Oliveira, T., Miranda, C., Piemonte, M.E.P.,\
+    \ Lopes, "
   journal: Arquivos de Neuro-Psiquiatria
   sources:
   - search: S008
@@ -168565,11 +168778,11 @@ candidates:
     outcomes'
   year: 2022
   first_author: Samaniego
-  authors: "Samaniego, E.A., Roa, J.A., Hayakawa, M., Chen, C.-J., Sheehan, J.P., Kim, L.J., Abecassis,
-    I.J., Levitt, M.R., Guniganti, R., Kansagra, A.P., Lanzino, G., Giordan, E., Brinjikji, W., Bulters,
-    D., Durnford, A., Fox, W.C., Polifka, A.J., Gross, B.A., Amin-Hanjani, S., Alaraj, A., Kwasnicki,
-    A., Starke, R.M., Sur, S., van Dijk, J.M.C., Potgieser, A.R.E., Satomi, J., Tada, Y., Abla, A., Winkler,
-    E., "
+  authors: "Samaniego, E.A., Roa, J.A., Hayakawa, M., Chen, C.-J., Sheehan, J.P., Kim, L.J., Abecassis,\
+    \ I.J., Levitt, M.R., Guniganti, R., Kansagra, A.P., Lanzino, G., Giordan, E., Brinjikji, W., Bulters,\
+    \ D., Durnford, A., Fox, W.C., Polifka, A.J., Gross, B.A., Amin-Hanjani, S., Alaraj, A., Kwasnicki,\
+    \ A., Starke, R.M., Sur, S., van Dijk, J.M.C., Potgieser, A.R.E., Satomi, J., Tada, Y., Abla, A.,\
+    \ Winkler, E., "
   journal: Journal of Neurosurgery
   sources:
   - search: S008
@@ -175110,9 +175323,15 @@ candidates:
     date: '2026-12-11'
     seq: 385
     record: 20261211T050356Z-22_screen_m-massontrottier_c10379.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 495
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C10379_Noh2021.pdf
+  key: '@Noh2021'
 - id: C10380
   doi: 10.1136/jnnp-2020-325349
   pmid: '33563799'
@@ -179904,10 +180123,10 @@ candidates:
   title: 'Neuropsychological and psychiatric outcomes in encephalitis: A multi-centre case-control study'
   year: 2020
   first_author: Harris
-  authors: "Harris, L., Griem, J., Gummery, A., Marsh, L., Defres, S., Bhojak, M., Das, K., Easton, A.,
-    Solomon, T., Kopelman, M., Barlow, G., Beeching, N., Blanchard, T., Body, R., Boyd, G., Cebria-Prejan,
-    L., Chadwick, D., Cooke, R., Crawford, P., Davies, B., Davies, N., Douthwaite, S., Emsley, H., Goldenberg,
-    S., Graham, C., Green, S., Hawkins, C., Irish, D., Jeffrey, K., Jones, M., Keating, L., Keep, J., "
+  authors: "Harris, L., Griem, J., Gummery, A., Marsh, L., Defres, S., Bhojak, M., Das, K., Easton, A.,\
+    \ Solomon, T., Kopelman, M., Barlow, G., Beeching, N., Blanchard, T., Body, R., Boyd, G., Cebria-Prejan,\
+    \ L., Chadwick, D., Cooke, R., Crawford, P., Davies, B., Davies, N., Douthwaite, S., Emsley, H., Goldenberg,\
+    \ S., Graham, C., Green, S., Hawkins, C., Irish, D., Jeffrey, K., Jones, M., Keating, L., Keep, J., "
   journal: PLoS ONE
   sources:
   - search: S008
@@ -207452,9 +207671,15 @@ candidates:
     date: '2026-12-11'
     seq: 369
     record: 20261211T050356Z-06_screen_m-massontrottier_c12496.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 496
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C12496_Turken2011.pdf
+  key: '@Turken2011'
 - id: C12497
   doi: 10.1016/j.jneuroling.2010.03.007
   title: Subcortical organization of languages in bilingual brain
@@ -223367,9 +223592,14 @@ candidates:
     date: '2026-12-11'
     seq: 379
     record: 20261211T050356Z-16_screen_m-massontrottier_c13581.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 497
   doc_type: journal
   doc_type_raw: JOUR/Article
-  pdf_file: C13581_Horne2023.pdf
+  key: '@Horne2022'
 - id: C13582
   doi: 10.1007/s10143-022-01929-7
   pmid: '36529827'
@@ -234828,9 +235058,15 @@ candidates:
     date: '2026-12-11'
     seq: 387
     record: 20261211T050356Z-24_screen_m-massontrottier_c14356.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 498
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C14356_Meyer2014.pdf
+  key: '@Meyer2014'
 - id: C14357
   doi: 10.1016/j.jneuroling.2012.02.003
   title: >-
@@ -252048,9 +252284,15 @@ candidates:
     date: '2026-12-11'
     seq: 388
     record: 20261211T050356Z-25_screen_m-massontrottier_c15551.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 499
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C15551_Philippi2009.pdf
+  key: '@Philippi2009'
 - id: C15552
   doi: 10.1016/j.jacc.2013.06.047
   title: >-
@@ -272254,9 +272496,15 @@ candidates:
     date: '2026-12-11'
     seq: 384
     record: 20261211T050356Z-21_screen_m-massontrottier_c16962.json
+  - stage: full_text
+    decision: include
+    by: michele
+    date: '2026-12-12'
+    seq: 500
   doc_type: journal
   doc_type_raw: JOUR/Review
   pdf_file: C16962_Kargar2024.pdf
+  key: '@Kargar2024'
 - id: C16963
   doi: 10.2147/ndt.s442507
   title: >-
@@ -278425,8 +278673,8 @@ candidates:
 - id: C17390
   doi: 10.1186/s12885-021-08708-5
   pmid: '34454469'
-  title: "Prognostic factors of brain metastasis and survival among HER2-positive metastatic breast \uFEFFcancer
-    patients: a systematic literature review"
+  title: "Prognostic factors of brain metastasis and survival among HER2-positive metastatic breast \uFEFF\
+    cancer patients: a systematic literature review"
   year: 2021
   first_author: Hackshaw
   authors: >-
@@ -281943,11 +282191,11 @@ candidates:
   title: Language delay aggregates in toddler siblings of children with autism spectrum disorder
   year: 2018
   first_author: Marrus
-  authors: "Marrus, N., Hall, L.P., Paterson, S.J., Elison, J.T., Wolff, J.J., Swanson, M.R., Parish-Morris,
-    J., Eggebrecht, A.T., Pruett, J.R., Hazlett, H.C., Zwaigenbaum, L., Dager, S., Estes, A.M., Schultz,
-    R.T., Botteron, K.N., Piven, J., Constantino, J.N., Chappell, C., Estes, A., Shaw, D., McKinstry,
-    R., Schultz, R.T., Elison, J., Evans, A.C., Collins, D.L., Pike, G.B., Fonov, V., Kostopoulos, P.,
-    Das, "
+  authors: "Marrus, N., Hall, L.P., Paterson, S.J., Elison, J.T., Wolff, J.J., Swanson, M.R., Parish-Morris,\
+    \ J., Eggebrecht, A.T., Pruett, J.R., Hazlett, H.C., Zwaigenbaum, L., Dager, S., Estes, A.M., Schultz,\
+    \ R.T., Botteron, K.N., Piven, J., Constantino, J.N., Chappell, C., Estes, A., Shaw, D., McKinstry,\
+    \ R., Schultz, R.T., Elison, J., Evans, A.C., Collins, D.L., Pike, G.B., Fonov, V., Kostopoulos, P.,\
+    \ Das, "
   journal: Journal of Neurodevelopmental Disorders
   sources:
   - search: S013
@@ -317534,10 +317782,10 @@ candidates:
     with iconographic materials
   year: 1987
   first_author: Lecours
-  authors: "Lecours, André R., Mehler, Jacques, Parente, Maria A., Aguiar, Luis R., Da Silva, Amauri Batista,
-    Caetano, Manoel, Camarotti, Henriqueta, Castro, Maria Julia, Dehaut, François, Dumais, Claude, Gauthier,
-    Louise, Gurd, Jennifer, Leitão, Orlando, Maciel, Jayme, Machado, Sergio, Melaragno, Roberto, Oliveira,
-    Leda Maria, Paciornik, Jaime, Sanvito, Wilson, Da Silva, Ermelinda Santos, Silifrandi, Maria, "
+  authors: "Lecours, André R., Mehler, Jacques, Parente, Maria A., Aguiar, Luis R., Da Silva, Amauri Batista,\
+    \ Caetano, Manoel, Camarotti, Henriqueta, Castro, Maria Julia, Dehaut, François, Dumais, Claude, Gauthier,\
+    \ Louise, Gurd, Jennifer, Leitão, Orlando, Maciel, Jayme, Machado, Sergio, Melaragno, Roberto, Oliveira,\
+    \ Leda Maria, Paciornik, Jaime, Sanvito, Wilson, Da Silva, Ermelinda Santos, Silifrandi, Maria, "
   journal: Brain and Cognition
   sources:
   - search: S016
@@ -340740,10 +340988,10 @@ candidates:
     Imaging Cohort
   year: 2022
   first_author: Van
-  authors: "Van Belle, E., Debry, N., Vincent, F., Kuchcinski, G., Cordonnier, C., Rauch, A., Robin, E.,
-    Lassalle, F., Pontana, F., Delhaye, C., Schurtz, G., Jeanpierre, E., Rousse, N., Casari, C., Spillemaeker,
-    H., Porouchani, S., Pamart, T., Denimal, T., Neiger, X., Verdier, B., Puy, L., Cosenza, A., Juthier,
-    F., Richardson, M., Bretzner, M., Dallongeville, J., Labreuche, J., Mazighi, M., Dupont-Prado, A., "
+  authors: "Van Belle, E., Debry, N., Vincent, F., Kuchcinski, G., Cordonnier, C., Rauch, A., Robin, E.,\
+    \ Lassalle, F., Pontana, F., Delhaye, C., Schurtz, G., Jeanpierre, E., Rousse, N., Casari, C., Spillemaeker,\
+    \ H., Porouchani, S., Pamart, T., Denimal, T., Neiger, X., Verdier, B., Puy, L., Cosenza, A., Juthier,\
+    \ F., Richardson, M., Bretzner, M., Dallongeville, J., Labreuche, J., Mazighi, M., Dupont-Prado, A., "
   journal: Circulation
   doc_type: journal
   doc_type_raw: JOUR/Article
