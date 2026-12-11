@@ -86,7 +86,8 @@ def no_network(url):
 
 def run_collect(tmp_path, store, **kwargs):
     kwargs.setdefault('get', lambda url: (_ for _ in ()).throw(OSError('offline')))
-    return A.collect(tmp_path / 'out', store, REGISTRY, environ={}, pause=0, **kwargs)
+    registry = kwargs.pop('registry', REGISTRY)
+    return A.collect(tmp_path / 'out', store, registry, environ={}, pause=0, **kwargs)
 
 
 # ------------------------------------------------------------------ registry
@@ -97,7 +98,7 @@ def test_registry_queries_are_the_canonical_saved_queries():
         "const m=await import(process.argv[1]);console.log(JSON.stringify(m.DATABASES))", (ROOT / 'explorer/dysphagia-search/data.js').as_uri()], text=True))}
     practice = {(f['database'], f['strategy']): f['query'] for f in json.loads((ROOT / 'screening/practice/import-manifest.json').read_text())['files']}
     active = [a for a in REGISTRY if a['status'] == 'active']
-    assert {a['chapter'] for a in active} == {'aphasia', 'dysphagia', 'practice'} and len(active) == 19
+    assert {a['chapter'] for a in active} == {'aphasia', 'dysphagia', 'practice'} and len(active) == 22
     for alert in REGISTRY:
         assert alert['status'] in ('active', 'draft', 'not_set_up')
         assert alert['query_sha256'] == hashlib.sha256(alert['query'].encode()).hexdigest()
@@ -110,21 +111,39 @@ def test_registry_queries_are_the_canonical_saved_queries():
     assert len(REGISTRY) == len(BY_ID)
 
 
-def test_aphasia_translations_stay_drafts_until_the_protocol_is_amended():
-    drafts = {a['id'] for a in REGISTRY if a['status'] == 'draft'}
-    assert drafts == {'aphasia-embase', 'aphasia-cinahl', 'aphasia-web-of-science'}
-    protocol = S.strategy(S.load_strategies(ROOT), S.ALL_QUESTIONS)
-    assert not any(protocol.get(db) for db in ('embase', 'cinahl', 'web_of_science'))   # the locked protocol has no such strings
-    for alert_id in drafts:
-        assert BY_ID[alert_id]['set_up'] is None and 'v7' in BY_ID[alert_id]['note']
-        assert A.map_alert(REGISTRY, None, '', pinned=alert_id) == (None, f'alert {alert_id} is draft')
+APHASIA_TRANSLATIONS = {'aphasia-embase', 'aphasia-cinahl', 'aphasia-web-of-science'}
+
+
+def test_aphasia_v7_translations_are_active_and_match_the_amended_protocol():
+    config = S.load_strategies(ROOT)
+    assert config['version'] == 7 and config['status'] == 'locked'
+    assert not any(a['status'] == 'draft' for a in REGISTRY)
+    for alert_id in APHASIA_TRANSLATIONS:
+        alert = BY_ID[alert_id]
+        assert alert['status'] == 'active' and alert['set_up'] == '2026-12-11'
+        assert 'v7' in alert['name'] and 'Protocol v7' in alert['note']
+        assert alert['query'] == S.query_for_run(config, S.ALL_QUESTIONS, alert['database'])
+        assert A.map_alert(REGISTRY, None, '', pinned=alert_id) == (alert, None)
+    # Frozen canonical v6 queries: adding databases must not silently alter existing searches.
+    unchanged = {'pubmed': '0e61dd76ac877a06c64f91ab93b42f3db74cfae1da50822d18bff1f1eea02a7b',
+                 'scopus': '08646e1b9eda9a8a3663c8ec59840898749610fba3b503d46ceefaaeff824637',
+                 'psycinfo': '0b66f1f6391c1c258149b7f6ab539f856add9cb6377b994ead1260f426a62196'}
+    for database, digest in unchanged.items():
+        assert hashlib.sha256(S.query_for_run(config, S.ALL_QUESTIONS, database).encode()).hexdigest() == digest
+
+
+@pytest.mark.parametrize('alert_id', sorted(APHASIA_TRANSLATIONS))
+def test_unapproved_translation_is_still_rejected_even_with_a_saved_name(alert_id):
+    synthetic = changed(alert_id, status='draft', set_up=None)
+    assert A.map_alert(synthetic, None, '', pinned=alert_id) == (None, f'alert {alert_id} is draft')
+    assert A.map_alert(synthetic, BY_ID[alert_id]['platform'], BY_ID[alert_id]['query']) == (None, f'alert {alert_id} is draft')
 
 
 # ------------------------------------------------------------------ common-core coverage
 
 POLICY = A.load_policy(ROOT)
 CORE = ['pubmed', 'scopus', 'psycinfo', 'embase', 'cinahl', 'web_of_science']
-KNOWN_GAPS = {('aphasia', 'embase', 'all_questions', 'draft'), ('aphasia', 'cinahl', 'all_questions', 'draft'),
+SYNTHETIC_DRAFT_GAPS = {('aphasia', 'embase', 'all_questions', 'draft'), ('aphasia', 'cinahl', 'all_questions', 'draft'),
               ('aphasia', 'web_of_science', 'all_questions', 'draft')}
 
 
@@ -154,12 +173,12 @@ def test_policy_names_the_same_core_databases_and_searches_for_every_chapter():
         assert set(required) == {a['strategy'] for a in REGISTRY if a['chapter'] == chapter}
 
 
-def test_every_core_database_has_an_entry_and_the_only_gaps_are_the_known_drafts():
+def test_every_chapter_now_has_every_core_database_active():
     result = audit()
-    assert gaps(result) == KNOWN_GAPS                       # a new gap, or a draft promoted without review, fails here
+    assert gaps(result) == set()                           # every required search is now configured and active
     assert not any(state == 'missing' for *_, state in gaps(result))     # every chapter has a query for every core database
     assert {c: (p['complete'], p['searched'], p['required']) for c, p in result['chapters'].items()} == \
-        {'aphasia': (False, 3, 6), 'dysphagia': (True, 6, 6), 'practice': (True, 6, 6)}
+        {'aphasia': (True, 6, 6), 'dysphagia': (True, 6, 6), 'practice': (True, 6, 6)}
     for part in result['chapters'].values():
         assert [d['database'] for d in part['databases']] == CORE and all(d['searches'] for d in part['databases'])
     # Sources outside the core are kept and reported as additional, with their own status.
@@ -212,8 +231,10 @@ def test_complete_is_only_said_when_every_chapter_is_and_unconfirmed_alerts_are_
     assert lines[1] == f'{core_alerts - 1} saved alerts have not delivered yet, so their set-up is unconfirmed.'
     assert {u['alert_id'] for u in result['chapters']['practice']['unconfirmed']} >= {'practice-scopus-q1'} \
         and 'practice-web-of-science-q1' not in {u['alert_id'] for u in result['chapters']['practice']['unconfirmed']}
-    # The real registry: Aphasia is named, with each unsearched core database.
-    real = ' '.join(A.coverage_lines(audit()))
+    # Synthetic unapproved translations must still name every missing Aphasia database.
+    synthetic = [dict(a, status='draft', set_up=None) if a['id'] in APHASIA_TRANSLATIONS else a for a in REGISTRY]
+    assert gaps(audit(synthetic)) == SYNTHETIC_DRAFT_GAPS
+    real = ' '.join(A.coverage_lines(audit(synthetic)))
     assert 'Aphasia: core coverage INCOMPLETE, 3 of 6 core databases searched.' in real
     assert all(f'{name} (draft translation, not validated or saved)' in real for name in ('Embase', 'CINAHL', 'Web of Science'))
 
@@ -235,28 +256,28 @@ def test_history_evidence_reads_the_newest_pubmed_run_and_delivered_alerts_only(
 def tokens(query):
     """Search terms of a query, without field codes, limits or subject headings."""
     text = query.replace("'", '"')
-    text = re.sub(r'AND PUBYEAR > \d+|DOCTYPE\(re\)|DT=\(Review\)|\[review\]/lim|(?:PT|ZC|DE|MH) "[^"]+"', ' ', text)
+    text = re.sub(r'AND PUBYEAR > \d+|DOCTYPE\(re\)|DT=\(Review\)|\[review\]/lim|(?:PT|ZC|DE|MH) "[^"]+"|"[^"]+"/exp', ' ', text)
     text = re.sub(r'TITLE-ABS-KEY|TS=|:ti,ab,kw|\bTI\b|\bAB\b', ' ', text)
     return {t.strip('"').lower() for t in re.findall(r'"[^"]+"|[^\s()]+', text)} - {'or', 'and', 'not'}
 
 
-def test_draft_translations_carry_every_term_of_the_locked_query_and_stay_unsaved():
+def test_approved_translations_keep_every_scopus_text_term_and_the_open_year_window():
     locked = BY_ID['aphasia-scopus']
     assert locked['status'] == 'active' and len(tokens(locked['query'])) > 150
     for alert in REGISTRY:
-        if alert['status'] != 'draft':
+        if alert['id'] not in APHASIA_TRANSLATIONS:
             continue
         assert alert['translated_from'] == 'scopus' and BY_ID[f"{alert['chapter']}-scopus"] is locked
         assert tokens(alert['query']) == tokens(locked['query'])           # same concepts and terms; only the syntax differs
         assert alert['query'].count('(') == alert['query'].count(')')
         assert alert['query'].count(' AND ') == locked['query'].count(' AND ') - 1     # the Scopus year limit is applied in the database
-        assert alert['set_up'] is None and alert['expires'] is None and alert['years'] == locked['years']
-        assert 'not part of the protocol' in alert['note'] and 'benchmark validation' in alert['note']
+        assert alert['set_up'] == '2026-12-11' and alert['years'] == locked['years'] == '2000-'
+        assert alert['expires'] == ('2027-12-11' if alert['database'] == 'cinahl' else None)
 
 
 def test_a_protocol_amendment_can_supply_every_core_database_including_cinahl():
-    # What v7 has to provide: one string per question strategy and database. Until every question
-    # strategy has one, the combined search for that database does not exist (as for v6 today).
+    # Every database needs a string for each question strategy: a partially amended protocol
+    # must still fail closed instead of silently omitting a question from the combined search.
     config = {'blocks': {}, 'years': '2000-', 'strategies': [{'id': 'q1', **{db: f'{db} one' for db in CORE}}, {'id': 'q2', **{db: f'{db} two' for db in CORE}}]}
     for database in CORE:
         assert S.query_for_run(config, S.ALL_QUESTIONS, database).startswith(f'(({database} one) OR ({database} two)' if database == 'scopus' else f'({database} one) OR ({database} two)')
@@ -264,30 +285,51 @@ def test_a_protocol_amendment_can_supply_every_core_database_including_cinahl():
     with pytest.raises(KeyError, match='no cinahl query'):
         S.query_for_run(config, S.ALL_QUESTIONS, 'cinahl')
     locked = S.strategy(S.load_strategies(ROOT), S.ALL_QUESTIONS)
-    assert [db for db in CORE if locked.get(db)] == ['pubmed', 'scopus', 'psycinfo']
+    assert [db for db in CORE if locked.get(db)] == CORE
 
 
-def test_coverage_command_reports_gaps_and_publishes_without_touching_runs(tmp_path, capsys):
-    assert A.main(['coverage']) == 0 and A.main(['coverage', '--strict']) == 1          # gaps exist today, so --strict fails
+def test_coverage_command_reports_complete_and_synthetic_gaps_without_touching_runs(tmp_path, capsys, monkeypatch):
+    assert A.main(['coverage']) == 0 and A.main(['coverage', '--strict']) == 0
     out = capsys.readouterr().out
-    assert 'aphasia: INCOMPLETE (3/6 core databases)' in out and 'dysphagia: complete (6/6 core databases)' in out
-    assert re.search(r'GAP embase\s+all_questions\s+draft', out) and re.search(r'\+\s+medline\s+q1\s+active \(additional source\)', out)
+    assert all(f'{chapter}: complete (6/6 core databases)' in out for chapter in ('aphasia', 'dysphagia', 'practice'))
+    assert 'GAP' not in out and re.search(r'\+\s+medline\s+q1\s+active \(additional source\)', out)
     (tmp_path / 'screening').mkdir(); (tmp_path / 'explorer').mkdir()
-    (tmp_path / A.REGISTRY).write_text((ROOT / A.REGISTRY).read_text())
+    synthetic = json.loads((ROOT / A.REGISTRY).read_text())
+    synthetic['alerts'] = [dict(a, status='draft', set_up=None) if a['id'] in APHASIA_TRANSLATIONS else a for a in REGISTRY]
+    (tmp_path / A.REGISTRY).write_text(json.dumps(synthetic))
     runs = [{'run_id': '1', 'chapters': {'practice': {'searches': [{'database': 'pubmed', 'strategy': 'q1', 'date': '2027-01-01', 'status': 'failed'}]}}}]
     (tmp_path / 'explorer/monthly-search.json').write_text(json.dumps({'runs': runs}))
     result, text = A.coverage_report(tmp_path, publish=True)
     written = json.loads((tmp_path / 'explorer/monthly-search.json').read_text())
     assert written['runs'] == runs and written['coverage'] == result and 'query' not in json.dumps(written['alerts'])
     assert ('practice', 'pubmed', 'q1', 'failed') in gaps(result) and 'PubMed (last run failed: q1)' in text
+    assert SYNTHETIC_DRAFT_GAPS <= gaps(result)
+    coverage_report = A.coverage_report
+    monkeypatch.setattr(A, 'coverage_report', lambda publish=False: coverage_report(tmp_path, publish=publish))
+    assert A.main(['coverage', '--strict']) == 1
+    assert re.search(r'GAP embase\s+all_questions\s+draft', capsys.readouterr().out)
 
 
 def test_registry_holds_no_private_address():
     text = (ROOT / A.REGISTRY).read_text()
     assert '/rss/' not in text and 'ebsco.com/' not in text
     assert not re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', text)
-    assert {a['expires'] for a in REGISTRY if a['platform'] == 'ebscohost' and a['status'] == 'active'} == {'2027-12-10'}
+    ebsco = {a['id']: a['expires'] for a in REGISTRY if a['platform'] == 'ebscohost' and a['status'] == 'active'}
+    assert ebsco.pop('aphasia-cinahl') == '2027-12-11'
+    assert set(ebsco.values()) == {'2027-12-10'}
     assert all('query' not in a for a in A.public_registry(REGISTRY))
+
+
+def test_new_cinahl_alert_keeps_its_own_renewal_date():
+    def cinahl_state(chapter, today):
+        result = audit(today=today)
+        database = next(d for d in result['chapters'][chapter]['databases'] if d['database'] == 'cinahl')
+        return [cell['state'] for cell in database['searches']]
+    # The later Aphasia setup does not extend any pre-existing annual EBSCO alert.
+    assert cinahl_state('aphasia', '2027-12-11') == ['active']
+    assert cinahl_state('dysphagia', '2027-12-11') == ['expired']
+    assert cinahl_state('practice', '2027-12-11') == ['expired', 'expired']
+    assert cinahl_state('aphasia', '2027-12-12') == ['expired']
 
 
 # ------------------------------------------------------------------ names
@@ -359,7 +401,7 @@ def test_alert_maps_by_query_text_and_refuses_conflicts_and_drafts():
     assert A.map_alert(REGISTRY, 'ebscohost', shared)[0] is None
     assert A.map_alert(REGISTRY, 'ebscohost', shared + '\nStroke KB Practice q1 - CINAHL')[0]['id'] == 'practice-cinahl-q1'
     draft = BY_ID['aphasia-web-of-science']
-    assert A.map_alert(REGISTRY, 'web_of_science', draft['query']) == (None, 'alert aphasia-web-of-science is draft')
+    assert A.map_alert(changed(draft['id'], status='draft'), 'web_of_science', draft['query']) == (None, 'alert aphasia-web-of-science is draft')
     assert A.map_alert(REGISTRY, 'web_of_science', 'An unrelated newsletter')[0] is None
 
 
@@ -756,6 +798,7 @@ def test_collect_stages_alerts_and_only_archive_moves_mail(tmp_path):
 
 
 def test_collect_reads_feeds_without_keeping_their_address(tmp_path, capsys):
+    registry = changed('aphasia-cinahl', status='draft', set_up=None)
     store = Store()
     store.put(A.FEEDS, {'practice-medline-q1': FEED, 'practice-cinahl-q1': FEED + 'b', 'aphasia-cinahl': FEED + 'c', 'practice-psycinfo-q1': FEED + 'd'})
     def feed_get(url):
@@ -763,18 +806,18 @@ def test_collect_reads_feeds_without_keeping_their_address(tmp_path, capsys):
         if url == FEED + 'b': return RSS_EMPTY.replace('MEDLINE', 'CINAHL').encode()
         if url == FEED + 'd': raise OSError(f'cannot reach {url}')
         raise AssertionError('a draft alert feed must not be fetched')
-    summary = run_collect(tmp_path, store, feed_get=feed_get)
+    summary = run_collect(tmp_path, store, registry=registry, feed_get=feed_get)
     assert (summary['processed'], summary['records'], summary['failed']) == (1, 2, 2)
     assert {i['alert']: i['disposition'] for i in summary['items']} == {'aphasia-cinahl': 'failed', 'practice-medline-q1': 'feed', 'practice-psycinfo-q1': 'failed'}
     assert summary['searches'][0]['via'] == 'rss' and summary['searches'][0]['hits'] is None
     written = ''.join(p.read_text() for p in (tmp_path / 'out').iterdir()) + capsys.readouterr().out
     assert '/rss/' not in written and FEED not in written
     # Until archive records the items, a retry stages the same batch; afterwards nothing is new.
-    assert run_collect(tmp_path, store, feed_get=feed_get)['searches'][0]['batch'] == summary['searches'][0]['batch']
+    assert run_collect(tmp_path, store, registry=registry, feed_get=feed_get)['searches'][0]['batch'] == summary['searches'][0]['batch']
     (tmp_path / 'out/alerts-report.json').write_text(json.dumps(summary))
     A.archive(tmp_path / 'out', store)
     assert len(store.get(A.LEDGER)['feeds']['practice-medline-q1']['seen']) == 2
-    assert run_collect(tmp_path, store, feed_get=feed_get)['processed'] == 0
+    assert run_collect(tmp_path, store, registry=registry, feed_get=feed_get)['processed'] == 0
     # A feed whose title names another saved alert is refused.
     wrong = Store(); wrong.put(A.FEEDS, {'practice-cinahl-q1': FEED})
     refused = run_collect(tmp_path, wrong, feed_get=lambda url: RSS.encode())
@@ -865,13 +908,14 @@ def test_feed_address_without_rss_in_its_path_never_leaves_the_private_bucket(tm
 
 
 def test_feed_that_names_a_draft_or_another_alert_is_refused(tmp_path):
-    draft = BY_ID['aphasia-cinahl']
-    assert draft['status'] == 'draft' and A.map_alert(REGISTRY, 'ebscohost', draft['name']) == (None, 'alert aphasia-cinahl is draft')
+    registry = changed('aphasia-cinahl', status='draft', set_up=None)
+    draft = next(a for a in registry if a['id'] == 'aphasia-cinahl')
+    assert draft['status'] == 'draft' and A.map_alert(registry, 'ebscohost', draft['name']) == (None, 'alert aphasia-cinahl is draft')
     def feed(title, description=''):
         return RSS.replace('<title>Stroke KB Practice q1 - MEDLINE</title>', f'<title>{title}</title><description>{description}</description>').encode()
     def refused(configured, raw):
         store = Store(); store.put(A.FEEDS, {configured: FEED})
-        summary = run_collect(tmp_path, store, feed_get=lambda url: raw)
+        summary = run_collect(tmp_path, store, registry=registry, feed_get=lambda url: raw)
         return summary['records'], summary['items'][0]['disposition'], summary['items'][0].get('reason')
     # The configured id is an active alert, but the feed itself is the draft Aphasia CINAHL alert.
     assert refused('practice-cinahl-q1', feed(draft['name'])) == (0, 'failed', 'feed title names a different saved alert: alert aphasia-cinahl is draft')
@@ -910,7 +954,7 @@ def test_import_and_release_round_trip(tmp_path):
     store, export = Store(), tmp_path / 'scopus_full.ris'
     export.write_text(RIS)
     with pytest.raises(SystemExit):
-        A.import_export('aphasia-embase', export, store, REGISTRY)            # drafts are never imported
+        A.import_export('aphasia-embase', export, store, changed('aphasia-embase', status='draft'))  # drafts are never imported
     assert A.import_export('dysphagia-scopus', export, store, REGISTRY, dry_run=True) and not store.data
     inbox_id = A.import_export('dysphagia-scopus', export, store, REGISTRY, expected_total=2)
     assert store.data[f'{A.INBOX}{inbox_id}.export'] == RIS.encode() and store.get(f'{A.INBOX}{inbox_id}.json')['alert_id'] == 'dysphagia-scopus'

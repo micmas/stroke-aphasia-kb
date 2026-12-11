@@ -241,6 +241,12 @@ def test_delivery_names_every_unsearched_core_database_in_its_scope_and_on_cover
     import monthly_alerts as A
     policy = A.load_policy(m.ROOT)
     (tmp_path / 'screening').mkdir(); S.save_candidates([], tmp_path)
+    # Keep the failure-path fixture independent of the live v7 registry, now fully active.
+    registry = json.loads((m.ROOT / A.REGISTRY).read_text())
+    for alert in registry['alerts']:
+        if alert['id'] in {'aphasia-embase', 'aphasia-cinahl', 'aphasia-web-of-science'}:
+            alert.update(status='draft', set_up=None)
+    m.write(tmp_path / A.REGISTRY, registry)
     full = tmp_path / 'full'; full.mkdir(); m.write(full / 'candidates.json', [])
     report = [{'chapter': c, 'database': 'pubmed', 'strategy': s, 'query': 'q', 'new_unique': 0, 'hits': 1, 'date': DATE, 'status': 'complete'}
               for c, found in policy['pubmed_searches'].items() for s in found]
@@ -327,9 +333,8 @@ def test_wos_alert_round_trip_through_portal_import_and_redelivery(tmp_path, buc
                             sources=[{'search': 'S001'}], screening=[])], tmp_path)
     S.save_searches([dict(id='S001', database='pubmed', date='2026-10-27', hits=1, retrieved=1)], tmp_path)
     (tmp_path / 'screening/strategies.yaml').write_text((m.ROOT / 'screening/strategies.yaml').read_text())   # read-only copy of the protocol
-    # Web of Science is a saved alert for Practice; Aphasia's is still a draft. The Git-backed
-    # Aphasia register is where title-only records are hardest, so the test files the same
-    # alert under Aphasia.
+    # The Git-backed Aphasia register is where title-only records are hardest, so this
+    # synthetic fixture files the Practice-shaped alert under Aphasia.
     registry = [dict(a, chapter='aphasia', strategy='all_questions') if a['id'] == 'practice-web-of-science-q1' else a for a in T.REGISTRY]
     inbox, out = T.Store(), tmp_path / 'out'
     inbox_id = inbox.deliver(T.wos_email())

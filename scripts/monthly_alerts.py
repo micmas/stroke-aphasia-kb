@@ -981,7 +981,7 @@ def parse_export(raw, name='', fmt=None):
 
 
 def parse_email(platform, message):
-    """Structured attachments are complete and win; else the best reading of the body."""
+    """Prefer structured attachments; a vendor attachment cap does not prove completeness."""
     best = ([], None, True)
     for name, raw in message['attachments']:
         fmt = export_format(name, raw)
@@ -997,7 +997,10 @@ def parse_email(platform, message):
             from_body = result
     if best[0]:
         expected = from_body[1] if from_body[1] is not None else best[1]
-        return best[0], expected, bool(best[2] or (expected and len(best[0]) < expected))
+        capped = platform == 'embase' and len(best[0]) >= 500
+        if capped and from_body[1] is None:
+            expected = None
+        return best[0], expected, bool(capped or best[2] or (expected and len(best[0]) < expected))
     return from_body
 
 
