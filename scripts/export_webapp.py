@@ -382,11 +382,13 @@ def screening(root: Path) -> dict:
 
 
 def export(root: Path, include) -> dict:
+    from canonical_migration import load_permalinks
     kb = aphasia_kb.KnowledgeBase(root, include=include)
     if not len(kb.regions) and not len(kb.impairments):
         raise FileNotFoundError(f"No aphasia knowledge base entries under {root}")
     return {
         "schemaVersion": SCHEMA_VERSION,
+        "canonicalPermalinks": load_permalinks(root),
         "_comment": ("Aphasia knowledge base exported for the CALMaR webapp by stroke-aphasia-kb/export_webapp.py. "
                      "Project-owned material is non-commercial only: https://aphasia-kb.app/licensing.html. "
                      "Third-party sources retain their own terms. Regenerate with that script; do not edit by hand. Findings are group-level literature "

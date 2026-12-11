@@ -756,6 +756,7 @@ function paper(index, key) {
 }
 
 function entry(index, id) {
+  id = index.resolveEntry(id);
   const e = index.entries[id];
   const inEntry = index.bySource.get(id) || [];
   const about = index.byTarget.get(id) || [];

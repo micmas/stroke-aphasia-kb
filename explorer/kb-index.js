@@ -162,6 +162,17 @@ export function buildIndex(kb) {
   for (const f of findings) { const key = `${f.source_id}/${f.id}`; oldKeys.set(key, oldKeys.has(key) ? null : f); }
   for (const [key, f] of oldKeys) if (f && !byKey.has(key)) byKey.set(key, f);
 
+  // Explicit migration crosswalks resolve to real current records only. They never
+  // add evidence rows or override a live permalink (including an ambiguous ID).
+  for (const [oldKey, newKey] of Object.entries(kb.canonicalPermalinks?.findings || {})) {
+    if (!byKey.has(oldKey) && !oldKeys.has(oldKey) && byKey.has(newKey)) byKey.set(oldKey, byKey.get(newKey));
+  }
+  const resolveEntry = (id) => {
+    if (entries[id] || bySource.has(id) || byTarget.has(id)) return id;
+    const next = kb.canonicalPermalinks?.entries?.[id];
+    return typeof next === 'string' && entries[next] ? next : id;
+  };
+
   const papers = [...byPaper.entries()].map(([key, rows]) => {
     const text = kb.citations?.[key] || '';
     return {
@@ -189,7 +200,7 @@ export function buildIndex(kb) {
   const screening = buildScreeningIndex(kb);
 
   return {
-    kb, entries, findings, byKey, bySource, byTarget, byPaper, papers, ids, mapping, unmappedReason, therapiesFor, screening,
+    resolveEntry, kb, entries, findings, byKey, bySource, byTarget, byPaper, papers, ids, mapping, unmappedReason, therapiesFor, screening,
     name: (id) => paperLabel(id) !== String(id || '') ? paperLabel(id) : displayName(kb, id),
     hasEntry: (id) => Boolean(entries[id]),
     kindOf(id) {

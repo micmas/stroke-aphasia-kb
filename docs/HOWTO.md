@@ -536,3 +536,31 @@ an already-reviewed, same-page source passage; it preserves the original quotati
 and never changes the claim, number or scientific verdict. Source-completion keeps
 the existing conservative evidence strength and validates the KB metadata schema
 before the independent review. Policy holds and scientific uncertainty remain held.
+
+### Propose canonical moves and consolidation
+
+`scripts/canonical_migration.py --spec /outside-checkout/spec.json --out
+/outside-checkout/plan.json` prepares an exact, non-mutating proposal. The spec
+names `source`, `destination`, destination `kind`, an explicit `finding_ids` map
+(such as `{"f1":"f3"}`), and `reason`. All source findings are retained. This
+command does not infer duplicates, approve science, stamp a reviewer or apply
+changes. A consolidation retains destination metadata and saves the entire source
+record in the proposal; review that source-level history before accepting it.
+
+The output includes before/after text and hashes, a reviewable patch, source
+passages, existing review provenance, incoming target references, schema issues
+and the entry/finding permalink crosswalk. Review the exact entity mapping,
+finding IDs and distinct-outcome decisions with a person. Resolve schema issues
+and incoming references before any future application. Run `--check plan.json`
+to reject tampering or changes to the canonical snapshot; a successful check is
+not approval. Keep the human decision bound to the plan digest. Multiple proposals
+share the permalink registry and must be combined and regenerated before applying;
+do not concatenate or blindly apply their separate patches.
+
+The exporter and explorer understand `logs/canonical_migrations/permalinks.json`
+with `entries` and `findings` maps. Finding keys are `bucket/entry.md/f<n>`;
+legacy `entry/f<n>` keys are included only for an unambiguous source. Registry
+chains are flattened in the proposal. Aliases never create extra evidence rows,
+overwrite live routes or redirect an ambiguous legacy finding link. Canonical
+reorganization requires a separately reviewed application transaction; there is
+intentionally no apply switch in the proposal command.
