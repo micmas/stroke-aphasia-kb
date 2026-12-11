@@ -338,6 +338,288 @@ findings:
     corrected_by: agent:codex
     correction_verified: true
     automatic_resume: false
+- id: f3
+  target_audit:
+    status: behaviour_label_present
+    category: behaviour_or_language_construct
+    original_target: linguistic_executive_function
+    reason: Label names a behaviour or language construct; its exact operational definition
+      and measurement still need source review.
+    audited_on: '2026-11-25'
+    scope: Published metadata and linked excerpts; no new model pass or human approval
+  outcome_measurement:
+    status: needs_source_review
+    instruments: []
+    note: Outcome instrument/task is not yet verified for this finding. Do not infer
+      it from the predictor or a paper-wide test list.
+  target: linguistic_executive_function
+  target_kind: impairment
+  claim: Lesion load in Broca's area did not significantly correlate with linguistic
+    scores that loaded on the executive functions PCA factor.
+  direction: no_effect
+  relationship: correlational
+  method: LSM
+  sample:
+    n: 36
+    population: English speakers with chronic aphasia following a single left-hemisphere
+      stroke and long-term speech production deficits (anomia), with relatively intact
+      comprehension and no speech apraxia
+    phase: not_reported
+    time_post_onset: at least 12 months post-stroke; concurrent assessment
+  statistics:
+    threshold: not_transcribed
+  confounders_controlled: []
+  confounders_not_controlled: []
+  region_definition:
+    kind: not_reported
+    description: Not transcribed; see source passages and claim.
+  author_limitations:
+  - Small sample size
+  evidence_quality: cohort
+  strength: weak
+  notes: 'Exposure measurement: Patient lesion load calculated as the sum of lesioned
+    voxels falling within BA44 and BA45 (Broca''s area), where lesioned voxels were
+    estimated using an outlier detection algorithm compared to healthy controls. The
+    linguistic scores were those that loaded on the executive functions PCA factor;
+    The analysis was a post-hoc ROI analysis. Additional metadata has not been transcribed;
+    review the pending-field flags before approval. PDF image reading (P2-S5-C2, two-model
+    agreement, human verification pending): . All were at
+
+    least 12 months post-stroke and at the time of scanning and assessment,
+
+    had normal hearing, normal or corrected-to-normal visual acuity and no
+
+    previous history of significant neurological or psychiatric disease Original text-layer
+    quotation is preserved below. PDF image reading (P2-S4-C13, two-model agreement,
+    human verification pending): Participants
+
+
+    Thirty-six English speakers with chronic aphasia following a single left-hemisphere
+    stroke participated in the study (see Fig. 1 for a lesion overlap map, Table 1
+    for demographic and clinical data) Original text-layer quotation is preserved
+    below. PDF image reading (P3-S1-C1, two-model agreement, human verification pending):
+    (Swinburn et al., 2004); (iii) relatively spared ability to repeat single
+
+    monosyllabic words from the Psycholinguistic Assessments of Language
+
+    Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as
+
+    determined by the Apraxia Battery for Adults (Dabul, 2000) Original text-layer
+    quotation is preserved below. Reconcile this new analysis with earlier drafts
+    and source-review decisions for the paper; new candidate IDs do not carry earlier
+    decisions forward.'
+  imaging_details:
+    reference_space: not_reported
+    atlases_used: []
+  lesion_mapping: {}
+  provenance:
+    extracted_by: model:gemma4:31b
+    extracted_on: '2026-11-20'
+    paper_section: Main paper; qualitative core draft
+    confidence: low
+    flags:
+    - core_profile_machine_prepared
+    - human_approval_pending
+    - core_text_check_only
+    - paper_completeness_pending
+    - pdf_visual_review_pending
+    - not_transcribed:statistics
+    - not_transcribed:confounders_controlled
+    - not_transcribed:confounders_not_controlled
+    - not_transcribed:region_definition
+    - not_transcribed:imaging_details.reference_space
+    - not_transcribed:imaging_details.atlases_used
+    - not_transcribed:lesion_mapping
+    - not_transcribed:sample.phase
+    - not_transcribed:strength
+    - prior_paper_decisions_reconciliation_pending
+    - proposed_concept:linguistic_executive_function
+  citation: '@Akkad2023'
+  source_passages:
+  - page: 5
+    quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
+      \ (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025),\
+      \ but this rela­\ntionship was only significant for the non-linguistic score. "
+    section: Original source P5-S3-C6
+    supports: claim
+  - section: Original source P5-S3-C4
+    page: 5
+    quote: "To do \nthis, we calculated lesion load in BA44 and BA45 (Broca’s area)\
+      \ for each \nparticipant and ran a Pearson’s correlation against the verbal\
+      \ (linguistic) \nand perceptual (non-linguistic) scores that loaded on this\
+      \ executive \nfunctions PCA factor (see Table 2 for a breakdown on the individual\
+      \ \nexecutive function scores that loaded on this PCA factor)."
+    supports: method
+  - section: Original source P5-S3-C5
+    page: 5
+    quote: "Lesion load \nwas calculated as the sum of lesioned voxels that fell within\
+      \ BA44/45 \n(see section 2.3.1 for how lesioned voxels were estimated)."
+    supports: method
+  - section: Original source P2-S5-C2
+    page: 2
+    quote: "All were at \nleast 12 months post-stroke and at the time of scanning\
+      \ and assessment, \nhad normal hearing, normal or corrected-to-normal visual\
+      \ acuity and no \nprevious history of significant neurological or psychiatric\
+      \ disease."
+    supports: sample
+  - page: 2
+    quote: "Thirty-six English speakers with chronic aphasia following a single \n\
+      left-hemisphere stroke participated in the study (see Fig. 1 for a lesion \n\
+      overlap map, Table 1 for demographic and clinical data)."
+    section: Original source P2-S4-C13
+    supports: sample
+  - page: 2
+    quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest\
+      \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
+      \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken word\
+      \ comprehension subtest of the Comprehensive Aphasia Test"
+    section: Original source P2-S5-C3
+    supports: sample
+  - section: Original source P3-S1-C1
+    page: 3
+    quote: "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single\
+      \ \nmonosyllabic words from the Psycholinguistic Assessments of Language \n\
+      Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined\
+      \ by the Apraxia Battery for Adults (Dabul, 2000)."
+    supports: sample
+  - section: Original source P3-S1-C8
+    page: 3
+    quote: "The non-language cognitive assessments included the Cattel Culture \n\
+      Fair IQ Test (Cattell, 1960) (Scale 2, Form A), Rey-Osterrieth Complex \nFigure\
+      \ Test (Osterrieth, 1944), Digit Span tasks from the Wechsler Adult \nIntelligence\
+      \ Scale – Fourth Edition (WAIS-IV) (Wechsler, 1955), the trail \nmaking and\
+      \ card sorting subtests from the Delis-Kaplan Executive \nFunctions System test\
+      \ (D-KEFS) (Delis, 2001), the Hopkins Verbal \nLearning Test (HVLT) (Brandt\
+      \ and Benedict, 2001) and the Children’s \nSustained Attention to Response Task\
+      \ (cSART) (Robertson et al., 1997). \n2.2.2."
+    supports: method
+  - section: Original source P7-S4-C2
+    page: 7
+    quote: "It is important to note that our \nfindings are limited by a small sample\
+      \ size and should be interpreted \nwith caution."
+    supports: limitation
+  edits:
+  - by: human:michele
+    date: '2026-12-02'
+    fields:
+    - source_passages
+    via: portal
+    record: 20261202T033710Z-01_edit_m-massontrottier_regions-brocas-area-executive-function-a.json
+    passages:
+    - index: 0
+      old:
+        page: 5
+        quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
+          \ (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025),\
+          \ but this rela­\ntionship was only significant for the non-linguistic score.\
+          \ \n3.2.2."
+        section: Original source P5-S3-C6
+        supports: claim
+      new:
+        page: 5
+        quote: "Lesion load \nin Broca’s area correlated negatively with both linguistic\
+          \ (r = -0.32, p =\n0.056) and non-linguistic scores (r = -0.37, p = 0.025),\
+          \ but this rela­\ntionship was only significant for the non-linguistic score. "
+        section: Original source P5-S3-C6
+        supports: claim
+    - index: 4
+      old:
+        page: 2
+        quote: "Participants \nThirty-six English speakers with chronic aphasia following\
+          \ a single \nleft-hemisphere stroke participated in the study (see Fig.\
+          \ 1 for a lesion \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+      new:
+        page: 2
+        quote: "Thirty-six English speakers with chronic aphasia following a single\
+          \ \nleft-hemisphere stroke participated in the study (see Fig. 1 for a lesion\
+          \ \noverlap map, Table 1 for demographic and clinical data)."
+        section: Original source P2-S4-C13
+        supports: sample
+    - index: 5
+      old:
+        page: 2
+        quote: "In­\nclusion criteria were: (i) anomia as determined by the naming\
+          \ subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii)\
+          \ good single \nword comprehension as indexed by an accuracy score>70% on\
+          \ the \nspoken word comprehension subtest of the Comprehensive Aphasia Test\
+          \ \nH."
+        section: Original source P2-S5-C3
+        supports: sample
+      new:
+        page: 2
+        quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest\
+          \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good\
+          \ single \nword comprehension as indexed by an accuracy score>70% on the\
+          \ \nspoken word comprehension subtest of the Comprehensive Aphasia Test\
+          \ (Swinburn et al., 2004); (iii) relatively spared ability to repeat single\
+          \ \nmonosyllabic words from the Psycholinguistic Assessments of Language\
+          \ \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as\
+          \ \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
+        section: Original source P2-S5-C3
+        supports: sample
+  - by: agent:gpt-6-astra
+    date: '2026-12-11'
+    fields:
+    - source_passages
+    record: logs/source_corrections/5b895935831ba115f841450142ce7de0eac300c0bd71561957c8a7e69745ec97.json
+    authorization:
+      purpose: source_location_correction
+      scientific_approval: false
+      confirmed: true
+      proposal_sha256: d626f2f994bf545ac21d148fe3d6fd8c6b1e2d92acfe88ed1e5d7a9737c88779
+      authorized_by: user (explicit decision relayed by parent agent)
+      decision_reference: '2026-12-11 parent agent relayed explicit user approval:
+        "Apply correction and then consolidate" for this exact Broca page 2/3 source-location
+        proposal, preserving criteria, claim and history. Consolidation requires separate
+        technical review of the regenerated plan and updated application tool.'
+    source_pdf_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
+    original_passages:
+    - page: 2
+      quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest\
+        \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
+        \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken\
+        \ word comprehension subtest of the Comprehensive Aphasia Test (Swinburn et\
+        \ al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
+        \ words from the Psycholinguistic Assessments of Language \nProcessing in\
+        \ Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the\
+        \ Apraxia Battery for Adults (Dabul, 2000)."
+      section: Original source P2-S5-C3
+      supports: sample
+    - section: Original source P3-S1-C1
+      page: 3
+      quote: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004);\
+        \ (iii) relatively spared ability to repeat single \nmonosyllabic words from\
+        \ the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay,\
+        \ 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery\
+        \ for Adults (Dabul, 2000)."
+      supports: sample
+    proposed_passages:
+    - page: 2
+      quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest\
+        \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
+        \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken\
+        \ word comprehension subtest of the Comprehensive Aphasia Test"
+      section: Original source P2-S5-C3
+      supports: sample
+    - section: Original source P3-S1-C1
+      page: 3
+      quote: "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single\
+        \ \nmonosyllabic words from the Psycholinguistic Assessments of Language \n\
+        Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined\
+        \ by the Apraxia Battery for Adults (Dabul, 2000)."
+      supports: sample
+    passage_indices_zero_based:
+    - 5
+    - 6
+    scientific_approval: false
+    note: User-authorized source-location correction; original claims, flags and approval
+      history preserved.
+  review:
+    reviewer: human:michele
+    reviewed_on: '2026-12-03'
+    tier: B
 schema_version: '2.8'
 status: approved
 created_by: agent:relationship-converter
