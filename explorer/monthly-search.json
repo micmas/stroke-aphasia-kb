@@ -187,7 +187,14 @@
               "id": "monthly-48712065080-q5_recruitment_meta",
               "reconciled_added": 21
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 106,
+            "available": 68,
+            "not_found": 38,
+            "retry": 0,
+            "excluded": 0
+          }
         },
         "dysphagia": {
           "added": 36,
@@ -216,7 +223,14 @@
               "id": "monthly-48712065080-stroke_swallowing",
               "reconciled_added": 36
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 36,
+            "available": 18,
+            "not_found": 18,
+            "retry": 0,
+            "excluded": 0
+          }
         },
         "practice": {
           "added": 10,
@@ -267,7 +281,14 @@
               "id": "monthly-48712065080-q2",
               "reconciled_added": 3
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 10,
+            "available": 6,
+            "not_found": 4,
+            "retry": 0,
+            "excluded": 0
+          }
         }
       },
       "added": 152,
@@ -279,7 +300,8 @@
         "quarantined": 0,
         "failed": 0,
         "truncated": []
-      }
+      },
+      "pdf_updated": "2026-12-11T04:47:48.203474+00:00"
     },
     {
       "run_id": "48708538237",
