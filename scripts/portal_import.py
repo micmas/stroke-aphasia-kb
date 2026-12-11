@@ -542,6 +542,8 @@ def apply_verdict(rec: dict, by: str, approver: bool, execute: bool, promote: bo
     if not problem:
         from review_blockers import classify_draft_file, acknowledgement_problem
         triage = classify_draft_file(p, ROOT)
+        if 'source_lineage_invalid' in triage.get('auto_remaining', []):
+            return Outcome(triage.get('diagnostic', 'Invalid source lineage'), 'blocked')
         if rec.get("verdict") == "approve" and (triage["state"] == "focused_1" or rec.get("blocker_ack") is not None):
             ack_problem = acknowledgement_problem(triage, rec.get("blocker_ack"))
     if not _has_record(fm.get("portal_reviews"), rid):
@@ -557,7 +559,10 @@ def apply_verdict(rec: dict, by: str, approver: bool, execute: bool, promote: bo
         if rid:
             entry["record"] = rid
         if rec.get("blocker_ack") is not None:
-            entry["blocker_ack"] = rec["blocker_ack"]
+            if triage and triage['state'] == 'ready_0':
+                entry['surplus_source_note'] = rec['blocker_ack']
+            else:
+                entry["blocker_ack"] = rec["blocker_ack"]
             if not problem and not ack_problem and triage:
                 entry["blocker_digest"] = RB.review_digest(fm)
         fm.setdefault("portal_reviews", []).append(entry)

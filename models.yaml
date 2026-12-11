@@ -64,3 +64,11 @@ roles:
 # model at ~17GB plus a 90K-token context can exceed a 32GB Mac. If
 # extraction is slow or gets killed, lower num_ctx for `extract` before
 # blaming the model.
+
+# Exact reviewer tags. Thinking is bounded; exhausted passes retry once without
+# thinking and remain incomplete if no valid complete response is returned.
+review_profiles:
+  qwen4:latest:
+    think: true
+    think_budget: 2048
+    answer_budget: 4000

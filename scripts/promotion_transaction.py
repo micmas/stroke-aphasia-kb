@@ -9,6 +9,31 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
 
 
+def model_transaction(record):
+    return 'MODEL-APPROVED' in record.get('line', '') or 'reviewer: model:' in record.get('line', '').lower()
+
+
+def paused_model(root, record):
+    if not model_transaction(record):
+        return False
+    from automatic_approval import require_enabled
+    try:
+        require_enabled(root)
+    except ValueError:
+        return True
+    return False
+
+
+def check_pending_overlap(root, draft, canonical):
+    """Never let a new operation overwrite an isolated pending transaction."""
+    for journal in sorted((root / 'logs/promotion_transactions').glob('*.json')):
+        record = json.loads(journal.read_text())
+        if record['done']:
+            continue
+        if (root / record['draft']).resolve() == draft.resolve() or (root / record['canonical']).resolve() == canonical.resolve():
+            raise ValueError('Overlapping pending promotion; manual recovery required: ' + journal.name)
+
+
 def recover(root, journal):
     record = json.loads(journal.read_text())
     if record['done']:
@@ -41,6 +66,7 @@ def recover(root, journal):
 
 
 def commit(root, draft, canonical, text, log, line, record_ids=()):
+    check_pending_overlap(root, draft, canonical)
     original = digest(draft)
     operation = hashlib.sha256((str(draft.relative_to(root)) + ':' + original).encode()).hexdigest()
     journal = root / 'logs/promotion_transactions' / (operation + '.json')
@@ -62,6 +88,10 @@ def recover_pending(root, draft):
     for journal in sorted((root / 'logs/promotion_transactions').glob('*.json')):
         record = json.loads(journal.read_text())
         if not record['done']:
+            if paused_model(root, record):
+                if (root / record['draft']).resolve() == draft.resolve():
+                    raise ValueError('Automatic approval paused: this draft has a pending model transaction')
+                continue  # retained, not replayed; commit checks canonical overlap
             recover(root, journal)
             resumed |= record['draft'] == str(draft.relative_to(root))
     return resumed

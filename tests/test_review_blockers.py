@@ -55,14 +55,14 @@ def test_unmapped_reasons_and_failed_consistency_stay_out_of_focused_lane():
 
 
 def test_incomplete_defer_is_infrastructure_not_scientific_concern():
-    run = {'draft_sha256': 'current', 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer'}, 'problems': ['response truncated']}]}}
+    run = {'draft_sha256': 'current', 'llm_review': {'independent': True, 'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer'}, 'problems': ['response truncated']}]}}
     out = classify(report={'runs': [run]}, draft_sha256='current')
     assert out['state'] == 'hold_infra'
     assert classify(report={'runs': [run]}, draft_sha256='changed')['state'] == 'hold_infra'
 
 
 def test_two_distinct_scientific_concerns_are_not_one_blocker():
-    run = {'draft_sha256': 'current', 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer', 'per_finding': [{'numbers_match': False, 'limitations_captured': False, 'concern': 'Check table and caveat'}]}}]}}
+    run = {'draft_sha256': 'current', 'llm_review': {'independent': True, 'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer', 'per_finding': [{'numbers_match': False, 'limitations_captured': False, 'concern': 'Check table and caveat'}]}}]}}
     out = classify(report={'runs': [run]}, draft_sha256='current')
     assert out['state'] == 'multi'
     assert len(out['blockers']) == 2
@@ -71,7 +71,7 @@ def test_two_distinct_scientific_concerns_are_not_one_blocker():
 def test_ack_requires_exact_current_blocker_explicit_confirmation_and_note():
     fm = entry(); fm['created_by'] = 'agent:source-repair'
     triage = classify(fm)
-    good = {'code': 'agent_authored', 'confirmed': True, 'note': 'Checked page 2.'}
+    good = {'fingerprint': triage['blockers'][0]['fingerprint'], 'code': 'agent_authored', 'confirmed': True, 'note': 'Checked page 2.'}
     assert B.acknowledgement_problem(triage, good) is None
     for ack in (None, {}, {**good, 'code': 'other'}, {**good, 'confirmed': False}, {**good, 'note': ' '}):
         assert B.acknowledgement_problem(triage, ack)
@@ -95,7 +95,7 @@ def test_review_metadata_does_not_hide_matching_model_concern(tmp_path, operatio
     fm = entry(); fm['reviewer_marks'] = [{'id': 'm1', 'by': 'human:test', 'status': 'pending', 'note': 'Check table'}]
     draft = tmp_path / 'drafts/predictors/age.md'; draft.parent.mkdir(parents=True)
     original = '---\n' + yaml.safe_dump(fm) + '---\n'; draft.write_text(original)
-    report = {'runs': [{'draft_sha256': hashlib.sha256(original.encode()).hexdigest(), 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer', 'rationale': 'Check numbers', 'per_finding': [{'numbers_match': False}]}}]}}]}
+    report = {'runs': [{'draft_sha256': hashlib.sha256(original.encode()).hexdigest(), 'llm_review': {'independent': True, 'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'defer', 'rationale': 'Check numbers', 'per_finding': [{'numbers_match': False}]}}]}}]}
     rec = {'id': 'drafts/predictors/age.md', 'draft_digest': review_digest(fm), 'finding_ids': finding_ids(fm)}
     with patch.object(PI, 'ROOT', tmp_path), patch.object(B, '_load_report', return_value=report), patch.object(AR, 'check_pdf_quote_match', return_value=AR.Check('pdf_quote_match', True, True, ['matched 1/1'])), patch.object(AR, 'screening_block', return_value=None):
         if operation == 'comment':
@@ -127,7 +127,7 @@ def test_import_recomputes_blocker_before_calling_promotion(tmp_path):
     with patch.object(PI, 'ROOT', tmp_path), patch.object(AR, 'check_pdf_quote_match', return_value=pdf), patch.object(AR, 'screening_block', return_value=None), patch.object(AR, 'apply_manual_verdict', return_value=(AR.Verdict.APPROVE, [])) as promote:
         assert PI.apply_verdict(rec, 'test-reviewer', True, False, True, {}).status == 'blocked'
         promote.assert_not_called()
-        rec['blocker_ack'] = {'code': 'agent_authored', 'confirmed': True, 'note': 'Checked the source page.'}
+        rec['blocker_ack'] = {'fingerprint': B.classify_draft_file(draft, tmp_path)['blockers'][0]['fingerprint'], 'code': 'agent_authored', 'confirmed': True, 'note': 'Checked the source page.'}
         assert PI.apply_verdict(rec, 'test-reviewer', True, True, True, {}).status == 'applied'
         promote.assert_called_once()
         saved, _ = PI.parse_markdown(draft)
@@ -149,7 +149,7 @@ def test_promotion_rechecks_ack_and_retains_resolution(tmp_path):
     with patch.object(P, 'ROOT', tmp_path), patch.object(P, 'LOG', tmp_path / 'audit.md'), patch.object(AR, 'check_pdf_quote_match', return_value=pdf), patch.object(AR, 'screening_block', return_value=None):
         with pytest.raises(ValueError, match='Confirm'):
             P.cmd_approve(args)
-        ack = {'code': 'agent_authored', 'confirmed': True, 'note': 'Checked source page 3, caveats retained.'}
+        ack = {'fingerprint': B.classify_draft_file(draft, tmp_path)['blockers'][0]['fingerprint'], 'code': 'agent_authored', 'confirmed': True, 'note': 'Checked source page 3, caveats retained.'}
         fm['portal_reviews'] = [{'by': args.reviewer, 'verdict': 'approve', 'blocker_digest': review_digest(fm), 'blocker_ack': ack}]
         write(); P.cmd_approve(args)
         canonical = next((tmp_path / 'predictors').glob('*.md'))
@@ -168,12 +168,12 @@ def test_independent_pending_marks_are_multiple_real_obligations():
 
 
 def test_approve_label_cannot_hide_failed_scientific_check():
-    run = {'draft_sha256': 'current', 'llm_review': {'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'approve', 'per_finding': [{'numbers_match': False}]}}]}}
+    run = {'draft_sha256': 'current', 'llm_review': {'independent': True, 'model': 'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict': 'approve', 'per_finding': [{'numbers_match': False}]}}]}}
     assert classify(report={'runs': [run]}, draft_sha256='current')['state'] == 'focused_1'
 
 
 def test_completed_approvals_ignore_positive_free_text_and_empty_defers_block():
-    run = {'draft_sha256':'current', 'llm_review': {'model':'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict':'approve', 'rationale':'All supported', 'per_finding':[{'omissions':'None material', 'concern':'None material'}]}}]}}
+    run = {'draft_sha256':'current', 'llm_review': {'independent': True, 'model':'reviewer:1', 'vote_reviews': [{'parsed': {'overall_verdict':'approve', 'rationale':'All supported', 'per_finding':[{'omissions':'None material', 'concern':'None material'}]}}]}}
     report = {'runs':[run, {'draft_sha256':'current', 'mode':'deterministic'}]}
     assert classify(report=report,draft_sha256='current')['state'] == 'ready_0'
     run['llm_review']['vote_reviews'][0]['parsed'] = {'overall_verdict':'defer'}
@@ -198,7 +198,7 @@ def test_resolve_then_verdict_keeps_surplus_ack_as_note(tmp_path):
     import portal_import as PI
     from review_binding import finding_ids
     from test_schema_v28 import ENTRY
-    fm=copy.deepcopy(ENTRY);fm['findings'][0]['relationship']='correlational'
+    fm=copy.deepcopy(ENTRY);fm['created_by']='agent:mapper:1';fm['findings'][0]['provenance']['extracted_by']='agent:mapper:1';fm['findings'][0]['relationship']='correlational'
     fm['reviewer_marks']=[{'id':'m1','by':'human:test-reviewer','status':'pending','note':'Check sample'}]
     draft=tmp_path/'drafts/predictors/sample.md';draft.parent.mkdir(parents=True)
     draft.write_text('---\n'+yaml.safe_dump(fm)+'---\n')
@@ -211,6 +211,8 @@ def test_resolve_then_verdict_keeps_surplus_ack_as_note(tmp_path):
         promote.assert_called_once()
         saved,_=PI.parse_markdown(draft)
         assert saved['portal_reviews'][-1]['portal']=='local'
+        assert 'surplus_source_note' in saved['portal_reviews'][-1]
+        assert 'blocker_ack' not in saved['portal_reviews'][-1]
 
 
 def test_clean_dry_run_repair_never_projects_materialized_readiness():

@@ -73,6 +73,11 @@ SAMPLE_PHASE_STAGES = {"hyperacute": "acute", "acute": "acute", "early_subacute"
                        "late_subacute": "subacute", "chronic": "chronic"}
 
 
+def public_review(review):
+    """Public provenance only; detailed source checks stay in canonical audit records."""
+    return _clean({key: review[key] for key in ('reviewer', 'reviewed_on', 'tier', 'extractor', 'audited_by', 'audited_on') if key in review})
+
+
 def _clean(value):
     """JSON-safe copy: NaN -> None, numpy scalars -> Python, tuples -> lists."""
     if isinstance(value, dict):
@@ -223,7 +228,7 @@ def findings(kb, root: Path) -> list:
                 item[key] = _clean(nested[key])
         review = nested.get("review") or {}
         if review:
-            item["review"] = _clean(review)
+            item["review"] = public_review(review)
         if str(row.get('source_path') or '') in source_checks:
             item['source_check'] = _clean(source_checks[str(row.get('source_path') or '')])
         item["stages"] = sorted(finding_stages(item))

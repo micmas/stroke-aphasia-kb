@@ -189,13 +189,16 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
             [],
         )
 
+    if llm.get("preflight_hold"):
+        return {"summary": "Automatic review held before model calls; source or author review required"}, False, []
+
     if not vote_reviews:
         return {"summary": "Model review has no completed votes"}, True, []
 
     vote_verdicts: list[str | None] = []
     failing_keys: dict[str, list[str]] = {}
-    has_incomplete_vote = llm.get("independent") is False or any(
-        any(token in g.lower() for token in ("no paper text", "no source text", "discarded a pass", "not independent", "paper text unavailable"))
+    has_incomplete_vote = llm.get("independent") is not True or bool(llm.get("incomplete")) or any(
+        any(token in g.lower() for token in ("no paper text", "no source text", "paper text unavailable"))
         for g in guardrails)
     for vote in vote_reviews:
         if not isinstance(vote, dict):
@@ -208,7 +211,8 @@ def _extract_model_opinion(report_run: dict | None) -> tuple[dict | None, bool, 
             has_incomplete_vote = True
             continue
         probs = [str(p) for p in (vote.get("problems") or [])]
-        if probs:
+        if probs and not (vote.get('numeric_problems') and not vote.get('incomplete')
+                          and len(probs) == len(vote['numeric_problems'])):
             has_incomplete_vote = True
         if parsed:
             vote_concerns = {}
@@ -467,6 +471,13 @@ def classify(
     if agent_authored:
         _add_blocker(blockers, code="agent_authored", kind="human", detail="Reconstructed by unversioned agent:source-repair (26 Nov)", field="provenance.extracted_by", page=claim_page, quote=claim_quote)
 
+    from review_identity import lineage
+    unknown_authors = [row for row in lineage(fm) if not row['model_tag']]
+    if unknown_authors and not agent_authored:
+        _add_blocker(blockers, code='agent_authored', kind='human',
+                     detail='Unresolved content-author identity: ' + '; '.join(f"{row['role']}: {row['identity']!r}" for row in unknown_authors),
+                     field='provenance', page=claim_page, quote=claim_quote)
+
     # Inspect open reviewer_marks
     for mark in fm.get("reviewer_marks") or []:
         if not isinstance(mark, dict) or str(mark.get("status") or "pending") in ("done", "dismissed"):
@@ -503,6 +514,12 @@ def classify(
     if report_run is None and any(isinstance(run, dict) and run.get("llm_review") and run.get("mode") != "manual_review" for run in (report or {}).get("runs", [])):
         auto_remaining.append("model_review_stale")
     model_opinion, incomplete_review, concern_items = _extract_model_opinion(report_run)
+    for vote in ((report_run or {}).get('llm_review') or {}).get('vote_reviews') or []:
+        for problem in vote.get('numeric_problems') or []:
+            if problem.get('code') == 'numeric_text_layer_damaged':
+                _add_blocker(blockers, code='numeric_text_layer_damaged', kind='human',
+                             detail=problem.get('detail', ''), field=problem.get('field'),
+                             page=problem.get('page'), quote=problem.get('source_quote', ''))
     if incomplete_review:
         auto_remaining.append("review_incomplete")
         _add_blocker(blockers, code="review_incomplete", kind="infra", detail=(model_opinion or {}).get("summary") or "Incomplete model review run", page=claim_page, quote=claim_quote)
@@ -528,6 +545,8 @@ def classify(
     blocking_auto = auto_remaining
     verified = not blocking_auto and not incomplete_review
 
+    for blocker in blocker_list:
+        blocker['fingerprint'] = blocker_fingerprint(blocker, (report_run or {}).get('llm_review'))
     return {
         "state": state,
         "verified": verified,
@@ -585,7 +604,12 @@ def classify_draft_file(
 
     report = _load_report(root, bucket, draft_path)
     from review_lineage import source_hashes
-    matching_hashes = source_hashes(root, draft_path, raw_bytes, fm)
+    try:
+        matching_hashes = source_hashes(root, draft_path, raw_bytes, fm)
+    except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:
+        return dict(state='hold_infra', verified=False, blockers=[],
+                    auto_remaining=['source_lineage_invalid'], model_opinion=None,
+                    diagnostic='Source lineage unavailable or corrupt; preserve it for repair: '+str(exc))
     repair_audit = _load_matching_repair_audit(root, draft_path, draft_sha, fm)
 
     checks = [
@@ -615,6 +639,12 @@ def classify_draft_file(
     )
 
 
+def blocker_fingerprint(blocker, provenance=None):
+    payload = {key:value for key,value in blocker.items() if key != 'fingerprint'}
+    payload['review_provenance'] = provenance
+    return 'sha256:' + hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, default=str, separators=(',', ':')).encode()).hexdigest()
+
+
 def acknowledgement_problem(triage, ack):
     """Validate a focused acknowledgement against recomputed, current blockers."""
     if triage.get("state") == "ready_0" and triage.get("verified"):
@@ -629,8 +659,9 @@ def acknowledgement_problem(triage, ack):
         return "Focused review is no longer ready; reload and review the current draft"
     blockers = triage.get("blockers") or []
     if len(blockers) != 1 or not isinstance(ack, dict):
-        return "Confirm the current blocker and explain the source check"
-    if (ack.get("code") != blockers[0]["code"] or ack.get("confirmed") is not True
+        return "Confirm the current blocker and explain the source check in the review portal before CLI promotion"
+    if (ack.get("code") != blockers[0]["code"] or not blockers[0].get("fingerprint")
+            or ack.get("fingerprint") != blockers[0]["fingerprint"] or ack.get("confirmed") is not True
             or not isinstance(ack.get("note"), str) or not ack["note"].strip()
             or len(ack["note"]) > 2000):
         return "Blocker acknowledgement does not match the current source-check obligation"

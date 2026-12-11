@@ -6,7 +6,9 @@ from quote_check import PaperText, grade_quote, FOUND
 
 def numbers(value):
     if isinstance(value,bool) or value is None:return set()
-    text=str(value).replace('\u2212','-').replace(',','')
+    text=str(value).replace('\u2212','-').replace('–','-').replace('—','-').replace(',','')
+    # A separator between positive endpoints is not a unary minus.
+    text=re.sub(r'(?<=\d)\s*-\s*(?=\d)', ' to ', text)
     return {Decimal(n) for n in re.findall(r'(?<![\w.])[+-]?(?:\d+(?:\.\d+)?|\.\d+)',text)}
 
 
@@ -61,37 +63,58 @@ SCHEMA={'type':'array','items':{'type':'object','additionalProperties':False,
         'source_quote':{'type':'string','minLength':30}}}}
 
 
+def glyph_number(quote, value, field):
+    """Only sample n and explicitly named p thresholds may omit an operator.
+
+    Never recover a sign for r/t/z/beta or any other statistic.
+    """
+    marker = 'nN' if field == 'sample.n' else 'pP' if ('threshold' in field or field.endswith('.p') or field.endswith('.p_value')) and 0 < value < 1 else ''
+    if not marker:
+        return False
+    return any(Decimal(m) == value for m in re.findall(r'(?<!\w)['+marker+r'](\d+(?:\.\d+)?|\.\d+)(?![\w.])', quote))
+
+
 def validate(parsed,fm,paper_text):
     expected={(r['finding_id'],r['field'],Decimal(r['claim_number'])) for r in requirements(fm)}
     if not expected:return []
     if not isinstance(parsed,dict) or parsed.get('overall_verdict')!='approve':return []
     evidence=parsed.get('numeric_evidence')
-    if not isinstance(evidence,list):return ['numeric source evidence missing']
+    if not isinstance(evidence,list):return [dict(code='numeric_evidence_missing', detail='numeric source evidence missing', finding_id=None, field=None, claim_number=None, page=None)]
     papers={}
     chunks=re.split(r'######## PAPER (\S+) ########',paper_text)
     for i in range(1,len(chunks),2):papers[chunks[i]]=chunks[i+1]
     findings={f['id']:f for f in fm.get('findings') or []}
     seen=set();problems=[]
+    item = {}
+    def problem(detail, code='numeric_evidence_invalid'):
+        row = item if isinstance(item, dict) else {}
+        problems.append(dict(code=code, detail=detail, **{key:row.get(key) for key in ('finding_id','field','claim_number','page','source_quote')}))
     for item in evidence:
         try:
             claimed=Decimal(item['claim_number']);sourced=Decimal(item['source_number'])
             key=(item['finding_id'],item['field'],claimed)
             if key not in expected or key in seen:
-                problems.append('numeric evidence has an unexpected or duplicated field');continue
+                problem('numeric evidence has an unexpected or duplicated field');continue
             seen.add(key)
             if item.get('matches') is not True or claimed!=sourced:
-                problems.append('claimed number differs from the source: '+str(key));continue
+                problem('claimed number differs from the source: '+str(key));continue
             quote=item.get('source_quote','')
             if not source_contains_number(quote,sourced):
-                problems.append('numeric source quote does not contain the compared number');continue
+                if glyph_number(quote, sourced, item['field']):
+                    item['text_layer_note'] = 'operator glyph missing in PDF text layer; operator not inferred'
+                else:
+                    damaged = re.search(r'(?<!\w)(?:r|t|z|β|beta|OR)[+-]?(?:\d|\.\d)', quote, re.I)
+                    problem('numeric source quote does not contain the compared number',
+                            'numeric_text_layer_damaged' if damaged else 'numeric_evidence_invalid')
+                    continue
             citation=findings[item['finding_id']].get('citation')
             text=papers.get(citation,paper_text if len(findings)==1 and not papers else '')
             pages=re.split(r'=== PAGE (\d+) ===',text)
             page_map={int(pages[i]):pages[i+1] for i in range(1,len(pages),2)}
             source=page_map.get(item.get('page'),'')
             if not source or grade_quote(quote,PaperText.from_text(source)) not in FOUND:
-                problems.append('numeric source quote not found on its cited page')
+                problem('numeric source quote not found on its cited page')
         except (InvalidOperation,KeyError,TypeError,ValueError):
-            problems.append('invalid numeric source evidence')
-    if seen!=expected:problems.append('not every number in the claim, sample and statistics was checked')
+            problem('invalid numeric source evidence')
+    if seen!=expected:problem('not every number in the claim, sample and statistics was checked')
     return problems

@@ -781,7 +781,7 @@ function verdictPanel(d, r, save) {
       for (const m of r.marks) records.push({ kind: 'mark', id: d.path, citation: d.citation, page: m.page, quote: m.quote, note: m.note || '' });
       // the verdict last: it is about the draft with this send's own edits and marks in it, and it
       // names the version reviewed (the import treats a verdict on a since-changed draft as an opinion)
-      if (perFinding.length || r.verdict) records.push({ kind: 'verdict', id: d.path, citation: d.citation, verdict: r.verdict || null, rationale: r.rationale || '', per_finding: perFinding, ...(r.blocker_ack?.code === bound.triage?.blockers?.[0]?.code && !resolutions.some(x => r.blocker_ack.code === `unresolved_mark:${x.id}`) ? { blocker_ack: r.blocker_ack } : {}), draft_digest: bound.digest, finding_ids: bound.findings });
+      if (perFinding.length || r.verdict) records.push({ kind: 'verdict', id: d.path, citation: d.citation, verdict: r.verdict || null, rationale: r.rationale || '', per_finding: perFinding, ...(r.blocker_ack?.fingerprint === bound.triage?.blockers?.[0]?.fingerprint && !resolutions.some(x => r.blocker_ack.code === `unresolved_mark:${x.id}`) ? { blocker_ack: r.blocker_ack } : {}), draft_digest: bound.digest, finding_ids: bound.findings });
       btn.textContent = 'Saving your review…';
       await sendAll(records);
       const receipt = records.find(x => x.kind === 'verdict');
@@ -805,13 +805,13 @@ function verdictPanel(d, r, save) {
   const triage = state.bindings?.[d.path]?.triage;
   const blocker = triage?.verified && triage.state === 'focused_1' ? triage.blockers[0] : null;
   const updateAck = (key, value) => {
-    r.blocker_ack = { ...(r.blocker_ack?.code === blocker.code ? r.blocker_ack : {}), code: blocker.code, [key]: value };
+    r.blocker_ack = { ...(r.blocker_ack?.fingerprint === blocker.fingerprint ? r.blocker_ack : {}), code: blocker.code, fingerprint: blocker.fingerprint, [key]: value };
     save(); refreshApproval(d, r, save);
   };
   return frag(h('div', { class: 'verdict' }, h('h4', { text: 'Overall' }),
     blocker ? h('div', { class: 'notice' },
-      h('label', {}, blocker.label, h('textarea', { rows: 2, oninput: e => updateAck('note', e.target.value), placeholder: 'What did you verify in the PDF? Include pages and any remaining caveats.' }, r.blocker_ack?.code === blocker.code ? r.blocker_ack.note || '' : '')),
-      h('label', {}, h('input', { type: 'checkbox', checked: r.blocker_ack?.code === blocker.code && r.blocker_ack.confirmed ? '' : null, onchange: e => updateAck('confirmed', e.target.checked) }), ' I checked this concern against the source PDF.')) : null,
+      h('label', {}, blocker.label, h('textarea', { rows: 2, oninput: e => updateAck('note', e.target.value), placeholder: 'What did you verify in the PDF? Include pages and any remaining caveats.' }, r.blocker_ack?.fingerprint === blocker.fingerprint ? r.blocker_ack.note || '' : '')),
+      h('label', {}, h('input', { type: 'checkbox', checked: r.blocker_ack?.fingerprint === blocker.fingerprint && r.blocker_ack.confirmed ? '' : null, onchange: e => updateAck('confirmed', e.target.checked) }), ' I checked this concern against the source PDF.')) : null,
     h('div', { class: 'row' }, h('span', { class: 'muted', text: 'This draft should be' }), ['approve', 'agree_defer', 'reject'].map((v) => {
       const disabled = v === 'approve' && approvalBlocked;
       return h('label', { class: disabled ? 'approval-unavailable' : null, title: disabled ? approvalReason : null, tabindex: disabled ? '0' : null, 'aria-describedby': disabled ? 'approval-unavailable-reason' : null },

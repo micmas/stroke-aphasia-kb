@@ -199,7 +199,7 @@ def cmd_diff(args):
 
 
 def cmd_approve(args):
-    if str(args.reviewer).lower().startswith("model:"):
+    if str(getattr(args, "reviewer", "")).lower().startswith("model:"):
         from automatic_approval import require_enabled
         require_enabled(ROOT)
     import fcntl
@@ -253,7 +253,7 @@ def automatic_source_mark(mark, reviewer):
 
 
 def _approve_locked(args):
-    if str(args.reviewer).lower().startswith("model:"):
+    if str(getattr(args, "reviewer", "")).lower().startswith("model:"):
         from automatic_approval import require_enabled
         require_enabled(ROOT)
     draft = Path(args.approve).resolve()
@@ -262,7 +262,7 @@ def _approve_locked(args):
 
     # Focused portal acknowledgements are opinions until checked against current state.
     blocker_resolution = None
-    if args.reviewer.startswith("human:"):
+    if str(getattr(args, "reviewer", "")).startswith("human:"):
         from review_blockers import classify_draft_file, acknowledgement_problem
         from review_binding import review_digest
         triage = classify_draft_file(draft, ROOT)
@@ -274,7 +274,7 @@ def _approve_locked(args):
             problem = acknowledgement_problem(triage, ack)
             if problem:
                 raise ValueError(problem)
-            blocker_resolution = dict(ack) if ack else None
+            blocker_resolution = dict(ack) if ack and triage["state"] == "focused_1" else None
 
     # 1. Validate
     issues = []
@@ -331,11 +331,10 @@ def _approve_locked(args):
                 or _bare_tag(llm.get("model")) != _bare_tag(args.reviewer)
                 or not llm.get("independent") or not llm.get("unanimous")):
             raise ValueError("Model approval requires a current, unanimous independent review report")
-        for finding in fm.get("findings") or []:
-            for role in ('extracted_by','source_repaired_by'):
-                author = (finding.get("provenance") or {}).get(role)
-                if author and not AR.reviewer_is_independent(author, args.reviewer):
-                    raise ValueError("Cannot establish independence from every finding's extractor and source corrector")
+        from review_identity import independence
+        independent, identity_reasons = independence(fm, args.reviewer)
+        if not independent:
+            raise ValueError("; ".join(identity_reasons))
     args.tier = actual_tier
 
     # This happens only after the current unanimous Tier A report is verified.

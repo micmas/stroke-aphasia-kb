@@ -102,6 +102,22 @@ def existing_findings(citation):
     return rows
 
 
+def caveat_problems(old, fixed):
+    def retained(before, after):
+        if isinstance(before, dict):
+            return isinstance(after, dict) and all(key in after and retained(value, after[key]) for key, value in before.items())
+        if isinstance(before, list):
+            return isinstance(after, list) and all(any(retained(value, new) for new in after) for value in before)
+        if before in (None, ''):
+            return True
+        if isinstance(before, str):
+            return isinstance(after, str) and before.strip() in after
+        return type(before) is type(after) and before == after
+    return ['Existing source caveat removed from '+field+'; retain it for human review'
+            for field in ('notes', 'author_limitations', 'contradictions', 'confounders_not_controlled')
+            if old.get(field) and not retained(old[field], fixed.get(field))]
+
+
 def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None):
     if execute:
         from automatic_approval import require_enabled
@@ -182,13 +198,7 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         if resolution.get('resolved') is not True or len(resolution.get('note','').strip())<30 or not pages or any(type(p) is not int or not 1<=p<=len(images) for p in pages):
             problems.append('Unresolved preparation flag: '+flag)
     fixed = result.get('corrected_finding') or {}
-    old_notes = old.get('notes') or []
-    old_notes = old_notes if isinstance(old_notes, list) else [old_notes]
-    new_notes = fixed.get('notes') or []
-    new_notes = new_notes if isinstance(new_notes, list) else [new_notes]
-    for note in old_notes:
-        if str(note).strip() and not any(str(note).strip() in str(new) for new in new_notes):
-            problems.append('Existing source caveat removed from notes; retain it for human review')
+    problems.extend(caveat_problems(old, fixed))
     if fixed.get('strength')!=old.get('strength'):
         problems.append('Evidence strength changed; needs separate review')
     old_content={k:v for k,v in old.items() if k not in {'provenance','edits','review'}}

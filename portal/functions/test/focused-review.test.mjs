@@ -4,8 +4,8 @@ import { approvalReadiness } from '../../web/source-resolutions.js';
 import { onRequestPost } from '../api/reviews.js';
 
 test('focused approval requires a current specific acknowledgement from an approver', () => {
- const bound={obligations:[],triage:{state:'focused_1',verified:true,blockers:[{code:'agent_authored'}]}};
- const review={blocker_ack:{code:'agent_authored',confirmed:true,note:'Checked page 3'}};
+ const bound={obligations:[],triage:{state:'focused_1',verified:true,blockers:[{code:'agent_authored',fingerprint:'sha256:current'}]}};
+ const review={blocker_ack:{code:'agent_authored',fingerprint:'sha256:current',confirmed:true,note:'Checked page 3'}};
  assert.equal(approvalReadiness(bound,review,true).blocked,false);
  assert.equal(approvalReadiness(bound,review,false).blocked,true);
  for(const ack of [undefined,{...review.blocker_ack,code:'other'},{...review.blocker_ack,note:' '},{...review.blocker_ack,confirmed:false}]) assert.equal(approvalReadiness(bound,{blocker_ack:ack},true).blocked,true);
