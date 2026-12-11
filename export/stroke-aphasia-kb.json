@@ -1,10 +1,14 @@
 {
  "_comment": "Aphasia knowledge base exported for the CALMaR webapp by stroke-aphasia-kb/export_webapp.py. Project-owned material is non-commercial only: https://aphasia-kb.app/licensing.html. Third-party sources retain their own terms. Regenerate with that script; do not edit by hand. Findings are group-level literature associations with their citations and review provenance, not clinical predictions.",
  "canonicalPermalinks": {
-  "entries": {},
+  "entries": {
+   "brocas_area_executive_function": "brocas_area"
+  },
   "findings": {
+   "brocas_area_executive_function/f1": "regions/brocas_area.md/f3",
    "noun_verb_comprehension_accuracy/f1": "impairments/noun_verb_comprehension_accuracy.md/f1",
    "noun_verb_naming_error_type/f1": "impairments/noun_verb_naming_error_type.md/f1",
+   "regions/brocas_area_executive_function.md/f1": "regions/brocas_area.md/f3",
    "regions/noun_verb_comprehension_accuracy.md/f1": "impairments/noun_verb_comprehension_accuracy.md/f1",
    "regions/noun_verb_naming_error_type.md/f1": "impairments/noun_verb_naming_error_type.md/f1",
    "regions/word_class_comprehension.md/f1": "impairments/word_class_comprehension.md/f1",
@@ -609,15 +613,6 @@
   "brocas_area": {
    "bucket": "regions",
    "id": "brocas_area",
-   "kind": "network",
-   "name": "Broca's area cluster",
-   "review_tier": "B",
-   "reviewer": "human:michele",
-   "status": "approved"
-  },
-  "brocas_area_executive_function": {
-   "bucket": "regions",
-   "id": "brocas_area_executive_function",
    "kind": "network",
    "name": "Broca's area cluster",
    "review_tier": "B",
@@ -2302,7 +2297,7 @@
     "prior_paper_decisions_reconciliation_pending",
     "proposed_concept:linguistic_executive_function"
    ],
-   "id": "f1",
+   "id": "f3",
    "imaging_details": {
     "atlases_used": [],
     "reference_space": "not_reported"
@@ -2364,12 +2359,11 @@
       "text": "lesion load in Broca’s area (BA44/45)"
      },
      "flags": [
-      "new_model_candidate_not_verified",
-      "null finding"
+      "new_model_candidate_not_verified"
      ],
-     "id": "R006",
+     "id": "R005",
      "outcome": {
-      "text": "linguistic scores (executive functions PCA factor)"
+      "text": "non-linguistic scores (executive functions PCA factor)"
      },
      "qualifier_ids": [
       "P5-S3-C3",
@@ -2415,7 +2409,7 @@
      "checks": {
       "analysis_identity": {
        "answer": "fits",
-       "reason": "The selected analysis is the post-hoc ROI analysis described in P5-S3-C3 to P5-S3-C6, testing the correlation between lesion load in BA44/45 and specific PCA factor scores. The draft correctly identifies this as a post-hoc analysis distinct from the primary VBCM.",
+       "reason": "The draft correctly identifies the analysis as a post-hoc ROI correlation between lesion load in Broca's area and non-linguistic executive function scores, matching the source description in P5-S3-C3 and P5-S3-C4.",
        "source_ids": [
         "P5-S3-C3",
         "P5-S3-C4",
@@ -2424,33 +2418,33 @@
       },
       "construct": {
        "answer": "fits",
-       "reason": "The exposure is correctly identified as lesion load in Broca's area (BA44/45). The outcome is correctly identified as linguistic scores loading on the executive functions PCA factor. The method is a Pearson's correlation (LSM/ROI analysis).",
+       "reason": "The exposure is correctly defined as lesion load in BA44/45 (Broca's area), calculated as the sum of lesioned voxels. The outcome is the non-linguistic scores loading on the executive functions PCA factor. The method is a Pearson's correlation (LSM/ROI analysis).",
        "source_ids": [
         "P5-S3-C4",
         "P5-S3-C5",
-        "P5-S3-C6"
+        "P5-S1-C12"
        ]
       },
       "direction": {
        "answer": "fits",
-       "reason": "The source states the correlation with linguistic scores was r = -0.32, p = 0.056, which is not significant. The draft claims 'did not significantly correlate', which accurately reflects the null result for the linguistic outcome.",
+       "reason": "The source states a negative correlation (r = -0.37) for non-linguistic scores, which is significant. The draft's claim of a negative correlation aligns with this. The distinction between significant non-linguistic and non-significant linguistic results is preserved.",
        "source_ids": [
         "P5-S3-C6"
        ]
       },
       "missing_material_caveat": {
        "answer": "fits",
-       "reason": "The draft includes the small sample size limitation. No other material caveats specific to this null finding are omitted that would change its interpretation.",
+       "reason": "The draft includes the small sample size limitation. No other material caveats specific to this post-hoc analysis appear to be missing from the provided source window that would change the interpretation of the correlation itself.",
        "source_ids": [
         "P7-S4-C2"
        ]
       },
       "qualifications": {
        "answer": "fits",
-       "reason": "The draft includes the qualification that the analysis was post-hoc and that the scores were those loading on the executive functions PCA factor. These are material qualifiers present in the source.",
+       "reason": "The draft includes the qualification that the relationship was significant for non-linguistic but not linguistic scores, and that it was a post-hoc analysis. These are material qualifiers present in the source.",
        "source_ids": [
         "P5-S3-C3",
-        "P5-S3-C4"
+        "P5-S3-C6"
        ]
       }
      },
@@ -2461,8 +2455,8 @@
      ],
      "patient_measurement": "template_lesion_overlap",
      "reason": "All five core checks fit the source.",
-     "result_status": "not_detected",
-     "source_result": "Lesion load in Broca's area (BA44/45) was negatively correlated with linguistic scores (r = -0.32, p = 0.056) and non-linguistic scores (r = -0.37, p = 0.025) loading on the executive functions PCA factor. The relationship was statistically significant only for the non-linguistic score, indicating a null finding for the linguistic score at the conventional threshold.",
+     "result_status": "detected",
+     "source_result": "Lesion load in Broca's area (BA44/45) correlated negatively with non-linguistic scores (r = -0.37, p = 0.025), a relationship that was significant, whereas the correlation with linguistic scores was not significant (r = -0.32, p = 0.056). This was a post-hoc ROI analysis.",
      "verdict": "draft"
     },
     "normalizations": [],
@@ -2535,103 +2529,10 @@
       "original_text": "All were at \nleast 12 months post-stroke and at the time of scanning and assessment, \nhad normal hearing, normal or corrected-to-normal visual acuity and no \nprevious history of significant neurological or psychiatric disease.",
       "status": "agreed_model_transcription",
       "transcription": ". All were at\nleast 12 months post-stroke and at the time of scanning and assessment,\nhad normal hearing, normal or corrected-to-normal visual acuity and no\nprevious history of significant neurological or psychiatric disease"
-     },
-     "P2-S5-C3": {
-      "anchor_text": "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test ",
-      "binding": {
-       "anchor_sha256": "a529458ff71c2cc1b813baa1e6b5a4b69a329131566b1d252408d0c72f28b22f",
-       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
-       "exclusions_sha256": "5fe648bf798e45e35af50d85e76b46748988857989a18d036a56c20708c2d1ef",
-       "host": "http://localhost:11434",
-       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
-       "model_digests": [
-        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
-        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
-       ],
-       "models": [
-        "gemma4:31b",
-        "qwen3.8:27b"
-       ],
-       "page": 2,
-       "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
-       "source_id": "P2-S5-C3",
-       "text_layer_sha256": "892452e101b80214e5fd9d651e740427dfee3a21cd548c70e21e5327d8e79eef",
-       "version": "prose-images-v14"
-      },
-      "excluded_fragments": [
-       {
-        "bbox": [
-         37.6,
-         33.6,
-         501.5,
-         44.1
-        ],
-        "furniture_line": "H. Akkad et al.                                                                                                                                                                                                                                  ",
-        "rule": "repeated margin line",
-        "text": "H.",
-        "where": "trailing"
-       }
-      ],
-      "image_sha256": "01cf613a7d242ee1fd0b2eb95fa60b01417ad1c4ff028f28aec587f57aa2fca6",
-      "original_text": "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test \nH.",
-      "status": "held"
-     },
-     "P3-S1-C1": {
-      "anchor_text": "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
-      "binding": {
-       "anchor_sha256": "1b64965855f9819640e9f39fd0d921023bff207b91713484cf99a4fde5243c5b",
-       "code_sha256": "e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1",
-       "exclusions_sha256": "140bc5a6ab19f1e61766389624d50021ed0b006e7f983fe2327d91b5e930f7bc",
-       "host": "http://localhost:11434",
-       "layout_sha256": "d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d",
-       "model_digests": [
-        "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
-        "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
-       ],
-       "models": [
-        "gemma4:31b",
-        "qwen3.8:27b"
-       ],
-       "page": 3,
-       "pdf_sha256": "84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40",
-       "source_id": "P3-S1-C1",
-       "text_layer_sha256": "8c8de2c86bdd43196a84b5495548b67ed151550be063a6de4b49cdb61e4a4fbf",
-       "version": "prose-images-v14"
-      },
-      "excluded_fragments": [
-       {
-        "bbox": [
-         448.1,
-         33.7,
-         558.3,
-         44.1
-        ],
-        "furniture_line": "NeuroImage: Clinical 39 (2023) 103452",
-        "rule": "repeated margin line",
-        "text": "NeuroImage: Clinical 39 (2023) 103452",
-        "where": "leading"
-       },
-       {
-        "bbox": [
-         296.2,
-         754.5,
-         299.8,
-         764.9
-        ],
-        "furniture_line": "3",
-        "rule": "repeated margin line",
-        "text": "3",
-        "where": "leading"
-       }
-      ],
-      "image_sha256": "e49a5749bc59ad14d4fc1c95895f115405034e3b31fa387db53f5f6912f353bc",
-      "original_text": "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
-      "status": "agreed_model_transcription",
-      "transcription": "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single\nmonosyllabic words from the Psycholinguistic Assessments of Language\nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as\ndetermined by the Apraxia Battery for Adults (Dabul, 2000)"
      }
     }
    },
-   "source_id": "brocas_area_executive_function",
+   "source_id": "brocas_area",
    "source_kind": "region",
    "source_passages": [
     {
@@ -2689,7 +2590,7 @@
      "supports": "limitation"
     }
    ],
-   "source_path": "regions/brocas_area_executive_function.md",
+   "source_path": "regions/brocas_area.md",
    "source_status": "approved",
    "stages": [
     "chronic"
@@ -26023,7 +25924,6 @@
       "predictors/phonology_pca_factor",
       "predictors/semantic_component",
       "regions/brocas_area",
-      "regions/brocas_area_executive_function",
       "regions/left_parietal_phonology_cluster",
       "regions/lifc_executive_cluster",
       "regions/semantic_factor_cluster",
@@ -31867,13 +31767,13 @@
   }
  },
  "version": {
-  "commit": "d692a20b",
-  "contentDigest": "1feeb8eebdd4a53c",
+  "commit": "33175aa3",
+  "contentDigest": "901a001389df40af",
   "date": "2026-12-11",
   "entries": {
    "impairments": 21,
    "predictors": 24,
-   "regions": 32,
+   "regions": 31,
    "therapies": 0
   },
   "exportedOn": "2026-12-11",
