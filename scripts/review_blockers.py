@@ -558,9 +558,13 @@ def _load_report(root: Path, bucket: str, draft_path: Path) -> dict | None:
     if not p.is_file():
         return None
     try:
-        return yaml.load(p.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-    except Exception:
-        return None
+        report = yaml.load(p.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        if not isinstance(report, dict) or not isinstance(report.get("runs"), list):
+            raise ValueError("Invalid review report")
+        return report
+    except (OSError, ValueError, yaml.YAMLError):
+        # A present but unreadable review is unresolved provenance, not no review.
+        return {"runs": [{"llm_review": {"unreadable": True}}]}
 
 
 def classify_draft_file(

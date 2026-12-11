@@ -217,3 +217,12 @@ def test_clean_dry_run_repair_never_projects_materialized_readiness():
     fm=entry();fm['findings'][0]['provenance'].update(confidence='low',flags=['core_text_check_only'])
     out=classify(fm,repair_audit={'problems':[],'response':{'decision':'ready'}})
     assert out['state']=='hold_infra' and not out['verified']
+
+
+def test_unreadable_model_report_is_unresolved_provenance(tmp_path):
+    report=tmp_path/'logs/auto_review/predictors/age.yaml';report.parent.mkdir(parents=True)
+    report.write_text('runs: [broken')
+    loaded=B._load_report(tmp_path,'predictors',Path('age.md'))
+    out=classify(report=loaded,draft_sha256='current')
+    assert out['state']=='hold_infra'
+    assert 'model_review_stale' in out['auto_remaining']

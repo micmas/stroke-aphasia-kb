@@ -12,6 +12,7 @@ def require_enabled(root):
     decision = state.get('human_decision') if isinstance(state, dict) else None
     if (not isinstance(state, dict) or state.get('status') != 'enabled'
             or not isinstance(decision, dict)
-            or not str(decision.get('by', '')).startswith('human:')
-            or not str(decision.get('evidence', '')).strip()):
+            or not isinstance(decision.get('by'), str) or not decision['by'].startswith('human:')
+            or not decision['by'].removeprefix('human:').strip()
+            or not isinstance(decision.get('evidence'), str) or not decision['evidence'].strip()):
         raise ValueError('Automatic approval paused: explicit recorded human resumption is required')
