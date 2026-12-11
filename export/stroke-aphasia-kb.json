@@ -2666,13 +2666,13 @@
     },
     {
      "page": 2,
-     "quote": "In­clusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test (Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
+     "quote": "In­\nclusion criteria were: (i) anomia as determined by the naming subtest of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single \nword comprehension as indexed by an accuracy score>70% on the \nspoken word comprehension subtest of the Comprehensive Aphasia Test",
      "section": "Original source P2-S5-C3",
      "supports": "sample"
     },
     {
      "page": 3,
-     "quote": "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
+     "quote": "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul, 2000).",
      "section": "Original source P3-S1-C1",
      "supports": "sample"
     },
@@ -31867,8 +31867,8 @@
   }
  },
  "version": {
-  "commit": "a09b1419",
-  "contentDigest": "c3fb201a7693b4c0",
+  "commit": "d692a20b",
+  "contentDigest": "1feeb8eebdd4a53c",
   "date": "2026-12-11",
   "entries": {
    "impairments": 21,
