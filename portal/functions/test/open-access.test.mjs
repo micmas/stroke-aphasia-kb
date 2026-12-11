@@ -54,3 +54,45 @@ test('available index reconciles excluded and missing copies before full-text sc
  const response=await serveOpenAccess(new Request('https://review/api/open-access?available=1'),b);
  assert.deepEqual(Object.keys((await response.json()).papers),['C1235']);
 });
+
+import {openAccessNote,loadAvailablePdfs} from '../../web/open-access.js';
+
+test('a failed bulk check can be retried and successful refresh replaces stale entries',async()=>{
+ const cache=new Map([['C1',{}]]);
+ assert.equal(await loadAvailablePdfs(async()=>{throw Error('offline');},cache),false);
+ assert.equal(cache.size,0);
+ assert.equal(await loadAvailablePdfs(async()=>({papers:{C2:{source:{provider:'PMC'}}}}),cache),true);
+ assert.deepEqual([...cache.keys()],['C2']);
+ assert.equal(cache.get('C2').source.provider,'PMC');
+});
+
+test('per-paper status clears an earlier positive for exclusions, misses and outages',async t=>{
+ const old=globalThis.document;
+ globalThis.document={createElement:()=>({replaceChildren(){},append(){}}),createTextNode:value=>value};
+ t.after(()=>{if(old===undefined)delete globalThis.document;else globalThis.document=old;});
+ let response;
+ t.mock.method(globalThis,'fetch',async()=>response);
+ function lookup(){
+  return new Promise(resolve=>{openAccessNote('C1',resolve);});
+ }
+ response=Response.json({status:'available',source:{provider:'OpenAlex'}});
+ assert.match((await lookup()).url,/file=1$/);
+ for(const status of ['excluded','not_found','retry','pending']){
+  response=Response.json({status});assert.equal(await lookup(),null);
+ }
+ response=new Response('unavailable',{status:503});assert.equal(await lookup(),null);
+});
+
+test('bulk list reads receipts only for valid, present, unblocked PDFs missing an available index entry',async()=>{
+ const b=bucket(),source={provider:'Europe PMC',licence:'cc0'};
+ await b.put('open-access/index.json',JSON.stringify({C1:{status:'not_found'},C2:{status:'available',source}}));
+ for(const id of ['C1','C2','C3','C4','C5','invalid'])await b.put(pdfKey(id),'PDF');
+ for(const id of ['C1','C3','C5','C6'])await b.put('open-access/status/'+id+'.json',JSON.stringify({status:'available',source}));
+ await b.put('open-access/pdf/C7','wrong suffix');
+ await b.put('open-access/decisions/C3/review.json',JSON.stringify({id:'C3',decision:'exclude'}));
+ const reads=[],get=b.get;
+ b.get=async key=>{if(key.startsWith('open-access/status/'))reads.push(key);return get(key);};
+ const res=await serveOpenAccess(new Request('https://review/api/open-access?available=1'),b);
+ assert.deepEqual((await res.json()).papers,{C1:{source},C2:{source},C5:{source}});
+ assert.deepEqual(reads.sort(),['C1','C4','C5'].map(id=>'open-access/status/'+id+'.json'));
+});

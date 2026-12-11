@@ -1,8 +1,14 @@
 # The mail Worker of the review portal (docs/PORTAL.md, "Reviewer requests by email").
-# Deploy once, and again only when mailer/index.js changes:
+# Deploy once, and again only when mailer/*.js changes:
 #   cd portal/mailer && npx wrangler deploy
 # Needs Email Routing switched on for aphasia-kb.app and the maintainers' addresses verified
 # there as destination addresses.
+#
+# Saved-alert capture (docs/MONTHLY_SEARCHES.md, "Alert emails"): an Email Routing rule sends
+# one private, unguessable address to this Worker, which files each message in the private
+# bucket below. That address is a secret and must never appear in this file or in Git:
+#   cd portal/mailer && npx wrangler secret put ALERT_RCPT
+# Without the secret every inbound message is rejected.
 name = "portal-mailer"
 main = "index.js"
 compatibility_date = "2025-10-01"
@@ -11,12 +17,23 @@ workers_dev = false          # no public address: only the portal's service bind
 [vars]
 FROM = "review-portal@aphasia-kb.app"
 MONTHLY_TO = "m.massontrottier@uq.edu.au"
+# Vendor alerts sent straight to the alert address are also copied to MONTHLY_TO.
+# Set to "false" if that inbox already receives them.
+FORWARD_VENDOR_COPY = "true"
+# Optional extra people allowed to forward alerts by hand (comma-separated, exact addresses):
+# FORWARD_ALLOWLIST = ""
+# A sender is trusted only when the receiving mail server's Authentication-Results header shows
+# a pass aligned with the sender's domain. Cloudflare Email Routing writes that header as
+# "mx.cloudflare.net", which is always believed; name any other receiving server here
+# (comma-separated). Mail without such a header is quarantined, never filed in the inbox.
+# AUTH_SERVERS = ""
 
 # Email Routing: sends only to destination addresses verified on the account.
 [[send_email]]
 name = "MAIL"
 
-# Daily retry; sends once per Brisbane calendar month after a delivered report.
+# Daily at 12:30 Brisbane: the monthly summary once, then at most one update a day when a
+# later run adds papers, delivers a partial alert or fails.
 [triggers]
 crons = ["30 2 * * *"]
 [[r2_buckets]]

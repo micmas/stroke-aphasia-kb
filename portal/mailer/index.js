@@ -1,7 +1,10 @@
 import {sendMonthly} from './monthly.js';
-// portal-mailer — a Worker with one job: email the maintainers when someone asks, on the
-// portal's welcome page, to become a reviewer. Pages Functions cannot send mail themselves,
-// so the portal calls this Worker through a service binding (MAILER in portal/wrangler.toml).
+import {handleEmail} from './inbound.js';
+// portal-mailer — the mail Worker. It emails the maintainers when someone asks, on the
+// portal's welcome page, to become a reviewer (Pages Functions cannot send mail themselves,
+// so the portal calls this Worker through a service binding, MAILER in portal/wrangler.toml);
+// it sends the monthly search summary (monthly.js); and it files saved-alert emails that
+// Email Routing delivers to the private alert address (inbound.js).
 //
 // It has no public address (workers_dev = false, no route): only the portal can reach it.
 // Mail goes out through Cloudflare Email Routing, which delivers only to destination
@@ -46,10 +49,13 @@ export function compose(from, to, request, portalUrl, now = new Date()) {
 }
 
 export default {
+  async email(message, env, ctx) {
+    await handleEmail(message, env, ctx);
+  },
   async scheduled(controller, env) {
     await sendMonthly(env, async message => {
       const headers=[`From: Stroke KB <${env.FROM}>`,`To: ${env.MONTHLY_TO}`,
-        `Subject: Stroke KB monthly search summary - ${message.month}`,
+        `Subject: ${line(message.subject) || `Stroke KB monthly search summary - ${message.month}`}`,
         `Date: ${new Date().toUTCString()}`,`Message-ID: <${crypto.randomUUID()}@aphasia-kb.app>`,
         'MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64'];
       await env.MAIL.send(new EmailMessage(env.FROM, env.MONTHLY_TO, headers.join('\r\n')+'\r\n\r\n'+b64(message.body)));

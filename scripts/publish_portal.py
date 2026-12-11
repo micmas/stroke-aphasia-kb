@@ -431,9 +431,20 @@ def screening_bundle(root: Path = ROOT, ta_limit: int = 300) -> dict:
     ta_ids = list(dict.fromkeys(monthly_ids + ta_ids))[:max(ta_limit, len(monthly_ids))]
     private_monthly = root / "screening" / "monthly-private.json"
     if private_monthly.exists():
-        by_pmid = {str(r.get("pmid")): r.get("abstract", "") for r in json.loads(private_monthly.read_text())}
-        abstracts.update({cid: by_pmid[str(r["pmid"])] for cid, r in rows.items()
-                          if r.get("discovered_at") and str(r.get("pmid")) in by_pmid})
+        # Private monitoring abstracts, matched by record id, then PMID, then DOI. A record
+        # without an identifier (or without an abstract) never matches or blanks another.
+        def keys(r, rid=None):
+            pmid, doi = str(r.get("pmid") or "").strip(), S.norm_doi(r.get("doi"))
+            return [k for k in (("id", rid or r.get("id")), ("pmid", pmid), ("doi", doi)) if k[1]]
+        private: dict = {}
+        for r in json.loads(private_monthly.read_text()):
+            if r.get("abstract"):
+                for k in keys(r):
+                    private.setdefault(k, r["abstract"])
+        for cid, r in rows.items():
+            text = next((private[k] for k in keys(r, cid) if k in private), "") if r.get("discovered_at") else ""
+            if text:
+                abstracts[cid] = text
     # Keep the ranked T/A order stable; uploads outside the capped page are appended.
     uploaded_ta = [r["id"] for r in rows.values() if r.get("pdf_uploaded_at")
                    and r["stage"] in ("awaiting_ta", "unsure_ta")]

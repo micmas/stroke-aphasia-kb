@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import worker,{decisions,validate,reconcileOpenAccess} from './worker.js';
+import worker,{decisions,validate,reconcileOpenAccess,openAccess} from './worker.js';
 const id='PLE-0123456789abcdef';
 const choice=(stage='title_abstract',patch={})=>({id,stage,decision:'include',notes:'',reason:'',...patch});
 function bucket(){
@@ -59,8 +59,10 @@ test('only the dedicated signed identity can fetch records from its private buck
   return `${h}.${p}.${Buffer.from(signature).toString('base64url')}`;
  }
  const reads=[];
- const env={ACCESS_AUD:'practice',ACCESS_TEAM_DOMAIN:'test-team',PRIVATE:{async get(key){reads.push(key);return {body:'private screening bundle'};}}};
- const request=async(aud)=>new Request('https://review.stroke-kb.app/records-000.json',{headers:{'Cf-Access-Jwt-Assertion':await token(aud)}});
+ const env={ACCESS_AUD:'practice',ACCESS_TEAM_DOMAIN:'test-team',PRIVATE:{async get(key){reads.push(key);
+  if(key==='monthly/records.json')return {json:async()=>[{id:'undated'},{id:'new',discovered_at:'2026-12-01'}]};
+  return {body:'private screening bundle'};}}};
+ const request=async(aud,path='/records-000.json')=>new Request('https://review.stroke-kb.app'+path,{headers:{'Cf-Access-Jwt-Assertion':await token(aud)}});
  assert.equal((await worker.fetch(await request('aphasia'),env)).status,401);
  assert.deepEqual(reads,[]);
  const res=await worker.fetch(await request('practice'),env);
@@ -68,6 +70,8 @@ test('only the dedicated signed identity can fetch records from its private buck
  assert.equal(await res.text(),'private screening bundle');
  assert.equal(res.headers.get('Cache-Control'),'no-store');
  assert.deepEqual(reads,['screening/records-000.json']);
+ const monthly=await worker.fetch(await request('practice','/records-monthly.json'),env);
+ assert.deepEqual((await monthly.json()).map(r=>r.id),['new','undated']);
 });
 
 test('saved screening exclusions remove only this collection copy; note rejection keeps PDFs',async()=>{
@@ -89,9 +93,15 @@ test('reconciliation repairs interrupted PDF removal using current stage values 
  const {db,env}=fixture(),pdf='open-access/pdf/'+id+'.pdf',original=env.PRIVATE.put;
  try{
   await env.PRIVATE.put(pdf,'PDF');
+  const ready='open-access/decisions-ready.json';
+  await original(ready,JSON.stringify({at:'stale'}));
   env.PRIVATE.put=async()=>{throw Error('temporary storage outage');};
   const res=await decisions(req({sha:0,decisions:[choice('title_abstract',{decision:'exclude',reason:'wrong population'})]}),env,'a@example.test');
   assert.equal(res.status,200);assert.match((await res.json()).oaWarning,/saved/);
+  assert.equal(await env.PRIVATE.head(ready),null);
+  await original(ready,JSON.stringify({at:'stale'}));
+  await assert.rejects(reconcileOpenAccess(env),/temporary storage outage/);
+  assert.equal(await env.PRIVATE.head(ready),null);
   env.PRIVATE.put=original;await reconcileOpenAccess(env);
   assert.equal(await env.PRIVATE.head(pdf),null);
   assert.ok(await env.PRIVATE.head('open-access/decisions-ready.json'));
@@ -99,5 +109,24 @@ test('reconciliation repairs interrupted PDF removal using current stage values 
   await decisions(req({sha:1,decisions:[choice()]}),env,'a@example.test');
   await reconcileOpenAccess(env);
   assert.equal((await (await env.PRIVATE.get('open-access/decision-cursor.json')).json()).event,2);
+ }finally{db.close();}
+});
+
+test('bulk availability waits for all event pages and honours a newer D1 exclusion',async()=>{
+ const {db,env}=fixture();
+ try{
+  const d=choice(),pdf='open-access/pdf/'+id+'.pdf';
+  db.prepare('INSERT INTO practice_decisions VALUES (?,?,?,?)').run('a',d.stage,id,JSON.stringify(d));
+  db.prepare('INSERT INTO decision_events VALUES (?,?,?,?,?)').run('batch','a','2026-12-01',1,JSON.stringify(Array(101).fill(d)));
+  await env.PRIVATE.put(pdf,'PDF');
+  await env.PRIVATE.put('open-access/index.json',JSON.stringify({[id]:{status:'available'}}));
+  const bulk=()=>openAccess(new Request('https://review.test/api/open-access?available=1'),env);
+  assert.equal((await bulk()).status,503);
+  assert.equal(await env.PRIVATE.head('open-access/decisions-ready.json'),null);
+  assert.deepEqual(Object.keys((await (await bulk()).json()).papers),[id]);
+  db.prepare('UPDATE practice_decisions SET value=?').run(JSON.stringify({...d,decision:'exclude'}));
+  assert.deepEqual((await (await bulk()).json()).papers,{});
+  const file=await openAccess(new Request('https://review.test/api/open-access?id='+id+'&file=1'),env);
+  assert.equal(file.status,404);
  }finally{db.close();}
 });
