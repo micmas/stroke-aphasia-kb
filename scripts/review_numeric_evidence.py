@@ -28,6 +28,11 @@ def scientific_text(value):
         # Ordinary prose such as "36 English speakers" or "3 examples" is
         # not an exponent. Attached forms (1ex-3) are damaged numeric tokens.
         if match['gap'] and not match['bridge'] and re.match(r'[A-Za-z_]|\.g\.', tail):
+            # A word-looking prefix must not expose a later exponent sign as
+            # an independent statistic ("1 ex-3", "1 ex -x-3"). Quarantine
+            # suspicious fragments before granting the ordinary-prose exemption.
+            if re.match(r'[A-Za-z_.]+(?:\s*[A-Za-z_.+*/^-])*\s*[+-]\s*(?:\d|\.\d)', tail):
+                return text, True
             continue
         if match['bridge']:
             return text, True

@@ -578,8 +578,9 @@ review receipt contains `approved: true`, `reviewed_by`, `review_reference`, and
 `tool_sha256s` matching `--tool-hashes`. Do not fabricate a review receipt.
 
 The application acquires the existing promotion lock, revalidates every plan,
-refuses unresolved schema/reference obligations and overlapping canonical writes,
-merges permalink aliases, and saves all original records plus both receipts in
+refuses unresolved schema/reference obligations, overlapping canonical writes and
+duplicate entity IDs across the entire resulting canonical namespace (including
+untouched records), merges permalink aliases, and saves all original records plus both receipts in
 `logs/canonical_migrations/transactions/<hash>.json`. Existing finding reviews are
 preserved. It neither resumes automatic approval nor promotes drafts. A normal
 write failure rolls back the batch; a process interruption leaves a pending

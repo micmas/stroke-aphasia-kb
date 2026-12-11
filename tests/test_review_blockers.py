@@ -335,6 +335,8 @@ def test_exponent_fragments_never_reach_verified_agreement(token, claimed):
 @pytest.mark.parametrize('token,claimed', [
     ('1e-3e-2', '-2'), ('1e -x-3', '-3'), ('−4.5 e −1', '-1'),
     ('1e-', '36'), ('1e--3', '36'), ('1e-3 e-2', '36'), ('4.x5e-1', '4'),
+    ('1 ex-3', '-3'), ('1 ex-3', '36'), ('1 ex + .3', '.3'),
+    ('1 Ex − 3', '-3'), ('1 e_x-3', '-3'),
 ])
 def test_scientific_damage_is_a_whole_evidence_hold(token, claimed):
     from review_numeric_evidence import validate

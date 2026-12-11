@@ -163,3 +163,16 @@ def test_inserting_whitespace_or_operators_cannot_expose_scientific_fragments():
             mutated = token[:position] + inserted + token[position:]
             assert scientific_text(mutated)[1], mutated
             assert numbers(mutated) == set(), mutated
+
+
+def test_spaced_e_prefixed_words_cannot_hide_signed_numeric_fragments():
+    from itertools import product
+    from review_numeric_evidence import numbers, scientific_text, MINUS_SIGNS, PLUS_SIGNS
+    for gap, word, before_sign, sign, inner, magnitude in product(
+            [' ', '\t', '\n', '\u00a0'], ['ex', 'Ex', 'e_x', 'example', 'ex -x'], ['', ' ', '\n'],
+            MINUS_SIGNS + PLUS_SIGNS, ['', ' ', '\n'], ['3', '.3']):
+        quote = f'The coefficient was 1{gap}{word}{before_sign}{sign}{inner}{magnitude}; n=36.'
+        assert scientific_text(quote)[1], quote
+        assert numbers(quote) == set(), quote
+    for text in ['36 English speakers', '3 examples', '36 e.g. participants']:
+        assert not scientific_text(text)[1]

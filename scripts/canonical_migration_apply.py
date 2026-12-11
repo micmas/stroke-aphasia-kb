@@ -15,6 +15,8 @@ import os
 import re
 from pathlib import Path
 
+import yaml
+
 import canonical_migration as cm
 from pipeline_files import atomic_write
 
@@ -89,6 +91,36 @@ def changes_for(proposals):
     return sorted(changes.values(), key=lambda c: (c['after'] is None, c['path']))
 
 
+def validate_namespace(root, changes):
+    """Check the final global entry namespace, including untouched records.
+
+    Apply replacements/removals in memory first: an intentional consolidation
+    occupies its existing destination once, and a bucket move removes its old
+    path. Distinct paths alone do not guarantee distinct exported entry IDs.
+    """
+    proposed = {str(path.relative_to(root)): contents(safe_path(root, str(path.relative_to(root))))
+                for bucket in cm.BUCKETS for path in sorted((root / bucket).glob('*.md'))}
+    for change in changes:
+        if change['path'] == cm.REGISTRY:
+            continue
+        if change['after'] is None:
+            proposed.pop(change['path'], None)
+        else:
+            proposed[change['path']] = change['after']
+    ids = {}
+    for relative, text in sorted(proposed.items()):
+        parts = text.split('---', 2)
+        if len(parts) != 3 or parts[0].strip():
+            raise ValueError('Invalid canonical frontmatter: ' + relative)
+        fm = yaml.safe_load(parts[1])
+        entry_id = fm.get('id') if isinstance(fm, dict) else None
+        if not isinstance(entry_id, str) or not entry_id.strip():
+            raise ValueError('Missing canonical entity ID: ' + relative)
+        if entry_id in ids:
+            raise ValueError(f'Duplicate canonical entity ID {entry_id}: {ids[entry_id]}, {relative}')
+        ids[entry_id] = relative
+
+
 def validate_receipts(proposals, authorization, review):
     hashes = sorted(p['plan_sha256'] for p in proposals)
     if (len(set(hashes)) != len(hashes) or authorization.get('plan_sha256s') != hashes
@@ -144,6 +176,7 @@ def apply(root, proposals, authorization, review):
                 cm.canonical_path(root, change['path'])
             if contents(path) != change['before']:
                 raise ValueError('Migration destination changed')
+        validate_namespace(root, changes)
         payload = dict(proposals=proposals, authorization=authorization, technical_review=review,
                        changes=changes, scientific_approval=False)
         operation = cm.sha(encode(payload))

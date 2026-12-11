@@ -193,3 +193,54 @@ def test_recovery_rejects_edited_journal_before_touching_files(tmp_path, monkeyp
     with pytest.raises(ValueError, match='digest'):
         tx.rollback(tmp_path, journal.stem)
     assert snapshot(tmp_path) == before
+
+
+def authorize(proposals):
+    return dict(purpose='organizational_migration', scientific_approval=False,
+                confirmed=True, authorized_by='test:user', decision_reference='test:decision',
+                plan_sha256s=sorted(p['plan_sha256'] for p in proposals))
+
+
+def test_combined_destinations_cannot_create_duplicate_global_entity_ids(tmp_path, monkeypatch):
+    original, _, review = batch(tmp_path)
+    proposals = [cm.plan(tmp_path, dict(p['spec'], destination=f'{bucket}/shared.md', kind=kind))
+                 for p, bucket, kind in zip(original, ['impairments', 'regions'], ['impairment', 'network'])]
+    before = snapshot(tmp_path)
+    def no_write(*args):
+        pytest.fail('Duplicate namespace must fail before journal or canonical writes')
+    monkeypatch.setattr(tx, 'atomic_write', no_write)
+    monkeypatch.setattr(tx, 'write_state', no_write)
+    with pytest.raises(ValueError, match='Duplicate canonical entity ID'):
+        tx.apply(tmp_path, proposals, authorize(proposals), review)
+    assert snapshot(tmp_path) == before
+    assert not (tmp_path / tx.TRANSACTIONS).exists()
+
+
+def test_unaffected_namespace_duplicates_also_block_before_writes(tmp_path, monkeypatch):
+    original, _, review = batch(tmp_path)
+    fm, body = cm.parse_markdown(tmp_path / original[0]['spec']['source'])
+    for bucket in ['regions', 'impairments']:
+        path = tmp_path / bucket / 'unaffected.md'; path.parent.mkdir(exist_ok=True)
+        path.write_text(cm.serialize(dict(fm, id='unaffected'), body))
+    proposals = [cm.plan(tmp_path, p['spec']) for p in original]
+    before = snapshot(tmp_path)
+    def no_write(*args):
+        pytest.fail('Unaffected duplicate must fail before journal or canonical writes')
+    monkeypatch.setattr(tx, 'atomic_write', no_write)
+    with pytest.raises(ValueError, match='Duplicate canonical entity ID'):
+        tx.apply(tmp_path, proposals, authorize(proposals), review)
+    assert snapshot(tmp_path) == before
+    assert not (tmp_path / tx.TRANSACTIONS).exists()
+
+
+def test_existing_destination_consolidation_validates_final_namespace(tmp_path):
+    original, _, review = batch(tmp_path)
+    source, destination = [p['spec']['source'] for p in original]
+    before_source, _ = cm.parse_markdown(tmp_path / source)
+    before_destination, _ = cm.parse_markdown(tmp_path / destination)
+    proposal = cm.plan(tmp_path, dict(source=source, destination=destination,
+        kind='network', finding_ids={'f1': 'f2'}, reason='Explicit test consolidation'))
+    tx.apply(tmp_path, [proposal], authorize([proposal]), review)
+    actual, _ = cm.parse_markdown(tmp_path / destination)
+    assert actual['findings'] == before_destination['findings'] + [dict(before_source['findings'][0], id='f2')]
+    assert not (tmp_path / source).exists()
