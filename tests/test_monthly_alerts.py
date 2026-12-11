@@ -146,6 +146,30 @@ def test_compound_and_single_surnames():
     assert A.surnames_agree({'authors': ['Smith J']}, {'title': 'no author known'}) is None
 
 
+def test_different_surnames_never_agree_through_a_shared_given_name():
+    agree = lambda a, b: A.surnames_agree({'authors': [a]}, {'authors': [b]})
+    assert agree('John Smith', 'John Palazzo') is False            # the given name is not a family name
+    assert agree('Smith, John', 'Palazzo, John') is False
+    assert agree('John Smith', 'Palazzo J') is False
+    assert A.surnames_agree({'authors': ['John Smith']}, {'first_author': 'John'}) is False
+    assert agree('Smith J', 'Smithson J') is False                 # a shared prefix of letters is not a shared name
+    assert agree('Wei Zhang', 'Wei Chen') is False
+    # Family name first without a comma: accepted only when the given name confirms the reading.
+    assert agree('Zhang Wei', 'Wei Zhang') is True
+    assert agree('John Smith', 'Smith JA') is True and agree('John Smith', 'Smith, Jonathan') is True
+    assert agree('Berg A', 'van der Berg A') is True and A.surnames_agree({'first_author': 'Smith J'}, {'authors': ['Smith, John']}) is True
+
+
+def test_accessions_are_compared_within_their_database_only():
+    assert A.accession_keys({'accession': '2-s2.0-85000000001', 'accession_database': 'scopus'}) == {'scopus:2-s2.0-85000000001'}
+    assert A.accession_keys({'accession': 'WOS:001234567800001'}) == {'web_of_science:wos:001234567800001'}     # the shape names the database
+    assert A.accession_keys({'accession': 'L2030000001', 'accession_database': 'embase'}) == {'embase:l2030000001'}
+    assert A.accession_keys({'accession': '180000001', 'accession_database': 'cinahl'}) != A.accession_keys({'accession': '180000001', 'accession_database': 'medline'})
+    assert A.accession_keys({'accession': '180000001'}) == set()                                               # no namespace, no key
+    assert A.accession_keys({'accessions': ['scopus:2-s2.0-1', 'embase:L1']}) == {'scopus:2-s2.0-1', 'embase:l1'}
+    assert A.title_key('Афазия после инсульта') == A.title_key('АФАЗИЯ  после инсульта!') != '' and S.norm_title('Афазия после инсульта') == ''
+
+
 # ------------------------------------------------------------------ mapping
 
 def test_alert_maps_by_name_within_the_senders_platform():
@@ -215,6 +239,76 @@ def test_web_of_science_partial_and_empty_alerts():
     assert [r['title'] for r in A.parse_wos(spaced)[0]] == WOS_TITLES
     # Unrecognised layout: nothing is invented and the alert is flagged for a full export.
     assert A.parse_wos('Greetings! Something new entirely.') == ([], None, True)
+
+
+# The Web of Science alert email received for "Stroke KB Practice q1" on 10 December 2026, as
+# its text arrived: no blank lines, the count line repeated under the record, and a link to the
+# result list (not to the record) at the end.
+WOS_DEC10 = """Web of Science\tClarivate Logo
+Greetings! You have a saved search alert.
+View this record
+Your search, (TS=(aphasi* OR dysphasi*) AND TS=(qualitative OR interview* OR "focus group*" OR ethnograph* OR phenomenolog* OR "grounded theory" OR "thematic analys*" OR "content analys*" OR "mixed method*" OR "action research" OR "participatory research" OR "lived experience*" OR perspective* OR experience* OR perception* OR preference* OR attitude* OR opinion* OR view* OR hope* OR wish* OR "patient report*" OR "self report*") AND TS=("living well" OR "living successfully" OR "successful living" OR "personal recovery" OR recovery OR meaningful* OR "quality of life" OR wellbeing OR "well-being" OR "well being" OR participat* OR "everyday life" OR "daily life" OR "life role*" OR identity OR adjust* OR adapt* OR coping OR autonomy OR independence OR relationship* OR friend* OR "social support" OR "social inclusion" OR "return to work" OR "return to employment" OR "self management" OR "self efficacy" OR goal* OR priorit* OR need* OR "life satisfaction" OR "emotional wellbeing" OR "emotional well-being")) has 1 new record since Dec 10th 2026.
+Showing 1 of the 1
+THE RIGHT OF OLDER PERSONS TO CONSENT TO HEALTHCARE SERVICES: SELECTED LEGAL ISSUES
+Medycyna Pracy-workers Health And Safety
+This review examines the legal validity of consent to healthcare services given by older patients, with particular emphasis on cognitive impairment, the patient's actual capacity to make healthcare decisions, and the protection of pat...
+Showing 1 of the 1
+https://www.webofscience.com/wos/woscc/summary/bec2d36a-ed0f-4a99-907a-37c37f1c826d-01d98f7753/relevance/1
+"""
+WOS_DEC10_SNIPPET = ("This review examines the legal validity of consent to healthcare services given by older patients, with particular emphasis on "
+                     "cognitive impairment, the patient's actual capacity to make healthcare decisions, and the protection of pat...")
+
+
+def test_web_of_science_email_of_10_december_verbatim():
+    raw = make_email('Web of Science Alerts <noreply@clarivate.com>', 'Web of Science Alert', WOS_DEC10, message_id='<wos-dec10@clarivate.test>')
+    message = A.read_message(raw)
+    text = '\n'.join([message['subject'], *message['texts']])
+    alert, reason = A.map_alert(REGISTRY, A.platform_of(message['sender'], text), text)
+    assert reason is None and alert['id'] == 'practice-web-of-science-q1'           # by the query the email quotes
+    assert A.map_alert(REGISTRY, A.platform_of('', WOS_DEC10), WOS_DEC10)[0]['id'] == 'practice-web-of-science-q1'   # a forward: platform from the text
+    for body in (WOS_DEC10, message['texts'][0]):                                    # as sent, and as read back from the message
+        records, expected, truncated = A.parse_wos(body)
+        assert (len(records), expected, truncated) == (1, 1, False)
+        record = records[0]
+        assert record['title'] == 'THE RIGHT OF OLDER PERSONS TO CONSENT TO HEALTHCARE SERVICES: SELECTED LEGAL ISSUES'
+        assert record['journal'] == 'Medycyna Pracy-workers Health And Safety'
+        assert record['abstract'] == WOS_DEC10_SNIPPET and record['abstract'].endswith('the protection of pat...')
+        assert 'Showing' not in json.dumps(record) and record['abstract_truncated'] is True
+        assert record['source_url'] == '' and 'summary' not in json.dumps(record)    # the list address is not this record's address
+        assert not record['authors'] and record['year'] is None and not record['doi'] and 'accession' not in record
+    staged = A.stage(A.parse_wos(WOS_DEC10)[0][0], alert, 'd' * 32, 1, '2026-12-10T05:00:00.000Z', False)
+    assert staged['journal'] == 'Medycyna Pracy-workers Health And Safety' and 'source_url' not in staged['sources'][0]
+    assert staged['chapter'] == 'practice' and staged['sources'][0]['search'] == 'monthly-alert-web_of_science-q1-dddddddddddd'
+
+
+def test_a_snippet_is_never_taken_for_the_journal():
+    # A record with no journal line: the second line is snippet text. It must stay private.
+    lines = ['Greetings! You have a saved search alert.', 'Your search has 2 new records.', 'Showing 2 of the 2', '',
+             'First synthetic title without a journal line', 'Synthetic snippet that was cut off after a few words of the abstr...', '',
+             'Second synthetic title, with a complete one-sentence snippet', 'We interviewed twelve people with aphasia about their daily life.', '',
+             'Showing 2 of the 2']
+    records, expected, truncated = A.parse_wos('\n'.join(lines))
+    assert (len(records), expected, truncated) == (2, 2, False)
+    assert [r['journal'] for r in records] == ['', '']
+    assert records[0]['abstract'] == lines[5] and records[1]['abstract'] == lines[8]
+    for text in (lines[5], lines[8], 'Background: synthetic words', 'x' * 161, 'Synthetic words …'):
+        assert A.snippet_like(text)
+    for name in ('Medycyna Pracy-workers Health And Safety', 'INTERNATIONAL JOURNAL OF LANGUAGE & COMMUNICATION DISORDERS', 'Aphasiology',
+                 'Journal of speech, language, and hearing research : JSLHR', 'Journal of Synthetic Studies, 2026, 1(2), pp. 10-20', ''):
+        assert not A.snippet_like(name)
+    # Whatever a parser decided, staging keeps snippet text out of the published journal field.
+    alert = BY_ID['practice-web-of-science-q1']
+    staged = A.stage(dict(title='T', journal=lines[5], abstract=''), alert, 'e' * 32, 1, '2026-12-10T05:00:00.000Z', False)
+    assert staged['journal'] == '' and staged['abstract'] == lines[5] and staged['abstract_truncated'] is True
+    # Three lines per record without blank lines are regrouped only when every block has the
+    # title / journal / snippet shape; otherwise nothing is guessed and the alert is partial.
+    packed = ['Showing 2 of the 2', 'Synthetic title number one for the packed layout', 'BRAIN', 'Snippet one ...',
+              'Synthetic title number two for the packed layout', 'STROKE', 'Snippet two ...', 'Showing 2 of the 2']
+    records, _, truncated = A.parse_wos('Your search has 2 new records.\n' + '\n'.join(packed))
+    assert [(r['title'], r['journal']) for r in records] == [(packed[1], 'BRAIN'), (packed[4], 'STROKE')] and truncated is False
+    shifted = packed[:2] + ['Snippet one ...', 'BRAIN'] + packed[4:]
+    records, _, truncated = A.parse_wos('Your search has 2 new records.\n' + '\n'.join(shifted))
+    assert len(records) == 1 and truncated is True
 
 
 def scopus_text(shown, total):
@@ -310,6 +404,27 @@ def test_manual_exports_ris_nbib_csv():
         A.parse_export(b'%PDF-1.7', 'paper.pdf')
 
 
+def test_malformed_or_incomplete_exports_are_never_complete_with_no_records():
+    # Not empty, yet no record can be read: refused, never "0 records, complete".
+    for raw, name in [(b'<html><body>Session expired</body></html>', 'scopus.ris'), (b'TI  - A title outside any record\nER  - \n', 'export.ris'),
+                      (b'TI  - No PMID line\nAB  - Text\n', 'pubmed.nbib'), (b'', 'empty.ris'), (b'  \n', 'blank.nbib'),
+                      (b'Title,Authors\n', 'header-only.csv'), (b'Title,Authors\n,"Brown A."\n', 'titleless.csv'),
+                      (b'TY  - JOUR\nAU  - Brown, Alex\nER  - \n', 'titleless.ris')]:
+        with pytest.raises(ValueError):
+            A.parse_export(raw, name)
+    # Some rows usable, some not: partial, with the rejected rows counted in the total.
+    ris = RIS + 'TY  - JOUR\nAU  - Nobody, N\nER  - \n' + 'TI  - A record that lost its TY line\nAU  - Lost, L\nER  - \n'
+    rows, total, partial = A.parse_export(ris.encode(), 'export.ris')
+    assert (len(rows), total, partial) == (2, 4, True) and A.read_export(ris.encode(), 'export.ris')[1] == 2
+    nbib = 'PMID- 40000001\nTI  - NBIB synthetic record\n\nTI  - A block without its PMID line\nAB  - Text.\n\nPMID- 40000003\nAB  - No title.\n'
+    assert [len(A.parse_export(nbib.encode(), 'pubmed.nbib')[0]), *A.parse_export(nbib.encode(), 'pubmed.nbib')[1:]] == [1, 3, True]
+    csv_text = 'Title,Authors\n"CSV synthetic record","Brown A."\n,"Green S."\n,\n'
+    assert [len(A.parse_export(csv_text.encode(), 'scopus.csv')[0]), *A.parse_export(csv_text.encode(), 'scopus.csv')[1:]] == [1, 2, True]
+    # An attachment with rejected rows makes the alert partial, not complete.
+    attached = A.read_message(make_email('EBSCOhost <ephost@epnet.com>', 'Alert', 'No listing here.', attachments=[('results.ris', ris.encode())]))
+    assert [len(A.parse_email('ebscohost', attached)[0]), *A.parse_email('ebscohost', attached)[1:]] == [2, 4, True]
+
+
 RSS_EMPTY = '<?xml version="1.0"?><rss version="2.0"><channel><title>Stroke KB Practice q1 - MEDLINE</title><link>https://research.ebsco.com</link><item><title>No records found</title></item></channel></rss>'
 RSS = '''<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">
 <channel><title>Stroke KB Practice q1 - MEDLINE</title><link>%s</link>
@@ -388,9 +503,21 @@ def test_enrichment_by_exact_doi_never_overwrites_vendor_identifiers():
     record = dict(title='A synthetic title', doi='10.1000/a', pmid='111', journal='J', year=2026, authors=['Smith J'], abstract='Cut off ...')
     hit = dict(doi='https://doi.org/10.1000/A', pmid='222', title='Another wording', journals=['Other'], year=2025, authors=['X'], abstract='The whole abstract.')
     other = dict(hit, doi='10.1000/b', abstract='Wrong paper.')
+    # The index gives another PMID for this DOI: it may be another paper, so nothing is taken from it.
     out = A.enrich(record, no_network, [provider('europe_pmc', [other, hit])])
-    assert out['doi'] == '10.1000/a' and out['pmid'] == '111' and out['identifier_conflict'] is True
-    assert out['abstract'] == 'The whole abstract.' and out['abstract_source'] == 'europe_pmc' and out['year'] == 2026 and out['authors'] == ['Smith J']
+    assert out == dict(record, identifier_conflict=True, enrichment='europe_pmc')
+    bare = dict(record, journal='', year=None, authors=[], abstract='')
+    assert A.enrich(bare, no_network, [provider('europe_pmc', [hit])]) == dict(bare, identifier_conflict=True, enrichment='europe_pmc')
+    # Another index that agrees with the vendor is still used; the conflicting one still gives nothing.
+    agreeing = dict(hit, pmid='111', abstract='The whole abstract.', year=2019, authors=['Brown, Alex'], journals=['Synthetic Journal'])
+    out = A.enrich(bare, no_network, [provider('europe_pmc', [hit]), provider('crossref', [agreeing])])
+    assert out['identifier_conflict'] is True and (out['doi'], out['pmid']) == ('10.1000/a', '111')
+    assert (out['abstract'], out['abstract_source'], out['year'], out['authors'], out['journal']) == ('The whole abstract.', 'crossref', 2019, ['Brown, Alex'], 'Synthetic Journal')
+    # Two indexes that disagree with each other about the PMID: neither is believed.
+    silent = dict(bare, pmid='')
+    out = A.enrich(silent, no_network, [provider('europe_pmc', [dict(hit, abstract='')]), provider('crossref', [agreeing])])
+    assert out == dict(silent, identifier_conflict=True, enrichment='europe_pmc+crossref')
+    assert A.enrich(silent, no_network, [provider('europe_pmc', [dict(hit, pmid='7'), dict(hit, pmid='8')])]) == dict(silent, identifier_conflict=True, enrichment='europe_pmc')
     # A complete vendor abstract is kept; a missing PMID is filled.
     full = dict(record, pmid='', abstract='Vendor abstract, complete.', abstract_source='alert:scopus')
     out = A.enrich(full, no_network, [provider('europe_pmc', [hit])])
@@ -410,6 +537,9 @@ def test_enrichment_without_doi_needs_one_agreeing_match():
     assert A.enrich(record, no_network, [provider('europe_pmc', [dict(match, journals=['Brain'])])]) == record
     assert A.enrich(dict(record, year=2024), no_network, [provider('europe_pmc', [match])]) == dict(record, year=2024)
     assert A.enrich(dict(record, journal=''), no_network, [provider('europe_pmc', [match])]) == dict(record, journal='')
+    # A vendor PMID that the title match contradicts: no abstract, authors, year or identifier is copied.
+    out = A.enrich(dict(record, pmid='999'), no_network, [provider('europe_pmc', [match])])
+    assert out == dict(record, pmid='999', identifier_conflict=True, enrichment='europe_pmc')
     # Two different papers share title and journal, or providers disagree: nothing is taken.
     assert A.enrich(record, no_network, [provider('europe_pmc', [match, dict(match, doi='10.1000/y')])]) == dict(record, enrichment='ambiguous')
     assert A.enrich(record, no_network, [provider('europe_pmc', [match]), provider('crossref', [dict(match, doi='10.1000/z')])]) == dict(record, enrichment='ambiguous')
@@ -490,6 +620,130 @@ def test_collect_reads_feeds_without_keeping_their_address(tmp_path, capsys):
     assert A.fetch_feed.__name__ and pytest.raises(ValueError, A.fetch_feed, 'https://example.test/rss/abc')
 
 
+def raw_alert(received, body=WOS_TEXT, message_id=None, subject='Web of Science Alert - Stroke KB Practice q1'):
+    """An alert as it sits in the inbox, with the transport headers of one particular route."""
+    head = [f'Received: from {received}', 'From: Web of Science Alerts <noreply@clarivate.com>', 'To: alerts@example.test', f'Subject: {subject}']
+    head += [f'Message-ID: {message_id}'] if message_id else []
+    return ('\r\n'.join(head + ['Content-Type: text/plain; charset=utf-8', '', body.replace('\n', '\r\n')])).encode()
+
+
+def test_alert_without_a_message_id_is_recognised_by_its_content(tmp_path):
+    store = Store()
+    first = store.deliver(raw_alert('mx1.vendor.test by route-a; Thu, 10 Dec 2026 05:00:00 +0000'))
+    second = store.deliver(raw_alert('outlook.example.test by route-b; Thu, 10 Dec 2026 05:07:00 +0000'), received='2026-12-10T05:07:00.000Z')
+    assert first != second                                       # different bytes: the Received headers differ
+    message = A.read_message(store.data[f'{A.INBOX}{first}.eml'])
+    assert message['message_id'] == '' and A.content_key(message) == A.content_key(A.read_message(store.data[f'{A.INBOX}{second}.eml']))
+    summary = run_collect(tmp_path, store)
+    assert (summary['pending'], summary['processed'], summary['records']) == (2, 1, 3)
+    kept, repeat = summary['items']
+    assert kept['id'] == first and kept['message_key'].startswith('content:') and repeat == dict(id=second, kind='email', disposition='archive', duplicate=True, reason='message already processed')
+    A.archive(tmp_path / 'out', store, run_id='90')
+    assert kept['message_key'] in store.get(A.LEDGER)['messages']
+    # A third copy by yet another route, after the first was filed: the ledger knows it by its content.
+    store.deliver(raw_alert('relay.example.test by route-c; Fri, 11 Dec 2026 01:00:00 +0000'), received='2026-12-11T01:00:00.000Z')
+    assert (lambda s: (s['processed'], s['items'][0].get('duplicate')))(run_collect(tmp_path, store)) == (0, True)
+    # A forward that gave the alert a new Message-ID is the same alert; another alert is not.
+    store.deliver(raw_alert('relay.example.test by route-d', message_id='<new-id@outlook.test>', subject='FW: Web of Science Alert - Stroke KB Practice q1'), received='2026-12-11T02:00:00.000Z')
+    assert run_collect(tmp_path, store)['processed'] == 0
+    other = WOS_TEXT.replace(WOS_TITLES[0], 'A different synthetic title sent in the following alert email')
+    store.deliver(raw_alert('mx1.vendor.test by route-a; Thu, 17 Dec 2026 05:00:00 +0000', body=other), received='2026-12-17T05:00:00.000Z')
+    assert run_collect(tmp_path, store)['processed'] == 1
+
+
+def test_inbox_is_processed_in_the_order_messages_were_received(tmp_path):
+    store, ids = Store(), {}
+    for day in ('2026-12-12', '2026-12-10', '2026-12-11'):       # stored out of order; the bucket lists by hash
+        body = WOS_TEXT.replace(WOS_TITLES[0], f'A synthetic title that only the alert of {day} contains')
+        ids[day] = store.deliver(wos_email_with(body, f'<wos-{day}@clarivate.test>'), received=f'{day}T05:00:00.000Z')
+    assert sorted(ids.values()) != [ids[d] for d in sorted(ids)]  # hash order is not arrival order
+    summary = run_collect(tmp_path, store)
+    assert [i['id'] for i in summary['items']] == [ids[d] for d in sorted(ids)]
+    assert [s['date'][:10] for s in summary['searches']] == sorted(ids)
+    # The same alert twice: the copy received first is delivered, whatever its hash.
+    early, late = Store(), Store()
+    for box, (a, b) in ((early, ('2026-12-10', '2026-12-11')), (late, ('2026-12-11', '2026-12-10'))):
+        one = box.deliver(wos_email_with(WOS_TEXT + '\nroute one', '<same@clarivate.test>'), received=f'{a}T05:00:00.000Z')
+        two = box.deliver(wos_email_with(WOS_TEXT + '\nroute two', '<same@clarivate.test>'), received=f'{b}T05:00:00.000Z')
+        delivered = [i['id'] for i in run_collect(tmp_path, box)['items'] if not i.get('duplicate')]
+        assert delivered == [one if a < b else two]
+
+
+def wos_email_with(text, message_id):
+    return make_email('Web of Science Alerts <noreply@clarivate.com>', 'Web of Science Alert - Stroke KB Practice q1', text, message_id=message_id)
+
+
+TOKEN_FEED = 'https://search.ebscohost.com/alerts/get.aspx?sid=0123456789abcdef&vid=1&token=ZXhhbXBsZS1zZWNyZXQtdG9rZW4'   # stands in for a feed address with no /rss/ in it
+
+
+def test_feed_address_without_rss_in_its_path_never_leaves_the_private_bucket(tmp_path, capsys):
+    assert '/rss/' not in TOKEN_FEED
+    item = '<item><title>%s</title><link>%s</link><guid>%s</guid><description>%s</description></item>'
+    feed = ('<?xml version="1.0"?><rss version="2.0"><channel><title>Stroke KB Practice q1 - MEDLINE</title><link>%s</link>' % TOKEN_FEED.replace('&', '&amp;')
+            + item % ('Feed record whose link is the feed itself', TOKEN_FEED.replace('&', '&amp;'), 'g1', 'Abstract: Synthetic abstract.')
+            + item % ('Feed record that quotes the address ' + TOKEN_FEED.replace('&', '&amp;'), 'https://research.ebsco.com/linkprocessor/plink?id=two', 'g2',
+                      'Source: Synthetic Journal; 2026, Vol. 3. Abstract: See ' + TOKEN_FEED.replace('&', '&amp;'))
+            + '</channel></rss>')
+    store = Store()
+    summary = A.collect(tmp_path / 'out', store, REGISTRY, get=lambda url: (_ for _ in ()).throw(OSError('offline')), feed_get=lambda url: feed.encode(),
+                        environ={'ALERT_RSS_FEEDS': json.dumps({'practice-medline-q1': TOKEN_FEED})}, pause=0)
+    assert (summary['processed'], summary['records']) == (1, 2)
+    written = ''.join(p.read_text() for p in (tmp_path / 'out').iterdir()) + capsys.readouterr().out
+    for secret in (TOKEN_FEED, 'ZXhhbXBsZS1zZWNyZXQtdG9rZW4', '0123456789abcdef', 'get.aspx'):
+        assert secret not in written
+    staged = json.loads((tmp_path / 'out/alert-candidates.json').read_text())
+    assert 'source_url' not in staged[0]['sources'][0] and staged[1]['sources'][0]['source_url'] == 'https://research.ebsco.com/linkprocessor/plink?id=two'
+    assert staged[1]['title'] == 'Feed record that quotes the address ' + A.WITHHELD
+    # The redactor knows every spelling of a configured address, not a path pattern.
+    clean = A.redactor([TOKEN_FEED])
+    for spelling in (TOKEN_FEED, TOKEN_FEED.upper(), quote(TOKEN_FEED, safe=''), TOKEN_FEED.split('://')[1], 'x token=ZXhhbXBsZS1zZWNyZXQtdG9rZW4 y'):
+        assert 'ZXhhbXBsZS1zZWNyZXQtdG9rZW4'.lower() not in clean(spelling).lower() and A.WITHHELD in clean(spelling)
+    assert clean('https://research.ebsco.com/linkprocessor/plink?id=two') == 'https://research.ebsco.com/linkprocessor/plink?id=two'
+    assert A.redactor()('read https://research.ebsco.com/rss/abc and https://search.ebscohost.com/x/feed.aspx?a=b') == f'read {A.WITHHELD} and {A.WITHHELD}'
+
+
+def test_feed_that_names_a_draft_or_another_alert_is_refused(tmp_path):
+    draft = BY_ID['aphasia-cinahl']
+    assert draft['status'] == 'draft' and A.map_alert(REGISTRY, 'ebscohost', draft['name']) == (None, 'alert aphasia-cinahl is draft')
+    def feed(title, description=''):
+        return RSS.replace('<title>Stroke KB Practice q1 - MEDLINE</title>', f'<title>{title}</title><description>{description}</description>').encode()
+    def refused(configured, raw):
+        store = Store(); store.put(A.FEEDS, {configured: FEED})
+        summary = run_collect(tmp_path, store, feed_get=lambda url: raw)
+        return summary['records'], summary['items'][0]['disposition'], summary['items'][0].get('reason')
+    # The configured id is an active alert, but the feed itself is the draft Aphasia CINAHL alert.
+    assert refused('practice-cinahl-q1', feed(draft['name'])) == (0, 'failed', 'feed title names a different saved alert: alert aphasia-cinahl is draft')
+    # ...also when it says so only through the query in its description.
+    assert refused('practice-cinahl-q1', feed('EBSCOhost alert', draft['query'].replace('&', '&amp;').replace('<', '&lt;')))[:2] == (0, 'failed')
+    assert refused('practice-cinahl-q1', feed('Stroke KB Practice q1 - MEDLINE')) == (0, 'failed', 'feed title names a different saved alert')
+    # Name and query that point to different alerts: conflicting signals are refused.
+    conflicting = refused('practice-cinahl-q1', feed('Stroke KB Practice q1 - CINAHL', BY_ID['practice-psycinfo-q2']['query'].replace('&', '&amp;').replace('<', '&lt;')))
+    assert conflicting == (0, 'failed', 'feed channel: ' + A.CONFLICT)
+    # A feed that names its configured alert, names it among others, or says nothing recognisable, is read.
+    for title in ('Stroke KB Practice q1 - CINAHL', 'Stroke KB Practice q1', 'EBSCOhost search alert'):
+        assert refused('practice-cinahl-q1', feed(title))[:2] == (2, 'feed')
+
+
+def test_enrichment_comes_before_the_publication_window(tmp_path):
+    # A title-only Dysphagia alert record whose year (1995) only the open index knows.
+    old, new = 'Swallowing after stroke: a synthetic cohort from the nineties', 'Swallowing after stroke: a synthetic cohort from this decade'
+    text = '\n'.join(['Your saved search, "Stroke KB Dysphagia pilot v0.2", has 2 new records.', '', 'Showing 2 of the 2', '', old, 'DYSPHAGIA', 'Snippet ...', '',
+                      new, 'DYSPHAGIA', 'Snippet ...', '', 'View all new records'])
+    store = Store()
+    store.deliver(make_email('Web of Science Alerts <noreply@clarivate.com>', 'Web of Science Alert', text, message_id='<dys@clarivate.test>'))
+    def get(url):
+        if 'europepmc' not in url: raise OSError('offline')
+        title, year, doi = (old, '1995', '10.1000/old') if 'nineties' in url else (new, '2026', '10.1000/new')
+        return json.dumps({'resultList': {'result': [{'source': 'MED', 'id': year, 'pmid': year, 'doi': doi, 'title': title, 'pubYear': year,
+                           'journalInfo': {'journal': {'title': 'Dysphagia'}}, 'abstractText': 'Whole abstract.'}]}}).encode()
+    summary = run_collect(tmp_path, store, get=get)
+    row = summary['searches'][0]
+    assert (row['alert_id'], row['retrieved'], row['new_unique'], row['outside_window']) == ('dysphagia-web-of-science', 2, 1, 1)
+    staged = json.loads((tmp_path / 'out/alert-candidates.json').read_text())
+    assert [(r['title'], r['year'], r['doi']) for r in staged] == [(new, 2026, '10.1000/new')] and summary['records'] == 1
+    assert staged[0]['sources'][0]['record'] == '2'              # the record keeps its place in the alert
+
+
 def test_import_and_release_round_trip(tmp_path):
     store, export = Store(), tmp_path / 'scopus_full.ris'
     export.write_text(RIS)
@@ -498,6 +752,10 @@ def test_import_and_release_round_trip(tmp_path):
     assert A.import_export('dysphagia-scopus', export, store, REGISTRY, dry_run=True) and not store.data
     inbox_id = A.import_export('dysphagia-scopus', export, store, REGISTRY, expected_total=2)
     assert store.data[f'{A.INBOX}{inbox_id}.export'] == RIS.encode() and store.get(f'{A.INBOX}{inbox_id}.json')['alert_id'] == 'dysphagia-scopus'
+    # The alert is part of the key: the same file for another alert is another delivery.
+    assert inbox_id == hashlib.sha256(b'dysphagia-scopus:' + RIS.encode()).hexdigest()[:32] != hashlib.sha256(RIS.encode()).hexdigest()[:32]
+    assert store.get(f'{A.INBOX}{inbox_id}.json')['raw_sha256'] == hashlib.sha256(RIS.encode()).hexdigest()
+    assert A.import_export('dysphagia-embase', export, store, REGISTRY, dry_run=True) != inbox_id
     summary = run_collect(tmp_path, store)
     A.archive(tmp_path / 'out', store, run_id='88')
     A.import_export('dysphagia-scopus', export, store, REGISTRY)           # the same file uploaded again is filed, not redelivered
@@ -519,3 +777,29 @@ def test_import_and_release_round_trip(tmp_path):
     assert run_collect(tmp_path, held)['records'] == 3
     with pytest.raises(SystemExit):
         A.release('missing', held)
+
+
+def test_same_export_for_two_alerts_and_exports_with_rejected_rows(tmp_path):
+    store, export = Store(), tmp_path / 'full.ris'
+    export.write_text(RIS)
+    one = A.import_export('practice-scopus-q1', export, store, REGISTRY)
+    two = A.import_export('practice-scopus-q2', export, store, REGISTRY)
+    assert one != two
+    summary = run_collect(tmp_path, store)
+    assert sorted(s['alert_id'] for s in summary['searches']) == ['practice-scopus-q1', 'practice-scopus-q2'] and summary['records'] == 4
+    A.archive(tmp_path / 'out', store, run_id='91')
+    assert {'export:' + one, 'export:' + two} <= set(store.get(A.LEDGER)['messages'])
+    # A file that cannot be read is refused at upload; one with unusable rows is delivered as partial.
+    broken = tmp_path / 'broken.ris'; broken.write_text('<html>Session expired</html>')
+    with pytest.raises(SystemExit):
+        A.import_export('practice-scopus-q1', broken, store, REGISTRY)
+    assert not store.keys(A.INBOX)
+    holed = tmp_path / 'holed.ris'; holed.write_text(RIS + 'TY  - JOUR\nAU  - Nobody, N\nER  - \n')
+    A.import_export('practice-embase-q1', holed, store, REGISTRY)
+    row = run_collect(tmp_path, store)['searches'][0]
+    assert (row['via'], row['status'], row['truncated'], row['retrieved'], row['hits'], row['rejected_rows']) == ('export', 'partial', True, 2, 3, 1)
+    # A damaged file that reached the inbox is quarantined, never delivered as "nothing new".
+    bad = Store(); bad.data[f'{A.INBOX}bad.export'] = b'TI  - Outside any record\n'
+    bad.put(f'{A.INBOX}bad.json', dict(id='bad', kind='export', format='ris', alert_id='practice-scopus-q1', filename='x.ris', received_at='2026-12-10T05:00:00Z'))
+    summary = run_collect(tmp_path, bad)
+    assert (summary['processed'], summary['quarantined'], summary['items'][0]['reason']) == (0, 1, 'unreadable: ValueError')

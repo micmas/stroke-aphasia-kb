@@ -22,6 +22,11 @@ MONTHLY_TO = "m.massontrottier@uq.edu.au"
 FORWARD_VENDOR_COPY = "true"
 # Optional extra people allowed to forward alerts by hand (comma-separated, exact addresses):
 # FORWARD_ALLOWLIST = ""
+# A sender is trusted only when the receiving mail server's Authentication-Results header shows
+# a pass aligned with the sender's domain. Cloudflare Email Routing writes that header as
+# "mx.cloudflare.net", which is always believed; name any other receiving server here
+# (comma-separated). Mail without such a header is quarantined, never filed in the inbox.
+# AUTH_SERVERS = ""
 
 # Email Routing: sends only to destination addresses verified on the account.
 [[send_email]]

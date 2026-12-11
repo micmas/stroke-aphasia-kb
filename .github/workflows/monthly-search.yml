@@ -88,8 +88,17 @@ jobs:
         env:
           MODE: ${{ steps.calendar.outputs.mode }}
           PENDING: ${{ steps.alerts.outputs.pending }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ "$MODE" = full ] || [ "${PENDING:-0}" != 0 ]; then
+          # Records a failed run stored privately without reaching main are delivered by the
+          # next run, also on a day when no alert is pending.
+          unpublished=0
+          if [ "$MODE" != full ] && [ "${PENDING:-0}" = 0 ]; then
+            unpublished=$(python scripts/monthly_delivery.py --unpublished | tail -n 1) || unpublished=0
+            case "$unpublished" in ''|*[!0-9]*) unpublished=0 ;; esac
+          fi
+          if [ "$MODE" = full ] || [ "${PENDING:-0}" != 0 ] || [ "$unpublished" != 0 ]; then
             echo 'deliver=true' >> "$GITHUB_OUTPUT"
           else
             echo 'No saved-alert messages pending; nothing to deliver.' >> "$GITHUB_STEP_SUMMARY"
@@ -101,9 +110,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MODE: ${{ steps.calendar.outputs.mode }}
+          # Feed addresses are read only to keep them out of everything this step commits.
+          ALERT_RSS_FEEDS: ${{ secrets.ALERT_RSS_FEEDS }}
         run: |
           git config user.name micmas
           git config user.email michelemt8@gmail.com
+          # Delivery stores the new records in the private bucket before the commit is pushed.
+          # If every push below fails, the records stay there under this run id, which never
+          # appears in explorer/monthly-search.json; the next run (a new run id) finds them
+          # unfinalised and delivers them again, so nothing is stranded outside the queue files.
           for attempt in 1 2 3; do
             python scripts/monthly_delivery.py --output monthly-results --run-id "$GITHUB_RUN_ID" --kind "$MODE"
             git add screening/monthly-candidates.json screening/monthly-searches.json explorer/monthly-search.json
@@ -154,8 +169,16 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Optional: empty when the secret is not set, and the collector then works without it.
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        # Exit 0: the search completed (records left to retry or not found are not a failure).
+        # Non-zero: a hard failure. It never undoes the delivery or blocks the steps below, and
+        # "Report coverage" then fails the run so it is seen.
         run: python scripts/collect_open_access.py --candidates-file monthly-results/screening-candidates.json --summary-out monthly-results/pdf-summary.json --minutes 30
       - name: Record PDF counts on coverage
+        # Whatever summary the search produced is attached, also after a hard failure of the search.
         if: steps.deliver.outcome == 'success' && hashFiles('monthly-results/pdf-summary.json') != ''
         id: pdfcounts
         continue-on-error: true
@@ -177,6 +200,11 @@ jobs:
         # candidates stay in the private bucket. No upload unless this step succeeded.
         if: always() && steps.decide.outputs.deliver == 'true'
         id: sanitize
+        env:
+          # Read only to know every private feed address, so each is removed whatever it looks like.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ALERT_RSS_FEEDS: ${{ secrets.ALERT_RSS_FEEDS }}
         run: python scripts/monthly_delivery.py --sanitize-artifact monthly-results
       - name: Save results for local screening
         if: always() && steps.sanitize.outcome == 'success'
@@ -194,7 +222,14 @@ jobs:
           for file in monthly-results/alerts-summary.txt monthly-results/summary.txt; do
             if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
           done
-          if [ "$MODE" = full ]; then test '${{ steps.retrieve.outcome }}' = success; fi
-          test '${{ steps.alerts.outcome }}' = success
-          case '${{ steps.archive.outcome }}' in success|skipped|'') ;; *) echo 'Alert messages were delivered but not filed; the next run retries.'; exit 1 ;; esac
-          case '${{ steps.pdfcounts.outcome }}' in success|skipped|'') ;; *) echo 'PDF counts were not recorded on coverage.'; exit 1 ;; esac
+          # Every problem is reported before the run is failed, so none hides another.
+          problems=0
+          problem() { echo "::error::$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; problems=$((problems + 1)); }
+          if [ "$MODE" = full ] && [ '${{ steps.retrieve.outcome }}' != success ]; then problem 'A PubMed search failed; its previous state is retained.'; fi
+          if [ '${{ steps.alerts.outcome }}' != success ]; then problem 'Saved alerts could not be collected.'; fi
+          case '${{ steps.deliver.outcome }}' in success|skipped|'') ;; *) problem 'Delivery failed. Records already stored privately are delivered by the next run.' ;; esac
+          case '${{ steps.archive.outcome }}' in success|skipped|'') ;; *) problem 'Alert messages were delivered but not filed; the next run retries.' ;; esac
+          # continue-on-error keeps the delivery and the archive; the failure is still a failure.
+          if [ '${{ steps.pdfs.outcome }}' = failure ]; then problem 'The open-access PDF search failed. Delivery and filed alerts are unaffected; a summary it wrote is still attached to coverage.'; fi
+          case '${{ steps.pdfcounts.outcome }}' in success|skipped|'') ;; *) problem 'PDF counts were not recorded on coverage.' ;; esac
+          if [ "$problems" -gt 0 ]; then exit 1; fi

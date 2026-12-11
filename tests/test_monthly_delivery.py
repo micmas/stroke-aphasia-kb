@@ -326,3 +326,188 @@ def test_portal_abstracts_match_by_id_then_pmid_then_doi_and_never_by_missing_id
     bundle = P.screening_bundle(tmp_path, ta_limit=10)
     abstracts = {r['id']: r['abstract'] for r in bundle['candidates']}
     assert abstracts == {'C1': 'Abstract one', 'C2': 'Abstract two', 'C3': 'Abstract three', 'C4': '', 'C5': 'Cached abstract', 'C6': ''}
+
+
+# ---------------------------------------------------------------- cross-review regressions
+
+def test_title_only_row_that_fits_several_papers_is_kept_apart_not_merged_into_the_first():
+    y2019 = dict(id='PLE-2019', title=LONG, year=2019, authors=['Smith J'], screening=[{'decision': 'exclude'}])
+    y2021 = dict(id='PLE-2021', title=LONG, year=2021, authors=['Smith J'])
+    undated = alert_row(LONG)                                                        # no year, no author, no identifier
+    result, added = m.merge([y2019, y2021], [copy.deepcopy(undated)], 'practice', '20', DATE)
+    assert len(added) == 1 and added[0]['ambiguous_match'] is True and added[0]['id'] not in ('PLE-2019', 'PLE-2021')
+    assert y2019 == dict(id='PLE-2019', title=LONG, year=2019, authors=['Smith J'], screening=[{'decision': 'exclude'}]) and 'sources' not in y2021
+    # The same alert again (a retry, then another message): it joins the record kept apart; no third copy.
+    for batch in ('b' * 32, 'c' * 32):
+        again, more = m.merge(result, [alert_row(LONG, batch=batch)], 'practice', '21', DATE)
+        assert more == [] and len(again) == 3
+    assert len(added[0]['sources']) == 2
+    # A dated row has one compatible paper and joins it; a row with the paper's DOI is not ambiguous either.
+    assert m.merge(result, [alert_row(LONG, year=2021)], 'practice', '22', DATE)[1] == []
+    held = dict(id='PLE-doi', title=LONG, year=2020, doi='10.1/z', discovery_run='1', sources=[])
+    _, more = m.merge([y2019, y2021, held], [alert_row(LONG, doi='10.1/Z')], 'practice', '23', DATE)
+    assert more == [] and len(held['sources']) == 1
+    # Two register copies of one paper are one match, not an ambiguity.
+    twin = dict(id='PLE-twin', title=LONG, year=2019, first_author='Smith')
+    assert m.merge([y2019, twin], [alert_row(LONG)], 'practice', '24', DATE)[1] == []
+    # Within one batch: an undated row between two dated papers of the same title stays separate.
+    rows = m.collapse([m.prepare(r) for r in (alert_row(LONG, year=2019, batch='1' * 32), alert_row(LONG, year=2021, batch='2' * 32), alert_row(LONG, batch='3' * 32))])
+    assert [(r['year'], r.get('ambiguous_match')) for r in rows] == [(2019, None), (2021, None), (None, True)]
+    assert m.candidate_row(dict(added[0], discovered_at=DATE), 'practice')['ambiguous_match'] is True
+
+def test_database_accessions_match_within_one_database_and_authors_by_family_name():
+    eid = dict(title='A', accession='2-s2.0-85000000001', accession_database='scopus')
+    assert m.match_kind(eid, dict(title='B', accessions=['scopus:2-s2.0-85000000001'])) == 'id'
+    assert not m.matches(dict(eid, title=LONG), dict(title=LONG, accession='2-s2.0-85000000002', accession_database='scopus'))     # two Scopus records
+    assert m.matches(dict(eid, title=LONG), dict(title=LONG, accession='WOS:000000000000001', accession_database='web_of_science'))  # other database: the title decides
+    assert not m.matches(dict(title='A', accession='180000001', accession_database='cinahl'), dict(title='B', accession='180000001', accession_database='medline'))
+    assert not m.matches(dict(eid, doi='10.1/x'), dict(eid, doi='10.1/y'))                                                        # a DOI conflict still decides
+    # One paper found through Scopus twice and Embase once keeps every accession.
+    rows = [alert_row(LONG, accession='2-s2.0-1', accession_database='scopus', accessions=['scopus:2-s2.0-1']),
+            alert_row('Another wording of the same Scopus record', accession='2-s2.0-1', accession_database='scopus', batch='c' * 32),
+            alert_row(LONG, database='embase', batch='e' * 32, accession='L77', accession_database='embase')]
+    _, added = m.merge([], rows, 'practice', '30', DATE)
+    assert len(added) == 1 and added[0]['accessions'] == ['embase:l77', 'scopus:2-s2.0-1'] and len(added[0]['sources']) == 3
+    # Two different family names never match because the given name is shared.
+    smith, palazzo = dict(title=LONG, year=2026, authors=['John Smith']), dict(title=LONG, year=2026, authors=['John Palazzo'])
+    assert not m.matches(smith, palazzo) and not m.matches(dict(smith, authors=['Smith, John']), dict(palazzo, authors=['Palazzo, John']))
+    assert m.matches(smith, dict(title=LONG, year=2026, authors=['Smith JA'])) and not m.matches(smith, dict(title=LONG, year=2026, first_author='John'))
+
+@pytest.mark.parametrize('title', ['Aphasia', 'Афазия после инсульта', '失語症のリハビリテーション', 'Aphasia after stroke'])
+def test_short_non_latin_and_title_only_aphasia_records_survive_later_deliveries(tmp_path, buckets, title):
+    (tmp_path / 'screening').mkdir()
+    S.save_candidates([dict(id='C0001', title='An unrelated paper already in the register', sources=[], screening=[])], tmp_path)
+    out = tmp_path / 'out'; stage_alerts(out, [alert_row(title, chapter='aphasia')])
+    assert not m.matches(dict(title=title), dict(title=title))                       # too little to match two papers on...
+    assert m.deliver(out, '700', tmp_path, Bucket, kind='alerts')['added'] == 1
+    for run in ('701', '702'):                                                       # ...but the assigned record is itself on every later run
+        later = m.deliver(out, run, tmp_path, Bucket, kind='alerts')
+        assert later['added'] == 0 and later['chapters']['aphasia']['total_added'] == 1
+    assert [r['id'] for r in buckets[m.PRIVATE_BUCKET]['monthly/records.json']] == ['C0002']
+    # A reviewer's decision moved it into candidates.yaml, where it lost its sources: the id and title still tie it.
+    S.save_candidates(S.load_candidates(tmp_path)[:1] + [dict(id='C0002', title=title.upper() + ' ', sources=[], screening=[{'decision': 'exclude'}])], tmp_path)
+    (tmp_path / 'screening/monthly-candidates.json').write_text(json.dumps([dict(id='C0002', title=title)]))
+    assert m.deliver(out, '703', tmp_path, Bucket, kind='alerts')['added'] == 0
+    assert m.same_assigned(dict(id='C9', title=title, sources=[{'search': 's', 'record': '1'}]), dict(id='C9', title='Corrected title', sources=[{'search': 's', 'record': '1'}]))
+    assert not m.same_assigned(dict(id='C9', title=title, doi='10.1/a'), dict(id='C9', title=title, doi='10.1/b'))
+    # A different paper under the committed id is still a collision.
+    S.save_candidates(S.load_candidates(tmp_path)[:1] + [dict(id='C0002', title='A different paper that took the same id', sources=[], screening=[])], tmp_path)
+    with pytest.raises(RuntimeError):
+        m.deliver(out, '704', tmp_path, Bucket, kind='alerts')
+
+def test_records_stored_before_a_failed_push_are_delivered_by_the_next_run(tmp_path, buckets):
+    (tmp_path / 'screening').mkdir(); S.save_candidates([], tmp_path)
+    out = tmp_path / 'out'
+    stage_alerts(out, [alert_row(LONG, chapter='aphasia', abstract='Licensed abstract.', abstract_source='alert:scopus'),
+                       alert_row('A practice record that the failed run also stored privately', doi='10.1/p')])
+    assert m.deliver(out, '800', tmp_path, Bucket, kind='alerts')['added'] == 2
+    # Every push of run 800 failed: main (this checkout) never saw it. The buckets keep the records.
+    for path in ('explorer/monthly-search.json', 'screening/monthly-candidates.json', 'screening/monthly-searches.json'):
+        (tmp_path / path).unlink()
+    (out / 'screening-candidates.json').unlink()
+    assert [r['discovery_run'] for r in buckets[m.PRIVATE_BUCKET]['monthly/records.json']] == ['800']
+    # Next run, new run id: the inbox was not filed, so the same alerts are staged again, plus one new record.
+    stage_alerts(out, [alert_row(LONG, chapter='aphasia', abstract='Licensed abstract.', abstract_source='alert:scopus'),
+                       alert_row('A practice record that the failed run also stored privately', doi='10.1/p'),
+                       alert_row('A practice record that is new in the second run', doi='10.1/q', batch='c' * 32)])
+    second = m.deliver(out, '801', tmp_path, Bucket, kind='alerts')
+    shared = m.read(out / 'screening-candidates.json', [])
+    assert sorted((r['chapter'], r['doi'], r['discovery_run'], r.get('recovered_from_run')) for r in shared) == \
+        [('aphasia', '', '801', '800'), ('practice', '10.1/p', '801', '800'), ('practice', '10.1/q', '801', None)]
+    assert len({r['id'] for r in shared}) == 3 and shared[0]['abstract'] == 'Licensed abstract.'
+    assert (second['added'], second['chapters']['aphasia']['added'], second['chapters']['practice']['added']) == (3, 1, 2)
+    assert buckets[m.PRIVATE_BUCKET]['monthly/runs/801/screening-candidates.json'] == shared
+    assert [r['id'] for r in m.read(tmp_path / 'screening/monthly-candidates.json', [])] == ['C0001']
+    assert [r['run_id'] for r in m.read(tmp_path / 'explorer/monthly-search.json', {})['runs']] == ['801']
+    # Run 801 reached main. A later run delivers only what is new; a repeat of 801 itself is stable.
+    assert m.deliver(out, '801', tmp_path, Bucket, kind='alerts')['added'] == 3
+    third = m.deliver(out, '802', tmp_path, Bucket, kind='alerts')
+    assert third['added'] == 0 and m.read(out / 'screening-candidates.json', None) == []
+    # A failed run followed by a day with nothing pending: the stored records are still delivered.
+    assert m.unpublished(tmp_path, Bucket) == 0
+    stage_alerts(out, [alert_row('A record stored by a run whose push failed, with no alert pending afterwards', chapter='dysphagia', batch='d' * 32)])
+    m.deliver(out, '803', tmp_path, Bucket, kind='alerts')
+    history = m.read(tmp_path / 'explorer/monthly-search.json', {})
+    history['runs'] = [r for r in history['runs'] if r['run_id'] != '803']; m.write(tmp_path / 'explorer/monthly-search.json', history)
+    assert m.unpublished(tmp_path, Bucket) == 1
+    quiet = tmp_path / 'quiet'; stage_alerts(quiet, [], pending=0)
+    recovered = m.deliver(quiet, '804', tmp_path, Bucket, kind='alerts')
+    assert recovered['chapters']['dysphagia']['added'] == 1 and [r['recovered_from_run'] for r in m.read(quiet / 'screening-candidates.json', [])] == ['803']
+    assert m.unpublished(tmp_path, Bucket) == 0 and m.deliver(quiet, '805', tmp_path, Bucket, kind='alerts') is None
+    assert all(r['discovery_run'] == '801' for b in ('stroke-aphasia-kb-pdfs', 'stroke-kb-practice-private') for r in buckets[b]['monthly/records.json'])
+
+SECRET_FEED = 'https://search.ebscohost.com/alerts/get.aspx?sid=0123456789abcdef&token=ZXhhbXBsZS1zZWNyZXQtdG9rZW4'   # no /rss/ in it
+SNIPPET = 'This synthetic snippet examines what a licensed abstract would say before it is cut off in the middle of a wor...'
+
+def test_git_overlay_and_artifact_share_one_public_projection(tmp_path, buckets):
+    (tmp_path / 'screening').mkdir(); S.save_candidates([], tmp_path)
+    buckets[m.PRIVATE_BUCKET]['monthly-alerts/feeds.json'] = {'practice-medline-q1': SECRET_FEED}
+    # What an earlier parser could have stored: a snippet as the journal, the feed address as a link and inside a title.
+    leaky = alert_row('Synthetic record whose title quotes ' + SECRET_FEED, chapter='aphasia', journal=SNIPPET, abstract='Licensed abstract.', abstract_source='alert:web_of_science',
+                      authors=['Smith, John'], first_author='Smith')
+    leaky['sources'][0].update(source_url=SECRET_FEED, alert_name='Alert read from ' + SECRET_FEED)
+    open_row = dict(row('9'), chapter='aphasia', title='A PubMed record delivered in the same run', abstract='PubMed abstract.', journal='Aphasiology')
+    out = tmp_path / 'out'; stage_alerts(out, [leaky]); m.write(out / 'candidates.json', [open_row])
+    m.write(out / 'report.json', [{'chapter': 'aphasia', 'database': 'pubmed', 'strategy': 'q1', 'new_unique': 1, 'date': DATE, 'status': 'complete'}])
+    m.deliver(out, '900', tmp_path, Bucket, kind='full')
+    private = buckets[m.PRIVATE_BUCKET]['monthly/records.json']
+    assert private[1]['journal'] == SNIPPET and private[1]['abstract'] == 'Licensed abstract.'       # the private copy is complete
+    # Git: nothing licensed, no snippet, no feed address in any committed file.
+    committed = ''.join((tmp_path / p).read_text() for p in ('screening/monthly-candidates.json', 'screening/monthly-searches.json', 'explorer/monthly-search.json'))
+    for secret in (SECRET_FEED, 'ZXhhbXBsZS1zZWNyZXQtdG9rZW4', '0123456789abcdef', SNIPPET, 'cut off in the middle', 'Licensed abstract', 'PubMed abstract'):
+        assert secret not in committed
+    public = m.read(tmp_path / 'screening/monthly-candidates.json', [])
+    assert [set(r) & {'abstract', 'abstract_withheld', 'abstract_truncated', 'chapter'} for r in public] == [set(), set()]
+    assert public[0]['journal'] == 'Aphasiology' and 'journal' not in public[1] and 'source_url' not in public[1]['sources'][0]
+    assert public[1]['title'] == 'Synthetic record whose title quotes ' + A.WITHHELD and public[1]['authors'] == 'Smith, John'
+    # Artifact: the same projection, keeping only what PubMed supplied.
+    (out / 'alerts-summary.txt').write_text('read ' + SECRET_FEED + '\n')
+    m.write(out / 'leftover.json', {'rows': [dict(private[1])], 'note': SECRET_FEED})
+    assert m.sanitize(out, [SECRET_FEED]) >= 3
+    uploaded = ''.join(p.read_text() for p in out.iterdir())
+    for secret in (SECRET_FEED, 'ZXhhbXBsZS1zZWNyZXQtdG9rZW4', '0123456789abcdef', SNIPPET, 'cut off in the middle', 'Licensed abstract'):
+        assert secret not in uploaded
+    shared = {r['title'][:9]: r for r in m.read(out / 'screening-candidates.json', [])}
+    assert shared['A PubMed ']['abstract'] == 'PubMed abstract.' and (shared['Synthetic']['abstract'], shared['Synthetic']['abstract_withheld'], shared['Synthetic']['journal']) == ('', True, '')
+    assert m.sanitize(out, [SECRET_FEED]) == 0
+    # Both outputs are the one helper: the Git row is the artifact row minus the fields Git never holds.
+    clean = A.redactor([SECRET_FEED])
+    safe = m.public_safe(private[1], clean)
+    assert m.public_row(private[1], clean) == {k: v for k, v in dict(safe, authors='Smith, John').items() if k not in m.PRIVATE_FIELDS and v not in (None, '', [])}
+    # Addresses come from the Actions secret and, when this process can reach it, the private bucket.
+    assert m.configured_feeds(Bucket, {'ALERT_RSS_FEEDS': json.dumps({'a': 'https://x.test/1'})}) == ['https://x.test/1']
+    assert sorted(m.configured_feeds(Bucket, {'CLOUDFLARE_ACCOUNT_ID': 'x', 'CLOUDFLARE_API_TOKEN': 'y', 'ALERT_RSS_FEEDS': json.dumps({'a': 'https://x.test/1'})})) == sorted(['https://x.test/1', SECRET_FEED])
+    class Down:
+        def __init__(self, name): pass
+        def get(self, key, default=None): raise RuntimeError('R2 GET failed')
+    with pytest.raises(RuntimeError):                                                # unreadable bucket: no upload
+        m.configured_feeds(Down, {'CLOUDFLARE_ACCOUNT_ID': 'x', 'CLOUDFLARE_API_TOKEN': 'y'})
+
+def test_coverage_reads_the_newest_result_by_date_and_keeps_partial_until_a_complete_export():
+    import subprocess
+    script = '''
+      const {monthlyCoverage} = await import(process.argv[1]);
+      const alerts = [{id: 'practice-scopus-q1', chapter: 'practice', database: 'scopus', strategy: 'q1', status: 'active'}];
+      const run = (id, date, rows) => ({run_id: id, month: '2027-01', date, scope: 's', chapters: {practice: {added: 0, total_added: 0, searches: rows}}});
+      const row = (date, extra) => ({alert_id: 'practice-scopus-q1', database: 'scopus', strategy: 'q1', date, retrieved: 1, hits: 1, truncated: false, via: 'email', ...extra});
+      const pubmed = (date, hits) => ({database: 'pubmed', strategy: 'q1', status: 'complete', hits, date});
+      const runs = [
+        run('3', '2027-01-09T00:00:00Z', [row('2027-01-03T00:00:00Z', {retrieved: 5}), pubmed('2026-12-01T00:00:00Z', 7)]),   // an older alert, filed late
+        run('2', '2027-01-08T00:00:00Z', [row('2027-01-07T00:00:00Z', {retrieved: 9}), pubmed('2027-01-01T00:00:00Z', 8)]),
+        run('1', '2027-01-02T00:00:00Z', [row('2027-01-01T00:00:00Z', {truncated: true, retrieved: 25, hits: 40})]),
+      ];
+      const rows = (extra = []) => monthlyCoverage({alerts, runs: [...extra, ...runs]}, 'practice').rows;
+      console.log(JSON.stringify({
+        late: rows(),
+        email: rows([run('4', '2027-01-10T00:00:00Z', [row('2027-01-10T00:00:00Z', {retrieved: 2})])]),
+        partialExport: rows([run('4', '2027-01-10T00:00:00Z', [row('2027-01-10T00:00:00Z', {via: 'export', truncated: true, retrieved: 30, hits: 40})])]),
+        oldExport: rows([run('4', '2027-01-10T00:00:00Z', [row('2026-12-20T00:00:00Z', {via: 'export', retrieved: 3})])]),
+        complete: rows([run('4', '2027-01-10T00:00:00Z', [row('2027-01-10T00:00:00Z', {via: 'export', retrieved: 40, hits: 40})])]),
+      }));'''
+    seen = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', script, (m.ROOT / 'explorer/monthly-search.js').as_uri()], text=True))
+    assert seen['late'] == ['PubMed / q1: complete · 8 matching references · 2027-01-01',
+                            'Scopus / q1: partial — full export needed · 9 records received 2027-01-07 · partial alert of 2027-01-01 still needs its full export']
+    assert seen['email'][1].startswith('Scopus / q1: partial — full export needed · 2 records received 2027-01-10')   # a later complete email does not clear it
+    assert seen['partialExport'][1] == 'Scopus / q1: partial — full export needed · 30 records of 40 received 2027-01-10'
+    assert seen['oldExport'][1].startswith('Scopus / q1: partial — full export needed · 9 records')                  # an export from before the partial alert
+    assert seen['complete'][1] == 'Scopus / q1: connected · 40 records received 2027-01-10'

@@ -8,12 +8,21 @@ export function monthlyCoverage(data,chapter){
  const month=runs.filter(r=>r.month===latest.month);
  const count=month.reduce((n,r)=>n+(r.chapters?.[chapter]?.added||0),0);
  const pdfs=month.map(r=>r.chapters?.[chapter]?.pdf).filter(Boolean),sum=k=>pdfs.reduce((n,p)=>n+(p[k]||0),0);
- // The newest result of each search across all runs: a daily alert run must not hide the monthly PubMed run.
- const newest=new Map();
+ // The newest result of each search across all runs, by its own timestamp (not by the order it
+ // was stored in): a daily alert run must not hide the monthly PubMed run, and an older alert
+ // filed late must not replace a newer one.
+ const time=row=>{const t=Date.parse(row.date);return Number.isNaN(t)?-Infinity:t;};
+ const newest=new Map(),partial=new Map(),exported=new Map();
  for(const run of runs)for(const row of run.chapters?.[chapter]?.searches||[]){
   const key=row.alert_id?`alert:${row.alert_id}`:`${row.database}/${row.strategy||''}`;
-  if(!newest.has(key))newest.set(key,row);
+  if(!newest.has(key)||time(row)>time(newest.get(key)))newest.set(key,row);
+  if(!row.alert_id)continue;
+  // An alert that once listed only some of its records stays partial until a complete
+  // manual export for it arrives: a later complete email does not bring the missing records.
+  const mark=row.truncated?partial:row.via==='export'?exported:null;
+  if(mark&&(!mark.has(key)||time(row)>time(mark.get(key))))mark.set(key,row);
  }
+ const owed=key=>{const p=partial.get(key),e=exported.get(key);return p&&!(e&&time(e)>=time(p))?p:null;};
  const registry=(data.alerts||[]).filter(a=>a.chapter===chapter),covered=new Set(registry.map(a=>a.database));
  const rows=[];
  for(const [key,row] of newest){
@@ -23,9 +32,10 @@ export function monthlyCoverage(data,chapter){
  }
  // Subscription databases: status comes from the saved-alert registry and the alerts received so far.
  for(const alert of registry){
-  const row=newest.get(`alert:${alert.id}`);
-  const status=alert.status==='draft'?'draft':alert.status!=='active'?'not set up':!row?'awaiting first alert':row.truncated?'partial — full export needed':'connected';
-  const detail=!row||alert.status!=='active'?'':` · ${row.retrieved} records${row.truncated&&row.hits?` of ${row.hits}`:''} received ${day(row.date)}`;
+  const row=newest.get(`alert:${alert.id}`),due=owed(`alert:${alert.id}`);
+  const status=alert.status==='draft'?'draft':alert.status!=='active'?'not set up':!row?'awaiting first alert':due?'partial — full export needed':'connected';
+  const since=due&&due!==row?` · partial alert of ${day(due.date)} still needs its full export`:'';
+  const detail=!row||alert.status!=='active'?'':` · ${row.retrieved} records${row.truncated&&row.hits?` of ${row.hits}`:''} received ${day(row.date)}${since}`;
   rows.push(`${NAMES[alert.database]||alert.database} / ${alert.strategy}: ${status}${detail}`);
  }
  return {status:`${count} new papers added to screening in ${latest.month}; ${part.total_added} added since monitoring began. Last delivery: ${new Date(latest.date).toLocaleString()}.${pdfs.length?` Open-access PDFs: ${sum('available')} saved of ${sum('attempted')} checked.`:''} New papers appear first in title/abstract screening. These are candidates, not included studies.`,scope:latest.scope,rows};

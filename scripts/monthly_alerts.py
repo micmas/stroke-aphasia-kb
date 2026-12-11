@@ -101,33 +101,91 @@ def as_authors(value):
     return [a.strip() for a in (text.split(';') if ';' in text else re.split(r',\s+(?=[^,]+\s)', text)) if a.strip()]
 
 
-def surname_keys(record):
-    """Every plausible normalised family name of a record's first author.
+INITIALS = re.compile(r'(?:[A-Z]\.?-?){1,4}')
 
-    Registers disagree about the form: screen.py keeps the first word ('van' of
-    'van der Berg A'), exports keep 'Surname, Given', OpenAlex keeps 'Given Surname'."""
-    keys = set()
-    first = str(record.get('first_author') or '').strip()
+
+def _readings(name):
+    """(family words, given words, usual reading?) for one author string.
+
+    'Smith J' and 'Smith, John' have one reading. 'John Smith' is read as Smith; the
+    reverse reading (family John) is kept only as unusual, for 'Zhang Wei' / 'Wei Zhang'."""
+    name = ' '.join(str(name or '').split())
+    if not name:
+        return []
+    if ',' in name:
+        family, _, given = name.partition(',')
+        return [(family.split(), given.split(), True)]
+    tokens = name.split()
+    kept = list(tokens)
+    while len(kept) > 1 and INITIALS.fullmatch(kept[-1]):
+        kept.pop()
+    if len(kept) < len(tokens) or len(kept) == 1:
+        return [(kept, tokens[len(kept):], True)]
+    family = [kept[-1]]
+    for token in reversed(kept[:-1]):
+        if token.lower() not in PARTICLES:
+            break
+        family.insert(0, token)
+    return [(family, kept[:len(kept) - len(family)], True), (kept[:1], kept[1:], False)]
+
+
+def _author_readings(record):
+    """Readings of a record's first author. Registers disagree about the form: screen.py keeps
+    the first word ('van' of 'van der Berg A'), exports keep 'Surname, Given', OpenAlex keeps
+    'Given Surname'."""
+    readings = []
+    first = str(record.get('first_author') or '').split(',')[0].split()
+    while len(first) > 1 and INITIALS.fullmatch(first[-1]):
+        first.pop()
     if first:
-        keys.add(norm(first))
-        keys.add(surname(first))
+        readings.append((first, [], True))            # a family name by definition
     authors = as_authors(record.get('authors'))
-    if authors:
-        family, sure = _name_parts(authors[0])
-        keys.add(norm(''.join(family)))
-        if family:
-            keys.add(norm(family[0]))
-        if not sure:
-            tokens = authors[0].split()
-            keys.update({norm(tokens[0]), norm(tokens[-1])})
-    return {k for k in keys if k}
+    return readings + (_readings(authors[0]) if authors else [])
+
+
+def _same_family(a, b):
+    """Equal family names; equal without leading particles ('Berg' / 'van der Berg'); or one
+    side kept only the first word ('van' / 'van der Berg'). Never a shared prefix of letters."""
+    ka, kb = norm(''.join(a)), norm(''.join(b))
+    if not ka or not kb:
+        return False
+    if ka == kb:
+        return True
+    def core(words):
+        words = list(words)
+        while len(words) > 1 and words[0].lower() in PARTICLES:
+            words.pop(0)
+        return norm(''.join(words))
+    if core(a) == core(b):
+        return True
+    short, full = (a, b) if len(a) < len(b) else (b, a)
+    return len(short) == 1 and len(full) > 1 and norm(short[0]) == norm(full[0])
+
+
+def _same_given(a, b):
+    """Whether two given names agree; None when either is unknown."""
+    if not a or not b:
+        return None
+    x, y = norm(a[0]), norm(b[0])
+    if not x or not y:
+        return None
+    if INITIALS.fullmatch(a[0]) or INITIALS.fullmatch(b[0]) or min(len(x), len(y)) == 1:
+        return x[0] == y[0]
+    return x.startswith(y) or y.startswith(x)
 
 
 def surnames_agree(a, b):
-    ka, kb = surname_keys(a), surname_keys(b)
-    if not ka or not kb:
+    """True/False when both first authors are known, None when either is not. Two different
+    family names never agree because they share a given name: 'John Smith' and 'John Palazzo'
+    disagree. An unusual reading counts only when the given name confirms it."""
+    ra, rb = _author_readings(a), _author_readings(b)
+    if not ra or not rb:
         return None                                   # unknown on one side: not a conflict
-    return bool(ka & kb) or any(x.startswith(y) or y.startswith(x) for x in ka for y in kb if min(len(x), len(y)) >= 3)
+    for family_a, given_a, usual_a in ra:
+        for family_b, given_b, usual_b in rb:
+            if _same_family(family_a, family_b) and ((usual_a and usual_b) or _same_given(given_a, given_b)):
+                return True
+    return False
 
 
 def first_author(record):
@@ -165,6 +223,110 @@ def norm_journal(text):
     return norm(re.sub(r'\b(and)\b|&', ' ', text, flags=re.I))
 
 
+def title_key(title):
+    """A title as a comparison key in any script: case, accents, spacing and punctuation do not
+    matter. (screening.norm_title keeps a-z0-9 only, so a non-Latin title has no key there.)"""
+    text = unicodedata.normalize('NFKD', str(title or '')).casefold()
+    return ''.join(ch for ch in text if ch.isalnum())
+
+
+ACCESSION_SHAPES = ((re.compile(r'WOS:[A-Za-z0-9]+', re.I), 'web_of_science'), (re.compile(r'2-s2\.0-\d+', re.I), 'scopus'))
+
+
+def accession_keys(record):
+    """Database accessions with their namespace: 'scopus:2-s2.0-…' (EID), 'web_of_science:wos:…'
+    (UT), 'embase:l…' (PUI), 'cinahl:…' (AN). Numbers of different databases never compare."""
+    keys = {str(k).strip().lower() for k in record.get('accessions') or [] if ':' in str(k)}
+    value = ''.join(str(record.get('accession') or '').split())
+    if value:
+        namespace = next((name for shape, name in ACCESSION_SHAPES if shape.fullmatch(value)), '') or str(record.get('accession_database') or '').strip()
+        if namespace:
+            keys.add(f'{namespace}:{value}'.lower())
+    return keys
+
+
+def source_keys(record):
+    """Stable discovery provenance: the (search, record) and (file, record) of every source."""
+    keys = set()
+    for source in record.get('sources') or []:
+        if isinstance(source, dict) and str(source.get('record') or '').strip():
+            keys.update((kind, str(source[kind]), str(source['record'])) for kind in ('search', 'file') if source.get(kind))
+    return keys
+
+
+# ----------------------------------------------------------------------------
+# What may never leave the private bucket: feed addresses and abstract text
+# ----------------------------------------------------------------------------
+
+WITHHELD = '[private feed address withheld]'
+ANY_URL = re.compile(r'https?://[^\s"<>\]]+', re.I)
+FEED_SHAPES = (re.compile(r'https?://[^\s"<>\]]*/rss/[^\s"<>\]]*', re.I),
+               re.compile(r'https?://[^\s"<>\]/]*(?:ebsco\.com|ebscohost\.com|epnet\.com)/[^\s"<>\]]*(?:rss|feed)[^\s"<>\]]*', re.I))
+ELLIPSIS = ('...', '…')
+STRUCTURED = re.compile(r'(?:background|purpose|objectives?|aims?|introduction|methods?|results?|conclusions?|context|importance|rationale|'
+                        r'design|setting|significance)\s*[:.]\s', re.I)
+PROSE = frozenset('this these those we our was were is are has have had that which who their been be it there can may will not but however also'.split())
+
+
+def _sentence(text):
+    """A line that reads as running text (part of an abstract), not as a name or a citation."""
+    if STRUCTURED.match(text):
+        return True
+    words = re.findall(r"[^\W\d_][\w'’-]*", text)
+    if len(words) < 8:
+        return False
+    lower = sum(word[0].islower() for word in words[1:]) / (len(words) - 1)
+    return lower >= 0.6 and (text.endswith(('.', '!', '?')) or bool({word.lower() for word in words} & PROSE))
+
+
+def snippet_like(text):
+    """Whether a line could be abstract text rather than a journal name: cut off with an
+    ellipsis, longer than any journal name, or a sentence. Such a line is never published."""
+    text = ' '.join(str(text or '').split())
+    return bool(text) and (text.endswith(ELLIPSIS) or len(text) > 160 or _sentence(text))
+
+
+def feed_secrets(addresses):
+    """Every spelling that gives a configured feed away: the address, its encodings and its
+    long tokens (a query value or path segment), whatever path the address has."""
+    secrets = set()
+    for address in addresses or ():
+        address = str(address or '').strip()
+        if not address:
+            continue
+        parts = U.urlsplit(address)
+        secrets.update({address, address.split('://', 1)[-1], U.quote(address, safe=''), U.unquote(address)})
+        secrets.update(value for values in U.parse_qs(parts.query).values() for value in values if len(value) >= 12)
+        secrets.update(segment for segment in parts.path.split('/') if len(segment) >= 16)
+    return sorted((s.lower() for s in secrets if s), key=len, reverse=True)
+
+
+def redactor(addresses=()):
+    """A function that removes private feed addresses from text: every configured address in
+    any spelling, and anything shaped like an alert feed."""
+    secrets = feed_secrets(addresses)
+
+    def clean(text):
+        text = str(text)
+        if secrets and any(s in text.lower() for s in secrets):
+            text = ANY_URL.sub(lambda m: WITHHELD if any(s in m[0].lower() for s in secrets) else m[0], text)
+            for secret in secrets:
+                text = re.sub(re.escape(secret), WITHHELD, text, flags=re.I)
+        for shape in FEED_SHAPES:
+            text = shape.sub(WITHHELD, text)
+        return text
+    return clean
+
+
+def withhold(value, clean):
+    """value with every string passed through a redactor; lists and dicts are walked."""
+    if isinstance(value, dict):
+        return {key: withhold(item, clean) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [withhold(item, clean) for item in value]
+    return clean(value) if isinstance(value, str) else value
+
+
 # ----------------------------------------------------------------------------
 # Registry and mapping
 # ----------------------------------------------------------------------------
@@ -199,15 +361,13 @@ def platform_of(sender, text):
     return None
 
 
-def map_alert(alerts, platform, text, pinned=None):
-    """(alert, reason). Exactly one active registry entry or quarantine: query text first
-    (within the implied platform), then alert name or alias. Conflicting signals quarantine."""
-    by_id = {a['id']: a for a in alerts}
-    if pinned:
-        alert = by_id.get(pinned)
-        if not alert:
-            return None, f'unknown alert id {pinned}'
-        return (alert, None) if alert['status'] == 'active' else (None, f'alert {pinned} is {alert["status"]}')
+NO_MATCH = 'no saved alert matches this message'
+CONFLICT = 'query text and alert name point to different saved alerts'
+
+
+def alert_readings(alerts, platform, text):
+    """(saved alerts the text could mean, reason when that is not exactly one), whatever their
+    status: query text first (within the implied platform), then alert name or alias."""
     pool = [a for a in alerts if not platform or a['platform'] == platform]
     body_query, body_name = norm_query(text), norm_name(text)
     by_query = [a for a in pool if len(norm_query(a['query'])) >= 40 and norm_query(a['query']) in body_query]
@@ -220,20 +380,48 @@ def map_alert(alerts, platform, text, pinned=None):
     longest = max((n for n, _ in named), default=0)
     by_name = [a for n, a in named if n == longest]   # the most specific name wins; ties stay ambiguous
     if by_query and by_name:
-        both = [a for a in by_query if a in by_name]
-        chosen = both if both else []
-        if not both:
-            return None, 'query text and alert name point to different saved alerts'
+        chosen = [a for a in by_query if a in by_name]
+        if not chosen:
+            return [], CONFLICT
     else:
         chosen = by_query or by_name
     if not chosen:
-        return None, 'no saved alert matches this message'
+        return [], NO_MATCH
     if len(chosen) > 1:
-        return None, 'ambiguous: ' + ', '.join(sorted(a['id'] for a in chosen))
+        return chosen, 'ambiguous: ' + ', '.join(sorted(a['id'] for a in chosen))
+    return chosen, None
+
+
+def map_alert(alerts, platform, text, pinned=None):
+    """(alert, reason). Exactly one active registry entry or quarantine. Conflicting signals,
+    several candidates and alerts that are not active all quarantine, with the reason."""
+    if pinned:
+        alert = {a['id']: a for a in alerts}.get(pinned)
+        if not alert:
+            return None, f'unknown alert id {pinned}'
+        return (alert, None) if alert['status'] == 'active' else (None, f'alert {pinned} is {alert["status"]}')
+    chosen, reason = alert_readings(alerts, platform, text)
+    if reason:
+        return None, reason
     alert = chosen[0]
     if alert['status'] != 'active':
         return None, f'alert {alert["id"]} is {alert["status"]}'
     return alert, None
+
+
+def feed_refusal(alerts, alert, channel):
+    """Why a fetched feed must not be delivered under its configured alert, or None.
+
+    The feed's own title and description are read like a message. A feed that names a draft
+    alert, another alert, or gives conflicting signals is refused whatever feeds.json says."""
+    chosen, reason = alert_readings(alerts, alert['platform'], channel)
+    if reason == NO_MATCH or alert['id'] in {a['id'] for a in chosen}:
+        return None                                    # says nothing, or names (among others) the configured alert
+    if reason == CONFLICT:
+        return 'feed channel: ' + reason
+    if len(chosen) == 1 and chosen[0]['status'] != 'active':
+        return f'feed title names a different saved alert: alert {chosen[0]["id"]} is {chosen[0]["status"]}'
+    return 'feed title names a different saved alert'
 
 
 # ----------------------------------------------------------------------------
@@ -364,6 +552,8 @@ CANON = {'author': 'authors', 'author(s)': 'authors', 'by': 'authors', 'source':
 FOOTER = re.compile(r'^(view all|see all|view (the )?(full|more|these)|manage (your )?(alerts?|saved)|to (stop|unsubscribe|modify|edit)|unsubscribe|'
                     r'you (are )?receiv|this (e-?mail|message|alert) (was|is|has)|copyright|©|search (query|terms?|criteria|history|string)\b|'
                     r'terms (of use|and conditions)|privacy (policy|statement))', re.I)
+SHOWING = re.compile(r'Showing\s+([\d,]+)\s+of\s+(?:the\s+)?([\d,]+)', re.I)
+SUMMARY_LINK = re.compile(r'/wos/[^/\s]+/summary/', re.I)
 ZERO = re.compile(r'\b(?:no|0|zero)\s+new\s+(?:results?|records?|documents?|articles?)\b|\bno\s+(?:results?|records?)\s+(?:were\s+)?found\b', re.I)
 MONTHS = 'jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|spring|summer|autumn|fall|winter'
 
@@ -409,13 +599,22 @@ def block_record(lines, order=('title', 'authors', 'journal', 'abstract')):
         else:
             loose.append(line)
             last = None
-    missing = [k for k in order if k not in fields]
+    missing, spill = [k for k in order if k not in fields], []
     for index, key in enumerate(missing):
         if not loose:
             break
-        fields[key] = ' '.join(loose) if index == len(missing) - 1 else loose.pop(0)
-        if index == len(missing) - 1:
-            loose = []
+        final = index == len(missing) - 1
+        value = ' '.join(loose) if final else loose[0]
+        if (key == 'journal' and snippet_like(value)) or (key == 'authors' and _sentence(value)):
+            # Ambiguous or abstract-like text is never published as a journal or an author:
+            # the field stays empty and the line stays with the private abstract.
+            if final:
+                spill, loose = loose, []
+            continue
+        fields[key] = value
+        loose = [] if final else loose[1:]
+    if spill:
+        fields['abstract'] = ' '.join([fields.get('abstract', ''), *spill]).strip()
     title = re.sub(r'^\d{1,3}[.)]\s+', '', fields.get('title', '')).strip()
     if not title:
         return None
@@ -428,7 +627,9 @@ def block_record(lines, order=('title', 'authors', 'journal', 'abstract')):
         found = re.search(pattern, everything)
         if found and not accession:
             accession = found[0]
-    link = fields.get('link') or next(iter(urls), '')
+    link = fields.get('link') or next((u for u in urls if not SUMMARY_LINK.search(u)), '')
+    if SUMMARY_LINK.search(link):
+        link = ''                                          # a result-list address is not this record's address
     abstract = fields.get('abstract', '').strip()
     record = dict(title=title, authors=split_authors(fields.get('authors')), journal=journal,
                   year=clean_year(fields.get('year')) or clean_year(journal_line[len(journal):]),
@@ -454,11 +655,17 @@ def listing(text, order):
     return [r for r in (block_record(g, order) for g in groups) if r]
 
 
+def _wos_shape(lines):
+    """A regrouped block must look like title / journal / snippet before it is trusted."""
+    return bool(lines) and not lines[0].endswith(ELLIPSIS) and (len(lines) < 3 or (snippet_like(lines[-1]) and not snippet_like(lines[1])))
+
+
 def parse_wos(text):
     """Web of Science saved-search alert: 'has N new record(s)', 'Showing X of the Y', then
-    one block per record (title, journal, snippet)."""
+    one block per record (title, journal, snippet), closed by the footer or by 'Showing X of
+    the Y' again. A line that may be snippet text is never taken for the journal."""
     total = _number(re.search(r'\bhas\s+([\d,]+)\s+new\s+records?', text, re.I))
-    showing = re.search(r'Showing\s+([\d,]+)\s+of\s+(?:the\s+)?([\d,]+)', text, re.I)
+    showing = SHOWING.search(text)
     shown, expected = _number(showing), total if total is not None else _number(showing, 2)
     anchor = showing or re.search(r'\bhas\s+[\d,]+\s+new\s+records?[^\n]*', text, re.I)
     if not anchor:
@@ -467,8 +674,8 @@ def parse_wos(text):
     body = body[body.find('\n') + 1:] if '\n' in body else ''
     blocks, kept = [], []
     for line in body.split('\n'):
-        if FOOTER.match(line.strip()):
-            break
+        if FOOTER.match(line.strip()) or SHOWING.match(line.strip()):
+            break                                          # the count line repeats under the last record
         if line.strip():
             kept.append(line.strip())
         elif kept:
@@ -484,9 +691,21 @@ def parse_wos(text):
         else:
             merged.append(block)
     worded = lambda block: [line for line in block if URL.sub('', line).strip()]
+    regrouped = None
     if merged and all(len(worded(b)) == 1 for b in merged) and shown and len(merged) in (2 * shown, 3 * shown):
         size = len(merged) // shown                       # one line per block: regroup by record
-        merged = [sum(merged[i:i + size], []) for i in range(0, len(merged), size)]
+        regrouped = [sum(merged[i:i + size], []) for i in range(0, len(merged), size)]
+    elif len(merged) == 1 and shown and shown > 1 and len(worded(merged[0])) == 3 * shown:
+        regrouped, count = [], 0                           # no blank lines at all: three lines per record
+        for line in merged[0]:
+            if URL.sub('', line).strip():
+                if count % 3 == 0:
+                    regrouped.append([])
+                count += 1
+            if regrouped:
+                regrouped[-1].append(line)
+    if regrouped and all(_wos_shape(worded(block)) for block in regrouped):
+        merged = regrouped                                 # otherwise nothing is guessed: the alert stays partial
     records = []
     for block in merged:
         record = block_record(block, ('title', 'journal', 'abstract'))
@@ -509,7 +728,7 @@ def _totals(text, patterns):
 def parse_scopus(text):
     """Scopus search alert: the email lists at most the first 25 documents."""
     expected = _totals(text, (r'([\d,]+)\s+new\s+(?:results?|documents?|records?)', r'\bfound\s+([\d,]+)\b', r'\b([\d,]+)\s+documents?\s+(?:were|was)\s+found'))
-    showing = re.search(r'Showing\s+([\d,]+)\s+of\s+(?:the\s+)?([\d,]+)', text, re.I)
+    showing = SHOWING.search(text)
     if showing and expected is None:
         expected = _number(showing, 2)
     records = listing(text, ('title', 'authors', 'journal', 'abstract'))
@@ -547,17 +766,46 @@ def export_format(name, raw):
     return None
 
 
-def parse_export(raw, name='', fmt=None):
-    """A complete RIS, NBIB or CSV export (attachment or manual upload)."""
+TAGGED = re.compile(r'^([A-Z0-9]{2,4})\s*-\s?')
+
+
+def _orphans(text, nbib):
+    """Groups of tagged lines that belong to no record (a RIS record without TY, an NBIB
+    record without PMID). The tagged reader drops or misfiles them without a word."""
+    count = 0
+    if nbib:
+        for block in re.split(r'\n\s*\n', text.lstrip('\ufeff').replace('\r\n', '\n')):
+            tags = [m[1] for m in map(TAGGED.match, block.split('\n')) if m]
+            count += bool(tags) and 'PMID' not in tags
+        return count
+    inside = orphan = False
+    for line in text.lstrip('\ufeff').splitlines():
+        tag = TAGGED.match(line)
+        if not tag:
+            continue
+        if tag[1] in ('TY', 'ER'):
+            inside, orphan = tag[1] == 'TY', False
+        elif not inside and not orphan:
+            count, orphan = count + 1, True
+    return count
+
+
+def read_export(raw, name='', fmt=None):
+    """(records, rejected rows) of a RIS, NBIB or CSV export. A row with no title, or one that
+    belongs to no record, is rejected and counted, never dropped silently."""
     fmt = fmt or export_format(name, raw)
     try:
         text = raw.decode('utf-8-sig')
     except UnicodeDecodeError:
         text = raw.decode('latin-1')
-    rows = []
+    rows, rejected = [], 0
     if fmt in ('ris', 'nbib'):
+        rejected = _orphans(text, fmt == 'nbib')
         for tagged in tagged_records(text, fmt == 'nbib'):
             row = convert(tagged, fmt == 'nbib')
+            if not str(row.get('title') or '').strip():
+                rejected += 1
+                continue
             row['doi'] = clean_doi(row['doi'])
             accession = next((tagged[t][0] for t in ('AN', 'UT', 'ID') if tagged.get(t)), '')
             if accession and fmt == 'ris':
@@ -578,11 +826,21 @@ def parse_export(raw, name='', fmt=None):
                 row['accession'] = value('accession')
             if row['title']:
                 rows.append(row)
+            elif any(str(cell or '').strip() for cell in line.values() if not isinstance(cell, list)):
+                rejected += 1
     else:
         raise ValueError('Unsupported export format; use RIS, NBIB or CSV')
-    if any(not r['title'] for r in rows):
-        raise ValueError('Export contains a record without a title')
-    return rows, len(rows), False
+    return rows, rejected
+
+
+def parse_export(raw, name='', fmt=None):
+    """A RIS, NBIB or CSV export (attachment or manual upload): (records, rows in the file,
+    partial). A file with no usable record is refused, never read as 'nothing new'; a file
+    with rejected rows is partial."""
+    rows, rejected = read_export(raw, name, fmt)
+    if not rows:
+        raise ValueError('Export is empty' if not raw.strip() else f'Export holds no usable record ({rejected} rows rejected)')
+    return rows, len(rows) + rejected, bool(rejected)
 
 
 def parse_email(platform, message):
@@ -591,9 +849,9 @@ def parse_email(platform, message):
     for name, raw in message['attachments']:
         fmt = export_format(name, raw)
         if fmt:
-            rows, _, _ = parse_export(raw, name, fmt)
+            rows, total, partial = parse_export(raw, name, fmt)
             if len(rows) > len(best[0]):
-                best = (rows, len(rows), False)
+                best = (rows, total, partial)
     parser = EMAIL_PARSERS[platform]
     from_body = ([], None, True)
     for text in message['texts']:
@@ -602,7 +860,7 @@ def parse_email(platform, message):
             from_body = result
     if best[0]:
         expected = from_body[1] if from_body[1] is not None else best[1]
-        return best[0], expected, bool(expected and len(best[0]) < expected)
+        return best[0], expected, bool(best[2] or (expected and len(best[0]) < expected))
     return from_body
 
 
@@ -610,10 +868,19 @@ def _local(tag):
     return tag.rsplit('}', 1)[-1].lower()
 
 
-def rss_channel_title(raw):
+def _channel(raw, names):
     root = ET.fromstring(raw)
     channel = next((e for e in root.iter() if _local(e.tag) == 'channel'), root)
-    return next((' '.join((e.text or '').split()) for e in channel if _local(e.tag) == 'title'), '')
+    return [' '.join(''.join(e.itertext()).split()) for e in channel if _local(e.tag) in names]
+
+
+def rss_channel_title(raw):
+    return next(iter(_channel(raw, ('title',))), '')
+
+
+def rss_channel_text(raw):
+    """What a feed says about itself (title and description, where EBSCOhost puts the query)."""
+    return '\n'.join(html_to_text(html.unescape(part)) for part in _channel(raw, ('title', 'description', 'subtitle')) if part)
 
 
 def parse_rss(raw):
@@ -651,32 +918,42 @@ def parse_rss(raw):
 
 def is_truncated(record):
     text = str(record.get('abstract') or '').rstrip()
-    return bool(record.get('abstract_truncated')) or text.endswith(('...', '…'))
+    return bool(record.get('abstract_truncated')) or text.endswith(ELLIPSIS)
 
 
-def stage(record, alert, batch, position, date, truncated):
-    """A parsed record in the shape monthly_delivery expects, with alert provenance."""
-    authors = as_authors(record.get('authors'))
+def stage(record, alert, batch, position, date, truncated, clean=None):
+    """A parsed record in the shape monthly_delivery expects, with alert provenance.
+
+    `clean` is the run's redactor: no feed address survives as a link or inside a text
+    field. Text that may be abstract text is kept out of the journal, which is published."""
+    clean = clean or redactor()
+    authors = [clean(a) for a in as_authors(record.get('authors'))]
     url = str(record.get('source_url') or '')
-    if '/rss/' in url or not url.startswith('https://'):
-        url = ''                                           # never a feed address, never plain http
+    if not url.startswith('https://') or clean(url) != url or SUMMARY_LINK.search(url):
+        url = ''                                           # never a feed address, a result list or plain http
+    journal, abstract = clean(str(record.get('journal') or '')), clean(str(record.get('abstract') or ''))
+    if snippet_like(journal):
+        journal, abstract = '', ' '.join(part for part in (journal, abstract) if part)
     source = dict(database=alert['chapter_database'], strategy=alert['strategy'],
                   search=f'monthly-alert-{alert["database"]}-{alert["strategy"]}-{batch[:12]}',
-                  file=f'alerts/{alert["database"]}/{batch[:12]}', record=str(record.get('accession') or position), date=date,
+                  file=f'alerts/{alert["database"]}/{batch[:12]}', date=date,
+                  # The record within its batch: the database's accession, else the feed item's own
+                  # key (a feed may reorder its items between two reads), else the position.
+                  record=str(record.get('accession') or (_digest(record['guid'])[:16] if record.get('guid') else position)),
                   alert_name=alert['name'], truncated=bool(truncated))
     if url:
         source['source_url'] = url
-    staged = dict(chapter=alert['chapter'], title=' '.join(str(record.get('title') or '').split()), authors=authors,
+    staged = dict(chapter=alert['chapter'], title=clean(' '.join(str(record.get('title') or '').split())), authors=authors,
                   first_author=family_name(authors[0]) if authors else '', year=record.get('year'), doi=clean_doi(record.get('doi')),
-                  pmid=clean_pmid(record.get('pmid')), journal=str(record.get('journal') or ''), abstract=str(record.get('abstract') or ''),
-                  sources=[source])
+                  pmid=clean_pmid(record.get('pmid')), journal=journal, abstract=abstract, sources=[source])
     if staged['abstract']:
         staged['abstract_source'] = 'alert:' + alert['database']
-    if is_truncated(record):
+    if is_truncated(dict(record, abstract=abstract)):
         staged['abstract_truncated'] = True
     if record.get('accession'):
         staged['accession'] = str(record['accession'])
         staged['accession_database'] = alert['database']
+        staged['accessions'] = sorted(accession_keys(staged))
     return staged
 
 
@@ -767,15 +1044,30 @@ def _same_work(record, found):
     return not record.get('year') or str(found.get('year') or '') == str(record['year'])
 
 
+def _clash(a, b):
+    """Two sets of identifiers that cannot belong to one paper."""
+    return any(a.get(key) and b.get(key) and a[key] != b[key] for key in ('doi', 'pmid'))
+
+
+def _whole(text):
+    text = ' '.join(str(text or '').split())
+    return bool(text) and not text.endswith(ELLIPSIS)
+
+
 def enrich(record, get=fetch, providers=PROVIDERS, pause=0.0):
     """Fill missing identifiers and an empty or cut-off abstract from open indexes.
 
-    Vendor identifiers are never overwritten. Without a DOI, one provider's single exact
-    match is used only while every other matching provider agrees on the identifiers."""
-    result, gathered, errors = dict(record), [], []
-    had_doi = bool(record.get('doi'))
+    Identity is settled before anything is copied. A provider result whose DOI or PMID
+    disagrees with the alert's, or with another provider's, contributes nothing at all (no
+    abstract, authors, year or journal) and the record is flagged for a person. Vendor
+    identifiers are never overwritten. Without a DOI, one provider's single exact match is
+    used only while every other matching provider agrees on the identifiers."""
+    vendor = dict(doi=clean_doi(record.get('doi')), pmid=clean_pmid(record.get('pmid')))
+    had_doi, gathered, errors = bool(vendor['doi']), [], []
     for name, provider in providers:
-        if had_doi and result.get('abstract') and not is_truncated(result) and result.get('pmid'):
+        sound = [g for g in gathered if not g['split'] and not _clash(g, vendor)]
+        if had_doi and (vendor['pmid'] or any(g['pmid'] for g in sound)) and \
+                ((record.get('abstract') and not is_truncated(record)) or any(_whole(g['abstract']) for g in sound)):
             break                                                  # without a DOI every provider is asked, so disagreement shows
         try:
             matches = [f for f in provider(record, get) if _same_work(record, f)]
@@ -790,25 +1082,27 @@ def enrich(record, get=fetch, providers=PROVIDERS, pause=0.0):
         pmids = {clean_pmid(m.get('pmid')) for m in matches} - {''}
         if not had_doi and (len(dois) > 1 or len(pmids) > 1):
             return dict(record, enrichment='ambiguous')            # several different papers share title and journal
-        if len(pmids) > 1:
-            result['identifier_conflict'] = True
-        found = dict(matches[0], provider=name, doi=next(iter(dois), ''), pmid=next(iter(pmids), '') if len(pmids) == 1 else '',
-                     abstract=max((str(m.get('abstract') or '') for m in matches), key=len))
-        for earlier in gathered:
-            if not had_doi and found['doi'] and earlier['doi'] and found['doi'] != earlier['doi']:
-                return dict(record, enrichment='ambiguous')
-            if found['pmid'] and earlier['pmid'] and found['pmid'] != earlier['pmid']:
-                result['identifier_conflict'] = True
+        found = dict(matches[0], provider=name, doi=next(iter(dois), ''), pmid=next(iter(pmids)) if len(pmids) == 1 else '',
+                     split=len(pmids) > 1, abstract=max((str(m.get('abstract') or '') for m in matches), key=len))
+        if not had_doi and any(found['doi'] and g['doi'] and found['doi'] != g['doi'] for g in gathered):
+            return dict(record, enrichment='ambiguous')
         gathered.append(found)
+    # Identity first: which results disagree with the vendor's identifiers, or (among those
+    # that do not) with each other?
+    conflicting = [g for g in gathered if g['split'] or _clash(g, vendor)]
+    rest = [g for g in gathered if not any(g is c for c in conflicting)]
+    conflicting += [g for g in rest if any(_clash(g, other) for other in rest if other is not g)]
+    result = dict(record)
+    for found in gathered:
+        if any(found is g for g in conflicting):
+            continue                                               # nothing is copied from a result that may be another paper
         for key in ('doi', 'pmid'):
-            if found[key] and record.get(key) and found[key] != record[key]:
-                result['identifier_conflict'] = True               # keep the vendor's identifier, flag for a person
-            elif found[key] and not result.get(key) and not result.get('identifier_conflict'):
+            if found[key] and not result.get(key) and not conflicting:
                 result[key] = found[key]
-                result.setdefault('identifier_source', name)
+                result.setdefault('identifier_source', found['provider'])
         text = ' '.join(str(found.get('abstract') or '').split())
-        if text and not text.endswith(('...', '…')) and (not result.get('abstract') or is_truncated(result)):
-            result['abstract'], result['abstract_source'] = text, name
+        if _whole(text) and (not result.get('abstract') or is_truncated(result)):
+            result['abstract'], result['abstract_source'] = text, found['provider']
             result.pop('abstract_truncated', None)
         if not result.get('year') and clean_year(found.get('year')):
             result['year'] = clean_year(found['year'])
@@ -817,12 +1111,8 @@ def enrich(record, get=fetch, providers=PROVIDERS, pause=0.0):
             result['first_author'] = family_name(result['authors'][0])
         if not result.get('journal') and found.get('journals'):
             result['journal'] = next((j for j in found['journals'] if j), '')
-    if result.get('identifier_conflict'):
-        # A provider disagreed about the PMID: do not keep an identifier the alert did not give.
-        for key in ('doi', 'pmid'):
-            if not record.get(key):
-                result[key] = ''
-        result.pop('identifier_source', None)
+    if conflicting:
+        result['identifier_conflict'] = True                       # the vendor's identifiers stand; a person decides
     if gathered:
         result['enrichment'] = '+'.join(g['provider'] for g in gathered)
     if errors:
@@ -886,31 +1176,52 @@ def _digest(text):
 UNREADABLE = (ValueError, LookupError, TypeError, AttributeError, ET.ParseError, csv.Error)
 
 
+def _received(envelope):
+    """Sort key for the inbox: when an item was received; an unreadable time goes last."""
+    try:
+        moment = dt.datetime.fromisoformat(str(envelope.get('received_at')).replace('Z', '+00:00'))
+        return 0, moment.astimezone(dt.timezone.utc).isoformat()
+    except (ValueError, TypeError):
+        return 1, ''
+
+
+def content_key(message):
+    """Identity of an alert by what it says: subject, text and attachments. Transport headers
+    (Received lines, forwarding wrappers) differ between routes and are left out, so the same
+    alert is recognised without a Message-ID and after a forward that gave it a new one."""
+    digest = hashlib.sha256(re.sub(r'^(?:\s*(?:fw|fwd|re)\s*:\s*)+', '', ' '.join(str(message.get('subject') or '').split()), flags=re.I).casefold().encode())
+    for part in message.get('texts') or []:
+        digest.update(b'\0' + ' '.join(str(part).split()).encode())
+    for attachment in sorted(hashlib.sha256(raw).hexdigest() for _, raw in message.get('attachments') or []):
+        digest.update(b'\0' + attachment.encode())
+    return 'content:' + digest.hexdigest()
+
+
 def collect(output, store=None, registry=None, get=fetch, feed_get=fetch_feed, environ=os.environ, enrich_seconds=600, pause=0.15):
-    """Stage every pending alert. Inbox objects are read, never moved: `archive` does that
-    after the delivery commit has been pushed."""
+    """Stage every pending alert, oldest first. Inbox objects are read, never moved: `archive`
+    does that after the delivery commit has been pushed."""
     store = store or storage()
     registry = load_registry() if registry is None else registry
     output.mkdir(parents=True, exist_ok=True)
     ledger = store.get(LEDGER, {}) or {}
     done_messages, feed_state = ledger.get('messages', {}), ledger.get('feeds', {})
-    candidates, report, items, seen_now = [], [], [], set()
+    feeds = feed_addresses(store, environ)
+    clean = redactor(feeds.values())                       # nothing written below may carry a feed address
+    candidates, report, items, seen_now, batches = [], [], [], set(), []
     stamp = now()
 
-    def search_row(alert, batch, date, parsed, kept, expected, truncated, outside, via):
-        return dict(chapter=alert['chapter'], database=alert['database'], chapter_database=alert['chapter_database'], strategy=alert['strategy'],
-                    alert_id=alert['id'], alert_name=alert['name'], query=alert['query'], date=date, via=via, batch=batch[:12],
-                    id=f'monthly-alert-{alert["database"]}-{alert["strategy"]}-{batch[:12]}',
-                    status='partial' if truncated else 'complete', truncated=bool(truncated), hits=expected, retrieved=parsed,
-                    new_unique=kept, outside_window=outside)
+    def admit(alert, batch, date, parsed, expected, truncated, via, **extra):
+        rows = [stage(r, alert, batch, i, date, truncated, clean) for i, r in enumerate(parsed, 1)]
+        batches.append(dict(alert=alert, batch=batch, date=date, rows=rows, expected=expected, truncated=truncated, via=via, extra=extra))
 
-    def admit(alert, batch, date, parsed, expected, truncated, via):
-        kept = [r for r in parsed if not outside_window(r, alert)]
-        candidates.extend(stage(r, alert, batch, i, date, truncated) for i, r in enumerate(kept, 1))
-        report.append(search_row(alert, batch, date, len(parsed), len(kept), expected, truncated, len(parsed) - len(kept), via))
-
-    for key in sorted(k for k in store.keys(INBOX) if k.endswith('.json')):
-        envelope = store.get(key) or {}
+    inbox = []
+    for key in store.keys(INBOX):
+        if key.endswith('.json'):
+            envelope = store.get(key) or {}
+            inbox.append((_received(envelope), key, envelope))
+    # Chronological, not the bucket's hash order: the first copy of an alert is the one
+    # delivered, and coverage reads the newest result of each alert by its date.
+    for _, key, envelope in sorted(inbox, key=lambda entry: entry[:2]):
         inbox_id = str(envelope.get('id') or Path(key).stem)
         item = dict(id=inbox_id, kind=envelope.get('kind') or 'email', disposition='archive')
         items.append(item)
@@ -921,23 +1232,29 @@ def collect(output, store=None, registry=None, get=fetch, feed_get=fetch_feed, e
                     raise ValueError('export file missing')
                 alert, reason = map_alert(registry, None, '', pinned=envelope.get('alert_id'))
                 message_key = 'export:' + inbox_id
+                keys = [message_key]
                 if message_key in done_messages:
                     item.update(duplicate=True, reason='export already delivered')
                     continue
                 if not alert:
                     item.update(disposition='quarantine', reason=reason)
                     continue
-                parsed, expected, truncated = parse_export(raw, envelope.get('filename'), envelope.get('format'))
-                expected = envelope.get('expected_total') or expected
-                truncated = bool(expected and len(parsed) < expected)
-                via = 'export'
+                parsed, total, partial = parse_export(raw, envelope.get('filename'), envelope.get('format'))
+                rejected = total - len(parsed)
+                expected = envelope.get('expected_total') or total
+                truncated = bool(partial or (expected and len(parsed) < expected))
+                via, extra = 'export', ({'rejected_rows': rejected} if rejected else {})
             else:
                 raw = get_bytes(store, INBOX + inbox_id + '.eml')
                 if raw is None:
                     raise ValueError('message file missing')
                 message = read_message(raw)
-                message_key = message['message_id'] or envelope.get('message_id') or 'id:' + inbox_id
-                if message_key in done_messages or message_key in seen_now:
+                content = content_key(message)
+                # No Message-ID: the alert's own content identifies it, never the raw bytes,
+                # whose Received headers differ for every route.
+                message_key = message['message_id'] or envelope.get('message_id') or content
+                keys = [message_key, content]
+                if any(k in done_messages or k in seen_now for k in keys):
                     item.update(disposition='archive', duplicate=True, reason='message already processed')
                     continue
                 text = '\n'.join([message['subject'], *message['texts']])
@@ -947,24 +1264,27 @@ def collect(output, store=None, registry=None, get=fetch, feed_get=fetch_feed, e
                     item.update(disposition='quarantine', reason=reason)
                     continue
                 parsed, expected, truncated = parse_email(alert['platform'], message)
-                via = 'forward' if message['forwarded'] else 'email'
-            seen_now.add(message_key)
-            item.update(alert=alert['id'], message_key=message_key, records=len(parsed), truncated=bool(truncated))
-            admit(alert, inbox_id, str(envelope.get('received_at') or stamp), parsed, expected, truncated, via)
+                via, extra = ('forward' if message['forwarded'] else 'email'), {}
+                item['content_key'] = content
+            seen_now.update(keys)
+            item.update(alert=alert['id'], message_key=message_key, records=len(parsed), truncated=bool(truncated), **extra)
+            admit(alert, inbox_id, str(envelope.get('received_at') or stamp), parsed, expected, truncated, via, **extra)
         except UNREADABLE as exc:                                   # one bad message must not block the rest
             item.update(disposition='quarantine', reason=f'unreadable: {type(exc).__name__}')
 
     by_id = {a['id']: a for a in registry}
-    for alert_id, url in sorted(feed_addresses(store, environ).items()):
+    for alert_id, url in sorted(feeds.items()):
         alert = by_id.get(alert_id)
         entry = dict(id='rss:' + alert_id, kind='rss', alert=alert_id, disposition='none')
         try:
             if not alert or alert['status'] != 'active' or 'rss' not in alert.get('delivery', []):
                 raise LookupError('feed is not tied to an active saved alert with RSS delivery')
             raw = feed_get(url)
-            named, _ = map_alert(registry, alert['platform'], rss_channel_title(raw))
-            if named and named['id'] != alert_id:
-                raise LookupError('feed title names a different saved alert')
+            # The feed says which alert it is. A draft alert, another alert or conflicting
+            # signals refuse it, whatever feeds.json ties the address to.
+            refusal = feed_refusal(registry, alert, rss_channel_text(raw))
+            if refusal:
+                raise LookupError(refusal)
             parsed, expected, truncated = parse_rss(raw)
             known = set((feed_state.get(alert_id) or {}).get('seen', []))
             fresh = [r for r in parsed if _digest(r['guid']) not in known]
@@ -979,23 +1299,40 @@ def collect(output, store=None, registry=None, get=fetch, feed_get=fetch_feed, e
             entry.update(disposition='failed', reason=str(exc) if isinstance(exc, LookupError) else f'feed unavailable: {type(exc).__name__}')
             items.append(entry)
 
+    def search_row(alert, batch, date, parsed, kept, expected, truncated, via, **extra):
+        return dict(chapter=alert['chapter'], database=alert['database'], chapter_database=alert['chapter_database'], strategy=alert['strategy'],
+                    alert_id=alert['id'], alert_name=alert['name'], query=alert['query'], date=date, via=via, batch=batch[:12],
+                    id=f'monthly-alert-{alert["database"]}-{alert["strategy"]}-{batch[:12]}',
+                    status='partial' if truncated else 'complete', truncated=bool(truncated), hits=expected, retrieved=parsed,
+                    new_unique=kept, outside_window=parsed - kept, **extra)
+
+    # Enrichment comes before the publication window: a title-only record whose year an open
+    # index supplies (1995 for a chapter that starts in 2000) is set aside and counted.
     deadline = time.monotonic() + enrich_seconds
-    for index, row in enumerate(candidates):
-        if time.monotonic() > deadline:
-            row['enrichment'] = 'skipped'
-            continue
-        candidates[index] = enrich(row, get, pause=pause)
+    for entry in batches:
+        rows = entry['rows']
+        for index, row in enumerate(rows):
+            if time.monotonic() > deadline:
+                row['enrichment'] = 'skipped'
+            else:
+                rows[index] = enrich(row, get, pause=pause)
+        kept = [r for r in rows if not outside_window(r, entry['alert'])]
+        candidates.extend(kept)
+        report.append(search_row(entry['alert'], entry['batch'], entry['date'], len(rows), len(kept), entry['expected'], entry['truncated'],
+                                 entry['via'], **entry['extra']))
 
     quarantined = [i for i in items if i['disposition'] == 'quarantine']
     failed = [i for i in items if i['disposition'] == 'failed']
     summary = dict(collected_at=stamp, pending=len(items), processed=len(report), records=len(candidates),
                    quarantined=len(quarantined), failed=len(failed), truncated=sorted({r['alert_id'] for r in report if r['truncated']}),
                    searches=report, items=items)
+    lines = [f'Saved alerts: {len(report)} delivered, {len(candidates)} records staged, {len(quarantined)} quarantined, {len(failed)} feeds failed.']
+    lines += [f'- {r["chapter"]} / {r["database"]} / {r["strategy"]}: {r["status"]} ({r["retrieved"]} records'
+              + (f', {r["rejected_rows"]} rows rejected' if r.get('rejected_rows') else '') + ')' for r in report]
+    lines += [f'- quarantined {i["id"][:12]}: {i["reason"]}' for i in quarantined] + [f'- {i["alert"]}: {i["reason"]}' for i in failed]
+    candidates, summary, lines = withhold(candidates, clean), withhold(summary, clean), withhold(lines, clean)
     (output / 'alert-candidates.json').write_text(json.dumps(candidates, ensure_ascii=False, indent=2) + '\n')
     (output / 'alerts-report.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
-    lines = [f'Saved alerts: {len(report)} delivered, {len(candidates)} records staged, {len(quarantined)} quarantined, {len(failed)} feeds failed.']
-    lines += [f'- {r["chapter"]} / {r["database"]} / {r["strategy"]}: {r["status"]} ({r["retrieved"]} records)' for r in report]
-    lines += [f'- quarantined {i["id"][:12]}: {i["reason"]}' for i in quarantined] + [f'- {i["alert"]}: {i["reason"]}' for i in failed]
     (output / 'alerts-summary.txt').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
     if environ.get('GITHUB_OUTPUT'):
@@ -1025,7 +1362,9 @@ def archive(output, store=None, run_id=''):
             move(store, INBOX + item['id'], (QUARANTINE if item['disposition'] == 'quarantine' else ARCHIVE) + item['id'], raw)
             moved += 1
             if item.get('message_key') and item['disposition'] == 'archive':
-                messages[item['message_key']] = dict(inbox_id=item['id'], alert=item.get('alert'), run=str(run_id), processed_at=now())
+                filed = dict(inbox_id=item['id'], alert=item.get('alert'), run=str(run_id), processed_at=now())
+                for key in dict.fromkeys(k for k in (item['message_key'], item.get('content_key')) if k):
+                    messages[key] = filed
     ledger['updated'] = now()
     store.put(LEDGER, ledger)
     print(f'{moved} messages filed; ledger updated.')
@@ -1033,23 +1372,30 @@ def archive(output, store=None, run_id=''):
 
 
 def import_export(alert_id, path, store=None, registry=None, expected_total=None, dry_run=False):
-    """Upload one complete export for a saved alert; the next collect delivers it."""
+    """Upload one export for a saved alert; the next collect delivers it. A file with no
+    usable record is refused here; one with rejected rows is delivered as partial."""
     registry = load_registry() if registry is None else registry
     alert, reason = map_alert(registry, None, '', pinned=alert_id)
     if not alert:
         raise SystemExit(f'Cannot import: {reason}. Only active saved alerts are imported.')
     raw = Path(path).read_bytes()
     fmt = export_format(Path(path).name, raw)
-    rows, _, _ = parse_export(raw, Path(path).name, fmt)
-    digest = hashlib.sha256(raw).hexdigest()
+    try:
+        rows, total, partial = parse_export(raw, Path(path).name, fmt)
+    except UNREADABLE as exc:
+        raise SystemExit(f'Cannot import {Path(path).name}: {exc}') from None
+    # The alert is part of the key: the same file uploaded for two alerts is two deliveries.
+    digest = hashlib.sha256(alert['id'].encode() + b':' + raw).hexdigest()
     print(f'{alert["id"]}: {len(rows)} records in {Path(path).name}' + (f' (expected {expected_total})' if expected_total else ''))
+    if partial:
+        print(f'{total - len(rows)} rows could not be read (no title, or outside a record): this export will be delivered as partial.')
     if dry_run:
         return digest[:32]
     store = store or storage()
     put_bytes(store, INBOX + digest[:32] + '.export', raw)
-    store.put(INBOX + digest[:32] + '.json', dict(id=digest[:32], raw_sha256=digest, kind='export', format=fmt, alert_id=alert['id'],
-                                                  filename=Path(path).name, trust='manual', received_at=now(), size=len(raw),
-                                                  expected_total=expected_total))
+    store.put(INBOX + digest[:32] + '.json', dict(id=digest[:32], raw_sha256=hashlib.sha256(raw).hexdigest(), kind='export', format=fmt,
+                                                  alert_id=alert['id'], filename=Path(path).name, trust='manual', received_at=now(),
+                                                  size=len(raw), expected_total=expected_total))
     print('Uploaded to the private inbox; the next monthly-search run delivers it.')
     return digest[:32]
 

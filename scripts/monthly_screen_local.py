@@ -20,6 +20,7 @@ ROOT=Path(__file__).resolve().parents[1]
 REPO='micmas/stroke-aphasia-kb'
 PRIVATE_BUCKET='stroke-aphasia-kb-pdfs'
 ARTIFACT='monthly-search-results'
+KEPT=('suggestions.json','complete')        # the worker's own files; everything else in a run folder is a download
 SCHEMA={'type':'object','properties':{'decision':{'type':'string','enum':['include','exclude','unsure']},'rationale':{'type':'string'}},'required':['decision','rationale'],'additionalProperties':False}
 
 
@@ -69,17 +70,47 @@ def private_candidates(run_id, folder):
 
 
 def with_private_abstracts(rows, run_id, folder):
-    """(rows ready to screen, number still waiting for a private abstract)."""
+    """(rows ready to screen, number still waiting for a private abstract). A record whose
+    abstract was withheld waits until the private copy supplies it. It is never settled as
+    'no abstract', which would leave a permanent 'unsure' for a paper that has one."""
     if not any(r.get('abstract_withheld') for r in rows): return rows,0
     private=private_candidates(run_id,folder)
-    if private is None: return [r for r in rows if not r.get('abstract_withheld')],sum(bool(r.get('abstract_withheld')) for r in rows)
-    ready=[]
+    ready,waiting=[],0
     for row in rows:
         if row.get('abstract_withheld'):
+            text=((private or {}).get(row['id']) or {}).get('abstract') or ''
+            if not text:
+                waiting+=1; continue
             row={k:v for k,v in row.items() if k!='abstract_withheld'}
-            row['abstract']=(private.get(row['id']) or {}).get('abstract') or ''
+            row['abstract']=text
         ready.append(row)
-    return ready,0
+    if waiting and private is not None:
+        (folder/'private-candidates.json').unlink(missing_ok=True)   # incomplete copy: fetch it again next time
+    return ready,waiting
+
+
+def download(run_id, folder):
+    """Fetch a run's results. Only a download that finished is marked, so a partial one is
+    fetched again instead of being read as the run's results."""
+    folder.mkdir(exist_ok=True)
+    for path in folder.iterdir():
+        if path.is_file() and path.name not in KEPT: path.unlink()
+    done=subprocess.run(['gh','run','download',str(run_id),'--repo',REPO,'--name',ARTIFACT,'--dir',str(folder)],capture_output=True)
+    if done.returncode: return False
+    (folder/'downloaded').write_text('Results downloaded completely.\n')
+    return True
+
+
+def load_rows(folder):
+    """(candidates, problem). The newly admitted queue records of a run, else its PubMed
+    candidates. A file that is absent, damaged or not a list of records is a problem, never
+    an empty result."""
+    path=next((p for p in (folder/'screening-candidates.json',folder/'candidates.json') if p.exists()),None)
+    if path is None: return None,'no candidates file'
+    try: rows=json.loads(path.read_text())
+    except (OSError,ValueError): return None,f'{path.name} is damaged'
+    if not isinstance(rows,list) or not all(isinstance(r,dict) and r.get('id') for r in rows): return None,f'{path.name} does not hold candidate records'
+    return rows,None
 
 
 def poll(workspace, limit=20, runs=100):
@@ -99,21 +130,26 @@ def poll(workspace, limit=20, runs=100):
             if run['headBranch']!='main': continue
             folder=workspace/str(run['databaseId'])
             if (folder/'complete').exists(): continue
-            if not any(folder.glob('*.json')):
-                folder.mkdir(exist_ok=True)
-                downloaded = subprocess.run(['gh','run','download',str(run['databaseId']),'--repo',REPO,'--name',ARTIFACT,'--dir',str(folder)], capture_output=True)
-                if downloaded.returncode:
+            if not (folder/'downloaded').exists():
+                if not download(run['databaseId'],folder):
                     if has_artifact(run['databaseId']) is False:
                         # A daily run with nothing pending uploads nothing: settle it so it is not asked for again.
                         (folder/'complete').write_text('No results to download (nothing was pending, or the artifact expired).\n')
                     else:
                         print(f"Run {run['databaseId']}: results unavailable; retry later.")
                     continue
-            candidate_file=folder/'screening-candidates.json'
-            if not candidate_file.exists(): candidate_file=folder/'candidates.json'
-            if not candidate_file.exists():
-                (folder/'complete').write_text('Results held no candidates.\n'); continue
-            rows,waiting=with_private_abstracts(json.loads(candidate_file.read_text()),run['databaseId'],folder)
+            rows,problem=load_rows(folder)
+            if problem:
+                if problem=='no candidates file' and not (folder/'delivery.json').exists():
+                    # A complete download without a delivery: the run admitted nothing. Records it
+                    # stored before failing are delivered, and offered here, by the next run.
+                    (folder/'complete').write_text('The run delivered nothing; its results hold no candidates.\n')
+                else:
+                    # Never settled on missing or damaged data: the results are fetched again.
+                    (folder/'downloaded').unlink(missing_ok=True)
+                    print(f"Run {run['databaseId']}: {problem}; results will be downloaded again.")
+                continue
+            rows,waiting=with_private_abstracts(rows,run['databaseId'],folder)
             if waiting: print(f"Run {run['databaseId']}: {waiting} licensed abstracts need the signed-in Wrangler; retry later.")
             target=folder/'suggestions.json'
             suggestions=json.loads(target.read_text()) if target.exists() else {}

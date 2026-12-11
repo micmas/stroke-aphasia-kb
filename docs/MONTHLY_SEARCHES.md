@@ -81,17 +81,40 @@ The Worker (`portal/mailer/inbound.js`) rejects mail for any other recipient and
 mail over 10 MiB. It stores the raw message and a small envelope in the private
 bucket and does nothing else:
 
-- From a database vendor's domain (Clarivate, Elsevier, EBSCO, Wiley, Cochrane):
-  stored in `monthly-alerts/inbox/`.
-- Sent by `m.massontrottier@uq.edu.au` (a manual forward): stored in the inbox.
-  Other people can be allowed by exact address with the `FORWARD_ALLOWLIST`
-  variable; a whole domain is never allowed.
+- From a database vendor's domain (Clarivate, Elsevier, EBSCO, Wiley, Cochrane),
+  and authenticated for that domain: stored in `monthly-alerts/inbox/`.
+- Sent by `m.massontrottier@uq.edu.au` (a manual forward), and authenticated for
+  that sender's domain: stored in the inbox. Other people can be allowed by exact
+  address with the `FORWARD_ALLOWLIST` variable; a whole domain is never allowed.
 - Anyone else: stored in `monthly-alerts/quarantine/` without a reply or bounce.
 
-A vendor alert that arrives directly is also copied to the UQ inbox. Mail that
-came through UQ, or that the Worker has already forwarded, is not sent back, so
-a redirect rule cannot create a loop. Set `FORWARD_VENDOR_COPY = "false"` in
-`portal/mailer/wrangler.toml` if the UQ inbox already receives every alert.
+A `From` line that names a vendor proves nothing; anyone can write one. The
+Worker therefore trusts a sender only on the word of the receiving mail server:
+
+- The `From` header must hold exactly one address. Two addresses, two `From`
+  headers or a header that can be read two ways are quarantined.
+- The topmost `Authentication-Results` header must come from the receiving server
+  (Cloudflare Email Routing, `mx.cloudflare.net`; others can be named in
+  `AUTH_SERVERS`) and show a pass aligned with the sender's domain: `dmarc=pass`,
+  or `dkim=pass` / `spf=pass` for that domain or a subdomain of it.
+- An explicit failure (`fail`, `softfail`, `permerror`), a pass for some other
+  domain only, a header written by another server, or no header at all are
+  quarantined. The envelope records which (`auth`, `quarantine_reason`).
+
+Quarantined mail is never copied or delivered; release it once checked (below).
+An Outlook rule that changes a message on its way (for example by rewriting its
+links) can break the vendor's signature; such mail is held. Adding the alert
+address as a recipient in the database is the reliable route.
+
+The same message delivered twice, even at the same moment, is stored once: the
+Worker claims each message with a create-only write before it stores or forwards
+anything.
+
+An authenticated vendor alert that arrives directly is also copied to the UQ
+inbox. Mail that came through UQ, or that the Worker has already forwarded, is
+not sent back, so a redirect rule cannot create a loop. Set
+`FORWARD_VENDOR_COPY = "false"` in `portal/mailer/wrangler.toml` if the UQ inbox
+already receives every alert.
 
 Forwarding by hand works both ways: forward as an attachment, or use Outlook's
 ordinary Forward. Microsoft Safe Links wrappers are removed from record links.
@@ -108,8 +131,17 @@ from the registry, in either place:
   with the same shape.
 
 Each run reads every feed, stages items it has not delivered before, and ignores
-the `No records found` placeholder EBSCOhost serves until the first update. Feed
-addresses are never written to results, logs, coverage or candidate records.
+the `No records found` placeholder EBSCOhost serves until the first update.
+
+A feed says which alert it is in its own title and description. A feed that names
+a draft alert, names a different alert from the one it is filed under, or gives
+conflicting signals is refused and reported as a failed feed, whatever the
+configuration says. A draft alert cannot be imported by filing its feed under an
+active alert's id.
+
+Feed addresses are never written to results, logs, coverage or candidate records.
+Every configured address is removed in any spelling and whatever its path looks
+like, including an address that carries its secret in the query string.
 
 EBSCOhost alerts and their feeds **expire on 10 December 2027** unless renewed in
 EBSCOhost. The monthly email says so, and warns from 45 days before.
@@ -128,7 +160,14 @@ python scripts/monthly_alerts.py --wrangler portal/node_modules/.bin/wrangler \
 
 The file goes to the private inbox and the next run delivers it. Records already
 delivered from the partial email are recognised and not added twice. `--dry-run`
-only counts the records in the file. Draft alerts cannot be imported.
+only counts the records in the file. Draft alerts cannot be imported. The same
+file uploaded for two alerts is two deliveries, one per alert.
+
+A file that is not empty but holds no readable record (a saved error page, a RIS
+file without record markers) is refused; it is never read as "nothing new". A
+file in which some rows cannot be used (no title, or lines outside any record) is
+delivered as *partial*, with the number of rejected rows in the run summary.
+Export it again to complete the alert.
 
 ### Alerts that cannot be identified
 
@@ -151,20 +190,33 @@ registry instead.
 
 ### What is done to alert records
 
-- **Publication window.** A record with a known year before the chapter's first
-  eligible year (2000 for Aphasia and Dysphagia) is counted and set aside. A record
-  with no year is admitted for a person to judge.
+- **Journal or snippet.** A Web of Science alert lists a title, a journal and a
+  cut-off piece of the abstract. A line that could be abstract text (it ends in an
+  ellipsis, is longer than a journal name, or reads as a sentence) is never taken
+  for the journal: the journal stays empty and the text stays with the private
+  abstract. The link under the list ("view all results") is not a record link and
+  is not kept.
 - **Missing details.** Alert emails often carry only a title, a journal and a cut-off
   snippet. Europe PMC, PubMed, Crossref and OpenAlex are asked, in that order, for
   the DOI, PMID and abstract. A record with a DOI is matched on that exact DOI. A
   record without one is matched only on the exact title and journal (and year, when
   known), only when a provider returns a single such work, and only while every
-  provider agrees. An identifier the database sent is never replaced; a
-  disagreement is flagged on the record. Only an empty or cut-off abstract is
-  replaced.
-- **Duplicates.** Message-IDs already delivered are recorded in
-  `monthly-alerts/ledger.json`, so the same alert arriving twice (directly and by
-  forward) is filed without a second delivery.
+  provider agrees. An identifier the database sent is never replaced. When a
+  provider's DOI or PMID disagrees with the database's, or two providers disagree,
+  nothing at all is copied from the result in question (no abstract, authors, year
+  or journal) and the record is flagged for a person. Only an empty or cut-off
+  abstract is replaced.
+- **Publication window.** Applied after the missing details are filled, so a
+  title-only record whose year an open index supplies is judged on that year. A
+  record with a known year before the chapter's first eligible year (2000 for
+  Aphasia and Dysphagia) is counted and set aside. A record with no year is
+  admitted for a person to judge.
+- **Duplicates.** The inbox is read in the order messages were received. Each
+  delivered message is recorded in `monthly-alerts/ledger.json` under its
+  Message-ID and under a fingerprint of what it says (subject, text and
+  attachments, without the transport headers that differ between routes). The
+  same alert arriving twice, directly and by forward, with or without a
+  Message-ID, is filed without a second delivery.
 
 Messages are moved out of the inbox (to `monthly-alerts/archive/`) only after the
 delivery commit has been pushed. A run that fails before that leaves the inbox as
@@ -178,14 +230,23 @@ first alerts of each database against the database itself.
 ## Automatic screening delivery and coverage
 
 Every run reconciles the new references against each chapter's existing screening
-register before delivery. A shared DOI or PMID decides. Otherwise the normalised
-title must be equal with no conflicting identifier, year or first-author family
-name (`Smith J`, `Smith, John` and `John Smith` agree); a title-only alert record
-matches on a title of at least 25 characters. Records found by several databases
-in one run become one candidate that lists every source. A paper that monitoring
-already delivered gains the new source, and its decisions are not touched. New
-candidates appear before the existing title/abstract backlog. No human decisions or
-evidence approvals change.
+register before delivery. A shared DOI or PMID decides, and so does a shared
+database accession number within one database (Scopus EID, Web of Science UT,
+Embase PUI, EBSCOhost AN); two different accession numbers of one database are two
+records. Otherwise the normalised title must be equal with no conflicting
+identifier, year or first-author family name (`Smith J`, `Smith, John` and
+`John Smith` agree; `John Smith` and `John Palazzo` do not); a title-only alert
+record matches on a title of at least 25 characters. Records found by several
+databases in one run become one candidate that lists every source. A paper that
+monitoring already delivered gains the new source, and its decisions are not
+touched. New candidates appear before the existing title/abstract backlog. No human
+decisions or evidence approvals change.
+
+A title match must point to one paper. When a title-only record fits several
+register records that are not the same paper (the same title in different years),
+it is not merged into the first of them: it is admitted on its own, marked
+`ambiguous_match`, for a person to resolve. Later copies of the same alert join
+that record instead of adding more.
 
 New Dysphagia and Practice candidates get an identifier derived from the PMID,
 else the DOI, else the database accession number, else title, year and first
@@ -205,12 +266,25 @@ Coverage page shows the newest result of every search, so a daily alert run does
 not hide the monthly PubMed run. The first baseline adds no historical backlog.
 New candidates are not studies included in the review.
 
+Coverage reads the newest result of each alert by its own date. An alert that
+once listed only some of its records stays *partial — full export needed* until a
+complete manual export for it arrives; a later complete email does not bring the
+missing records and does not clear the flag.
+
 Delivery must succeed before the PubMed watermark is persisted and before alert
 messages are filed. Retry counts use the run ID; already delivered candidates
-retain their IDs. Missing private baseline chunks stop delivery instead of treating
-the register as empty. A failed query retains its previous watermark while
-successful queries can still be delivered. Check the Actions run if coverage stops
-updating.
+retain their IDs, including short, non-Latin and title-only Aphasia records, which
+are recognised by their discovery provenance or their title when they come round
+again. Missing private baseline chunks stop delivery instead of treating the
+register as empty. A failed query retains its previous watermark while successful
+queries can still be delivered. Check the Actions run if coverage stops updating.
+
+Delivery stores new records in the private bucket before its commit is pushed. If
+every push fails, the run id never appears in `explorer/monthly-search.json`. The
+next run, of either mode and also on a day with no pending alert, finds those
+records, delivers them under its own run id (`recovered_from_run` keeps the first
+one) and includes them in `screening-candidates.json`, the PDF search and the
+counts.
 
 ## Privacy boundaries
 
@@ -224,10 +298,15 @@ updating.
 | Titles, authors, journal, DOI/PMID, source and search provenance | Git (Aphasia overlay) and artifacts |
 | PubMed abstracts | Artifacts (90 days) and the private bucket; not Git |
 
-Before the results folder is uploaded as an artifact,
-`monthly_delivery.py --sanitize-artifact` blanks every abstract that did not come
-from PubMed, removes anything that is not a JSON or text report, and redacts feed
-addresses. The upload is skipped if that step fails.
+Everything public passes through one projection (`public_safe` in
+`monthly_delivery.py`): the files committed to Git and the results folder uploaded
+as an artifact. It withholds every abstract that did not come from PubMed, empties
+a journal field that could hold abstract text, drops private keys, and removes
+every configured feed address. The Git overlay then drops abstracts altogether.
+`monthly_delivery.py --sanitize-artifact` applies it to the results folder and
+removes anything that is not a JSON or text report. That step reads the feed
+addresses from the Actions secret and the private bucket; if it fails, nothing is
+uploaded.
 
 ## Automatic PDF search
 
@@ -241,7 +320,11 @@ python scripts/collect_open_access.py --candidates-file monthly-results/screenin
 
 Its per-chapter counts (attempted, available, not found, to retry, excluded) are
 attached to the run in `explorer/monthly-search.json` and shown on Coverage and in
-the email. A failure of this step does not undo the delivery.
+the email. Records left to retry or not found are a normal result. A hard failure
+of the search does not undo the delivery or the filing of alert messages, and a
+summary it wrote is still attached, but the run is marked failed so that it is
+seen. The step also receives `OPENALEX_API_KEY`, `R2_ACCESS_KEY_ID` and
+`R2_SECRET_ACCESS_KEY` when those secrets exist; all three are optional.
 
 ## Email summaries
 
@@ -269,9 +352,14 @@ python scripts/monthly_screen_local.py --workspace ~/Documents/agent-work/stroke
 The worker reads `screening-candidates.json`, the newly admitted queue records with
 their portal IDs. Licensed abstracts are not in the artifact; the worker fetches
 the run's complete copy from the private bucket with the signed-in Wrangler
-(`npx wrangler login`, or set `STROKE_KB_WRANGLER`). Until that works, those
-records wait rather than being suggested without their abstract. Daily runs with
-nothing pending upload no artifact and are settled without a download.
+(`npx wrangler login`, or set `STROKE_KB_WRANGLER`). A record whose abstract was
+withheld waits until that copy supplies it; it is never suggested as "no abstract".
+Daily runs with nothing pending upload no artifact and are settled without a
+download.
+
+A run is settled only on complete data. A download that did not finish, or a
+candidates file that is missing after a delivery or cannot be read, is fetched
+again on the next poll instead of being recorded as "no candidates".
 
 The Mac must be awake, signed in to GitHub, and able to reach Ollama; GitHub
 discovery, portal delivery, coverage and email do not depend on the Mac.

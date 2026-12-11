@@ -81,3 +81,70 @@ def test_local_worker_settles_empty_runs_and_reads_private_abstracts(tmp_path,mo
     assert list(three)==['PLE-b'] and not (tmp_path/'3/complete').exists()
     before=len(calls);local.poll(tmp_path)
     assert not any(c[:3]==['gh','run','download'] for c in calls[before:])   # settled runs are not downloaded again
+
+def local_setup(tmp_path,monkeypatch,download,private=None,runs=(5,)):
+    """The worker with GitHub, Wrangler and the model replaced: download(folder) writes a run's results."""
+    import io
+    calls=[]
+    class Done:
+        def __init__(self,code=0,out=''):self.returncode,self.stdout,self.stderr=code,out,''
+    def run(cmd,**kwargs):
+        calls.append(cmd)
+        if cmd[:3]==['gh','run','download']:return Done(0 if download(Path(cmd[cmd.index('--dir')+1])) is not False else 1)
+        if cmd[:2]==['gh','api']:return Done(0,'1\n')
+        if 'r2' in cmd:
+            if private is None:return Done(1)
+            Path(cmd[cmd.index('--file')+1]).write_text(json.dumps(private()));return Done()
+        raise AssertionError(cmd)
+    monkeypatch.setattr(local.subprocess,'run',run)
+    monkeypatch.setattr(local.subprocess,'check_output',lambda cmd,**k:json.dumps([{'databaseId':n,'headBranch':'main'} for n in runs]))
+    monkeypatch.setattr(local.urllib.request,'urlopen',lambda *a,**k:io.BytesIO(b'{"models":[]}'))
+    monkeypatch.setattr(local.model_config,'resolve',lambda *a:{'model':'test-model'})
+    monkeypatch.setattr(local,'suggest',lambda row,model:{'decision':'unsure','rationale':row.get('abstract') or 'none'})
+    return calls
+
+def test_local_worker_never_settles_a_run_on_missing_or_damaged_candidates(tmp_path,monkeypatch):
+    downloads=lambda calls:sum(c[:3]==['gh','run','download'] for c in calls)
+    state={'write':lambda folder:(folder/'delivery.json').write_text('{}')}          # a delivery was recorded, but its candidates did not arrive
+    calls=local_setup(tmp_path,monkeypatch,lambda folder:state['write'](folder))
+    local.poll(tmp_path)
+    assert not (tmp_path/'5/complete').exists() and not (tmp_path/'5/suggestions.json').exists()
+    for damaged in ('[{"id": "PLE-a", "title": ','{"not": "a list"}','[{"title": "no id"}]','["text"]'):
+        state['write']=lambda folder,text=damaged:(folder/'screening-candidates.json').write_text(text)
+        local.poll(tmp_path)
+        assert not (tmp_path/'5/complete').exists() and not (tmp_path/'5/suggestions.json').exists(),damaged
+    assert downloads(calls)==5                                                       # each poll fetched the results again
+    # An interrupted download leaves files but no marker: it is not read as the run's results.
+    def interrupted(folder):
+        (folder/'screening-candidates.json').write_text('[]');return False
+    state['write']=interrupted
+    local.poll(tmp_path)
+    assert not (tmp_path/'5/complete').exists() and not (tmp_path/'5/downloaded').exists()
+    # Complete results, read cleanly: suggested and settled; the next poll leaves the run alone.
+    state['write']=lambda folder:(folder/'screening-candidates.json').write_text(json.dumps([{'id':'PLE-b','chapter':'practice','title':'Open','abstract':'PubMed abstract'}]))
+    local.poll(tmp_path)
+    assert json.loads((tmp_path/'5/suggestions.json').read_text())['PLE-b']['rationale']=='PubMed abstract' and (tmp_path/'5/complete').exists()
+    before=downloads(calls);local.poll(tmp_path);assert downloads(calls)==before
+    # A run whose delivery never happened (no delivery.json, no candidates) holds nothing to screen.
+    empty=tmp_path/'empty';local_setup(empty,monkeypatch,lambda folder:(folder/'alerts-report.json').write_text('{}'))
+    local.poll(empty)
+    assert (empty/'5/complete').read_text().startswith('The run delivered nothing')
+
+def test_withheld_abstract_missing_from_the_private_copy_stays_pending(tmp_path,monkeypatch):
+    rows=[{'id':'PLE-a','chapter':'practice','title':'Licensed, in the private copy','abstract':'','abstract_withheld':True},
+          {'id':'PLE-c','chapter':'practice','title':'Licensed, absent from the private copy','abstract':'','abstract_withheld':True},
+          {'id':'PLE-d','chapter':'practice','title':'Licensed, private copy has no text','abstract':'','abstract_withheld':True},
+          {'id':'PLE-b','chapter':'practice','title':'Open','abstract':'PubMed abstract'}]
+    payload=[dict(rows[0],abstract='Licensed abstract'),dict(rows[2],abstract='')]
+    calls=local_setup(tmp_path,monkeypatch,lambda folder:(folder/'screening-candidates.json').write_text(json.dumps(rows)),private=lambda:payload)
+    local.poll(tmp_path)
+    suggested=json.loads((tmp_path/'5/suggestions.json').read_text())
+    assert {k:v['rationale'] for k,v in suggested.items()}=={'PLE-a':'Licensed abstract','PLE-b':'PubMed abstract'}   # never 'none' for a withheld record
+    assert not (tmp_path/'5/complete').exists()
+    ready,waiting=local.with_private_abstracts(rows,5,tmp_path/'5')
+    assert [r['id'] for r in ready]==['PLE-a','PLE-b'] and waiting==2 and 'abstract_withheld' not in ready[0]
+    # Once the private copy is complete, the waiting records are suggested with their abstracts and the run settles.
+    payload[:]=[dict(r,abstract='Licensed abstract '+r['id']) for r in rows[:3]]
+    local.poll(tmp_path)
+    suggested=json.loads((tmp_path/'5/suggestions.json').read_text())
+    assert suggested['PLE-c']['rationale']=='Licensed abstract PLE-c' and suggested['PLE-d']['rationale']=='Licensed abstract PLE-d' and (tmp_path/'5/complete').exists()
