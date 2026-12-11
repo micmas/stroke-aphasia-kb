@@ -1,0 +1,20 @@
+{
+ "citation": null,
+ "name": "Annals of Neurology - 2017 - McKinnon - Structural plasticity of the ventral stream and aphasia recovery.pdf",
+ "bytes": 445671,
+ "sha256": "456ea93a50fe009c30230cee90d0199a27642e2347b5003465e144555f632991",
+ "bucket": "stroke-aphasia-kb-uploads",
+ "object": "uploads/C2313_upload.pdf",
+ "replaced": false,
+ "kind": "pdf",
+ "id": "C2313",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-11T04:50:10.406Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "papers/C2313_Annals of Neurology - 2017 - McKinnon - Structural plasticity of the ventral stream and aphasia reco.pdf ← stroke-aphasia-kb-uploads/uploads/C2313_upload.pdf (435 KB) by michele; linked to C2313",
+  "at": "2026-12-11T05:14:58+00:00"
+ }
+}

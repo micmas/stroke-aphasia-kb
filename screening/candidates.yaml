@@ -9148,6 +9148,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C0321_Kielar2026.pdf
 - id: C0322
   doi: 10.1080/13554794.2026.2682880
   pmid: '42228597'
@@ -10761,6 +10762,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C0409_Ren2026.pdf
 - id: C0410
   doi: 10.1007/s11739-026-04313-1
   pmid: '41779088'
@@ -11552,6 +11554,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C0453_Jacobs2026.pdf
 - id: C0454
   doi: 10.7759/cureus.99057
   pmid: '41527656'
@@ -18699,6 +18702,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C0851_Han2024.pdf
 - id: C0852
   doi: 10.4314/gmj.v58i2.9
   pmid: '40927064'
@@ -25626,6 +25630,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1233_Billot2022.pdf
 - id: C1234
   doi: 10.1080/01616412.2022.2112369
   pmid: '35984244'
@@ -25702,6 +25707,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1237_Zigiotto2022.pdf
 - id: C1238
   doi: 10.1016/j.neurobiolaging.2022.07.008
   pmid: '35970009'
@@ -26389,6 +26395,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1271_Matchin2022.pdf
 - id: C1272
   doi: 10.3389/fnagi.2022.909733
   pmid: '35721014'
@@ -29730,6 +29737,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1454_Gleichgerrcht2021.pdf
 - id: C1455
   doi: 10.1016/j.neuchi.2021.09.002
   pmid: '34537210'
@@ -30071,6 +30079,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1472_Chang2021.pdf
 - id: C1473
   doi: 10.1097/md.0000000000026840
   pmid: '34397854'
@@ -32452,6 +32461,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1605_Lee2021.pdf
 - id: C1606
   doi: 10.3390/brainsci11030306
   pmid: '33671031'
@@ -34543,6 +34553,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1726_Zhao2020.pdf
 - id: C1727
   doi: 10.1186/s12883-020-01927-6
   pmid: '32950057'
@@ -35268,6 +35279,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1763_Lee2020.pdf
 - id: C1764
   doi: 10.1212/wnl.0000000000010317
   pmid: '32727840'
@@ -35403,6 +35415,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1770_Yao2020.pdf
 - id: C1771
   doi: 10.2176/nmccrj.cr.2019-0205
   pmid: '32695556'
@@ -37288,6 +37301,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C1873_Keser2020.pdf
 - id: C1874
   doi: 10.17116/kurort2019960615
   pmid: '31880759'
@@ -40136,6 +40150,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C2036_Geller2019.pdf
 - id: C2037
   doi: 10.7916/d8rb8njc
   pmid: '30643669'
@@ -42083,6 +42098,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C2144_Tochadse2018.pdf
 - id: C2145
   doi: 10.11604/pamj.2018.29.38.12253
   pmid: '29875920'
@@ -44134,6 +44150,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C2260_Griffis2017.pdf
 - id: C2261
   doi: 10.3346/jkms.2017.32.11.1896
   pmid: '28960048'
@@ -45092,6 +45109,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C2313_McKinnon2017.pdf
 - id: C2314
   doi: 10.4081/hr.2017.7012
   pmid: '28626543'
@@ -45796,6 +45814,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C2352_Shahid2017.pdf
 - id: C2353
   doi: 10.3233/jad-161267
   pmid: '28304307'
@@ -45996,8 +46015,8 @@ candidates:
 - id: C2363
   doi: 10.1159/000457810
   pmid: '28208139'
-  title: "MRI-Based Neuroanatomical Predictors of Dysphagia, Dysarthria, and Aphasia in Patients with
-    First Acute Ischemic Stroke "
+  title: "MRI-Based Neuroanatomical Predictors of Dysphagia, Dysarthria, and Aphasia in Patients with\
+    \ First Acute Ischemic Stroke "
   year: 2017
   first_author: Flowers
   authors: Flowers HL, AlHarbi MA, Mikulis D, Silver FL, Rochon E, Streiner D, Martino R
@@ -46574,6 +46593,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C2393_Griffis2017.pdf
 - id: C2394
   pmid: '27974938'
   title: >-
@@ -46866,6 +46886,7 @@ candidates:
   - search: S001
   - search: S005
   screening: []
+  pdf_file: C2409_Koyama2016.pdf
 - id: C2410
   doi: 10.1016/j.ajem.2016.10.068
   pmid: '27836320'
@@ -54761,6 +54782,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR
+  pdf_file: C2861_Wang2013.pdf
 - id: C2862
   doi: 10.4103/0972-2327.120470
   pmid: '24339580'
@@ -59061,6 +59083,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C3115_Magnusdottir2013.pdf
 - id: C3116
   doi: 10.5535/arm.2011.35.6.949
   pmid: '22506227'
@@ -60999,6 +61022,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C3223_Thothathiri2012.pdf
 - id: C3224
   doi: 10.1016/j.bbr.2011.08.008
   pmid: '21856336'
@@ -62338,6 +62362,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C3303_Tyler2011.pdf
 - id: C3304
   doi: 10.1016/j.jstrokecerebrovasdis.2010.12.007
   pmid: '21277226'
@@ -82716,6 +82741,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C4574_Sihvonen2026.pdf
 - id: C4575
   doi: 10.3390/brainsci16050529
   pmid: '42192841'
@@ -87059,6 +87085,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C4831_Riccardi2022.pdf
 - id: C4832
   doi: 10.1016/j.neuroimage.2022.119201
   pmid: '35405342'
@@ -88201,11 +88228,11 @@ candidates:
   title: Outcome after acute ischemic stroke is linked to sex-specific lesion patterns
   year: 2021
   first_author: Bonkhoff
-  authors: "Bonkhoff AK, Schirmer MD, Bretzner M, Hong S, Regenhardt RW, Brudfors M, Donahue KL, Nardin
-    MJ, Dalca AV, Giese AK, Etherton MR, Hancock BL, Mocking SJT, McIntosh EC, Attia J, Benavente OR,
-    Bevan S, Cole JW, Donatti A, Griessenauer CJ, Heitsch L, Holmegaard L, Jood K, Jimenez-Conde J, Kittner
-    SJ, Lemmens R, Levi CR, McDonough CW, Meschia JF, Phuah CL, Rolfs A, Ropele S, Rosand J, Roquer J,
-    Rundek "
+  authors: "Bonkhoff AK, Schirmer MD, Bretzner M, Hong S, Regenhardt RW, Brudfors M, Donahue KL, Nardin\
+    \ MJ, Dalca AV, Giese AK, Etherton MR, Hancock BL, Mocking SJT, McIntosh EC, Attia J, Benavente OR,\
+    \ Bevan S, Cole JW, Donatti A, Griessenauer CJ, Heitsch L, Holmegaard L, Jood K, Jimenez-Conde J,\
+    \ Kittner SJ, Lemmens R, Levi CR, McDonough CW, Meschia JF, Phuah CL, Rolfs A, Ropele S, Rosand J,\
+    \ Roquer J, Rundek "
   journal: Nature communications
   sources:
   - search: S002
@@ -121869,11 +121896,11 @@ candidates:
     for communication interventions across research and clinical settings
   year: 2025
   first_author: Volkmer
-  authors: "Volkmer A, Alves EV, Bar-Zeev H, Barbieri E, Battista P, Beales A, Beber BC, Brotherhood E,
-    Cadorio IR, Carthery-Goulart MT, Cartwright J, Crutch S, Croot K, Freitas MIDÁ, Gallée J, Grasso SM,
-    Haley K, Hendriksen H, Henderson S, Jiskoot L, Almeida IJ, Kindell J, Kingma R, Kwan-Chen LL, Lavoie
-    M, Lifshitz-Ben-Basat A, Jokel R, Mahut-Dubos A, Matias-Guiu JA, Masson-Trottier M, Meinzer M, McGowan
-    E, "
+  authors: "Volkmer A, Alves EV, Bar-Zeev H, Barbieri E, Battista P, Beales A, Beber BC, Brotherhood E,\
+    \ Cadorio IR, Carthery-Goulart MT, Cartwright J, Crutch S, Croot K, Freitas MIDÁ, Gallée J, Grasso\
+    \ SM, Haley K, Hendriksen H, Henderson S, Jiskoot L, Almeida IJ, Kindell J, Kingma R, Kwan-Chen LL,\
+    \ Lavoie M, Lifshitz-Ben-Basat A, Jokel R, Mahut-Dubos A, Matias-Guiu JA, Masson-Trottier M, Meinzer\
+    \ M, McGowan E, "
   journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
   sources:
   - search: S006
@@ -122209,6 +122236,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Review
+  pdf_file: C7054_Valinejad2024.pdf
 - id: C7055
   doi: 10.5770/cgj.27.707
   pmid: '39234282'
@@ -129800,11 +129828,11 @@ candidates:
     meta-analysis, of complex speech-language therapy interventions for stroke-related aphasia
   year: 2020
   first_author: Brady
-  authors: "Brady MC, Ali M, VandenBerg K, Williams LJ, Williams LR, Abo M, Becker F, Bowen A, Brandenburg
-    C, Breitenstein C, Bruehl S, Copland DA, Cranfill TB, Pietro-Bachmann MD, Enderby P, Fillingham J,
-    Galli FL, Gandolfi M, Glize B, Godecke E, Hawkins N, Hilari K, Hinckley J, Horton S, Howard D, Jaecks
-    P, Jefferies E, Jesus LMT, Kambanaros M, Kang EK, Khedr EM, Kong AP, Kukkonen T, Laganaro M, Ralph
-    MAL, "
+  authors: "Brady MC, Ali M, VandenBerg K, Williams LJ, Williams LR, Abo M, Becker F, Bowen A, Brandenburg\
+    \ C, Breitenstein C, Bruehl S, Copland DA, Cranfill TB, Pietro-Bachmann MD, Enderby P, Fillingham\
+    \ J, Galli FL, Gandolfi M, Glize B, Godecke E, Hawkins N, Hilari K, Hinckley J, Horton S, Howard D,\
+    \ Jaecks P, Jefferies E, Jesus LMT, Kambanaros M, Kang EK, Khedr EM, Kong AP, Kukkonen T, Laganaro\
+    \ M, Ralph MAL, "
   journal: Aphasiology
   sources:
   - search: S006
@@ -131260,10 +131288,11 @@ candidates:
   title: Prevalence of amyloid-β pathology in distinct variants of primary progressive aphasia
   year: 2018
   first_author: Bergeron
-  authors: "Bergeron D, Gorno-Tempini ML, Rabinovici GD, Santos-Santos MA, Seeley W, Miller BL, Pijnenburg
-    Y, Keulen MA, Groot C, van Berckel BNM, van der Flier WM, Scheltens P, Rohrer JD, Warren JD, Schott
-    JM, Fox NC, Sanchez-Valle R, Grau-Rivera O, Gelpi E, Seelaar H, Papma JM, van Swieten JC, Hodges JR,
-    Leyton CE, Piguet O, Rogalski EJ, Mesulam MM, Koric L, Kristensen N, Pariente J, Dickerson B, Mackenzie "
+  authors: "Bergeron D, Gorno-Tempini ML, Rabinovici GD, Santos-Santos MA, Seeley W, Miller BL, Pijnenburg\
+    \ Y, Keulen MA, Groot C, van Berckel BNM, van der Flier WM, Scheltens P, Rohrer JD, Warren JD, Schott\
+    \ JM, Fox NC, Sanchez-Valle R, Grau-Rivera O, Gelpi E, Seelaar H, Papma JM, van Swieten JC, Hodges\
+    \ JR, Leyton CE, Piguet O, Rogalski EJ, Mesulam MM, Koric L, Kristensen N, Pariente J, Dickerson B,\
+    \ Mackenzie "
   journal: Annals of neurology
   sources:
   - search: S006
@@ -139373,10 +139402,11 @@ candidates:
   title: Large-scale analysis of structural brain asymmetries in schizophrenia via the ENIGMA consortium
   year: 2023
   first_author: Schijven
-  authors: "Schijven D, Postema MC, Fukunaga M, Matsumoto J, Miura K, de Zwarte SMC, van Haren NEM, Cahn
-    W, Hulshoff Pol HE, Kahn RS, Ayesa-Arriola R, Ortiz-García de la Foz V, Tordesillas-Gutierrez D, Vázquez-Bourgon
-    J, Crespo-Facorro B, Alnæs D, Dahl A, Westlye LT, Agartz I, Andreassen OA, Jönsson EG, Kochunov P,
-    Bruggemann JM, Catts SV, Michie PT, Mowry BJ, Quidé Y, Rasser PE, Schall U, Scott RJ, Carr VJ, "
+  authors: "Schijven D, Postema MC, Fukunaga M, Matsumoto J, Miura K, de Zwarte SMC, van Haren NEM, Cahn\
+    \ W, Hulshoff Pol HE, Kahn RS, Ayesa-Arriola R, Ortiz-García de la Foz V, Tordesillas-Gutierrez D,\
+    \ Vázquez-Bourgon J, Crespo-Facorro B, Alnæs D, Dahl A, Westlye LT, Agartz I, Andreassen OA, Jönsson\
+    \ EG, Kochunov P, Bruggemann JM, Catts SV, Michie PT, Mowry BJ, Quidé Y, Rasser PE, Schall U, Scott\
+    \ RJ, Carr VJ, "
   journal: Proceedings of the National Academy of Sciences of the United States of America
   sources:
   - search: S007
@@ -144045,10 +144075,11 @@ candidates:
     consortium
   year: 2017
   first_author: Walton
-  authors: "Walton E, Hibar DP, van Erp TG, Potkin SG, Roiz-Santiañez R, Crespo-Facorro B, Suarez-Pinilla
-    P, Van Haren NE, de Zwarte SM, Kahn RS, Cahn W, Doan NT, Jørgensen KN, Gurholt TP, Agartz I, Andreassen
-    OA, Westlye LT, Melle I, Berg AO, Mørch-Johnsen L, Faerden A, Flyckt L, Fatouros-Bergman H, Karolinska
-    Schizophrenia Project Consortium (KaSP), Jönsson EG, Hashimoto R, Yamamori H, Fukunaga M, Preda A, "
+  authors: "Walton E, Hibar DP, van Erp TG, Potkin SG, Roiz-Santiañez R, Crespo-Facorro B, Suarez-Pinilla\
+    \ P, Van Haren NE, de Zwarte SM, Kahn RS, Cahn W, Doan NT, Jørgensen KN, Gurholt TP, Agartz I, Andreassen\
+    \ OA, Westlye LT, Melle I, Berg AO, Mørch-Johnsen L, Faerden A, Flyckt L, Fatouros-Bergman H, Karolinska\
+    \ Schizophrenia Project Consortium (KaSP), Jönsson EG, Hashimoto R, Yamamori H, Fukunaga M, Preda\
+    \ A, "
   journal: Acta psychiatrica Scandinavica
   sources:
   - search: S007
@@ -151541,6 +151572,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C8930_Radusheva2025.pdf
 - id: C8931
   doi: 10.4103/aam.aam_699_25
   pmid: '41954232'
@@ -162502,10 +162534,11 @@ candidates:
   title: 'Brazilian practice guidelines for stroke rehabilitation: part II'
   year: 2022
   first_author: Minelli
-  authors: "Minelli, C., Luvizutto, G.J., de Oliveira Cacho, R., de Oliveira Neves, L., Magalhães, S.C.S.A.,
-    Pedatella, M.T.A., de Mendonça, L.I.Z., Ortiz, K.Z., Lange, M.C., Ribeiro, P.W., de Souza, L.A.P.S.,
-    Milani, C., da Cruz, D.M.C., da Costa, R.D.M., Conforto, A.B., Carvalho, F.M.M., Ciarlini, B.S., Frota,
-    N.A.F., Almeida, K.J., Schochat, E., de Paula Oliveira, T., Miranda, C., Piemonte, M.E.P., Lopes, "
+  authors: "Minelli, C., Luvizutto, G.J., de Oliveira Cacho, R., de Oliveira Neves, L., Magalhães, S.C.S.A.,\
+    \ Pedatella, M.T.A., de Mendonça, L.I.Z., Ortiz, K.Z., Lange, M.C., Ribeiro, P.W., de Souza, L.A.P.S.,\
+    \ Milani, C., da Cruz, D.M.C., da Costa, R.D.M., Conforto, A.B., Carvalho, F.M.M., Ciarlini, B.S.,\
+    \ Frota, N.A.F., Almeida, K.J., Schochat, E., de Paula Oliveira, T., Miranda, C., Piemonte, M.E.P.,\
+    \ Lopes, "
   journal: Arquivos de Neuro-Psiquiatria
   sources:
   - search: S008
@@ -168025,11 +168058,11 @@ candidates:
     outcomes'
   year: 2022
   first_author: Samaniego
-  authors: "Samaniego, E.A., Roa, J.A., Hayakawa, M., Chen, C.-J., Sheehan, J.P., Kim, L.J., Abecassis,
-    I.J., Levitt, M.R., Guniganti, R., Kansagra, A.P., Lanzino, G., Giordan, E., Brinjikji, W., Bulters,
-    D., Durnford, A., Fox, W.C., Polifka, A.J., Gross, B.A., Amin-Hanjani, S., Alaraj, A., Kwasnicki,
-    A., Starke, R.M., Sur, S., van Dijk, J.M.C., Potgieser, A.R.E., Satomi, J., Tada, Y., Abla, A., Winkler,
-    E., "
+  authors: "Samaniego, E.A., Roa, J.A., Hayakawa, M., Chen, C.-J., Sheehan, J.P., Kim, L.J., Abecassis,\
+    \ I.J., Levitt, M.R., Guniganti, R., Kansagra, A.P., Lanzino, G., Giordan, E., Brinjikji, W., Bulters,\
+    \ D., Durnford, A., Fox, W.C., Polifka, A.J., Gross, B.A., Amin-Hanjani, S., Alaraj, A., Kwasnicki,\
+    \ A., Starke, R.M., Sur, S., van Dijk, J.M.C., Potgieser, A.R.E., Satomi, J., Tada, Y., Abla, A.,\
+    \ Winkler, E., "
   journal: Journal of Neurosurgery
   sources:
   - search: S008
@@ -174566,6 +174599,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C10379_Noh2021.pdf
 - id: C10380
   doi: 10.1136/jnnp-2020-325349
   pmid: '33563799'
@@ -179350,10 +179384,10 @@ candidates:
   title: 'Neuropsychological and psychiatric outcomes in encephalitis: A multi-centre case-control study'
   year: 2020
   first_author: Harris
-  authors: "Harris, L., Griem, J., Gummery, A., Marsh, L., Defres, S., Bhojak, M., Das, K., Easton, A.,
-    Solomon, T., Kopelman, M., Barlow, G., Beeching, N., Blanchard, T., Body, R., Boyd, G., Cebria-Prejan,
-    L., Chadwick, D., Cooke, R., Crawford, P., Davies, B., Davies, N., Douthwaite, S., Emsley, H., Goldenberg,
-    S., Graham, C., Green, S., Hawkins, C., Irish, D., Jeffrey, K., Jones, M., Keating, L., Keep, J., "
+  authors: "Harris, L., Griem, J., Gummery, A., Marsh, L., Defres, S., Bhojak, M., Das, K., Easton, A.,\
+    \ Solomon, T., Kopelman, M., Barlow, G., Beeching, N., Blanchard, T., Body, R., Boyd, G., Cebria-Prejan,\
+    \ L., Chadwick, D., Cooke, R., Crawford, P., Davies, B., Davies, N., Douthwaite, S., Emsley, H., Goldenberg,\
+    \ S., Graham, C., Green, S., Hawkins, C., Irish, D., Jeffrey, K., Jones, M., Keating, L., Keep, J., "
   journal: PLoS ONE
   sources:
   - search: S008
@@ -206875,6 +206909,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C12496_Turken2011.pdf
 - id: C12497
   doi: 10.1016/j.jneuroling.2010.03.007
   title: Subcortical organization of languages in bilingual brain
@@ -222776,6 +222811,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C13581_Horne2023.pdf
 - id: C13582
   doi: 10.1007/s10143-022-01929-7
   pmid: '36529827'
@@ -234230,6 +234266,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C14356_Meyer2014.pdf
 - id: C14357
   doi: 10.1016/j.jneuroling.2012.02.003
   title: >-
@@ -251443,6 +251480,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Article
+  pdf_file: C15551_Philippi2009.pdf
 - id: C15552
   doi: 10.1016/j.jacc.2013.06.047
   title: >-
@@ -271642,6 +271680,7 @@ candidates:
   screening: []
   doc_type: journal
   doc_type_raw: JOUR/Review
+  pdf_file: C16962_Kargar2024.pdf
 - id: C16963
   doi: 10.2147/ndt.s442507
   title: >-
@@ -277810,8 +277849,8 @@ candidates:
 - id: C17390
   doi: 10.1186/s12885-021-08708-5
   pmid: '34454469'
-  title: "Prognostic factors of brain metastasis and survival among HER2-positive metastatic breast \uFEFFcancer
-    patients: a systematic literature review"
+  title: "Prognostic factors of brain metastasis and survival among HER2-positive metastatic breast \uFEFF\
+    cancer patients: a systematic literature review"
   year: 2021
   first_author: Hackshaw
   authors: >-
@@ -281328,11 +281367,11 @@ candidates:
   title: Language delay aggregates in toddler siblings of children with autism spectrum disorder
   year: 2018
   first_author: Marrus
-  authors: "Marrus, N., Hall, L.P., Paterson, S.J., Elison, J.T., Wolff, J.J., Swanson, M.R., Parish-Morris,
-    J., Eggebrecht, A.T., Pruett, J.R., Hazlett, H.C., Zwaigenbaum, L., Dager, S., Estes, A.M., Schultz,
-    R.T., Botteron, K.N., Piven, J., Constantino, J.N., Chappell, C., Estes, A., Shaw, D., McKinstry,
-    R., Schultz, R.T., Elison, J., Evans, A.C., Collins, D.L., Pike, G.B., Fonov, V., Kostopoulos, P.,
-    Das, "
+  authors: "Marrus, N., Hall, L.P., Paterson, S.J., Elison, J.T., Wolff, J.J., Swanson, M.R., Parish-Morris,\
+    \ J., Eggebrecht, A.T., Pruett, J.R., Hazlett, H.C., Zwaigenbaum, L., Dager, S., Estes, A.M., Schultz,\
+    \ R.T., Botteron, K.N., Piven, J., Constantino, J.N., Chappell, C., Estes, A., Shaw, D., McKinstry,\
+    \ R., Schultz, R.T., Elison, J., Evans, A.C., Collins, D.L., Pike, G.B., Fonov, V., Kostopoulos, P.,\
+    \ Das, "
   journal: Journal of Neurodevelopmental Disorders
   sources:
   - search: S013
@@ -316919,10 +316958,10 @@ candidates:
     with iconographic materials
   year: 1987
   first_author: Lecours
-  authors: "Lecours, André R., Mehler, Jacques, Parente, Maria A., Aguiar, Luis R., Da Silva, Amauri Batista,
-    Caetano, Manoel, Camarotti, Henriqueta, Castro, Maria Julia, Dehaut, François, Dumais, Claude, Gauthier,
-    Louise, Gurd, Jennifer, Leitão, Orlando, Maciel, Jayme, Machado, Sergio, Melaragno, Roberto, Oliveira,
-    Leda Maria, Paciornik, Jaime, Sanvito, Wilson, Da Silva, Ermelinda Santos, Silifrandi, Maria, "
+  authors: "Lecours, André R., Mehler, Jacques, Parente, Maria A., Aguiar, Luis R., Da Silva, Amauri Batista,\
+    \ Caetano, Manoel, Camarotti, Henriqueta, Castro, Maria Julia, Dehaut, François, Dumais, Claude, Gauthier,\
+    \ Louise, Gurd, Jennifer, Leitão, Orlando, Maciel, Jayme, Machado, Sergio, Melaragno, Roberto, Oliveira,\
+    \ Leda Maria, Paciornik, Jaime, Sanvito, Wilson, Da Silva, Ermelinda Santos, Silifrandi, Maria, "
   journal: Brain and Cognition
   sources:
   - search: S016
@@ -340125,10 +340164,10 @@ candidates:
     Imaging Cohort
   year: 2022
   first_author: Van
-  authors: "Van Belle, E., Debry, N., Vincent, F., Kuchcinski, G., Cordonnier, C., Rauch, A., Robin, E.,
-    Lassalle, F., Pontana, F., Delhaye, C., Schurtz, G., Jeanpierre, E., Rousse, N., Casari, C., Spillemaeker,
-    H., Porouchani, S., Pamart, T., Denimal, T., Neiger, X., Verdier, B., Puy, L., Cosenza, A., Juthier,
-    F., Richardson, M., Bretzner, M., Dallongeville, J., Labreuche, J., Mazighi, M., Dupont-Prado, A., "
+  authors: "Van Belle, E., Debry, N., Vincent, F., Kuchcinski, G., Cordonnier, C., Rauch, A., Robin, E.,\
+    \ Lassalle, F., Pontana, F., Delhaye, C., Schurtz, G., Jeanpierre, E., Rousse, N., Casari, C., Spillemaeker,\
+    \ H., Porouchani, S., Pamart, T., Denimal, T., Neiger, X., Verdier, B., Puy, L., Cosenza, A., Juthier,\
+    \ F., Richardson, M., Bretzner, M., Dallongeville, J., Labreuche, J., Mazighi, M., Dupont-Prado, A., "
   journal: Circulation
   doc_type: journal
   doc_type_raw: JOUR/Article
@@ -347392,3 +347431,3156 @@ candidates:
       Existing local reference PDF in calmar-papers/_reference; screening ID assigned for consistent filenames.
       No inclusion decision.
   screening: []
+- pmid: '43157212'
+  doi: 10.3389/fnhum.2026.1844047
+  title: >-
+    Clinical Neurophonetic mechanisms of complex Arabic phoneme articulation: implications for motor and
+    cognitive rehabilitation
+  year: 2026
+  authors: Rachid M, Warda A, Elnady F, Salem T, Warda M
+  journal: Frontiers in human neuroscience
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22225
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43157212'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43157212'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43157212'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43157212'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Rachid
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43144338'
+  doi: 10.7759/cureus.119159
+  title: 'Lupin Intoxication Presenting as a Stroke Mimic in an Elderly Patient: A Case Report'
+  year: 2026
+  authors: Kalaji J, Eid Z, Tannous C, Matar N
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22226
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43144338'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43144338'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kalaji
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43142814'
+  doi: 10.1016/j.jocn.2026.112455
+  title: >-
+    Microsurgical resection of a rebleeding pontine cavernous malformation with a large developmental
+    venous anomaly via an extended retrosigmoid approach: two-dimensional operative video
+  year: 2026
+  authors: Karadimas SK, de Oliveira Manduca Palmiero H, Shah JM, Chandra A, Morcos JJ
+  journal: 'Journal of clinical neuroscience : official journal of the Neurosurgical Society of Australasia'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22227
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43142814'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Karadimas
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43140688'
+  doi: 10.7759/cureus.119083
+  title: >-
+    Moyamoya Disease Masquerading as a Transient Ischemic Attack: The Importance of Early Vascular Imaging
+  year: 2026
+  authors: Akhtar MA, Saleem M, Dawood T, Marcus H
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22228
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43140688'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Akhtar
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43134814'
+  doi: 10.64898/2026.11.25.26368989
+  title: Predicting pediatric stroke outcomes using adult lesion-symptom models
+  year: 2026
+  authors: >-
+    Griffis JC, Bruss J, Mhanna A, Brzus M, Fullerton HJ, Wintermark M, Dlamini N, Hills NK, Dowling MM,
+    Lo W, Bernard TJ, Jordan LC, Mackay M, Lehman L, Kirton A, Cummings DD, Lee S, Taylor JM, Fox CK,
+    Boes AD, SCOUTS Investigators
+  journal: 'medRxiv : the preprint server for health sciences'
+  doc_type: preprint
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Preprint
+  id: C22229
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43134814'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43134814'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43134814'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Griffis
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43134717'
+  doi: 10.64898/2026.11.25.26368974
+  title: >-
+    Effects of age and lesion characteristics on chronic outcomes after childhood stroke: a large-scale
+    study of 469 childhood stroke survivors
+  year: 2026
+  authors: >-
+    Griffis JC, Bruss J, Mhanna A, Brzus M, Fullerton HJ, Wintermark M, Dlamini N, Hills NK, Dowling MM,
+    Lo W, Bernard TJ, Jordan LC, Mackay M, Lehman L, Kirton A, Cummings DD, Lee S, Taylor JM, Fox CK,
+    Boes AD, SCOUTS Investigators
+  journal: 'medRxiv : the preprint server for health sciences'
+  doc_type: preprint
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Preprint
+  id: C22230
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43134717'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43134717'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43134717'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43134717'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Griffis
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43134449'
+  doi: 10.3389/fneur.2026.1895302
+  title: >-
+    Large vessel occlusion incidence score (LVO-IS): the development and external validation of a model
+    to estimate the proportion of large vessel occlusion among admitted ischemic stroke patients without
+    CTA
+  year: 2026
+  authors: >-
+    Iyyangar A, Geronimo K, Dongarwar D, Jagolino-Cole A, Ballekere A, Le NM, Azeem H, Marella P, Abdelkhaleq
+    R, Al-Mufti F, Asif KS, Yavagal DR, Ortega-Gutierrez S, Soliven JA, Sheth SA, Aroor SR
+  journal: Frontiers in neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Validation Study
+  id: C22231
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43134449'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Iyyangar
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43121879'
+  doi: 10.7759/cureus.120551
+  title: >-
+    Myasthenia Gravis Presenting As Acute Stroke: A Stroke Mimic Posing a Diagnostic Challenge in the
+    Emergency Department
+  year: 2026
+  authors: James A, Keeshan A
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22232
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43121879'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43121879'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: James
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43116331'
+  doi: 10.7759/cureus.119298
+  title: >-
+    Ischaemic Stroke Due to Schistosoma haematobium (Cerebral Neuroschistosomiasis): A Case Report in
+    a Young Man
+  year: 2026
+  authors: Verma M, Fluck TH, Wong K, Huwez F, Mohamed B
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22233
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43116331'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Verma
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43108634'
+  doi: 10.12659/ajcr.953876
+  title: >-
+    Carotid Web-Associated Ischemic Stroke in a Young Woman: Diagnostic Pitfalls and Endovascular Management
+  year: 2026
+  authors: Rosiak B, Dobek A, Wilmańska D, Śliwińska B, Rożniecki JJ, Stasiołek M, Chrząstek JA, Stefańczyk
+    L
+  journal: The American journal of case reports
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Case Reports
+  id: C22234
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43108634'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43108634'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Rosiak
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43095700'
+  doi: 10.7759/cureus.118589
+  title: >-
+    Navigating the Glucose Surge: Painful Trigeminal Neuropathy and Transient Speech Disturbance in a
+    Patient With Severe Hyperglycemia and Rapid Glycemic Correction
+  year: 2026
+  authors: Kamzabek A, Garcia A, Gonzalez G, Chekhava D, Jin W
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22235
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43095700'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kamzabek
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43094979'
+  doi: 10.3389/fneur.2026.1983643
+  title: >-
+    Language-related task-fMRI patterns and restorative online brain-computer interfaces in post-stroke
+    aphasia: a protocol for a systematic review with voxel-based meta-analysis and narrative synthesis
+  year: 2026
+  authors: Shu B, Fu J, He K, Wang Z, Bai J, He S, Chen X, Ma L, Zhang T, Zeng M
+  journal: Frontiers in neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22236
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43094979'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43094979'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43094979'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43094979'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43094979'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43094979'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Shu
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43075751'
+  doi: 10.1161/strokeaha.126.055602
+  title: Predictors of Recovery From Aphasia After Stroke
+  year: 2026
+  authors: >-
+    Wilson SM, Price CJ, Billot A, Bonilha L, Breitenstein C, Bunker L, Constantinidou F, Copland DA,
+    den Ouden DB, Døli H, Filipović SR, Forkel SJ, Fridriksson J, Gandolfi M, Halai AD, Hillis AE, Hope
+    TMH, Killmer H, Kiran S, Kristinsson S, Mirman D, Obrig H, Oğuz Ö, O'Halloran R, Pyun SB, Robson H,
+    Rorden C, Ruiter MB, Sandberg CW, Stockert A, Turkeltaub PE, Zhang J
+  journal: Stroke
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22237
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43075751'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43075751'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43075751'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43075751'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43075751'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43075751'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Wilson
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43073699'
+  doi: 10.1186/s12984-026-02131-2
+  title: >-
+    Beyond the binary: excitatory rTMS of the right Broca's Homolog in Subacute Aphasia reveals a differential
+    spectrum of individualized neuroplastic compensation
+  year: 2026
+  authors: Wang Y, Sokhadze E, Cheng J, You Y, Wu X, Chen T, Lu C
+  journal: Journal of neuroengineering and rehabilitation
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22238
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43073699'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43073699'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43073699'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Wang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43067000'
+  doi: 10.1016/j.cortex.2026.10.017
+  title: 'Lesion-gradient mapping: Effects of stroke on connectivity gradients in semantic aphasia'
+  year: 2026
+  authors: >-
+    Balakrishnan R, Rene Del Jesus Gonzalez Alam T, Mckeown BLA, Souter N, Karapanagiotidis T, Smallwood
+    J, Krieger-Redwood K, Jefferies E
+  journal: Cortex; a journal devoted to the study of the nervous system and behavior
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22239
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43067000'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43067000'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Balakrishnan
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43061331'
+  doi: 10.7759/cureus.118204
+  title: >-
+    Seizure-Onset Intracerebral Hemorrhage of Undetermined Etiology in a Child: Anesthetic, Intensive
+    Care, and Rehabilitation Management
+  year: 2026
+  authors: Chahboun B, Majit AA, Kaba O, Bkiyar H
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22240
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43061331'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43061331'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Chahboun
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43048172'
+  doi: 10.3389/fnhum.2026.1893045
+  title: >-
+    From a surgeon's stroke to a third hemisphere-The auxilium architecture for brain restoration and
+    extension
+  year: 2026
+  authors: Serruya MD
+  journal: Frontiers in human neuroscience
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22241
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43048172'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Serruya
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43044226'
+  doi: 10.1088/1741-2552/aec32c
+  title: Long-term stability of cellular-resolution brain-computer interface recordings after stroke
+  year: 2026
+  authors: >-
+    Utzschmid A, Terlau J, Held LM, Schiffl LF, Chen H, Alkan G, Favero P, Eisenkolb VM, Wagner A, Gempt
+    J, Meyer B, Jacob SN
+  journal: Journal of neural engineering
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22242
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43044226'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Utzschmid
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43042866'
+  doi: 10.3791/73435
+  title: >-
+    Candidate Magnetic Resonance Imaging Biomarkers of Language Recovery in Post-Stroke Aphasia: A Framework
+    for Future Acupuncture-Response Prediction
+  year: 2026
+  authors: Lin M, Tao F, Wu M, Jiang S, Wu H, Si S, Xie Y, Deng S, Meng Z
+  journal: 'Journal of visualized experiments : JoVE'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Video-Audio Media
+  - Review
+  id: C22243
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43042866'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43042866'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43042866'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43042866'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43042866'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43042866'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Lin
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43032465'
+  doi: 10.3892/etm.2026.13346
+  title: >-
+    5-Fluorouracil-induced severe hyperlactatemic encephalopathy during chemotherapy for advanced colorectal
+    cancer: Case reports and literature review
+  year: 2026
+  authors: Jin Y, Xiang X, Zhang W, Man D, Xu D, Wang D
+  journal: Experimental and therapeutic medicine
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22244
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43032465'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43032465'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '43032465'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Jin
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43018963'
+  doi: 10.1001/jama.2026.19482
+  title: 'Treatment of Acute Ischemic Stroke: A Review'
+  year: 2026
+  authors: Albers GW, Heit JJ
+  journal: JAMA
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22245
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43018963'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43018963'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43018963'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Albers
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43013463'
+  doi: 10.12659/ajcr.954600
+  title: >-
+    Acute Ethylene Glycol Poisoning Following Accidental Mineral Oil Ingestion With Severe Metabolic Acidosis,
+    Acute Kidney Injury, Respiratory Failure, and Delayed Neurological Sequelae: A Case Report
+  year: 2026
+  authors: Yang H, Chen Y, Feng L, Chen X
+  journal: The American journal of case reports
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Case Reports
+  id: C22246
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '43013463'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43013463'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Yang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42985711'
+  doi: 10.7759/cureus.117485
+  title: >-
+    The Stroke That Hid in Plain Sight: Artery of Percheron Infarction With Bilateral Thalamic Involvement
+  year: 2026
+  authors: Syed NS, Nagalla N, Saeed R, Robertshaw S
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22247
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42985711'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Syed
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42978239'
+  doi: 10.1017/s1355617726102240
+  title: Neural connectomes of verbal fluency in post-stroke aphasia
+  year: 2026
+  authors: Pitkäniemi A, Särkämö T, Sihvonen AJ
+  journal: 'Journal of the International Neuropsychological Society : JINS'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22248
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42978239'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42978239'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '42978239'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Pitkäniemi
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42972523'
+  doi: 10.1186/s12883-026-05247-z
+  title: 'Collet-Sicard syndrome associated with probable intracranial vasculitic arteriopathy: a case
+    report'
+  year: 2026
+  authors: Ruwanpathirana P, Senanayake B
+  journal: BMC neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Case Reports
+  id: C22249
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42972523'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '42972523'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Ruwanpathirana
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42969651'
+  doi: 10.1080/23279095.2026.2752873
+  title: >-
+    Regional lesion burden and chronic post-stroke aphasia severity: Incremental value beyond total lesion
+    volume
+  year: 2026
+  authors: Chen S, Chen X, Yin J, Hu W, Li X
+  journal: Applied neuropsychology. Adult
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22250
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42969651'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42969651'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Chen
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42968355'
+  doi: 10.1097/phm.0000000000003192
+  title: >-
+    Muscle, Nutritional, and Videofluoroscopic Factors Associated With 6-Month Oral Intake Recovery in
+    Post-Stroke Dysphagia
+  year: 2026
+  authors: Choi S, Yoo SD, Kim DH, Lee SA, Chung SJ, Park EJ
+  journal: American journal of physical medicine & rehabilitation
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22251
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42968355'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42968355'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Choi
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42964850'
+  doi: 10.7759/cureus.117235
+  title: >-
+    Lithium Toxicity Following Initiation of Semaglutide in a Patient With Bipolar Disorder: A Case Report
+  year: 2026
+  authors: Dhingra A, Nichols CM, Sanchez E, Ayyagari A, Rateshwar Y, Narvaez N
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22252
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42964850'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Dhingra
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42964642'
+  doi: 10.1016/j.radcr.2026.09.076
+  title: >-
+    False patency, true occlusion: perfusion imaging and dual stent-retriever thrombectomy for a calcified
+    carotid terminus embolus
+  year: 2026
+  authors: Huang M, Gan S, Miao J, Zhu R, Chen J, Chen W
+  journal: Radiology case reports
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22253
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42964642'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Huang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42964110'
+  doi: 10.3389/fneur.2026.1886254
+  title: Incidence of dysphagia in acute stroke patients-a prospective multicentre cohort study
+  year: 2026
+  authors: Selg J, Mirkoska V, Holmlund T, Jäghagen L, Wester P, Hägglund P
+  journal: Frontiers in neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Multicenter Study
+  id: C22254
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42964110'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42964110'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Selg
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42964044'
+  doi: 10.3389/fncel.2026.1938627
+  title: >-
+    Case Report: Sporadic Creutzfeldt-Jakob disease initially misdiagnosed as ischemic stroke: a diagnostic
+    challenge and biomarker-based clarification
+  year: 2026
+  authors: Hao W, Zhou X, Wang M, Yang W, Cheng T
+  journal: Frontiers in cellular neuroscience
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22255
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42964044'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42964044'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Hao
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42961600'
+  doi: 10.1007/s11682-026-01155-5
+  title: >-
+    The effect of acupuncture-rehabilitation therapy on brain functional plasticity in motor aphasia after
+    ischemic stroke: a randomized clinical neuroimaging trial
+  year: 2026
+  authors: Liu TT, Ren M, Wang J, Wang Y, Wang CJ, Tang Q, Yang F, Hou XL
+  journal: Brain imaging and behavior
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Randomized Controlled Trial
+  id: C22256
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42961600'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '42961600'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42961600'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42961600'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Liu
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42959558'
+  doi: 10.3389/fnhum.2026.1966552
+  title: >-
+    Naturalistic language assessment and brain-network biomarkers in post-stroke aphasia for precision
+    neurorehabilitation
+  year: 2026
+  authors: Xia J, Pei S, Zhou S, Bai Y
+  journal: Frontiers in human neuroscience
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22257
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42959558'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42959558'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '42959558'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '42959558'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42959558'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42959558'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Xia
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42953957'
+  doi: 10.1002/cns.71229
+  title: >-
+    Potential Locations for Noninvasive Brain Stimulation in Treating Poststroke Deficits: Exploration
+    From Multimodal Neuroimaging
+  year: 2026
+  authors: Yuan S, Yang Y, Han Y, Gao Y, Chang J, Lin H, Yu J, Zhang B
+  journal: CNS neuroscience & therapeutics
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Meta-Analysis
+  id: C22258
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42953957'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42953957'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '42953957'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42953957'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42953957'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Yuan
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42949550'
+  doi: 10.4103/aian.aian_562_26
+  title: >-
+    Clinical, Radiological, and Outcome Parameters of CADASIL from India: Findings from a Multicentric
+    Case Series
+  year: 2026
+  authors: >-
+    Kaur R, Shree S, Pathak A, Ray S, Vaishnav A, Vishnu VY, Garg D, Jain S, Gaikwad SB, Srivastava AK,
+    Agarwal A
+  journal: Annals of Indian Academy of Neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22259
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42949550'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kaur
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42936516'
+  doi: 10.7759/cureus.116958
+  title: >-
+    Recurrent Aphasic Seizures as the Initial Manifestation of LGI1 Antibody-Associated Autoimmune Limbic
+    Encephalitis Mimicking a Transient Ischaemic Attack: A Case Report
+  year: 2026
+  authors: Hameed A, Kakarla J, Gaunekar SA, Aggarawal AK, Raoof A
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22260
+  sources:
+  - strategy: q1_lesion_impairment
+    fingerprint: 21709afd399396f2abfcbfa188d4b044f79f04a08797ae01a8d08e03282bb26b
+    database: pubmed
+    search: monthly-48712065080-q1_lesion_impairment
+    file: pubmed/monthly/48712065080
+    record: '42936516'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '42936516'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q3_predictor_outcome
+    fingerprint: 78aa3c8d0fe4fed525e2d634c7e8538da6aacaa1d89c5bb032aa3b842f50a661
+    database: pubmed
+    search: monthly-48712065080-q3_predictor_outcome
+    file: pubmed/monthly/48712065080
+    record: '42936516'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Hameed
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43157754'
+  doi: 10.1093/braincomms/fcag467
+  title: Disrupted neurovisceral integration in early cerebral small vessel disease
+  year: 2026
+  authors: >-
+    Dobrushina O, Dobrynina LA, Arina GA, Trubitsyna VV, Novikova ES, Kolomoitseva VV, Alexandrova DA,
+    Gubanova MV, Kremneva EI, Krotenkova MV
+  journal: Brain communications
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22261
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43157754'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Dobrushina
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43137439'
+  doi: 10.1002/alz71965_005979
+  title: 'Abstract Supplement: Basic Science and Pathogenesis'
+  year: 2026
+  authors: >-
+    Page D, Chatterjee A, Lorenz A, Sathe A, Yang Y, Durant A, Mukherjee S, Mez JC, Beecham G, Montine
+    T, Dumitrescu L, Gaynor LS, Arfanakis K, Toga AW, Zhang P, Schilling K, Kukull W, Biber S, Landman
+    BA, Schneider JA, Barnes LL, Bennett D, Jefferson A, Crane PK, Cuccaro M, Hohman T, Archer DB
+  journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Conference Proceedings
+  id: C22262
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43137439'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Page
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43136935'
+  doi: 10.1002/alz71965_002488
+  title: 'Abstract Supplement: Basic Science and Pathogenesis'
+  year: 2026
+  authors: Futhey C, Marshall J, Allen C, Cembrowski M, Hirsch-Reinshagen V
+  journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Systematic Review
+  id: C22263
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43136935'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Futhey
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43128156'
+  doi: 10.1177/13524585261509454
+  title: >-
+    Disrupted time-varying brain functional connectivity contributes to clinical disability and cognitive
+    dysfunction in pediatric multiple sclerosis
+  year: 2026
+  authors: Margoni M, Valsasina P, Mercuri M, Mistri D, Moiola L, Torri Clerici V, Filippi M, Rocca MA
+  journal: Multiple sclerosis (Houndmills, Basingstoke, England)
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22264
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43128156'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Margoni
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43088269'
+  doi: 10.3390/brainsci16111153
+  title: >-
+    Neuropsychological and Cardiovascular Autonomic Findings Across Thalamic and Insular Stroke: A Narrative
+    Review
+  year: 2026
+  authors: >-
+    Ntinopoulou E, Patrikelis P, Fasilis T, Verentzioti A, Alexoudi A, Papasilekas T, Korfias S, Gatzonis
+    S
+  journal: Brain sciences
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22265
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43088269'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43088269'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Ntinopoulou
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43060064'
+  doi: 10.64898/2026.10.30.762945
+  title: Lesion-Derived Estimated Functional and Structural Connectomes Predict Post-Stroke Recovery Outcomes
+  year: 2026
+  authors: Gillies C, Jamison K, Boes AD, Kuceyeski A
+  journal: 'bioRxiv : the preprint server for biology'
+  doc_type: preprint
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Preprint
+  id: C22266
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43060064'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Gillies
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43044492'
+  doi: 10.1016/j.nicl.2026.104088
+  title: >-
+    Multisystem assessment of white matter tracts in amyotrophic lateral sclerosis using NODDI and TractSeg
+  year: 2026
+  authors: Meng F, Liu S, Xiao X, Guo Z, Huang F, Xu Z, Li Y, Jiang W
+  journal: NeuroImage. Clinical
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22267
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '43044492'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Meng
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42990353'
+  doi: 10.64898/2026.10.21.26366180
+  title: >-
+    Stage-dependent associations of Cardiovascular-Kidney-Metabolic Syndrome with Cognitive Decline, Depression,
+    and Neuroimaging Signatures in multi-regional older adults
+  year: 2026
+  authors: >-
+    Zhang H, Liao Y, Zhang W, Lin Z, Lipnicki DM, Ji H, Yan Y, Zhang Y, Brodaty H, Wen W, Kochan N, Numbers
+    K, Rolandi E, Noel S, Scarmeas N, Zhou D, Tan X, Sachdev PS, Wong TY, Tsvetanov KA, Xin X
+  journal: 'medRxiv : the preprint server for health sciences'
+  doc_type: preprint
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Preprint
+  id: C22268
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42990353'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Zhang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42966713'
+  doi: 10.1016/j.ejim.2026.107261
+  title: >-
+    Cognitive impairment in uncontrolled vs controlled hypertension - systematic review and meta-analysis
+  year: 2026
+  authors: Tyjas K, Rusinek-Glück J, Ziółek W, Rajzer M, Gruszka-Gosiewska A, Stolarz-Skrzypek K
+  journal: European journal of internal medicine
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22269
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42966713'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Tyjas
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42952994'
+  doi: 10.3389/fnhum.2026.1963855
+  title: >-
+    Advances in artificial intelligence for brain imaging and computer-aided diagnosis of neurological
+    diseases: a systematic literature review
+  year: 2026
+  authors: Omarov B
+  journal: Frontiers in human neuroscience
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Systematic Review
+  id: C22270
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42952994'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '42952994'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Omarov
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42939391'
+  doi: 10.3390/brainsci16101015
+  title: >-
+    Correction: Sherzad et al. Lesion-Symptom Mapping of Acute Speech Deficits After Left vs. Right Hemisphere
+    Stroke: A Retrospective Analysis of NIHSS Best Language Scores and Clinical Neuroimaging. Brain Sci.
+    2025, 15, 1329
+  year: 2026
+  authors: >-
+    Sherzad N, Yeaton J, Newman-Norlund R, Absher J, Hickok G, Bonilha L, Matchin W, Rorden C, Fridriksson
+    J, Kristinsson S
+  journal: Brain sciences
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Published Erratum
+  id: C22271
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42939391'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Sherzad
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42854865'
+  doi: 10.1016/j.neuropsychologia.2026.109607
+  title: >-
+    Testing different metrics for syntactic and morphological complexity in aphasic discourse: A cross-genre
+    comparison in Spanish
+  year: 2027
+  authors: Hidalgo Chagoya JR, Ansorena X, Jonkers R, Carrera M, Quemada Ubis JI, Mancini S
+  journal: Neuropsychologia
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Comparative Study
+  id: C22272
+  sources:
+  - strategy: q1b_language_lesion_mapping
+    fingerprint: f4d988f5e71fd28835a8a552bda5cb7b3527ca887a6d68c357060505fd401b85
+    database: pubmed
+    search: monthly-48712065080-q1b_language_lesion_mapping
+    file: pubmed/monthly/48712065080
+    record: '42854865'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Hidalgo Chagoya
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43134193'
+  doi: 10.64898/2026.11.10.765579
+  title: >-
+    Determinants of domain-specific cognitive impairment after stroke: a mega-analysis of 13 acute ischaemic
+    stroke cohorts
+  year: 2026
+  authors: >-
+    Petersen M, Weaver NA, Patil KR, Aben HP, Bae HJ, Best JG, Biesbroek JM, Bordet R, Chappell F, Coenen
+    M, Dondaine T, Filler J, Fox MD, Godefroy O, Hilal S, Horn A, Kang Y, Kim J, Koehler S, de Kort FAS,
+    de Kort PLM, Oh MS, Lam BYK, Lee BC, Lee KJ, Lee M, Lim JS, Lopes R, Makin SDJ, Mok VCT, Roussel M,
+    Schaper FLWVJ, Staals J, Toh AQ, Valdes Hernandez MC, van der Giessen RS, Venketasubramanian N, W
+  journal: 'bioRxiv : the preprint server for biology'
+  doc_type: preprint
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Preprint
+  id: C22273
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43134193'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Petersen
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43101817'
+  doi: 10.7759/cureus.120291
+  title: 'Persistent Anterograde Amnesia Following Multifocal Strategic Ischemic Stroke: A Case Report'
+  year: 2026
+  authors: García-Garza DA, Solis E, Saldaña Velázquez HA, Infante Valenzuela A
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22274
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43101817'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: García-Garza
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43094912'
+  doi: 10.3389/fpsyg.2026.1954903
+  title: Predictors of social cognition following acquired brain injury in children and adolescents
+  year: 2026
+  authors: Corti C, Porro C, Galbiati S, Frigerio S, Strazzer S
+  journal: Frontiers in psychology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22275
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43094912'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Corti
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43065705'
+  doi: 10.1162/imag.a.1438
+  title: >-
+    Comprehensive diffusion MRI analysis reveals key microstructural alterations underlying white matter
+    hyperintensities
+  year: 2026
+  authors: Thoumyre S, Tsuchida A, Boré A, Descoteaux M, Joliot M, Petit L, Rheault F
+  journal: Imaging neuroscience (Cambridge, Mass.)
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22276
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43065705'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Thoumyre
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43050960'
+  doi: 10.1016/j.clinph.2026.2112468
+  title: 'The insular cortex and arousal: insights from a human focal lesion-based model'
+  year: 2026
+  authors: >-
+    Verriello L, Tomasino B, Lettieri C, Nilo A, Deana C, Poli A, Guarracino I, Skrap M, Valente M, Ius
+    T, Pauletto G
+  journal: >-
+    Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22277
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43050960'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Verriello
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43039415'
+  doi: 10.3988/jcn.2026.0225
+  title: >-
+    Isolated Dysprosody After Left Subcortical Stroke: Acoustic Evidence for Selective Disruption of Prosodic
+    Control
+  year: 2026
+  authors: Kim J, Hwang KJ
+  journal: Journal of clinical neurology (Seoul, Korea)
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22278
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43039415'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kim
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43015222'
+  doi: 10.1016/j.anpede.2026.504397
+  title: 'Thrombolysis and thrombectomy in acute ischemic stroke: A RAND/UCLA consensus'
+  year: 2026
+  authors: >-
+    Carlos-Gil AM, Molina-Linde JM, Sánchez-Álvarez MJ, Morales-Martínez A, Martín-Muñoz P, Montaner-Villalonga
+    J, Grupo de Trabajo sobre Ictus en la Infancia y la Adolescencia
+  journal: Anales de pediatria
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22279
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43015222'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Carlos-Gil
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43013898'
+  doi: 10.1088/1741-2552/aec0d2
+  title: >-
+    Multivariate searchlight decoding of structural disconnection and network features for predicting
+    post-stroke deficits
+  year: 2026
+  authors: Mousavi A, Khalilian M, Dorchies F, Roussel M, Aubignat M, Godefroy O, Aarabi A
+  journal: Journal of neural engineering
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Clinical Trial
+  - Journal Article
+  - Multicenter Study
+  id: C22280
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '43013898'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Mousavi
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42990000'
+  doi: 10.1152/jn.00617.2025
+  title: Sleep-like slow waves in wakefulness index poststroke behavioral alterations
+  year: 2026
+  authors: >-
+    Pearce DJ, Biabani M, Chong TT, Demeyere N, Loughnane GM, Mattingley JB, Moore MJ, New PW, Rangelov
+    D, O'Connell RG, Stolwyk RJ, Webb SS, Brosnan MB, Andrillon T, Bellgrove MA
+  journal: Journal of neurophysiology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22281
+  sources:
+  - strategy: q1c_cognition_prosody_lesion
+    fingerprint: 42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b
+    database: pubmed
+    search: monthly-48712065080-q1c_cognition_prosody_lesion
+    file: pubmed/monthly/48712065080
+    record: '42990000'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Pearce
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43101276'
+  doi: 10.3389/fpsyt.2026.1980674
+  title: >-
+    Progressive neuropsychiatric impairment complicated by recent cerebral infarction possibly associated
+    with chronic tiletamine misuse: a case report
+  year: 2026
+  authors: Gui Y, Xu Z, Shen F, Ma Y, Tang L, Pan G, Zhu F
+  journal: Frontiers in psychiatry
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Case Reports
+  - Journal Article
+  id: C22282
+  sources:
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '43101276'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43101276'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Gui
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42958378'
+  doi: 10.1186/s12984-026-02112-5
+  title: >-
+    Improvement in naming with tDCS and alteration of functional connectivity in post-stroke aphasia:
+    a randomized controlled trial
+  year: 2026
+  authors: >-
+    Zhao J, Guo J, Li Y, Zhang X, Yuan Y, Cheng Y, Duan G, Liu B, Wang Q, Ji Y, Guo Q, Wang J, Chen X,
+    Wu D
+  journal: Journal of neuroengineering and rehabilitation
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Randomized Controlled Trial
+  id: C22283
+  sources:
+  - strategy: q2b_therapy_response_neural
+    fingerprint: 076a588daa6617416683bdf862acadd9f8e7ce80fd5c481c327ef525d1229a80
+    database: pubmed
+    search: monthly-48712065080-q2b_therapy_response_neural
+    file: pubmed/monthly/48712065080
+    record: '42958378'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42958378'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Zhao
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43162733'
+  doi: 10.3389/fneur.2026.1982159
+  title: >-
+    Robot-assisted stereotactic catheter drainage vs. standard medical treatment for 20-30 mL basal ganglia
+    intracerebral hemorrhage: a propensity score-matched retrospective cohort study
+  year: 2026
+  authors: Jin C, Fu Z, Lei M, Xia C, Tang Z, Ren D, Liu M, Sun D, Zhang X, Li T, Wang H, Cui J
+  journal: Frontiers in neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Comparative Study
+  id: C22284
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43162733'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Jin
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43147743'
+  doi: 10.1111/1460-6984.70378
+  title: Protocol for Evaluating Treatment Fidelity of an Intensive Comprehensive Aphasia Program
+  year: 2027
+  authors: Chew WK, Power E, Copland DA, Shrubsole KA
+  journal: International journal of language & communication disorders
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Clinical Trial Protocol
+  - Journal Article
+  id: C22285
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43147743'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Chew
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43134489'
+  doi: 10.3389/fneur.2026.1911985
+  title: >-
+    Improvements in facial symmetry and electromyography after sensorimotor stimulation for post-stroke
+    central facial palsy: a randomized controlled trial
+  year: 2026
+  authors: Chen M, Yu Y, Wang Y, Tong A, Zhang X, Gao Y, Wang L, Chen S, Cai X
+  journal: Frontiers in neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Randomized Controlled Trial
+  - Clinical Trial
+  id: C22286
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43134489'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Chen
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43133935'
+  doi: 10.1111/1460-6984.70370
+  title: >-
+    Evaluating an AI-Enabled Online Platform for Non-Progressive Dysarthria Rehabilitation: A Feasibility
+    Study of Usability, Engagement and Outcomes
+  year: 2027
+  authors: Tichborne B, Mitchell C
+  journal: International journal of language & communication disorders
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22287
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43133935'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Tichborne
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43109064'
+  doi: 10.7759/cureus.118855
+  title: >-
+    Predictors of Functional Recovery After Stroke in 2014 and 2024: A Retrospective Study From a Portuguese
+    Reference Rehabilitation Center
+  year: 2026
+  authors: >-
+    Fialho A, Graças R, Rodrigues D, Freitas F, Silva B, Pires M, Justino D, Santos A, Pinto R, Correia
+    R
+  journal: Cureus
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22288
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '43109064'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Fialho
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42961331'
+  doi: 10.1044/2026_ajslp-26-00277
+  title: >-
+    Beyond Accuracy: Inner Speech and Error Patterns Reveal Treatment-Based Learning in a Single-Subject
+    Design Study
+  year: 2026
+  authors: Fama ME, Anderson HR, Daggett M, Lewis L, Bryan K, Cardman EA, Elmi A, Cherney LR
+  journal: American journal of speech-language pathology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22289
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42961331'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Fama
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42932336'
+  doi: 10.1044/2026_jslhr-26-00132
+  title: >-
+    Quantifying Meaningful Information in Incorrect Naming Responses Following Strategic Word Retrieval
+    Treatment in Primary Progressive Aphasia
+  year: 2026
+  authors: >-
+    Robinaugh G, Beeson PM, Dial HR, Europa E, Hubbard HI, Mendez KS, Millanski C, Rising K, Tessmer R,
+    Wauters LD, Hixon JG, Gorno-Tempini M, Grasso SM, Henry ML
+  journal: 'Journal of speech, language, and hearing research : JSLHR'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22290
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42932336'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Robinaugh
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42771823'
+  doi: 10.1044/2026_ajslp-26-00104
+  title: >-
+    Variety Matters: Measuring Semantic Verb Types in Conversation Following ECoLoGiC Treatment for People
+    With Moderate or Severe Aphasia
+  year: 2026
+  authors: Akers CM, Leaman MC
+  journal: American journal of speech-language pathology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22291
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42771823'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Akers
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42715547'
+  doi: 10.1044/2026_ajslp-25-00406
+  title: >-
+    Communication Changes Following SPEAK OUT!: Perspectives of People With Parkinson's Disease and Their
+    Care Partners
+  year: 2026
+  authors: Hartford E, Martin E, Cavanaugh R, Allison K
+  journal: American journal of speech-language pathology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22292
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42715547'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Hartford
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42624800'
+  doi: 10.1177/15385744261479420
+  title: >-
+    Endovascular Treatment of Bow Hunter's Syndrome Presenting With Acute Vertebral Artery Occlusion:
+    A Case Report
+  year: 2027
+  authors: Hirano A, Yamashita S, Hori T, Abe Y, Ikeda M, Fujita A, Sasayama T
+  journal: Vascular and endovascular surgery
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Case Reports
+  id: C22293
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42624800'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Hirano
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42155974'
+  doi: 10.1097/phm.0000000000003019
+  title: >-
+    Efficacy of Dual Mirror Therapy on Naming Recovery in Post-stroke Aphasia: A Randomized Controlled
+    Trial
+  year: 2026
+  authors: Fu M, Xu S, Liang X, Liu S, Jia J
+  journal: American journal of physical medicine & rehabilitation
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Randomized Controlled Trial
+  id: C22294
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42155974'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Fu
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42012380'
+  doi: 10.1177/02692155261445265
+  title: >-
+    Efficacy of immersive virtual reality-based self-managed naming therapy for chronic post-stroke aphasia:
+    A randomized controlled trial
+  year: 2026
+  authors: Kurul R, Benli ET, Ozkan T, Yaşar MF, Aydin Turkoğlu S
+  journal: Clinical rehabilitation
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Randomized Controlled Trial
+  id: C22295
+  sources:
+  - strategy: q2c_therapy_response_patient_factors
+    fingerprint: 731f7ee1a841d657f71874600b964302f9d24efe888761e03f60e9d9175fb3b5
+    database: pubmed
+    search: monthly-48712065080-q2c_therapy_response_patient_factors
+    file: pubmed/monthly/48712065080
+    record: '42012380'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kurul
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43164567'
+  doi: 10.4103/aian.aian_31_26
+  title: 'Impact of Educational Interventions in Stroke Outcome: A Systematic Review and Meta-analysis'
+  year: 2026
+  authors: Kumari T, Kumar S, Kumar A, Prasad A, Chauhan G, Majhee L, Verma V, Prasad K
+  journal: Annals of Indian Academy of Neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22296
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43164567'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kumari
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43159817'
+  doi: 10.1016/j.jfludis.2026.106276
+  title: >-
+    A systematic review of the role of parental factors in anxiety and anxiety-related experiences among
+    children with speech and language disorders (SLDs)
+  year: 2026
+  authors: Yang Z, Zhang K, Ho B, Bernard R, Howell P
+  journal: Journal of fluency disorders
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22297
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43159817'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Yang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43145836'
+  doi: 10.1111/ejn.70720
+  title: 'Mismatch Negativity in Language and Learning Disorders: A Systematic Review and Meta-Analysis'
+  year: 2026
+  authors: Sologub P, Chinn LK, Glukhova E, Francis DJ, Grigorenko EL
+  journal: The European journal of neuroscience
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Systematic Review
+  - Meta-Analysis
+  - Review
+  id: C22298
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43145836'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43145836'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Sologub
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43136861'
+  doi: 10.1002/alz71965_004762
+  title: 'Abstract Supplement: Basic Science and Pathogenesis'
+  year: 2026
+  authors: >-
+    Wang X, Ma H, Zhang B, Shan A, Han X, Xu C, Luan H, Wen B, Sun Q, Lv S, Yao Q, Cui T, Guo J, Chen
+    R, Lian Q, Li S, Wei C
+  journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Systematic Review
+  id: C22299
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43136861'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Wang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43136859'
+  doi: 10.1002/alz71965_007391
+  title: 'Abstract Supplement: Basic Science and Pathogenesis'
+  year: 2026
+  authors: Sakran CN, Birditt K, Forys W, Tronosco LL, Tartaglia MC, Malpetti M
+  journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Scoping Review
+  id: C22300
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43136859'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Sakran
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43135097'
+  doi: 10.3389/fimmu.2026.1954841
+  title: >-
+    Case Report: Autoimmune cerebellar ataxia with anti-neurochondrin antibodies following herpes simplex
+    virus encephalitis: two cases and literature review
+  year: 2026
+  authors: Wang X, Cao Q, Wang R, Jia Y
+  journal: Frontiers in immunology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Case Reports
+  - Systematic Review
+  - Review
+  id: C22301
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43135097'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Wang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43126012'
+  doi: 10.1016/j.jcomdis.2026.106716
+  title: >-
+    Phonological processing and verbal working memory in logopenic primary progressive aphasia: a systematic
+    review
+  year: 2026
+  authors: Coemans S, Struys E, Arslan S, Keulen S
+  journal: Journal of communication disorders
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22302
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43126012'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Coemans
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43071696'
+  doi: 10.1044/2026_ajslp-26-00276
+  title: 'Clinical Features of Childhood Apraxia of Speech Across Languages: A Scoping Review'
+  year: 2026
+  authors: Wong ECH, Wang EW, Knežević D
+  journal: American journal of speech-language pathology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22303
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43071696'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Wong
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43047939'
+  doi: 10.1002/jcv2.70184
+  title: >-
+    A systematic review of the existing parent-led interventions to promote the psychosocial development
+    of neurodivergent children
+  year: 2026
+  authors: Burnley A, Burke C, Dack C, Wren Y, St Clair MC
+  journal: JCPP advances
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22304
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43047939'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Burnley
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43046686'
+  doi: 10.1080/09638288.2026.2747156
+  title: >-
+    Efficacy of action observation therapy in patients with dementia or cognitive impairment: a systematic
+    review and meta-analysis of randomized trials
+  year: 2026
+  authors: Lin HW, Lu C, Chen SC, Liao CD, Lin LC, Hsu TH
+  journal: Disability and rehabilitation
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22305
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43046686'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Lin
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43036168'
+  doi: 10.1111/1460-6984.70372
+  title: A Scoping Review of Cognitive Assessment Tools Available for Primary Progressive Aphasia in Turkish
+  year: 2026
+  authors: Başol E, Arslan S, Kulak Kayıkcı ME
+  journal: International journal of language & communication disorders
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Scoping Review
+  - Review
+  id: C22306
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43036168'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Başol
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43025631'
+  doi: 10.1016/j.wneu.2026.125506
+  title: >-
+    Cerebellar Mutism Syndrome After Brain Tumor Surgery in Adults: A Systematic Review and Narrative
+    Synthesis
+  year: 2026
+  authors: Moradian R, Delfan N, Ghorbannezhad G, Abbasi F, Tabibkhooei A
+  journal: World neurosurgery
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22307
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '43025631'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Moradian
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42981741'
+  doi: 10.1016/j.ijnurstu.2026.105720
+  title: >-
+    Interventions to involve people identified as having cognitive impairments in nursing care decisions
+    in acute hospitals: A systematic literature review
+  year: 2026
+  authors: Hope J, Corbett T, Anstee S, Brooks C, Brannelly T, Townsend K, Bridges J
+  journal: International journal of nursing studies
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22308
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42981741'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Hope
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42970452'
+  doi: 10.1044/2026_ajslp-26-00063
+  title: >-
+    Ethnoracial and Linguistic Diversity in Treatment Research for Primary Progressive Aphasia: A Systematic
+    Review
+  year: 2026
+  authors: >-
+    Manning R, Bao W, Quiñones Vieta MF, Ansín Gómez L, Acosta JA, de Leon J, Filella Mercè J, García
+    Hernandez E, Gutiérrez Sánchez KP, Holst Chaires JC, Marqués Kiderle S, Cruz DF, Yoshimoto G, Matías-Guiu
+    JA, Montagut Colomer N, Wagner Rodríguez CA, Santos Santos MÁ, Henry ML, Grasso SM
+  journal: American journal of speech-language pathology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Systematic Review
+  id: C22309
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42970452'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Manning
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42965691'
+  doi: 10.1007/s00330-026-13016-2
+  title: >-
+    AI-based diagnosis of frontotemporal dementia using neuroimaging: a systematic review and meta-analysis
+  year: 2026
+  authors: Li Y, He X, Li N, Luo X
+  journal: European radiology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22310
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42965691'
+    date: '2026-12-11T04:21:04+00:00'
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '42965691'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Li
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42939320'
+  doi: 10.3390/brainsci16101067
+  title: >-
+    Numerical Cognition in Neurodegenerative Disorders: A Systematic Review of Patterns of Preservation
+    and Impairment
+  year: 2026
+  authors: Macoir J
+  journal: Brain sciences
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22311
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42939320'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Macoir
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42938897'
+  doi: 10.3390/cancers18203365
+  title: >-
+    5-Aminolevulinic Acid-Guided Glioma Resection During Awake Craniotomy: Systematic Review of Functional
+    Safety and Surgical Benefit
+  year: 2026
+  authors: Mofatteh M, Mashayekhi MS, Sinclair J, Ashkan K
+  journal: Cancers
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22312
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42938897'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Mofatteh
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42935817'
+  doi: 10.3389/fneur.2026.1936067
+  title: >-
+    Efficacy of digital interventions for patients with post-stroke aphasia: a systematic review and network
+    meta-analysis
+  year: 2026
+  authors: Shi J, Sun Y, Zhang J, Yang Z, Hu J, Zhi L, Zhang Q, Wang Y, Long J
+  journal: Frontiers in neurology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Systematic Review
+  - Network Meta-Analysis
+  id: C22313
+  sources:
+  - strategy: q4_synthesis
+    fingerprint: cb8eb2cef1bf5ad3167cf9f44f5d6890f4344c973788a3fdce1995d865f4d556
+    database: pubmed
+    search: monthly-48712065080-q4_synthesis
+    file: pubmed/monthly/48712065080
+    record: '42935817'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Shi
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43161677'
+  doi: 10.1186/s13643-026-03319-2
+  title: >-
+    Paired neuronal-haemodynamic neurovascular coupling measures and cognitive performance in vascular
+    pathology: protocol for a systematic review and meta-analysis
+  year: 2026
+  authors: >-
+    Abramova V, Estrada M, Egovtseva V, Pronyaeva K, Talybov R, Almansoori TM, Hamad MIK, Ljubisavljevic
+    M, Bzdok D, Statsenko Y
+  journal: Systematic reviews
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22314
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43161677'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Abramova
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43150260'
+  doi: 10.1186/s12880-026-02743-z
+  title: 'Deep learning-based DCE-MRI for breast lesion diagnosis: a systematic evaluation and meta-analysis'
+  year: 2026
+  authors: Zhang J, Wu Q, Hu J, Zhu X, Li B
+  journal: BMC medical imaging
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Meta-Analysis
+  - Systematic Review
+  id: C22315
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43150260'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Zhang
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43148336'
+  doi: 10.1016/j.semarthrit.2026.153119
+  title: Cognitive impairment in systemic sclerosis. A scoping review
+  year: 2026
+  authors: Altalhi KA, Landers D, Touma Z, Movahedi M, Johnson SR
+  journal: Seminars in arthritis and rheumatism
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22316
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43148336'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Altalhi
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43146265'
+  doi: 10.21037/qims-2026-1481
+  title: >-
+    Advances in multimodal imaging for endovascular therapy in acute ischemic stroke: a narrative review
+    of pre- and post-endovascular therapy assessment
+  year: 2026
+  authors: Miao J, Huang B
+  journal: Quantitative imaging in medicine and surgery
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22317
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43146265'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Miao
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43129856'
+  doi: 10.1055/a-2883-1627
+  title: >-
+    The Application of Artificial Intelligence in Preoperative Evaluation for Cochlear Implantation: A
+    Scoping Review
+  year: 2026
+  authors: Molnár FA, El Khoja SMAMA, Mollabux HM, Matuz M, Rovó L, Perényi Á
+  journal: International archives of otorhinolaryngology
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22318
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43129856'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Molnár
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43109398'
+  doi: 10.2196/105912
+  title: 'Multimodal AI for Prostate Cancer Diagnosis and Risk Stratification: Scoping Review'
+  year: 2026
+  authors: >-
+    Alzate-Grisales JA, Ocampo Osorio F, Restrepo Orozco JD, Rendon Tabares JD, Perán-Teruel M, Navarro
+    Beltrán A, Ruiz Torres C, García-García F, Tabares-Soto R, García-Gómez JM, de la Iglesia-Vayá M
+  journal: Journal of medical Internet research
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Scoping Review
+  - Review
+  id: C22319
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43109398'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Alzate-Grisales
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43103609'
+  doi: 10.1016/j.neubiorev.2026.107121
+  title: What have we learned from fMRI meta-analyses of episodic memory encoding? Five broad principles
+  year: 2026
+  authors: Kim H
+  journal: Neuroscience and biobehavioral reviews
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22320
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43103609'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kim
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43089269'
+  doi: 10.3390/healthcare14223962
+  title: >-
+    Diabetes and Brain Health: Cognitive Decline, Dementia Risk, Assessment, Mechanisms, and Clinical
+    Implications-A Narrative Review
+  year: 2026
+  authors: Alves Ferreira JM, Giannouli V, Syrmos N
+  journal: Healthcare (Basel, Switzerland)
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22321
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43089269'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Alves Ferreira
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43077825'
+  doi: 10.1016/j.bandl.2026.105868
+  title: >-
+    Alignment between computational language models and human neural responses during language comprehension:
+    A systematic review
+  year: 2026
+  authors: Xu Y, Chen L
+  journal: Brain and language
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22322
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43077825'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Xu
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43020498'
+  doi: 10.1136/bmjopen-2026-120945
+  title: >-
+    Diagnostic test accuracy of the TriAGe+ score for detecting stroke in adults presenting with vertigo
+    or dizziness: a protocol for systematic review and meta-analysis
+  year: 2026
+  authors: >-
+    Kantipudi SJ, Sahu S, K R, Balakrishnan V, Tandon A, Rajendran G, Bhaskar A, Sathya Narayanan MK,
+    Inbaraj LR, Srinivasalu VA, Daniel J
+  journal: BMJ open
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22323
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43020498'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Kantipudi
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43015284'
+  doi: 10.1038/s41398-026-04326-6
+  title: >-
+    Delayed brain network energy development in preterm youth impairs cognitive function: evidence from
+    the longitudinal ABCD study
+  year: 2026
+  authors: Li Q, Jensen D, Jakim T, Fu Z, Chen J, Ma L, Murphy AZ, Bangasser DA, Calhoun VD, Liu J
+  journal: Translational psychiatry
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22324
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43015284'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Li
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43012281'
+  doi: 10.2174/0115734056523075261026051524
+  title: >-
+    Artificial Intelligence for Brain MRI Diagnosis: A Scoping Review and Evidence-Gap Map Across Neurological
+    Diseases
+  year: 2026
+  authors: Mohammed SI, Taha MA, Allami AJ, Mohammed EA, Ibrahim RO
+  journal: Current medical imaging
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22325
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43012281'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Mohammed
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '43009504'
+  doi: 10.1038/s41467-026-78451-7
+  title: >-
+    NiCLIP: neuroimaging contrastive language-image pretraining model for predicting text from brain activation
+    images
+  year: 2026
+  authors: Peraza JA, Kent JD, Nichols TE, Poline JB, de la Vega A, Laird AR
+  journal: Nature communications
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Research Support, N.I.H., Extramural
+  - Research Support, Non-U.S. Gov't
+  id: C22326
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '43009504'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Peraza
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42966033'
+  doi: 10.1016/j.cortex.2026.10.008
+  title: Imaginal neglect as a disorder of mental scene construction
+  year: 2026
+  authors: Bartolomeo P, Rode G
+  journal: Cortex; a journal devoted to the study of the nervous system and behavior
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22327
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '42966033'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Bartolomeo
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42961418'
+  doi: 10.1001/jamanetworkopen.2026.41231
+  title: >-
+    Survival After Risk-Reducing Mastectomy in Patients With Pathogenic Variants in BRCA1 and BRCA2: A
+    Network Meta-Analysis
+  year: 2026
+  authors: >-
+    Beshar I, Viveros-Carreño D, Agusti N, Barajas K, Krause KJ, Lopez-Olivo MA, Iniesta MD, Arun B, Johnson
+    HM, Melamed A, Wilke RN, Rauh-Hain JA
+  journal: JAMA network open
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Network Meta-Analysis
+  id: C22328
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '42961418'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Beshar
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42938604'
+  doi: 10.3390/bs16101886
+  title: 'Neural Representation of Chinese Word Classes: An ALE Meta-Analysis of Noun and Verb Processing'
+  year: 2026
+  authors: Luo X, Deng Y, Sun Y
+  journal: Behavioral sciences (Basel, Switzerland)
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  id: C22329
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '42938604'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Luo
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'
+- pmid: '42805556'
+  doi: 10.1016/j.wneu.2026.125378
+  title: >-
+    Resting-State Functional Connectivity After Acquired Brain Injury: Patterns of Network Disruption,
+    Reorganization, and Recovery - A Systematic Review
+  year: 2026
+  authors: Gannison L, Firdaus MH, Narayanan V
+  journal: World neurosurgery
+  doc_type: journal
+  doc_type_raw: PubmedArticle
+  pub_types:
+  - Journal Article
+  - Review
+  id: C22330
+  sources:
+  - strategy: q5_recruitment_meta
+    fingerprint: 5c5816eec2d4bf7b9065e66c04894dbbb4321ba96332b1737524c2f4101e8813
+    database: pubmed
+    search: monthly-48712065080-q5_recruitment_meta
+    file: pubmed/monthly/48712065080
+    record: '42805556'
+    date: '2026-12-11T04:21:04+00:00'
+  first_author: Gannison
+  abstract_source: pubmed
+  discovered_at: '2026-12-11T04:21:04+00:00'
+  discovery_run: '48712065080'

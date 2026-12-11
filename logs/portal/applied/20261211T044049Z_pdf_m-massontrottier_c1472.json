@@ -1,0 +1,20 @@
+{
+ "citation": null,
+ "name": "Ann Clin Transl Neurol - 2021 - Chang - Cortical microstructural changes associated with treated aphasia recovery.pdf",
+ "bytes": 2296324,
+ "sha256": "da6707cb77ea319a96a948dbec0566af2a19201382b98d01d14bc95d9ef79d16",
+ "bucket": "stroke-aphasia-kb-uploads",
+ "object": "uploads/C1472_upload.pdf",
+ "replaced": false,
+ "kind": "pdf",
+ "id": "C1472",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-11T04:40:49.760Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "papers/C1472_Ann Clin Transl Neurol - 2021 - Chang - Cortical microstructural changes associated with treated aph.pdf ← stroke-aphasia-kb-uploads/uploads/C1472_upload.pdf (2242 KB) by michele; linked to C1472",
+  "at": "2026-12-11T05:14:58+00:00"
+ }
+}
