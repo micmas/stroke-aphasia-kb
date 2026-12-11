@@ -177,7 +177,13 @@ candidates:
   - search: S009
   - search: S010
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 413
+    record: 20261211T050356Z-50_screen_m-massontrottier_c0005.json
   benchmark: true
   legacy:
     decisions:
@@ -257,7 +263,13 @@ candidates:
   - search: S010
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 433
+    record: 20261211T050356Z-70_screen_m-massontrottier_c0007.json
   benchmark: true
   legacy:
     decisions:
@@ -576,7 +588,13 @@ candidates:
   - search: S023
   - search: S024
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 434
+    record: 20261211T050356Z-71_screen_m-massontrottier_c0015.json
   benchmark: true
   legacy:
     decisions:
@@ -797,7 +815,13 @@ candidates:
   - search: S018
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 427
+    record: 20261211T050356Z-64_screen_m-massontrottier_c0020.json
   benchmark: true
   legacy:
     decisions:
@@ -999,7 +1023,13 @@ candidates:
   - search: S009
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 386
+    record: 20261211T050356Z-23_screen_m-massontrottier_c0025.json
   benchmark: true
   legacy:
     decisions:
@@ -1663,7 +1693,13 @@ candidates:
   - search: S008
   - search: S012
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 438
+    record: 20261211T050356Z-75_screen_m-massontrottier_c0042.json
   benchmark: true
   legacy:
     decisions:
@@ -2532,7 +2568,13 @@ candidates:
   - search: S016
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 392
+    record: 20261211T050356Z-29_screen_m-massontrottier_c0064.json
   benchmark: true
   legacy:
     decisions:
@@ -3433,7 +3475,13 @@ candidates:
   - search: S019
   - search: S022
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 395
+    record: 20261211T050356Z-32_screen_m-massontrottier_c0086.json
   benchmark: true
   legacy:
     decisions:
@@ -3471,7 +3519,13 @@ candidates:
   - search: S016
   - search: S019
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 436
+    record: 20261211T050356Z-73_screen_m-massontrottier_c0087.json
   benchmark: true
   legacy:
     decisions:
@@ -4568,7 +4622,13 @@ candidates:
   - search: S023
   - search: S024
   skip_title_abstract: true
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 423
+    record: 20261211T050356Z-60_screen_m-massontrottier_c0115.json
   benchmark: true
   legacy:
     decisions:
@@ -7392,7 +7452,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S010
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 424
+    record: 20261211T050356Z-61_screen_m-massontrottier_c0219.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0220
@@ -7657,7 +7723,14 @@ candidates:
   - search: S009
   - search: S015
   - search: S016
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: exclude
+    reason: not_stroke
+    by: michele
+    date: '2026-12-11'
+    seq: 394
+    record: 20261211T050356Z-31_screen_m-massontrottier_c0234.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0235
@@ -7943,7 +8016,13 @@ candidates:
   - search: S009
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 404
+    record: 20261211T050356Z-41_screen_m-massontrottier_c0251.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0252
@@ -8393,7 +8472,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S018
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 412
+    record: 20261211T050356Z-49_screen_m-massontrottier_c0276.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0277
@@ -9055,7 +9140,13 @@ candidates:
   - search: S008
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 431
+    record: 20261211T050356Z-68_screen_m-massontrottier_c0316.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0317
@@ -9145,7 +9236,13 @@ candidates:
   - search: S009
   - search: S010
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 371
+    record: 20261211T050356Z-08_screen_m-massontrottier_c0321.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0321_Kielar2026.pdf
@@ -9553,7 +9650,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 411
+    record: 20261211T050356Z-48_screen_m-massontrottier_c0344.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0345
@@ -10170,7 +10273,13 @@ candidates:
   - search: S002
   - search: S008
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 414
+    record: 20261211T050356Z-51_screen_m-massontrottier_c0380.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0381
@@ -10326,7 +10435,13 @@ candidates:
   - search: S016
   - search: S018
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 415
+    record: 20261211T050356Z-52_screen_m-massontrottier_c0387.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0388
@@ -10759,7 +10874,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 375
+    record: 20261211T050356Z-12_screen_m-massontrottier_c0409.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0409_Ren2026.pdf
@@ -11551,7 +11672,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 397
+    record: 20261211T050356Z-34_screen_m-massontrottier_c0453.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0453_Jacobs2026.pdf
@@ -11825,7 +11952,13 @@ candidates:
   - search: S003
   - search: S004
   - search: S005
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 432
+    record: 20261211T050356Z-69_screen_m-massontrottier_c0468.json
 - id: C0469
   doi: 10.1162/nol.a.27
   pmid: '41445840'
@@ -11849,7 +11982,13 @@ candidates:
   - search: S012
   - search: S022
   - search: S023
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 373
+    record: 20261211T050356Z-10_screen_m-massontrottier_c0469.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0470
@@ -13670,7 +13809,13 @@ candidates:
   - search: S009
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 426
+    record: 20261211T050356Z-63_screen_m-massontrottier_c0570.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0571
@@ -14609,7 +14754,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 389
+    record: 20261211T050356Z-26_screen_m-massontrottier_c0624.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0625
@@ -14910,7 +15061,13 @@ candidates:
   - search: S016
   - search: S018
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 425
+    record: 20261211T050356Z-62_screen_m-massontrottier_c0642.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0643
@@ -15366,7 +15523,13 @@ candidates:
   - search: S017
   - search: S018
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 421
+    record: 20261211T050356Z-58_screen_m-massontrottier_c0665.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0666
@@ -16166,7 +16329,13 @@ candidates:
   - search: S016
   - search: S017
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 418
+    record: 20261211T050356Z-55_screen_m-massontrottier_c0708.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0709
@@ -17456,7 +17625,13 @@ candidates:
   sources:
   - search: S001
   - search: S005
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 440
+    record: 20261211T050356Z-77_screen_m-massontrottier_c0779.json
 - id: C0780
   doi: 10.1016/j.neuropsychologia.2024.109007
   pmid: '39362629'
@@ -18699,7 +18874,13 @@ candidates:
   - search: S016
   - search: S018
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 400
+    record: 20261211T050356Z-37_screen_m-massontrottier_c0851.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C0851_Han2024.pdf
@@ -19003,7 +19184,13 @@ candidates:
   sources:
   - search: S001
   - search: S004
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 381
+    record: 20261211T050356Z-18_screen_m-massontrottier_c0867.json
 - id: C0868
   doi: 10.1523/eneuro.0408-23.2024
   pmid: '38688718'
@@ -19024,7 +19211,13 @@ candidates:
   - search: S011
   - search: S012
   - search: S022
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 399
+    record: 20261211T050356Z-36_screen_m-massontrottier_c0868.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0869
@@ -19251,7 +19444,13 @@ candidates:
   - search: S009
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 437
+    record: 20261211T050356Z-74_screen_m-massontrottier_c0881.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0882
@@ -19307,7 +19506,13 @@ candidates:
   - search: S016
   - search: S018
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 422
+    record: 20261211T050356Z-59_screen_m-massontrottier_c0884.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0885
@@ -19774,7 +19979,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 435
+    record: 20261211T050356Z-72_screen_m-massontrottier_c0910.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0911
@@ -20028,7 +20239,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 441
+    record: 20261211T050356Z-78_screen_m-massontrottier_c0925.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0926
@@ -20560,7 +20777,13 @@ candidates:
   - search: S002
   - search: S004
   - search: S005
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 430
+    record: 20261211T050356Z-67_screen_m-massontrottier_c0954.json
 - id: C0955
   doi: 10.7759/cureus.49039
   pmid: '38024048'
@@ -20857,7 +21080,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 428
+    record: 20261211T050356Z-65_screen_m-massontrottier_c0973.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0974
@@ -20875,7 +21104,13 @@ candidates:
   - search: S009
   - search: S015
   - search: S016
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 396
+    record: 20261211T050356Z-33_screen_m-massontrottier_c0974.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C0975
@@ -21131,7 +21366,13 @@ candidates:
   - search: S016
   - search: S019
   - search: S020
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 374
+    record: 20261211T050356Z-11_screen_m-massontrottier_c0989.json
   doc_type: journal
   doc_type_raw: JOUR/Review
 - id: C0990
@@ -21527,7 +21768,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 398
+    record: 20261211T050356Z-35_screen_m-massontrottier_c1010.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1011
@@ -21546,7 +21793,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S011
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 420
+    record: 20261211T050356Z-57_screen_m-massontrottier_c1011.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1012
@@ -22892,7 +23145,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 419
+    record: 20261211T050356Z-56_screen_m-massontrottier_c1084.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1085
@@ -22912,7 +23171,13 @@ candidates:
   - search: S012
   - search: S015
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 429
+    record: 20261211T050356Z-66_screen_m-massontrottier_c1085.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C1086
@@ -24634,7 +24899,13 @@ candidates:
   - search: S018
   - search: S019
   - search: S024
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 416
+    record: 20261211T050356Z-53_screen_m-massontrottier_c1181.json
   doc_type: journal
   doc_type_raw: JOUR/Erratum
 - id: C1182
@@ -25627,7 +25898,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 390
+    record: 20261211T050356Z-27_screen_m-massontrottier_c1233.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1233_Billot2022.pdf
@@ -25704,7 +25981,13 @@ candidates:
   - search: S009
   - search: S010
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 405
+    record: 20261211T050356Z-42_screen_m-massontrottier_c1237.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1237_Zigiotto2022.pdf
@@ -26392,7 +26675,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S010
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 378
+    record: 20261211T050356Z-15_screen_m-massontrottier_c1271.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1271_Matchin2022.pdf
@@ -29734,7 +30023,13 @@ candidates:
   - search: S009
   - search: S015
   - search: S016
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 383
+    record: 20261211T050356Z-20_screen_m-massontrottier_c1454.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1454_Gleichgerrcht2021.pdf
@@ -30076,7 +30371,13 @@ candidates:
   - search: S008
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 377
+    record: 20261211T050356Z-14_screen_m-massontrottier_c1472.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1472_Chang2021.pdf
@@ -32458,7 +32759,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 402
+    record: 20261211T050356Z-39_screen_m-massontrottier_c1605.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1605_Lee2021.pdf
@@ -34550,7 +34857,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S017
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 406
+    record: 20261211T050356Z-43_screen_m-massontrottier_c1726.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1726_Zhao2020.pdf
@@ -35276,7 +35589,13 @@ candidates:
   - search: S005
   - search: S008
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 370
+    record: 20261211T050356Z-07_screen_m-massontrottier_c1763.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1763_Lee2020.pdf
@@ -35412,7 +35731,13 @@ candidates:
   - search: S008
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 366
+    record: 20261211T050356Z-03_screen_m-massontrottier_c1770.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C1770_Yao2020.pdf
@@ -40147,7 +40472,13 @@ candidates:
   - search: S016
   - search: S017
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 367
+    record: 20261211T050356Z-04_screen_m-massontrottier_c2036.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2036_Geller2019.pdf
@@ -42095,7 +42426,13 @@ candidates:
   - search: S002
   - search: S008
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 372
+    record: 20261211T050356Z-09_screen_m-massontrottier_c2144.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2144_Tochadse2018.pdf
@@ -44147,7 +44484,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 408
+    record: 20261211T050356Z-45_screen_m-massontrottier_c2260.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2260_Griffis2017.pdf
@@ -45106,7 +45449,13 @@ candidates:
   - search: S016
   - search: S018
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 393
+    record: 20261211T050356Z-30_screen_m-massontrottier_c2313.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2313_McKinnon2017.pdf
@@ -46015,8 +46364,8 @@ candidates:
 - id: C2363
   doi: 10.1159/000457810
   pmid: '28208139'
-  title: "MRI-Based Neuroanatomical Predictors of Dysphagia, Dysarthria, and Aphasia in Patients with\
-    \ First Acute Ischemic Stroke "
+  title: "MRI-Based Neuroanatomical Predictors of Dysphagia, Dysarthria, and Aphasia in Patients with
+    First Acute Ischemic Stroke "
   year: 2017
   first_author: Flowers
   authors: Flowers HL, AlHarbi MA, Mikulis D, Silver FL, Rochon E, Streiner D, Martino R
@@ -46590,7 +46939,13 @@ candidates:
   - search: S012
   - search: S015
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 365
+    record: 20261211T050356Z-02_screen_m-massontrottier_c2393.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C2393_Griffis2017.pdf
@@ -46885,7 +47240,13 @@ candidates:
   sources:
   - search: S001
   - search: S005
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 376
+    record: 20261211T050356Z-13_screen_m-massontrottier_c2409.json
   pdf_file: C2409_Koyama2016.pdf
 - id: C2410
   doi: 10.1016/j.ajem.2016.10.068
@@ -54779,7 +55140,13 @@ candidates:
   - search: S016
   - search: S019
   - search: S022
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 410
+    record: 20261211T050356Z-47_screen_m-massontrottier_c2861.json
   doc_type: journal
   doc_type_raw: JOUR
   pdf_file: C2861_Wang2013.pdf
@@ -59080,7 +59447,13 @@ candidates:
   - search: S009
   - search: S012
   - search: S016
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 401
+    record: 20261211T050356Z-38_screen_m-massontrottier_c3115.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C3115_Magnusdottir2013.pdf
@@ -61019,7 +61392,13 @@ candidates:
   - search: S008
   - search: S009
   - search: S010
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 382
+    record: 20261211T050356Z-19_screen_m-massontrottier_c3223.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C3223_Thothathiri2012.pdf
@@ -62359,7 +62738,13 @@ candidates:
   - search: S015
   - search: S016
   - search: S017
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 409
+    record: 20261211T050356Z-46_screen_m-massontrottier_c3303.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C3303_Tyler2011.pdf
@@ -82738,7 +83123,13 @@ candidates:
   - search: S003
   - search: S009
   - search: S010
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 407
+    record: 20261211T050356Z-44_screen_m-massontrottier_c4574.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C4574_Sihvonen2026.pdf
@@ -87082,7 +87473,13 @@ candidates:
   - search: S003
   - search: S009
   - search: S010
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 391
+    record: 20261211T050356Z-28_screen_m-massontrottier_c4831.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C4831_Riccardi2022.pdf
@@ -88228,11 +88625,11 @@ candidates:
   title: Outcome after acute ischemic stroke is linked to sex-specific lesion patterns
   year: 2021
   first_author: Bonkhoff
-  authors: "Bonkhoff AK, Schirmer MD, Bretzner M, Hong S, Regenhardt RW, Brudfors M, Donahue KL, Nardin\
-    \ MJ, Dalca AV, Giese AK, Etherton MR, Hancock BL, Mocking SJT, McIntosh EC, Attia J, Benavente OR,\
-    \ Bevan S, Cole JW, Donatti A, Griessenauer CJ, Heitsch L, Holmegaard L, Jood K, Jimenez-Conde J,\
-    \ Kittner SJ, Lemmens R, Levi CR, McDonough CW, Meschia JF, Phuah CL, Rolfs A, Ropele S, Rosand J,\
-    \ Roquer J, Rundek "
+  authors: "Bonkhoff AK, Schirmer MD, Bretzner M, Hong S, Regenhardt RW, Brudfors M, Donahue KL, Nardin
+    MJ, Dalca AV, Giese AK, Etherton MR, Hancock BL, Mocking SJT, McIntosh EC, Attia J, Benavente OR,
+    Bevan S, Cole JW, Donatti A, Griessenauer CJ, Heitsch L, Holmegaard L, Jood K, Jimenez-Conde J, Kittner
+    SJ, Lemmens R, Levi CR, McDonough CW, Meschia JF, Phuah CL, Rolfs A, Ropele S, Rosand J, Roquer J,
+    Rundek "
   journal: Nature communications
   sources:
   - search: S002
@@ -121896,11 +122293,11 @@ candidates:
     for communication interventions across research and clinical settings
   year: 2025
   first_author: Volkmer
-  authors: "Volkmer A, Alves EV, Bar-Zeev H, Barbieri E, Battista P, Beales A, Beber BC, Brotherhood E,\
-    \ Cadorio IR, Carthery-Goulart MT, Cartwright J, Crutch S, Croot K, Freitas MIDÁ, Gallée J, Grasso\
-    \ SM, Haley K, Hendriksen H, Henderson S, Jiskoot L, Almeida IJ, Kindell J, Kingma R, Kwan-Chen LL,\
-    \ Lavoie M, Lifshitz-Ben-Basat A, Jokel R, Mahut-Dubos A, Matias-Guiu JA, Masson-Trottier M, Meinzer\
-    \ M, McGowan E, "
+  authors: "Volkmer A, Alves EV, Bar-Zeev H, Barbieri E, Battista P, Beales A, Beber BC, Brotherhood E,
+    Cadorio IR, Carthery-Goulart MT, Cartwright J, Crutch S, Croot K, Freitas MIDÁ, Gallée J, Grasso SM,
+    Haley K, Hendriksen H, Henderson S, Jiskoot L, Almeida IJ, Kindell J, Kingma R, Kwan-Chen LL, Lavoie
+    M, Lifshitz-Ben-Basat A, Jokel R, Mahut-Dubos A, Matias-Guiu JA, Masson-Trottier M, Meinzer M, McGowan
+    E, "
   journal: 'Alzheimer''s & dementia : the journal of the Alzheimer''s Association'
   sources:
   - search: S006
@@ -122233,7 +122630,13 @@ candidates:
   - search: S006
   - search: S013
   - search: S020
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 368
+    record: 20261211T050356Z-05_screen_m-massontrottier_c7054.json
   doc_type: journal
   doc_type_raw: JOUR/Review
   pdf_file: C7054_Valinejad2024.pdf
@@ -129828,11 +130231,11 @@ candidates:
     meta-analysis, of complex speech-language therapy interventions for stroke-related aphasia
   year: 2020
   first_author: Brady
-  authors: "Brady MC, Ali M, VandenBerg K, Williams LJ, Williams LR, Abo M, Becker F, Bowen A, Brandenburg\
-    \ C, Breitenstein C, Bruehl S, Copland DA, Cranfill TB, Pietro-Bachmann MD, Enderby P, Fillingham\
-    \ J, Galli FL, Gandolfi M, Glize B, Godecke E, Hawkins N, Hilari K, Hinckley J, Horton S, Howard D,\
-    \ Jaecks P, Jefferies E, Jesus LMT, Kambanaros M, Kang EK, Khedr EM, Kong AP, Kukkonen T, Laganaro\
-    \ M, Ralph MAL, "
+  authors: "Brady MC, Ali M, VandenBerg K, Williams LJ, Williams LR, Abo M, Becker F, Bowen A, Brandenburg
+    C, Breitenstein C, Bruehl S, Copland DA, Cranfill TB, Pietro-Bachmann MD, Enderby P, Fillingham J,
+    Galli FL, Gandolfi M, Glize B, Godecke E, Hawkins N, Hilari K, Hinckley J, Horton S, Howard D, Jaecks
+    P, Jefferies E, Jesus LMT, Kambanaros M, Kang EK, Khedr EM, Kong AP, Kukkonen T, Laganaro M, Ralph
+    MAL, "
   journal: Aphasiology
   sources:
   - search: S006
@@ -131288,11 +131691,10 @@ candidates:
   title: Prevalence of amyloid-β pathology in distinct variants of primary progressive aphasia
   year: 2018
   first_author: Bergeron
-  authors: "Bergeron D, Gorno-Tempini ML, Rabinovici GD, Santos-Santos MA, Seeley W, Miller BL, Pijnenburg\
-    \ Y, Keulen MA, Groot C, van Berckel BNM, van der Flier WM, Scheltens P, Rohrer JD, Warren JD, Schott\
-    \ JM, Fox NC, Sanchez-Valle R, Grau-Rivera O, Gelpi E, Seelaar H, Papma JM, van Swieten JC, Hodges\
-    \ JR, Leyton CE, Piguet O, Rogalski EJ, Mesulam MM, Koric L, Kristensen N, Pariente J, Dickerson B,\
-    \ Mackenzie "
+  authors: "Bergeron D, Gorno-Tempini ML, Rabinovici GD, Santos-Santos MA, Seeley W, Miller BL, Pijnenburg
+    Y, Keulen MA, Groot C, van Berckel BNM, van der Flier WM, Scheltens P, Rohrer JD, Warren JD, Schott
+    JM, Fox NC, Sanchez-Valle R, Grau-Rivera O, Gelpi E, Seelaar H, Papma JM, van Swieten JC, Hodges JR,
+    Leyton CE, Piguet O, Rogalski EJ, Mesulam MM, Koric L, Kristensen N, Pariente J, Dickerson B, Mackenzie "
   journal: Annals of neurology
   sources:
   - search: S006
@@ -139402,11 +139804,10 @@ candidates:
   title: Large-scale analysis of structural brain asymmetries in schizophrenia via the ENIGMA consortium
   year: 2023
   first_author: Schijven
-  authors: "Schijven D, Postema MC, Fukunaga M, Matsumoto J, Miura K, de Zwarte SMC, van Haren NEM, Cahn\
-    \ W, Hulshoff Pol HE, Kahn RS, Ayesa-Arriola R, Ortiz-García de la Foz V, Tordesillas-Gutierrez D,\
-    \ Vázquez-Bourgon J, Crespo-Facorro B, Alnæs D, Dahl A, Westlye LT, Agartz I, Andreassen OA, Jönsson\
-    \ EG, Kochunov P, Bruggemann JM, Catts SV, Michie PT, Mowry BJ, Quidé Y, Rasser PE, Schall U, Scott\
-    \ RJ, Carr VJ, "
+  authors: "Schijven D, Postema MC, Fukunaga M, Matsumoto J, Miura K, de Zwarte SMC, van Haren NEM, Cahn
+    W, Hulshoff Pol HE, Kahn RS, Ayesa-Arriola R, Ortiz-García de la Foz V, Tordesillas-Gutierrez D, Vázquez-Bourgon
+    J, Crespo-Facorro B, Alnæs D, Dahl A, Westlye LT, Agartz I, Andreassen OA, Jönsson EG, Kochunov P,
+    Bruggemann JM, Catts SV, Michie PT, Mowry BJ, Quidé Y, Rasser PE, Schall U, Scott RJ, Carr VJ, "
   journal: Proceedings of the National Academy of Sciences of the United States of America
   sources:
   - search: S007
@@ -144075,11 +144476,10 @@ candidates:
     consortium
   year: 2017
   first_author: Walton
-  authors: "Walton E, Hibar DP, van Erp TG, Potkin SG, Roiz-Santiañez R, Crespo-Facorro B, Suarez-Pinilla\
-    \ P, Van Haren NE, de Zwarte SM, Kahn RS, Cahn W, Doan NT, Jørgensen KN, Gurholt TP, Agartz I, Andreassen\
-    \ OA, Westlye LT, Melle I, Berg AO, Mørch-Johnsen L, Faerden A, Flyckt L, Fatouros-Bergman H, Karolinska\
-    \ Schizophrenia Project Consortium (KaSP), Jönsson EG, Hashimoto R, Yamamori H, Fukunaga M, Preda\
-    \ A, "
+  authors: "Walton E, Hibar DP, van Erp TG, Potkin SG, Roiz-Santiañez R, Crespo-Facorro B, Suarez-Pinilla
+    P, Van Haren NE, de Zwarte SM, Kahn RS, Cahn W, Doan NT, Jørgensen KN, Gurholt TP, Agartz I, Andreassen
+    OA, Westlye LT, Melle I, Berg AO, Mørch-Johnsen L, Faerden A, Flyckt L, Fatouros-Bergman H, Karolinska
+    Schizophrenia Project Consortium (KaSP), Jönsson EG, Hashimoto R, Yamamori H, Fukunaga M, Preda A, "
   journal: Acta psychiatrica Scandinavica
   sources:
   - search: S007
@@ -151569,7 +151969,13 @@ candidates:
   - search: S011
   - search: S012
   - search: S013
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 364
+    record: 20261211T050356Z-01_screen_m-massontrottier_c8930.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C8930_Radusheva2025.pdf
@@ -162534,11 +162940,10 @@ candidates:
   title: 'Brazilian practice guidelines for stroke rehabilitation: part II'
   year: 2022
   first_author: Minelli
-  authors: "Minelli, C., Luvizutto, G.J., de Oliveira Cacho, R., de Oliveira Neves, L., Magalhães, S.C.S.A.,\
-    \ Pedatella, M.T.A., de Mendonça, L.I.Z., Ortiz, K.Z., Lange, M.C., Ribeiro, P.W., de Souza, L.A.P.S.,\
-    \ Milani, C., da Cruz, D.M.C., da Costa, R.D.M., Conforto, A.B., Carvalho, F.M.M., Ciarlini, B.S.,\
-    \ Frota, N.A.F., Almeida, K.J., Schochat, E., de Paula Oliveira, T., Miranda, C., Piemonte, M.E.P.,\
-    \ Lopes, "
+  authors: "Minelli, C., Luvizutto, G.J., de Oliveira Cacho, R., de Oliveira Neves, L., Magalhães, S.C.S.A.,
+    Pedatella, M.T.A., de Mendonça, L.I.Z., Ortiz, K.Z., Lange, M.C., Ribeiro, P.W., de Souza, L.A.P.S.,
+    Milani, C., da Cruz, D.M.C., da Costa, R.D.M., Conforto, A.B., Carvalho, F.M.M., Ciarlini, B.S., Frota,
+    N.A.F., Almeida, K.J., Schochat, E., de Paula Oliveira, T., Miranda, C., Piemonte, M.E.P., Lopes, "
   journal: Arquivos de Neuro-Psiquiatria
   sources:
   - search: S008
@@ -168058,11 +168463,11 @@ candidates:
     outcomes'
   year: 2022
   first_author: Samaniego
-  authors: "Samaniego, E.A., Roa, J.A., Hayakawa, M., Chen, C.-J., Sheehan, J.P., Kim, L.J., Abecassis,\
-    \ I.J., Levitt, M.R., Guniganti, R., Kansagra, A.P., Lanzino, G., Giordan, E., Brinjikji, W., Bulters,\
-    \ D., Durnford, A., Fox, W.C., Polifka, A.J., Gross, B.A., Amin-Hanjani, S., Alaraj, A., Kwasnicki,\
-    \ A., Starke, R.M., Sur, S., van Dijk, J.M.C., Potgieser, A.R.E., Satomi, J., Tada, Y., Abla, A.,\
-    \ Winkler, E., "
+  authors: "Samaniego, E.A., Roa, J.A., Hayakawa, M., Chen, C.-J., Sheehan, J.P., Kim, L.J., Abecassis,
+    I.J., Levitt, M.R., Guniganti, R., Kansagra, A.P., Lanzino, G., Giordan, E., Brinjikji, W., Bulters,
+    D., Durnford, A., Fox, W.C., Polifka, A.J., Gross, B.A., Amin-Hanjani, S., Alaraj, A., Kwasnicki,
+    A., Starke, R.M., Sur, S., van Dijk, J.M.C., Potgieser, A.R.E., Satomi, J., Tada, Y., Abla, A., Winkler,
+    E., "
   journal: Journal of Neurosurgery
   sources:
   - search: S008
@@ -174596,7 +175001,13 @@ candidates:
   - search: S012
   - search: S015
   - search: S019
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 385
+    record: 20261211T050356Z-22_screen_m-massontrottier_c10379.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C10379_Noh2021.pdf
@@ -179384,10 +179795,10 @@ candidates:
   title: 'Neuropsychological and psychiatric outcomes in encephalitis: A multi-centre case-control study'
   year: 2020
   first_author: Harris
-  authors: "Harris, L., Griem, J., Gummery, A., Marsh, L., Defres, S., Bhojak, M., Das, K., Easton, A.,\
-    \ Solomon, T., Kopelman, M., Barlow, G., Beeching, N., Blanchard, T., Body, R., Boyd, G., Cebria-Prejan,\
-    \ L., Chadwick, D., Cooke, R., Crawford, P., Davies, B., Davies, N., Douthwaite, S., Emsley, H., Goldenberg,\
-    \ S., Graham, C., Green, S., Hawkins, C., Irish, D., Jeffrey, K., Jones, M., Keating, L., Keep, J., "
+  authors: "Harris, L., Griem, J., Gummery, A., Marsh, L., Defres, S., Bhojak, M., Das, K., Easton, A.,
+    Solomon, T., Kopelman, M., Barlow, G., Beeching, N., Blanchard, T., Body, R., Boyd, G., Cebria-Prejan,
+    L., Chadwick, D., Cooke, R., Crawford, P., Davies, B., Davies, N., Douthwaite, S., Emsley, H., Goldenberg,
+    S., Graham, C., Green, S., Hawkins, C., Irish, D., Jeffrey, K., Jones, M., Keating, L., Keep, J., "
   journal: PLoS ONE
   sources:
   - search: S008
@@ -181483,7 +181894,14 @@ candidates:
   - search: S009
   - search: S011
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: exclude
+    reason: not_stroke
+    by: michele
+    date: '2026-12-11'
+    seq: 417
+    record: 20261211T050356Z-54_screen_m-massontrottier_c10822.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C10823
@@ -185607,7 +186025,13 @@ candidates:
   sources:
   - search: S008
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 439
+    record: 20261211T050356Z-76_screen_m-massontrottier_c11094.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C11095
@@ -192016,7 +192440,13 @@ candidates:
   - search: S009
   - search: S012
   - search: S013
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 380
+    record: 20261211T050356Z-17_screen_m-massontrottier_c11514.json
   doc_type: journal
   doc_type_raw: JOUR/Review
 - id: C11515
@@ -206906,7 +207336,13 @@ candidates:
   - search: S009
   - search: S010
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 369
+    record: 20261211T050356Z-06_screen_m-massontrottier_c12496.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C12496_Turken2011.pdf
@@ -207327,7 +207763,14 @@ candidates:
   - search: S008
   - search: S009
   - search: S012
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: exclude
+    reason: not_stroke
+    by: michele
+    date: '2026-12-11'
+    seq: 403
+    record: 20261211T050356Z-40_screen_m-massontrottier_c12525.json
   doc_type: journal
   doc_type_raw: JOUR/Article
 - id: C12526
@@ -222808,7 +223251,13 @@ candidates:
   journal: Brain Sciences
   sources:
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 379
+    record: 20261211T050356Z-16_screen_m-massontrottier_c13581.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C13581_Horne2023.pdf
@@ -234263,7 +234712,13 @@ candidates:
   journal: Neuropsychologia
   sources:
   - search: S009
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 387
+    record: 20261211T050356Z-24_screen_m-massontrottier_c14356.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C14356_Meyer2014.pdf
@@ -251477,7 +251932,13 @@ candidates:
   journal: Journal of Neuroscience
   sources:
   - search: S010
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 388
+    record: 20261211T050356Z-25_screen_m-massontrottier_c15551.json
   doc_type: journal
   doc_type_raw: JOUR/Article
   pdf_file: C15551_Philippi2009.pdf
@@ -271677,7 +272138,13 @@ candidates:
   sources:
   - search: S013
   - search: S020
-  screening: []
+  screening:
+  - stage: title_abstract
+    decision: include
+    by: michele
+    date: '2026-12-11'
+    seq: 384
+    record: 20261211T050356Z-21_screen_m-massontrottier_c16962.json
   doc_type: journal
   doc_type_raw: JOUR/Review
   pdf_file: C16962_Kargar2024.pdf
@@ -277849,8 +278316,8 @@ candidates:
 - id: C17390
   doi: 10.1186/s12885-021-08708-5
   pmid: '34454469'
-  title: "Prognostic factors of brain metastasis and survival among HER2-positive metastatic breast \uFEFF\
-    cancer patients: a systematic literature review"
+  title: "Prognostic factors of brain metastasis and survival among HER2-positive metastatic breast \uFEFFcancer
+    patients: a systematic literature review"
   year: 2021
   first_author: Hackshaw
   authors: >-
@@ -281367,11 +281834,11 @@ candidates:
   title: Language delay aggregates in toddler siblings of children with autism spectrum disorder
   year: 2018
   first_author: Marrus
-  authors: "Marrus, N., Hall, L.P., Paterson, S.J., Elison, J.T., Wolff, J.J., Swanson, M.R., Parish-Morris,\
-    \ J., Eggebrecht, A.T., Pruett, J.R., Hazlett, H.C., Zwaigenbaum, L., Dager, S., Estes, A.M., Schultz,\
-    \ R.T., Botteron, K.N., Piven, J., Constantino, J.N., Chappell, C., Estes, A., Shaw, D., McKinstry,\
-    \ R., Schultz, R.T., Elison, J., Evans, A.C., Collins, D.L., Pike, G.B., Fonov, V., Kostopoulos, P.,\
-    \ Das, "
+  authors: "Marrus, N., Hall, L.P., Paterson, S.J., Elison, J.T., Wolff, J.J., Swanson, M.R., Parish-Morris,
+    J., Eggebrecht, A.T., Pruett, J.R., Hazlett, H.C., Zwaigenbaum, L., Dager, S., Estes, A.M., Schultz,
+    R.T., Botteron, K.N., Piven, J., Constantino, J.N., Chappell, C., Estes, A., Shaw, D., McKinstry,
+    R., Schultz, R.T., Elison, J., Evans, A.C., Collins, D.L., Pike, G.B., Fonov, V., Kostopoulos, P.,
+    Das, "
   journal: Journal of Neurodevelopmental Disorders
   sources:
   - search: S013
@@ -316958,10 +317425,10 @@ candidates:
     with iconographic materials
   year: 1987
   first_author: Lecours
-  authors: "Lecours, André R., Mehler, Jacques, Parente, Maria A., Aguiar, Luis R., Da Silva, Amauri Batista,\
-    \ Caetano, Manoel, Camarotti, Henriqueta, Castro, Maria Julia, Dehaut, François, Dumais, Claude, Gauthier,\
-    \ Louise, Gurd, Jennifer, Leitão, Orlando, Maciel, Jayme, Machado, Sergio, Melaragno, Roberto, Oliveira,\
-    \ Leda Maria, Paciornik, Jaime, Sanvito, Wilson, Da Silva, Ermelinda Santos, Silifrandi, Maria, "
+  authors: "Lecours, André R., Mehler, Jacques, Parente, Maria A., Aguiar, Luis R., Da Silva, Amauri Batista,
+    Caetano, Manoel, Camarotti, Henriqueta, Castro, Maria Julia, Dehaut, François, Dumais, Claude, Gauthier,
+    Louise, Gurd, Jennifer, Leitão, Orlando, Maciel, Jayme, Machado, Sergio, Melaragno, Roberto, Oliveira,
+    Leda Maria, Paciornik, Jaime, Sanvito, Wilson, Da Silva, Ermelinda Santos, Silifrandi, Maria, "
   journal: Brain and Cognition
   sources:
   - search: S016
@@ -340164,10 +340631,10 @@ candidates:
     Imaging Cohort
   year: 2022
   first_author: Van
-  authors: "Van Belle, E., Debry, N., Vincent, F., Kuchcinski, G., Cordonnier, C., Rauch, A., Robin, E.,\
-    \ Lassalle, F., Pontana, F., Delhaye, C., Schurtz, G., Jeanpierre, E., Rousse, N., Casari, C., Spillemaeker,\
-    \ H., Porouchani, S., Pamart, T., Denimal, T., Neiger, X., Verdier, B., Puy, L., Cosenza, A., Juthier,\
-    \ F., Richardson, M., Bretzner, M., Dallongeville, J., Labreuche, J., Mazighi, M., Dupont-Prado, A., "
+  authors: "Van Belle, E., Debry, N., Vincent, F., Kuchcinski, G., Cordonnier, C., Rauch, A., Robin, E.,
+    Lassalle, F., Pontana, F., Delhaye, C., Schurtz, G., Jeanpierre, E., Rousse, N., Casari, C., Spillemaeker,
+    H., Porouchani, S., Pamart, T., Denimal, T., Neiger, X., Verdier, B., Puy, L., Cosenza, A., Juthier,
+    F., Richardson, M., Bretzner, M., Dallongeville, J., Labreuche, J., Mazighi, M., Dupont-Prado, A., "
   journal: Circulation
   doc_type: journal
   doc_type_raw: JOUR/Article

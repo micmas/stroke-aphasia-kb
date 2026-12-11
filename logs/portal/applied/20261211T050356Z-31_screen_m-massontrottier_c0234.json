@@ -1,0 +1,17 @@
+{
+ "kind": "screen",
+ "id": "C0234",
+ "stage": "title_abstract",
+ "decision": "exclude",
+ "reason": "not_stroke",
+ "note": "",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-11T05:03:56.026Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "C0234: title_abstract exclude not_stroke by michele",
+  "at": "2026-12-11T05:29:18+00:00"
+ }
+}
