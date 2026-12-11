@@ -332,11 +332,32 @@ def test_exponent_fragments_never_reach_verified_agreement(token, claimed):
     assert out['model_opinion']['agree'] == 0
 
 
+def test_malformed_claim_numeric_text_never_reaches_ready_or_agreement():
+    from review_numeric_evidence import validate
+    quote = 'In 36 participants, the secondary check was performed.'
+    fm = entry()
+    fm['findings'][0]['claim'] = 'The association was 1e-3e-2 in 999 participants.'
+    fm['findings'][0]['sample'] = {'n': 36}
+    parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
+        finding_id='f1', field='sample.n', claim_number='36', source_number='36',
+        matches=True, page=1, source_quote=quote)]}
+    problems = validate(parsed, fm, '=== PAGE 1 ===\n' + quote)
+    assert any(p['code'] == 'numeric_claim_malformed' for p in problems)
+    vote = {'parsed': parsed, 'numeric_problems': problems, 'problems': [p['detail'] for p in problems]}
+    run = {'draft_sha256': 'current', 'llm_review': {
+        'independent': True, 'model': 'reviewer:1', 'vote_reviews': [vote]}}
+    out = classify(fm, report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] == 'hold_infra' and not out['verified']
+    assert out['model_opinion']['agree'] == 0
+    assert any(b['code'] == 'numeric_claim_malformed' for b in out['blockers'])
+
+
 @pytest.mark.parametrize('token,claimed', [
     ('1e-3e-2', '-2'), ('1e -x-3', '-3'), ('−4.5 e −1', '-1'),
     ('1e-', '36'), ('1e--3', '36'), ('1e-3 e-2', '36'), ('4.x5e-1', '4'),
     ('1 ex-3', '-3'), ('1 ex-3', '36'), ('1 ex + .3', '.3'),
     ('1 Ex − 3', '-3'), ('1 e_x-3', '-3'),
+    ('1 ex x-3', '-3'), ('1 ex x -3', '-3'),
 ])
 def test_scientific_damage_is_a_whole_evidence_hold(token, claimed):
     from review_numeric_evidence import validate
@@ -353,3 +374,23 @@ def test_scientific_damage_is_a_whole_evidence_hold(token, claimed):
     out = classify(fm, report={'runs': [run]}, draft_sha256='current')
     assert out['state'] != 'ready_0'
     assert out['model_opinion']['agree'] == 0
+
+
+def test_malformed_claim_numeric_text_never_reaches_ready_or_agreement():
+    from review_numeric_evidence import validate
+    quote = 'In 36 participants, the secondary check was performed.'
+    fm = entry()
+    fm['findings'][0]['claim'] = 'The association was 1e-3e-2 in 999 participants.'
+    fm['findings'][0]['sample'] = {'n': 36}
+    parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
+        finding_id='f1', field='sample.n', claim_number='36', source_number='36',
+        matches=True, page=1, source_quote=quote)]}
+    problems = validate(parsed, fm, '=== PAGE 1 ===\n' + quote)
+    assert any(p['code'] == 'numeric_claim_malformed' for p in problems)
+    vote = {'parsed': parsed, 'numeric_problems': problems, 'problems': [p['detail'] for p in problems]}
+    run = {'draft_sha256': 'current', 'llm_review': {
+        'independent': True, 'model': 'reviewer:1', 'vote_reviews': [vote]}}
+    out = classify(fm, report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] == 'hold_infra' and not out['verified']
+    assert out['model_opinion']['agree'] == 0
+    assert any(b['code'] == 'numeric_claim_malformed' for b in out['blockers'])

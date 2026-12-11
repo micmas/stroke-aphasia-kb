@@ -182,3 +182,68 @@ def test_long_e_prefixed_prose_does_not_require_combinatorial_backtracking():
     from review_numeric_evidence import scientific_text
     assert not scientific_text('3 e' + 'x' * 2000 + ' words')[1]
     assert scientific_text('3 e' + 'x' * 2000 + ' -3')[1]
+    assert not scientific_text('3 e' + 'x ' * 1000 + 'words')[1]
+    assert scientific_text('3 e' + 'x ' * 1000 + '-3')[1]
+
+
+def test_whitespace_split_contaminated_exponents_are_quarantined_end_to_end():
+    from review_numeric_evidence import numbers, scientific_text
+    for token in ['1 ex x-3', '1 ex x -3', '1 ex x - .3', '1 ex a b -3', '1xe x-3', '1xe.5']:
+        assert scientific_text(token)[1], token
+        assert numbers(token) == set(), token
+    for quote in [
+        'The reported association was 1 ex x-3 in the final model.',
+        'The reported association was 1 ex x -3 in the final model.',
+    ]:
+        fm = {'findings': [{'id': 'f1', 'citation': '@Paper', 'statistics': {'r': '-3'}}]}
+        row = dict(
+            finding_id='f1', field='statistics.r', claim_number='-3',
+            source_number='-3', matches=True, page=1, source_quote=quote,
+        )
+        problems = validate({'overall_verdict': 'approve', 'numeric_evidence': [row]}, fm, '=== PAGE 1 ===\n' + quote)
+        assert problems and problems[0]['code'] == 'numeric_text_layer_damaged'
+
+
+def test_hyphenated_words_and_identifiers_keep_numeric_obligations():
+    from decimal import Decimal
+    from review_numeric_evidence import malformed_fields, numbers, scientific_text
+    for text, expected in [
+        ('the 3-week training period', {Decimal(3)}),
+        ('1-syllable words compared to 3-syllable words', {Decimal(1), Decimal(3)}),
+        ('In a 4-predictor model', {Decimal(4)}),
+        ('in Val66Met carriers', set()),
+        ('T1-weighted tissue concentration', set()),
+        ('LRSEx2/Ex1 was significantly higher', set()),
+    ]:
+        assert not scientific_text(text)[1], text
+        assert numbers(text) == expected, text
+        fm = {'findings': [{'id': 'f1', 'citation': '@Paper', 'claim': text}]}
+        assert malformed_fields(fm) == [], text
+        assert len(requirements(fm)) == len(expected), text
+
+
+def test_malformed_claim_text_emits_explicit_problem_instead_of_dropping_checks():
+    from review_numeric_evidence import malformed_fields
+    claim = 'The association was 1e-3e-2 in 999 participants.'
+    fm = {'findings': [{'id': 'f1', 'citation': '@Paper', 'claim': claim, 'sample': {'n': 36}}]}
+    quote = 'In 36 participants, the secondary check was performed.'
+    text = '=== PAGE 1 ===\n' + quote
+    assert [r['field'] for r in malformed_fields(fm)] == ['claim']
+    assert [(r['field'], r['claim_number']) for r in requirements(fm)] == [('sample.n', '36')]
+    evidence = [dict(finding_id='f1', field='sample.n', claim_number='36', source_number='36',
+                     matches=True, page=1, source_quote=quote)]
+    problems = validate({'overall_verdict': 'approve', 'numeric_evidence': evidence}, fm, text)
+    assert any(p['code'] == 'numeric_claim_malformed' and p['finding_id'] == 'f1' and p['field'] == 'claim'
+               for p in problems)
+
+    claim_only_fm = {'findings': [{'id': 'f1', 'citation': '@Paper', 'claim': claim}]}
+    assert requirements(claim_only_fm) == []
+    claim_only_problems = validate({'overall_verdict': 'approve', 'numeric_evidence': []}, claim_only_fm, text)
+    assert any(p['code'] == 'numeric_claim_malformed' and p['field'] == 'claim' for p in claim_only_problems)
+
+    bad_stat_fm = {'findings': [{'id': 'f1', 'citation': '@Paper', 'statistics': {'r': '--0.45'}}]}
+    stat_problems = validate({'overall_verdict': 'approve', 'numeric_evidence': []}, bad_stat_fm, text)
+    assert any(p['code'] == 'numeric_claim_malformed' and p['field'] == 'statistics.r' for p in stat_problems)
+
+    for verdict in ('defer', 'reject'):
+        assert validate({'overall_verdict': verdict, 'numeric_evidence': []}, fm, text) == []

@@ -10,6 +10,18 @@ MINUS_SIGNS = DASHES + '−'
 PLUS_SIGNS = '+﹢＋'
 
 
+def _tail_exposes_signed_number(tail):
+    """Detect letter/operator contamination followed by a signed numeric suffix in O(n)."""
+    span = re.match(r'\s*[A-Za-z_.][A-Za-z_.+*/^\s-]*', tail)
+    if not span or not re.match(r'\d', tail[span.end():]):
+        return False
+    head = span.group(0)
+    if head.endswith('.'):
+        head = head[:-1]
+    head = head.rstrip()
+    return bool(head and head[-1] in '+-')
+
+
 def scientific_text(value):
     """Normalize whole scientific expressions, or quarantine the entire text.
 
@@ -31,11 +43,13 @@ def scientific_text(value):
             # A word-looking prefix must not expose a later exponent sign as
             # an independent statistic ("1 ex-3", "1 ex -x-3"). Quarantine
             # suspicious fragments before granting the ordinary-prose exemption.
-            if re.match(r'[A-Za-z_.]+(?:\s*[+*/^-]\s*[A-Za-z_.]*)*\s*[+-]\s*(?:\d|\.\d)', tail):
+            if _tail_exposes_signed_number(tail):
                 return text, True
             continue
         if match['bridge']:
-            return text, True
+            if re.match(r'\s*(?:[+-]|\d|\.\d)', tail) or _tail_exposes_signed_number(tail):
+                return text, True
+            continue
         prefix = text[:match.start()]
         if re.search(r'(?:[\w.]|[\d.]\s+|[\d.][+*/^-]\s*|[+-]\s*[+-]\s*)$', prefix):
             return text, True
@@ -55,12 +69,12 @@ def scientific_text(value):
     return text, False
 
 
-def numbers(value):
+def _scan_numbers(value):
     if isinstance(value, bool) or value is None:
-        return set()
+        return set(), False
     text, damaged = scientific_text(value)
     if damaged:
-        return set()
+        return set(), True
     # Recognize conventional ranges before normalizing signs. A comma/space
     # pair followed by a unary sign stays signed. Mathematical minus is never
     # converted into a range separator.
@@ -79,19 +93,25 @@ def numbers(value):
                r'(?P<magnitude>(?:\d+(?:\.\d+)?|\.\d+))'
                r'(?P<exponent>[eE](?:\s*[+-])*\s*\d*)?')
     result = set()
+    malformed = False
     for match in re.finditer(pattern, text):
         sign = re.sub(r'\s+', '', match['sign'] or '')
         exponent = re.sub(r'\s+', '', match['exponent'] or '')
         before = text[:match.start()]
         after = text[match.end():]
         if len(sign) > 1 or (exponent and not re.fullmatch(r'[eE][+-]?\d+', exponent)):
+            malformed = True
             continue
         if not sign and before and re.search(r'[\w.+-]$', before):
             continue
         if re.match(r'\w|\.\d', after):
             continue
         result.add(Decimal(sign + match['magnitude'] + exponent))
-    return result
+    return result, malformed
+
+
+def numbers(value):
+    return _scan_numbers(value)[0]
 
 
 def source_contains_number(quote, value):
@@ -122,20 +142,39 @@ def source_contains_number(quote, value):
 
 
 
-def requirements(fm):
-    result=[]
-    def add(fid,path,value):
-        if isinstance(value,dict):
-            for key,item in value.items():add(fid,path+'.'+key,item)
-        elif isinstance(value,list):
-            for index,item in enumerate(value):add(fid,path+'.'+str(index),item)
+def _iter_claim_fields(fm):
+    def walk(fid, path, value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                yield from walk(fid, path + '.' + key, item)
+        elif isinstance(value, list):
+            for index, item in enumerate(value):
+                yield from walk(fid, path + '.' + str(index), item)
         else:
-            for number in sorted(numbers(value)):
-                result.append(dict(finding_id=fid,field=path,claim_number=str(number)))
+            yield fid, path, value
     for f in fm.get('findings') or []:
-        for path,value in [('claim',f.get('claim')),('sample.n',(f.get('sample') or {}).get('n')),
-            ('sample.time_post_onset',(f.get('sample') or {}).get('time_post_onset')),('statistics',f.get('statistics'))]:
-            add(f['id'],path,value)
+        for path, value in [
+            ('claim', f.get('claim')),
+            ('sample.n', (f.get('sample') or {}).get('n')),
+            ('sample.time_post_onset', (f.get('sample') or {}).get('time_post_onset')),
+            ('statistics', f.get('statistics')),
+        ]:
+            yield from walk(f['id'], path, value)
+
+
+def requirements(fm):
+    result = []
+    for fid, path, value in _iter_claim_fields(fm):
+        for number in sorted(numbers(value)):
+            result.append(dict(finding_id=fid, field=path, claim_number=str(number)))
+    return result
+
+
+def malformed_fields(fm):
+    result = []
+    for fid, path, value in _iter_claim_fields(fm):
+        if _scan_numbers(value)[1]:
+            result.append(dict(finding_id=fid, field=path, value=value))
     return result
 
 
@@ -158,16 +197,27 @@ def glyph_number(quote, value, field):
 
 
 def validate(parsed,fm,paper_text):
-    expected={(r['finding_id'],r['field'],Decimal(r['claim_number'])) for r in requirements(fm)}
-    if not expected:return []
     if not isinstance(parsed,dict) or parsed.get('overall_verdict')!='approve':return []
+    problems=[dict(
+        code='numeric_claim_malformed',
+        detail=f"malformed or ambiguous numeric text in draft field {row['field']}; cannot verify numeric obligations automatically",
+        finding_id=row['finding_id'],
+        field=row['field'],
+        claim_number=None,
+        page=None,
+        source_quote=None,
+    ) for row in malformed_fields(fm)]
+    expected={(r['finding_id'],r['field'],Decimal(r['claim_number'])) for r in requirements(fm)}
+    if not expected:return problems
     evidence=parsed.get('numeric_evidence')
-    if not isinstance(evidence,list):return [dict(code='numeric_evidence_missing', detail='numeric source evidence missing', finding_id=None, field=None, claim_number=None, page=None)]
+    if not isinstance(evidence,list):
+        problems.append(dict(code='numeric_evidence_missing', detail='numeric source evidence missing', finding_id=None, field=None, claim_number=None, page=None))
+        return problems
     papers={}
     chunks=re.split(r'######## PAPER (\S+) ########',paper_text)
     for i in range(1,len(chunks),2):papers[chunks[i]]=chunks[i+1]
     findings={f['id']:f for f in fm.get('findings') or []}
-    seen=set();problems=[]
+    seen=set()
     item = {}
     def problem(detail, code='numeric_evidence_invalid'):
         row = item if isinstance(item, dict) else {}
