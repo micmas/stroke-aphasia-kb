@@ -1058,13 +1058,13 @@
       "database": "web_of_science",
       "platform": "web_of_science",
       "strategy": "all_questions",
-      "name": "Stroke KB Aphasia questions v6",
+      "name": "Stroke KB Aphasia questions v7",
       "delivery": [
         "email"
       ],
-      "set_up": null,
+      "set_up": "2026-12-11",
       "expires": null,
-      "status": "draft"
+      "status": "active"
     },
     {
       "id": "aphasia-embase",
@@ -1072,13 +1072,13 @@
       "database": "embase",
       "platform": "embase",
       "strategy": "all_questions",
-      "name": "Stroke KB Aphasia questions v6",
+      "name": "Stroke KB Aphasia questions v7",
       "delivery": [
         "email"
       ],
-      "set_up": null,
+      "set_up": "2026-12-11",
       "expires": null,
-      "status": "draft"
+      "status": "active"
     },
     {
       "id": "aphasia-cinahl",
@@ -1086,14 +1086,14 @@
       "database": "cinahl",
       "platform": "ebscohost",
       "strategy": "all_questions",
-      "name": "Stroke KB Aphasia questions v6 - CINAHL",
+      "name": "Stroke KB Aphasia questions v7 - CINAHL",
       "delivery": [
         "email",
         "rss"
       ],
-      "set_up": null,
-      "expires": null,
-      "status": "draft"
+      "set_up": "2026-12-11",
+      "expires": "2027-12-11",
+      "status": "active"
     },
     {
       "id": "dysphagia-scopus",
@@ -1383,8 +1383,8 @@
     ],
     "chapters": {
       "aphasia": {
-        "complete": false,
-        "searched": 3,
+        "complete": true,
+        "searched": 6,
         "required": 6,
         "databases": [
           {
@@ -1453,58 +1453,45 @@
           },
           {
             "database": "embase",
-            "searched": false,
+            "searched": true,
             "searches": [
               {
                 "strategy": "all_questions",
-                "state": "draft",
+                "state": "active",
                 "alert_id": "aphasia-embase",
-                "expires": null
+                "expires": null,
+                "received": false
               }
             ]
           },
           {
             "database": "cinahl",
-            "searched": false,
+            "searched": true,
             "searches": [
               {
                 "strategy": "all_questions",
-                "state": "draft",
+                "state": "active",
                 "alert_id": "aphasia-cinahl",
-                "expires": null
+                "expires": "2027-12-11",
+                "received": false
               }
             ]
           },
           {
             "database": "web_of_science",
-            "searched": false,
+            "searched": true,
             "searches": [
               {
                 "strategy": "all_questions",
-                "state": "draft",
+                "state": "active",
                 "alert_id": "aphasia-web-of-science",
-                "expires": null
+                "expires": null,
+                "received": false
               }
             ]
           }
         ],
-        "gaps": [
-          {
-            "database": "embase",
-            "strategy": "all_questions",
-            "state": "draft"
-          },
-          {
-            "database": "cinahl",
-            "strategy": "all_questions",
-            "state": "draft"
-          },
-          {
-            "database": "web_of_science",
-            "strategy": "all_questions",
-            "state": "draft"
-          }
-        ],
+        "gaps": [],
         "unconfirmed": [
           {
             "database": "scopus",
@@ -1515,6 +1502,21 @@
             "database": "psycinfo",
             "strategy": "all_questions",
             "alert_id": "aphasia-psycinfo"
+          },
+          {
+            "database": "embase",
+            "strategy": "all_questions",
+            "alert_id": "aphasia-embase"
+          },
+          {
+            "database": "cinahl",
+            "strategy": "all_questions",
+            "alert_id": "aphasia-cinahl"
+          },
+          {
+            "database": "web_of_science",
+            "strategy": "all_questions",
+            "alert_id": "aphasia-web-of-science"
           }
         ],
         "additional": []

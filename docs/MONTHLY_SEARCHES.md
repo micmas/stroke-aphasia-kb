@@ -52,13 +52,14 @@ Current state (11 December 2026):
 
 | Chapter | Core databases searched | Gaps |
 | --- | --- | --- |
-| Aphasia | 3 of 6: PubMed, Scopus, APA PsycINFO | Embase, CINAHL, Web of Science are draft translations (see below) |
+| Aphasia | 6 of 6 configured for ongoing surveillance | Three v7 historical baseline imports remain outstanding |
 | Dysphagia | 6 of 6 | none |
 | Practice | 6 of 6 | none |
 
-Of the 19 active saved alerts, the published delivery history does not yet show a
-delivery from any. Their set-up stays unconfirmed until each has delivered once;
-`coverage` lists them as *awaiting first alert*.
+All 22 saved alerts have direct vendor delivery configured to the private KB inbox.
+The first real record delivery remains unconfirmed for alerts without published
+delivery evidence; `coverage` lists these as *awaiting first alert*. Six configured
+databases means ongoing surveillance, not six complete historical imports.
 
 `tests/test_monthly_alerts.py` pins this state. A new gap, a removed entry, a
 second entry for one search, or a draft promoted without the steps below fails
@@ -129,9 +130,11 @@ Alert emails reach the pipeline through Cloudflare Email Routing:
    cd portal/mailer && npx wrangler secret put ALERT_RCPT
    ```
 
-3. Make the alerts reach that address, either by adding it as a recipient of each
-   saved alert in the database, or by an Outlook rule that redirects the alert
-   emails from the UQ mailbox.
+3. Make the alerts reach that address, by adding it as a recipient of each
+   saved alert in the database. UQ blocks automatic external forwarding
+   (550 5.7.520 AS7550); the Outlook forwarding rule was disabled. Authenticated
+   direct vendor alerts are copied to UQ by the Worker. A successful manual
+   forward does not verify that an automatic Outlook rule can run.
 
 The Worker (`portal/mailer/inbound.js`) rejects mail for any other recipient and
 mail over 10 MiB. It stores the raw message and a small envelope in the private
@@ -423,63 +426,32 @@ again on the next poll instead of being recorded as "no candidates".
 The Mac must be awake, signed in to GitHub, and able to reach Ollama; GitHub
 discovery, portal delivery, coverage and email do not depend on the Mac.
 
-## Draft Aphasia translations (pending protocol v7)
+## Aphasia protocol v7 alerts
 
-The locked Aphasia protocol (v6, `screening/strategies.yaml`) has strings for
-PubMed, Scopus and APA PsycINFO only. The registry holds draft translations of the
-combined question search for the three other core databases. These are the three
-gaps in Aphasia's core coverage:
+On 11 December 2026, Embase.com, Web of Science Core Collection and CINAHL
+Complete monthly alerts were saved and their settings reopened for verification.
+The locked v7 strategies contain all eight question translations; expanded
+queries match the registry. Existing PubMed, Scopus and PsycINFO queries are unchanged.
+Embase includes Emtree headings; CINAHL includes subject headings. Database
+benchmark limitations and agent provenance are recorded in `docs/SCREENING.md`.
 
-| Registry id | Database | Derived from |
-| --- | --- | --- |
-| `aphasia-web-of-science` | Web of Science Core Collection | Scopus string; `TITLE-ABS-KEY` → `TS=`, `DOCTYPE(re)` → `DT=(Review)` |
-| `aphasia-embase` | Embase.com | Scopus string; `:ti,ab,kw` fields, `[review]/lim`; no Emtree headings yet |
-| `aphasia-cinahl` | CINAHL (EBSCOhost) | Scopus string; `TI`/`AB` fields; publication-type limiter unverified; no CINAHL headings yet |
+All three deliver directly to the private KB inbox; UQ receives the Worker copy.
+Embase runs on day 1 with RIS attachments, all available content and a 500-record
+maximum. An attachment at that cap is treated as partial: a full export is needed,
+even when the email supplies no total. CINAHL runs monthly, expires on
+11 December 2027, and has its RSS URL stored only in the private feed registry.
+First actual publication delivery is still unverified.
 
-These are mechanical translations of the locked Scopus string: the same eight
-question searches, the same terms (a test compares the term sets), different
-field syntax. They are **not part of the protocol**, have not been run, have no
-saved alert, and are not imported even if an alert with that name arrives. The
-exact strings are the `query` values of those registry entries.
+**Historical baseline imports remain outstanding** for these three new sources.
+Saved alerts cover future updates; they do not import all pre-existing results.
+The all-year query hit counts (11,968 WoS; 29,641 Embase; 3,943 CINAHL) are not
+new-paper counts or evidence that these records entered screening. Complete
+exports need deduplication against the existing KB and a documented import.
+The 2000-onward eligibility window is applied during import; unknown years stay
+for screening rather than being silently discarded.
 
-### What is still needed for each draft
-
-None of this can be done from the repository; it needs a signed-in session in
-each database.
-
-1. **Run the string once in the database** and record the hit count, date,
-   platform and any syntax warning. Points to check:
-   - Web of Science: Core Collection, Advanced Search. Confirm `DT=(Review)` is
-     accepted and that quoted phrases with a wildcard (`"naming impairment*"`)
-     run as phrases. Record the indexes and years of the subscription.
-   - Embase.com (not Ovid): confirm `[review]/lim`, the `:ti,ab,kw` field list
-     and quoted phrases with a wildcard. Decide whether to add Emtree headings
-     (aphasia, cerebrovascular accident, the imaging headings); the Practice
-     Embase strings use `'aphasia'/exp`, this draft does not.
-   - CINAHL: confirm the three `PT` values (`Review`, `Systematic Review`,
-     `Meta Analysis`) exist as written in the subscribed edition. Decide whether
-     to add CINAHL headings (`MH "Aphasia+"`, stroke headings).
-2. **Benchmark** the result against the Aphasia benchmark set, as for the v6
-   strings (docs/SCREENING.md).
-3. **Amend the protocol to v7**: add the validated `embase`, `cinahl` and
-   `web_of_science` strings to every question strategy in
-   `screening/strategies.yaml`, bump `version`, record the amendment, commit.
-   The combined `all_questions` search for a database exists only when every
-   question strategy has a string for it.
-4. **Create the saved alert** in the database under the registry `name`, with
-   email delivery to the alert address (and, for CINAHL, note the RSS feed
-   address in the private feed list under `aphasia-cinahl`). Publication years:
-   no upper limit. A lower limit of 2000 may be set in the database; records
-   before 2000 are set aside on import either way.
-5. **Update the registry entry**: `query` (and `query_sha256`) to the amended
-   string, `status: active`, `set_up`, `expires` (EBSCOhost), and remove
-   `translated_from`. Then update the two tests that pin the drafts
-   (`KNOWN_GAPS` and `test_aphasia_translations_stay_drafts_until_the_protocol_is_amended`)
-   and run `python scripts/monthly_alerts.py coverage --publish`.
-
-A historical catch-up search in each new database (2000 to the alert's set-up
-date) is a separate import with `screen.py import`; a saved alert only brings
-records added after it was created.
+Future draft searches remain fail-closed until syntax/benchmark checking,
+a documented protocol amendment, saved-alert verification and registry activation.
 
 ## Subscription databases: access and vendor guidance
 
