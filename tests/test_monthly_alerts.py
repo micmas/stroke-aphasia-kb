@@ -1116,6 +1116,54 @@ def test_result_alerts_are_never_taken_for_vendor_notices(tmp_path):
     assert [bool(i.get('administrative')) for i in summary['items']] == [False, False, True]
 
 
+def test_review_regressions_notices_wrappers_and_archive_order(tmp_path, monkeypatch):
+    def notice(sender, subject, body, attachments=()):
+        message = A.read_message(make_email(sender, subject, body, attachments=attachments))
+        return A.administrative_notice(message, A.platform_of(message['sender'], subject + '\n' + body))
+
+    # Scopus zero-hit with expiry footer -> NOT administrative.
+    scopus_sender = 'Scopus <alerts@scopus.com>'
+    scopus_zero = 'Your search alert "Stroke KB Practice q1".\nFound 0\n\nManage your alert before your account will expire.'
+    assert notice(scopus_sender, 'Scopus alert', scopus_zero) == ''
+
+    # Embase unnumbered result with creation footer -> NOT administrative.
+    embase_sender = 'Embase <embase-alerts@elsevier.com>'
+    embase_res = 'Your Embase email alert "Stroke KB Practice q2": 12 results.\n\nA stroke communication paper\nSmith J\nAphasiology 2026\n\nManage your alert: your account has been created.'
+    assert notice(embase_sender, 'Embase alert', embase_res) == ''
+
+    # Scopus "was successfully created" with an inline PNG logo -> archived as creation notification.
+    scopus_created = 'Your search alert "Stroke KB Dysphagia pilot v0.2" was successfully created.'
+    assert notice(scopus_sender, 'Scopus alert', scopus_created, attachments=[('logo.png', b'\x89PNG\r\n')]) == 'vendor alert creation notification'
+
+    # Outer forwarded .eml with sibling .ris attachment -> .ris preserved and vetoes administrative notice.
+    inner = EmailMessage()
+    inner['From'], inner['To'], inner['Subject'] = EBSCO_SENDER, 'u@uq.edu.au', 'EBSCO search alert creation notification'
+    inner.set_content('A search alert has been created for Stroke KB Practice q2 - CINAHL.')
+    wrapper = EmailMessage()
+    wrapper['From'], wrapper['To'], wrapper['Subject'] = 'researcher@uq.edu.au', 'alerts@example.test', 'Fwd: alert'
+    wrapper.set_content('Forwarding export.')
+    wrapper.add_attachment(inner.as_bytes(), maintype='message', subtype='rfc822', filename='alert.eml')
+    wrapper.add_attachment(b'TY  - JOUR\nTI  - Aphasia study\nER  - \n', maintype='application', subtype='octet-stream', filename='results.ris')
+    parsed_wrapper = A.read_message(wrapper.as_bytes())
+    assert [name for name, _ in parsed_wrapper['attachments']] == ['results.ris']
+    assert A.administrative_notice(parsed_wrapper, 'ebscohost') == ''
+
+    # Ledger put failure in archive() leaves INBOX objects intact.
+    store = Store()
+    inbox_id = store.deliver(make_email(WOS_SENDER, 'Web of Science Alert - confirming your subscription!',
+                                        'Greetings! You have been subscribed to an alert named "Stroke KB Practice q1".', message_id='<keep@clarivate.test>'))
+    run_collect(tmp_path, store)
+    real_put = store.put
+    def fail_ledger(key, value):
+        if key == A.LEDGER:
+            raise RuntimeError('simulated ledger write failure')
+        return real_put(key, value)
+    monkeypatch.setattr(store, 'put', fail_ledger)
+    with pytest.raises(RuntimeError, match='simulated ledger write failure'):
+        A.archive(tmp_path / 'out', store, run_id='100')
+    assert f'{A.INBOX}{inbox_id}.eml' in store.data and f'{A.INBOX}{inbox_id}.json' in store.data
+
+
 def test_status_reports_storage_without_feed_addresses_or_message_text(tmp_path, capsys, monkeypatch):
     secret = 'https://research.ebsco.com/alerts/feed?token=' + 'k' * 40     # not even shaped like a feed address
     store = Store()
