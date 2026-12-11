@@ -176,3 +176,9 @@ def test_spaced_e_prefixed_words_cannot_hide_signed_numeric_fragments():
         assert numbers(quote) == set(), quote
     for text in ['36 English speakers', '3 examples', '36 e.g. participants']:
         assert not scientific_text(text)[1]
+
+
+def test_long_e_prefixed_prose_does_not_require_combinatorial_backtracking():
+    from review_numeric_evidence import scientific_text
+    assert not scientific_text('3 e' + 'x' * 2000 + ' words')[1]
+    assert scientific_text('3 e' + 'x' * 2000 + ' -3')[1]

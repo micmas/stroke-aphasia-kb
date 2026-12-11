@@ -31,7 +31,7 @@ def scientific_text(value):
             # A word-looking prefix must not expose a later exponent sign as
             # an independent statistic ("1 ex-3", "1 ex -x-3"). Quarantine
             # suspicious fragments before granting the ordinary-prose exemption.
-            if re.match(r'[A-Za-z_.]+(?:\s*[A-Za-z_.+*/^-])*\s*[+-]\s*(?:\d|\.\d)', tail):
+            if re.match(r'[A-Za-z_.]+(?:\s*[+*/^-]\s*[A-Za-z_.]*)*\s*[+-]\s*(?:\d|\.\d)', tail):
                 return text, True
             continue
         if match['bridge']:
