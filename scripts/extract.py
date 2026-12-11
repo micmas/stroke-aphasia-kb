@@ -1294,7 +1294,7 @@ def _fmt_elapsed(seconds: float) -> str:
 # ============================================================
 # Main
 # ============================================================
-def main(argv=None):
+def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--pdf", type=Path, nargs="*", default=[],
@@ -1466,7 +1466,8 @@ def main(argv=None):
           f"{n_fail} failed, {_fmt_elapsed(time.monotonic() - t_batch)} total.")
     if not args.dry_run and n_ok > 0:
         print(f"Review with: cd {kb_root} && python scripts/promote.py --list")
+    return 1 if n_fail else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

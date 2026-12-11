@@ -89,8 +89,29 @@ def fulltexts_to_send(root: Path = ROOT) -> list[dict]:
     return sorted(out, key=lambda x: x["id"])
 
 
+def _resolve_pdf_for(root: Path, paper: dict, warn: bool = False) -> Path | None:
+    """Resolve an existing PDF under root/papers without dereferencing the OneDrive symlink."""
+    papers_dir = root / "papers"
+    key = paper.get("key")
+    if key:
+        try:
+            cand = resolve_paper(papers_dir, f"{str(key).lstrip('@')}.pdf")
+            if cand.is_file():
+                return cand
+        except ValueError as e:
+            if warn:
+                print(f"  ❌ Ambiguous PDF for {key}: {e}")
+            return None
+    pdf_file = paper.get("pdf_file")
+    if isinstance(pdf_file, str) and pdf_file and Path(pdf_file).name == pdf_file:
+        cand = papers_dir / pdf_file
+        if cand.is_file():
+            return cand
+    return None
+
+
 def ready(root: Path = ROOT) -> list[dict]:
-    """Included papers with no drafts yet: [{id, key, title, year, doi, pdf}], where pdf is
+    """Included papers with no drafts yet: [{id, key, title, year, doi, pdf, pdf_file}], where pdf is
     'yes' (in papers/), 'no' (papers/ checked, not there), 'synced' (the maintainer has it,
     per portal/papers.json), 'uploaded' (uploaded in the portal, not fetched yet) or 'missing'
     (nobody has it: upload it in the portal)."""
@@ -106,8 +127,7 @@ def ready(root: Path = ROOT) -> list[dict]:
             continue
         key = r.get("key")
         if local:
-            have = bool((key and resolve_paper(papers, f"{str(key).lstrip('@')}.pdf").exists())
-                        or (r.get("pdf_file") and (papers / str(r["pdf_file"])).exists()))
+            have = _resolve_pdf_for(root, {"key": key, "pdf_file": r.get("pdf_file")}) is not None
             pdf = "yes" if have else ("uploaded" if {r["id"], key} & uploads else "no")
         elif (key and key in keys) or any(f.startswith(f"{r['id']}_") for f in files) or r.get("pdf_file") in files:
             pdf = "synced"
@@ -116,7 +136,8 @@ def ready(root: Path = ROOT) -> list[dict]:
         else:
             pdf = "missing"
         out.append({"id": r["id"], "key": key, "title": r.get("title") or "", "year": r.get("year") or "",
-                    "doi": S.norm_doi(r.get("doi")) if r.get("doi") else None, "pdf": pdf})
+                    "doi": S.norm_doi(r.get("doi")) if r.get("doi") else None, "pdf": pdf,
+                    "pdf_file": r.get("pdf_file")})
     return sorted(out, key=lambda x: x["id"])
 
 
@@ -208,7 +229,12 @@ def execute(only: list[str] | None, limit: int | None, commit: bool, push: bool)
     done, failed = [], []
     for i, p in enumerate(todo, 1):
         print(f"\n[{i}/{len(todo)}] {p['key']} — {p['title'][:80]}", flush=True)
-        rc = _run(py, "scripts/extract.py", "--pdf", f"papers/{str(p['key']).lstrip('@')}.pdf")
+        pdf_path = _resolve_pdf_for(ROOT, p, warn=True)
+        if pdf_path is None:
+            print(f"  ❌ PDF not found for {p['key']}")
+            failed.append(p)
+            continue
+        rc = _run(py, "scripts/extract.py", "--pdf", f"papers/{pdf_path.name}", "--citation", str(p["key"]))
         (failed if rc else done).append(p)
     # always: it also sends the PDFs of papers awaiting full-text screening to the portal
     if _run(py, "scripts/publish_portal.py", "--sync"):
@@ -216,8 +242,11 @@ def execute(only: list[str] | None, limit: int | None, commit: bool, push: bool)
     print(f"\nExtracted {len(done)}" + (f"; failed {len(failed)}: {', '.join(str(p['key']) for p in failed)}" if failed else ""))
     if not commit:
         return 1 if failed else 0
-    msg = f"Extracted {len(done)} included paper{'s' if len(done) != 1 else ''}" + (
-        f": {', '.join(str(p['key']).lstrip('@') for p in done)}" if done else "")
+    if done:
+        msg = (f"Extracted {len(done)} included paper{'s' if len(done) != 1 else ''}: "
+               f"{', '.join(str(p['key']).lstrip('@') for p in done)}")
+    else:
+        msg = "Sync portal PDFs and screening metadata"
     paths = [x for x in COMMIT_PATHS if (ROOT / x).exists()]
     if subprocess.run(["git", "add", "--", *paths], cwd=ROOT).returncode:
         return 1
