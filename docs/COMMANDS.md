@@ -24,6 +24,16 @@ Use `COMMAND --help` for its full options. `validate` also exposes the KB query
 options described by its help. Run outputs are separate from `drafts/`: neither
 extraction nor reconciliation approves or publishes findings.
 
+## One-command Aphasia batch
+
+Run `./extract-aphasia.command` for new, locally included and registered papers
+only. Existing extraction artifacts and attempts are skipped with an audit trail.
+`--preview` reports the selection without models; `--limit 3` caps new papers.
+See [Aphasia batches](APHASIA_BATCH.md) for history detection and recovery limits.
+
+Participation has an [initial extraction prototype](PARTICIPATION_EXTRACTION.md)
+with `prepare-participation.command`; its real-paper pilot is still pending.
+
 ## One-command Dysphagia batch
 
 Run `./review-dysphagia.command` to review the latest existing Dysphagia batch

@@ -40,6 +40,14 @@ The launcher manages the folders and stages; an existing batch should finish fir
 For a batch extracted separately, run `./review-dysphagia.command` after extraction
 finishes. It finds the latest batch and prepares its provisional review packets.
 
+For **new Aphasia papers only**, run `./extract-aphasia.command`; it skips existing
+extractions, drafts and unfinished attempts. Use `--preview` for the selection
+report. See [Aphasia new-paper batches](docs/APHASIA_BATCH.md).
+
+[Participation extraction](docs/PARTICIPATION_EXTRACTION.md) is a separate pilot
+adaptation for the Practice/lived-experience collection, including qualitative
+evidence. It still requires a real-paper pilot before general batch use.
+
 ## Collect and sync PDFs
 
 Run `./collect-pdfs.command` to collect licensed open-access PDFs for Aphasia,

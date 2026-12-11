@@ -4,7 +4,7 @@ import hashlib
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS={'aphasia','dysphagia'}
+CHAPTERS={'aphasia','dysphagia','participation'}
 FIELDS=('assessment_method','construct','scale_version','metric','threshold','score_polarity',
         'unit_of_analysis','aggregation','denominator','bolus_volume','bolus_consistency',
         'iddsi_level','delivery','trial_count','posture_maneuver','cueing','acquisition',
@@ -13,18 +13,19 @@ FIELDS=('assessment_method','construct','scale_version','metric','threshold','sc
 def rules(chapter='aphasia'):
     if chapter not in CHAPTERS: raise ValueError('Unknown extraction chapter')
     if chapter=='aphasia': return ''
-    return (ROOT/'docs/extraction/dysphagia.md').read_text().split('## References')[0]
+    return (ROOT/'docs/extraction'/f'{chapter}.md').read_text().split('## References')[0]
 
 def identity(chapter):
-    return {'chapter':chapter,'chapter_profile':'dysphagia-v2' if chapter=='dysphagia' else 'aphasia-existing',
+    return {'chapter':chapter,'chapter_profile':{'dysphagia':'dysphagia-v2', 'participation':'participation-pilot-v1'}.get(chapter, 'aphasia-existing'),
             'rules_sha256':hashlib.sha256(rules(chapter).encode()).hexdigest()}
 
 def apply_rules(prompt, chapter='aphasia'):
     guidance = rules(chapter)
     if not guidance:
         return prompt
-    prompt = prompt.replace('clinical neuroimaging literature knowledge base', 'post-stroke dysphagia literature knowledge base')
-    prompt = prompt.replace('neuroimaging clinical KB', 'post-stroke dysphagia KB')
+    subject = 'post-stroke participation and lived-experience' if chapter == 'participation' else 'post-stroke dysphagia'
+    prompt = prompt.replace('clinical neuroimaging literature knowledge base', subject + ' literature knowledge base')
+    prompt = prompt.replace('neuroimaging clinical KB', subject + ' KB')
     return prompt + '\n' + guidance
 
 def measurement_schema(ids):

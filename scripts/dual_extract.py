@@ -91,10 +91,10 @@ Queued source is preserved, not evidence that its findings were extracted.
 The current automated kb.py review schema is not compatible; source review is manual.
 '''
     chapter=arms[0]['meta'].get('chapter','aphasia')
-    if chapter=='dysphagia':
+    if chapter in {'dysphagia', 'participation'}:
         from extraction_chapters import rules
         instructions = instructions.replace('The current automated kb.py review schema is not compatible; source review is manual.',
-                                            'Use kb.py review to prepare a Dysphagia source-review aid, then check the original paper manually.')
+                                            f'Use kb.py review to prepare a {chapter.title()} source-review aid, then check the original paper manually.')
         instructions+='\n'+rules(chapter)
     packet={'chapter':chapter,'status':'awaiting_independent_review','approved':False,'arms':arms,
             'source_units':load_json((first/'source-units.json').read_text()),
@@ -118,8 +118,8 @@ The current automated kb.py review schema is not compatible; source review is ma
 def run_pair(pdf, citation, output, models, max_tokens=10000, segment_chars=None, allow_long_paper=False, profile='analyses', chapter='aphasia'):
     from extraction_chapters import rules
     rules(chapter)
-    if chapter == 'dysphagia' and profile != 'relationships':
-        raise ValueError('Dysphagia requires the relationships profile')
+    if chapter in {'dysphagia','participation'} and profile != 'relationships':
+        raise ValueError(f'{chapter.title()} requires the relationships profile')
     if max_tokens <= 0:
         raise ValueError('max_tokens must be positive')
     if profile not in {'analyses', 'relationships'}:
