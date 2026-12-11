@@ -73,11 +73,29 @@
    "object": "pdf/C0306_fulltext.pdf",
    "sha256": "65d9fffaddc13d90da92d8eae3a0153a2eb9df30fb21f6519abce2afa7eab7dc"
   },
+  "C0321": {
+   "bytes": 4457520,
+   "file": "C0321_Kielar2026.pdf",
+   "object": "pdf/C0321_fulltext.pdf",
+   "sha256": "dc012e8a79648a8f4cb59585c6721245291af5860a62d13080af82e6cf5658af"
+  },
+  "C0409": {
+   "bytes": 800330,
+   "file": "C0409_Ren2026.pdf",
+   "object": "pdf/C0409_fulltext.pdf",
+   "sha256": "1a576a4f35a0f9ad3bbaf9c115d0b4e8b5caaeafc951bd983388da81bcfa7b81"
+  },
   "C0432": {
    "bytes": 4608171,
    "file": "C0432_Desjardins2026.pdf",
    "object": "pdf/C0432_fulltext.pdf",
    "sha256": "2c1d28ff533909a20384f77996388de881e8e29e32b050b13703c7875af43b08"
+  },
+  "C0453": {
+   "bytes": 3249236,
+   "file": "C0453_Jacobs2026.pdf",
+   "object": "pdf/C0453_fulltext.pdf",
+   "sha256": "eff31e8432e9e84893dd38d384e62f720a124a4d9e278d9c9f2064dd54ac27c8"
   },
   "C0459": {
    "bytes": 4150534,
@@ -109,11 +127,23 @@
    "object": "pdf/C0780_fulltext.pdf",
    "sha256": "542ac5068971063205e71ce3fe31837632b69db85aab01392152622eaee5e8c6"
   },
+  "C0851": {
+   "bytes": 4960986,
+   "file": "C0851_Han2024.pdf",
+   "object": "pdf/C0851_fulltext.pdf",
+   "sha256": "f6dabef17042b34f086c713a4d102028d35c710559ab238792e79a51d1cbecfa"
+  },
   "C0994": {
    "bytes": 2923875,
    "file": "C0994_Yu2023.pdf",
    "object": "pdf/C0994_fulltext.pdf",
    "sha256": "6dbf400a356a1ad0078d9d36156ad9dbd70fbf223606aaa812f81fd7e2174cd8"
+  },
+  "C10379": {
+   "bytes": 4314207,
+   "file": "C10379_Noh2021.pdf",
+   "object": "pdf/C10379_fulltext.pdf",
+   "sha256": "12c9b29a2669a02c0c94a609a822e1388639acd0279a93a973b87ca8679c8d56"
   },
   "C1104": {
    "bytes": 1999103,
@@ -127,17 +157,65 @@
    "object": "pdf/C1231_fulltext.pdf",
    "sha256": "570fbc62b7fa0a1625963c4cd4bc8916ca2db0115cd1aae08677e2b0e5facb7b"
   },
+  "C1233": {
+   "bytes": 2842117,
+   "file": "C1233_Billot2022.pdf",
+   "object": "pdf/C1233_fulltext.pdf",
+   "sha256": "65073f535e7ebb6c5a53f0b9640e3322f4700f9f38230aa7e295bac38cf43b4f"
+  },
   "C12351": {
    "bytes": 1116378,
    "file": "C12351_Walker2011.pdf",
    "object": "pdf/C12351_fulltext.pdf",
    "sha256": "d95039d49e60c7e416291ea53fddd868225c2b1786b91dcd74f40737a9f8cecc"
   },
+  "C1237": {
+   "bytes": 6338752,
+   "file": "C1237_Zigiotto2022.pdf",
+   "object": "pdf/C1237_fulltext.pdf",
+   "sha256": "7ec90a49c642a9a0b929b355ba125b0f359d3bad57675ac0adfe4e7523825f92"
+  },
   "C12473": {
    "bytes": 865398,
    "file": "C12473_Wilson2011.pdf",
    "object": "pdf/C12473_fulltext.pdf",
    "sha256": "fde000e1fc86d9993dac4c418d93e4566c4c0521ed6bb3c80efba23a81a521ca"
+  },
+  "C12496": {
+   "bytes": 2532438,
+   "file": "C12496_Turken2011.pdf",
+   "object": "pdf/C12496_fulltext.pdf",
+   "sha256": "f79f75dc45d0a3f7277b1c4a7329ba40a57ddb327a1fcac2a820e05e4c00e7f4"
+  },
+  "C1271": {
+   "bytes": 1160197,
+   "file": "C1271_Matchin2022.pdf",
+   "object": "pdf/C1271_fulltext.pdf",
+   "sha256": "3b9a0029b06a0eea59886883de5b14a1d91924c280eb2eb940d038d1d16bed98"
+  },
+  "C13581": {
+   "bytes": 2615515,
+   "file": "C13581_Horne2023.pdf",
+   "object": "pdf/C13581_fulltext.pdf",
+   "sha256": "a8aef0b4dd2ae592732ff161470b846a45ea0d94418ac93904d6fd5aef94dec4"
+  },
+  "C14356": {
+   "bytes": 1456625,
+   "file": "C14356_Meyer2014.pdf",
+   "object": "pdf/C14356_fulltext.pdf",
+   "sha256": "34a6ae22d25463c6462479e38776ee8458fb4cd1a5c92b5873b22b8c621cb120"
+  },
+  "C1454": {
+   "bytes": 7940635,
+   "file": "C1454_Gleichgerrcht2021.pdf",
+   "object": "pdf/C1454_fulltext.pdf",
+   "sha256": "a725e809e076a145859b492457864f1369dd0528efbe0c9f7bdf1defd2f20608"
+  },
+  "C1472": {
+   "bytes": 2296324,
+   "file": "C1472_Chang2021.pdf",
+   "object": "pdf/C1472_fulltext.pdf",
+   "sha256": "da6707cb77ea319a96a948dbec0566af2a19201382b98d01d14bc95d9ef79d16"
   },
   "C1480": {
    "bytes": 8659087,
@@ -151,11 +229,29 @@
    "object": "pdf/C1498_fulltext.pdf",
    "sha256": "03316aefb5179e5d630b2cbe493aa3d0fe140aebe1d37d15de673a91a566787e"
   },
+  "C15551": {
+   "bytes": 895263,
+   "file": "C15551_Philippi2009.pdf",
+   "object": "pdf/C15551_fulltext.pdf",
+   "sha256": "a7928b592d964f8f77051f9a78aa9c72256ec3b43ae14fbf731730843c95760a"
+  },
+  "C1605": {
+   "bytes": 742035,
+   "file": "C1605_Lee2021.pdf",
+   "object": "pdf/C1605_fulltext.pdf",
+   "sha256": "469eb8ea5e56c77335f38d3174536fded3b1f5b4c27de9a76f5aa98ee7e82559"
+  },
   "C16575": {
    "bytes": 3126023,
    "file": "C16575_Thurston2026.pdf",
    "object": "pdf/C16575_fulltext.pdf",
    "sha256": "86eb7eedc3f32fc039330154e0a35491360523286fbf799a14293f92964fe93a"
+  },
+  "C16962": {
+   "bytes": 3242281,
+   "file": "C16962_Kargar2024.pdf",
+   "object": "pdf/C16962_fulltext.pdf",
+   "sha256": "575bcdff5cbb2dd41b5aaa3a38cb22dd64ce49a1c7953e5e0a38387fa28f6b68"
   },
   "C17210": {
    "bytes": 2577737,
@@ -163,17 +259,53 @@
    "object": "pdf/C17210_fulltext.pdf",
    "sha256": "bf421d20332fd719ceffc5c6832c82dbedac25f170f8edcf1563663c8cc0d0b3"
   },
+  "C1726": {
+   "bytes": 827216,
+   "file": "C1726_Zhao2020.pdf",
+   "object": "pdf/C1726_fulltext.pdf",
+   "sha256": "2be50419fd8b8a23474e0a920b3c3acefe951981e20324ac1acf289b8a8a0da7"
+  },
+  "C1763": {
+   "bytes": 1225751,
+   "file": "C1763_Lee2020.pdf",
+   "object": "pdf/C1763_fulltext.pdf",
+   "sha256": "210de3ee4755d82665bd1b5027c9a8e76a81072242001ccf129fca2edc708f2d"
+  },
+  "C1770": {
+   "bytes": 3542484,
+   "file": "C1770_Yao2020.pdf",
+   "object": "pdf/C1770_fulltext.pdf",
+   "sha256": "f4d4966ad32b4d5ab327a54c336a174fea9a05e6f837325be551ac1db66f9af6"
+  },
   "C1802": {
    "bytes": 2891686,
    "file": "C1802_Thye2021.pdf",
    "object": "pdf/C1802_fulltext.pdf",
    "sha256": "ad68c8b2ad667f4743d4ee38abf3d4398ed15769af423e150ab1d1a9d6761109"
   },
+  "C1873": {
+   "bytes": 434054,
+   "file": "C1873_Keser2020.pdf",
+   "object": "pdf/C1873_fulltext.pdf",
+   "sha256": "7955202cfa292972abd1a521035f7ac81e8130507253ae20a10001faf1c97915"
+  },
+  "C2036": {
+   "bytes": 1441559,
+   "file": "C2036_Geller2019.pdf",
+   "object": "pdf/C2036_fulltext.pdf",
+   "sha256": "29aa4b66c0a3958d7404ae49acaa155960d6b7ed27560528f835ce151489b8b3"
+  },
   "C2140": {
    "bytes": 873189,
    "file": "C2140_Xing2018.pdf",
    "object": "pdf/C2140_fulltext.pdf",
    "sha256": "f25fce04666dc022f51c9d2164d19b05e16f5fe93880a5764a534461a0d7fea4"
+  },
+  "C2144": {
+   "bytes": 1208707,
+   "file": "C2144_Tochadse2018.pdf",
+   "object": "pdf/C2144_fulltext.pdf",
+   "sha256": "8341d109b3719dc316b1c8f509f563f102c2d96cf072e4a66e888ede5fec430d"
   },
   "C2183": {
    "bytes": 2873004,
@@ -205,6 +337,72 @@
    "object": "pdf/C22223_fulltext.pdf",
    "sha256": "2ff4924a20fb1db57ab84d972482c37ce1531fd4758fe92bafdc6f13d175a9f7"
   },
+  "C2260": {
+   "bytes": 2933028,
+   "file": "C2260_Griffis2017.pdf",
+   "object": "pdf/C2260_fulltext.pdf",
+   "sha256": "0c7287139dd57b976be99b1c4e04c57d7faa555243d5b25874700f9186e9104a"
+  },
+  "C2313": {
+   "bytes": 445671,
+   "file": "C2313_McKinnon2017.pdf",
+   "object": "pdf/C2313_fulltext.pdf",
+   "sha256": "456ea93a50fe009c30230cee90d0199a27642e2347b5003465e144555f632991"
+  },
+  "C2352": {
+   "bytes": 531403,
+   "file": "C2352_Shahid2017.pdf",
+   "object": "pdf/C2352_fulltext.pdf",
+   "sha256": "2414555509f4577123540e4f44dd78ceef864af7c6cae1e024167657fe42701b"
+  },
+  "C2393": {
+   "bytes": 979981,
+   "file": "C2393_Griffis2017.pdf",
+   "object": "pdf/C2393_fulltext.pdf",
+   "sha256": "94274136917259fa3f65802cbcf6c81868d3b90f1ee67807b864cfca1da4852d"
+  },
+  "C2409": {
+   "bytes": 2202883,
+   "file": "C2409_Koyama2016.pdf",
+   "object": "pdf/C2409_fulltext.pdf",
+   "sha256": "901f864834499b7f7770847dd968c6e82bf01cdb5e627e6f3fbe0a68460fe6c6"
+  },
+  "C2861": {
+   "bytes": 1077105,
+   "file": "C2861_Wang2013.pdf",
+   "object": "pdf/C2861_fulltext.pdf",
+   "sha256": "0486d3869263791d8e16a15ac6ac4735d53af05a5392dec5692351d263745570"
+  },
+  "C3115": {
+   "bytes": 582315,
+   "file": "C3115_Magnusdottir2013.pdf",
+   "object": "pdf/C3115_fulltext.pdf",
+   "sha256": "9f613708bf716953821e08549b114048a7d33dd38c3c33826df77201f87f3902"
+  },
+  "C3223": {
+   "bytes": 324390,
+   "file": "C3223_Thothathiri2012.pdf",
+   "object": "pdf/C3223_fulltext.pdf",
+   "sha256": "b9e367dd457d00c7da4a32906a764aa10868a75b6988e2ba8e8c2a4d142c3848"
+  },
+  "C3303": {
+   "bytes": 1164988,
+   "file": "C3303_Tyler2011.pdf",
+   "object": "pdf/C3303_fulltext.pdf",
+   "sha256": "3ea5f5f96cc9d89ea357c1d716ee36c4e5d6db8d4bd6e9fd4db0ca5fa06f77eb"
+  },
+  "C4574": {
+   "bytes": 1805006,
+   "file": "C4574_Sihvonen2026.pdf",
+   "object": "pdf/C4574_fulltext.pdf",
+   "sha256": "786754000f69c5d6e4f66b0447debd7e80776ca58852ac9c38cfb8f4a5664066"
+  },
+  "C4831": {
+   "bytes": 896280,
+   "file": "C4831_Riccardi2022.pdf",
+   "object": "pdf/C4831_fulltext.pdf",
+   "sha256": "45ff5d41eec25e3217675b9c7f0818d157631abc41d76a4777bf30cfa1a950f3"
+  },
   "C5206": {
    "bytes": 587087,
    "file": "C5206_Hope2016.pdf",
@@ -217,11 +415,23 @@
    "object": "pdf/C6024_fulltext.pdf",
    "sha256": "e5b65cdc1d841e00bdfef8e1f1ace7d3fa0d223c2cbb4e3dc361e16d5ae01442"
   },
+  "C7054": {
+   "bytes": 1235814,
+   "file": "C7054_Valinejad2024.pdf",
+   "object": "pdf/C7054_fulltext.pdf",
+   "sha256": "d9a5673f940a67289dbc51a851b411cbd422e050ed4c5a12451dc2c84c96284c"
+  },
   "C7406": {
    "bytes": 1780670,
    "file": "C7406_Riley2021.pdf",
    "object": "pdf/C7406_fulltext.pdf",
    "sha256": "c692b1c38bf63a3cd745f21f7a29fb3c962cfbd79ced781ca245540010642491"
+  },
+  "C8930": {
+   "bytes": 1799137,
+   "file": "C8930_Radusheva2025.pdf",
+   "object": "pdf/C8930_fulltext.pdf",
+   "sha256": "3e7ca475c81259d1262334d708bf73040930481254006b9452f0745c1276e3b8"
   }
  },
  "papers": {
@@ -2025,8 +2235,11 @@
    "@Lo2019",
    "@Weaver2021",
    "@Huygelier2025",
+   "@Kielar2026",
+   "@Ren2026",
    "@Desjardins2026",
    "@Haldin2026",
+   "@Jacobs2026",
    "@Schellekens2026",
    "@Johnson2025",
    "@Fang2025",
@@ -2038,39 +2251,58 @@
    "@Yu2024",
    "@Stockbridge2024",
    "@Casilio2025",
+   "@Han2024",
    "@Ding2023",
    "@Yu2023",
    "@Teghipco2023",
+   "@Noh2021",
    "@Akkad2023",
    "@Sihvonen2023",
    "@Zevgolatakou2022",
    "@Soliman2023",
    "@Tang2022",
+   "@Billot2022",
    "@Walker2011",
+   "@Zigiotto2022",
    "@Wilson2011",
+   "@Turken2011",
    "@Johnson2022",
    "@Yu2022",
+   "@Matchin2022",
    "@Adezati2022",
    "@MartinezMolina2022",
+   "@Horne2023",
+   "@Meyer2014",
+   "@Gleichgerrcht2021",
+   "@Chang2021",
    "@Zhang2021",
    "@Ivanova2021",
    "@Kourtidou2021",
+   "@Philippi2009",
    "@Wilmskoetter2021",
+   "@Lee2021",
    "@Thurston2026",
+   "@Kargar2024",
    "@Valinejad2022",
+   "@Zhao2020",
    "@Lukic2021",
    "@Keser2020",
+   "@Lee2020",
+   "@Yao2020",
    "@BlomSmink2020",
    "@Thye2021",
    "@OsaGarcia2020",
+   "@Keser2020",
    "@Kristinsson2020",
    "@Meier2019",
+   "@Geller2019",
    "@McKinnon2018",
    "@Zavanone2018",
    "@Woollams2018",
    "@Wright2018",
    "@Nouwens2013",
    "@Xing2018",
+   "@Tochadse2018",
    "@Zhang2018",
    "@Gilbert2025",
    "@Willis2025",
@@ -2078,24 +2310,37 @@
    "@Sewell2025",
    "@Halai2018",
    "@Lee2018",
+   "@Griffis2017",
+   "@McKinnon2017",
+   "@Shahid2017",
    "@Xing2017",
    "@Pillay2017",
    "@SkipperKallal2017Functional",
+   "@Griffis2017",
+   "@Koyama2016",
    "@Yang2017",
    "@Basilakos2014",
    "@Han2016",
    "@Rosso2015",
    "@Fridriksson2015",
+   "@Wang2013",
+   "@Magnusdottir2013",
    "@Stahl2011",
    "@Schlaug2010",
+   "@Thothathiri2012",
+   "@Tyler2011",
+   "@Sihvonen2026",
+   "@Riccardi2022",
    "@Sheppard2022",
    "@Hope2016",
    "@Demeyere2024",
    "@Bi2015",
+   "@Valinejad2024",
    "@Brady2022Dosage",
    "@Riley2021",
-   "@Ali2021"
+   "@Ali2021",
+   "@Radusheva2025"
   ]
  },
- "synced": "2026-12-04T15:48"
+ "synced": "2026-12-11T15:19"
 }

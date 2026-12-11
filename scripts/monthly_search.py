@@ -14,6 +14,7 @@ import screening as S
 from monthly_alerts import family_name
 
 ROOT = Path(__file__).resolve().parents[1]
+RECONCILIATION_VERSION = 1
 
 
 def queries():
@@ -64,12 +65,15 @@ def collect(output, state_path, fetch=screen.pubmed_search, specs=None):
             baseline = old is None or old.get('fingerprint') != fingerprint
             seen = set(old['pmids']) if old else set()
             new = ids - seen
+            reconciliation = baseline or old.get('reconciliation_version') != RECONCILIATION_VERSION
+            staged = ids if reconciliation else new
             record.update(status='baseline' if baseline else 'complete', hits=total, retrieved=len(ids),
-                          new_unique=None if baseline else len(new))
-            # A first run or changed query establishes a baseline, not a claim of new publications.
+                          new_unique=None if baseline else len(new), reconciliation=reconciliation,
+                          staged_unique=len(staged), reconciliation_unique=len(staged) if reconciliation else 0)
+            # Delivery matches staged publications against the chapter screening register.
             for row in rows:
                 pmid = identity(row)
-                if baseline or pmid not in new:
+                if pmid not in staged:
                     continue
                 rid = spec['chapter'] + ':' + pmid
                 authors = row.get('authors') or []
@@ -77,7 +81,8 @@ def collect(output, state_path, fetch=screen.pubmed_search, specs=None):
                     first_author=family_name(authors[0]) if isinstance(authors, list) and authors else '',
                     **({'abstract_source': 'pubmed'} if row.get('abstract') else {})))
                 target['sources'].append({'strategy': spec['strategy'], 'fingerprint': fingerprint, 'database': 'pubmed'})
-            state[key] = {'fingerprint': fingerprint, 'pmids': sorted(ids | seen), 'last_success': record['date']}
+            state[key] = {'fingerprint': fingerprint, 'pmids': sorted(ids | seen), 'last_success': record['date'],
+                          'reconciliation_version': RECONCILIATION_VERSION}
         except (Exception, SystemExit) as exc:
             record.update(status='failed', error=str(exc))
         report.append(record)

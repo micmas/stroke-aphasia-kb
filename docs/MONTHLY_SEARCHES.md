@@ -11,6 +11,60 @@ Two sources feed it:
   PsycINFO and MEDLINE on EBSCOhost), which the databases send by email or RSS
   when they have new records. These are collected every day.
 
+## Common core databases
+
+From 11 December 2026 every chapter (Aphasia, Dysphagia, Practice) is searched in
+the same six core databases: **PubMed, Scopus, APA PsycINFO, Embase, CINAHL and
+Web of Science**. The policy is `coverage_policy` in
+`screening/monthly-alerts.json`. It lists the core databases and, per chapter, the
+searches each of them must run (the PubMed question searches, and the combined
+search the saved alerts use).
+
+A core database counts as searched for a chapter only when every one of its
+searches is running:
+
+| Source | Counts as searched | Is a gap |
+| --- | --- | --- |
+| PubMed | the search is configured and its newest run completed | no search defined, newest run failed, no run recorded |
+| Saved alert | registry entry is `active` and not past `expires` | `draft`, `not_set_up`, expired, or no entry |
+
+A gap is never counted as coverage. It is named in three places: the Coverage
+page ("Core databases: INCOMPLETE. 3 of 6 …"), the scope sentence of every
+delivery (`delivery.json`, `summary.txt`, and from there the email), and the
+audit stored as `coverage` in `explorer/monthly-search.json`. A report without an
+audit says so; it is not read as full coverage. An active alert that has not
+delivered anything yet is counted, and reported as unconfirmed.
+
+Databases outside the core are additional sources. They are kept and reported
+with their own status: Cochrane CENTRAL and Cochrane reviews for Dysphagia (not
+set up), MEDLINE on EBSCOhost for Practice (active). An additional source never
+stands in for a core database.
+
+Check coverage at any time:
+
+```sh
+python scripts/monthly_alerts.py coverage            # table of every core search, gaps marked GAP
+python scripts/monthly_alerts.py coverage --strict   # exits 1 while any core database is not searched
+python scripts/monthly_alerts.py coverage --publish  # also refreshes the registry copy and audit on Coverage
+```
+
+Current state (11 December 2026):
+
+| Chapter | Core databases searched | Gaps |
+| --- | --- | --- |
+| Aphasia | 6 of 6 configured for ongoing surveillance | Three v7 historical baseline imports remain outstanding |
+| Dysphagia | 6 of 6 | none |
+| Practice | 6 of 6 | none |
+
+All 22 saved alerts have direct vendor delivery configured to the private KB inbox.
+The first real record delivery remains unconfirmed for alerts without published
+delivery evidence; `coverage` lists these as *awaiting first alert*. Six configured
+databases means ongoing surveillance, not six complete historical imports.
+
+`tests/test_monthly_alerts.py` pins this state. A new gap, a removed entry, a
+second entry for one search, or a draft promoted without the steps below fails
+the tests.
+
 ## Schedule and modes
 
 `monthly-search.yml` runs in one of two modes:
@@ -32,9 +86,12 @@ publication ranges catch late indexing. Pilot/history-verification labels remain
 in each run report. Historical gap searches are targeted supplements, not monthly
 question searches.
 
-The first successful run establishes an identifier baseline. It does not label
-all historical hits as new. A query change establishes a fresh baseline and needs
-an explicit historical catch-up review. Subsequent runs stage newly matching PMIDs.
+The first successful run establishes an identifier baseline and reconciles all
+results against the existing chapter registers. Query changes and older states
+without a reconciliation marker also receive this check. Only records absent from
+the register enter screening; existing decisions are preserved. These additions
+are new to the queue, not necessarily newly published. Subsequent runs stage newly
+matching PMIDs. The reconciliation marker is persisted only after delivery succeeds.
 Cross-strategy matches within a chapter share one record and retain all query
 provenance. Chapter queues stay separate.
 
@@ -53,8 +110,8 @@ the Dysphagia search page), so the registry cannot drift from them.
 | Status | Meaning |
 | --- | --- |
 | `active` | The saved alert exists in the database; its records are imported |
-| `draft` | A translation awaiting validation; never imported |
-| `not_set_up` | No alert exists yet (Dysphagia CENTRAL and Cochrane reviews) |
+| `draft` | A translation awaiting validation; never imported; a coverage gap when the database is core |
+| `not_set_up` | No alert exists yet (Dysphagia CENTRAL and Cochrane reviews); a coverage gap when the database is core |
 
 Coverage shows each alert as *connected*, *awaiting first alert*, *partial — full
 export needed*, *draft* or *not set up*.
@@ -73,9 +130,11 @@ Alert emails reach the pipeline through Cloudflare Email Routing:
    cd portal/mailer && npx wrangler secret put ALERT_RCPT
    ```
 
-3. Make the alerts reach that address, either by adding it as a recipient of each
-   saved alert in the database, or by an Outlook rule that redirects the alert
-   emails from the UQ mailbox.
+3. Make the alerts reach that address, by adding it as a recipient of each
+   saved alert in the database. UQ blocks automatic external forwarding
+   (550 5.7.520 AS7550); the Outlook forwarding rule was disabled. Authenticated
+   direct vendor alerts are copied to UQ by the Worker. A successful manual
+   forward does not verify that an automatic Outlook rule can run.
 
 The Worker (`portal/mailer/inbound.js`) rejects mail for any other recipient and
 mail over 10 MiB. It stores the raw message and a small envelope in the private
@@ -263,7 +322,10 @@ D1 reviewer state is never replaced.
 and a copy of the alert registry without queries. A push with the existing portal
 publication credential rebuilds public coverage and the Aphasia portal. The shared
 Coverage page shows the newest result of every search, so a daily alert run does
-not hide the monthly PubMed run. The first baseline adds no historical backlog.
+not hide the monthly PubMed run. Baseline reconciliation reports how many records
+were checked and how many were missing from the register. Only newly admitted
+records contribute additional baseline-reconciliation counts, avoiding counting
+the full historical result set twice.
 New candidates are not studies included in the review.
 
 Coverage reads the newest result of each alert by its own date. An alert that
@@ -364,23 +426,32 @@ again on the next poll instead of being recorded as "no candidates".
 The Mac must be awake, signed in to GitHub, and able to reach Ollama; GitHub
 discovery, portal delivery, coverage and email do not depend on the Mac.
 
-## Draft Aphasia translations (pending protocol v7)
+## Aphasia protocol v7 alerts
 
-The locked Aphasia protocol (v6, `screening/strategies.yaml`) has strings for
-PubMed, Scopus and APA PsycINFO only. The registry holds draft translations of the
-combined question search for three more databases:
+On 11 December 2026, Embase.com, Web of Science Core Collection and CINAHL
+Complete monthly alerts were saved and their settings reopened for verification.
+The locked v7 strategies contain all eight question translations; expanded
+queries match the registry. Existing PubMed, Scopus and PsycINFO queries are unchanged.
+Embase includes Emtree headings; CINAHL includes subject headings. Database
+benchmark limitations and agent provenance are recorded in `docs/SCREENING.md`.
 
-| Registry id | Database | Derived from |
-| --- | --- | --- |
-| `aphasia-web-of-science` | Web of Science Core Collection | Scopus string; `TITLE-ABS-KEY` → `TS=`, `DOCTYPE(re)` → `DT=(Review)` |
-| `aphasia-embase` | Embase.com | Scopus string; `:ti,ab,kw` fields, `[review]/lim`; no Emtree headings yet |
-| `aphasia-cinahl` | CINAHL (EBSCOhost) | Scopus string; `TI`/`AB` fields; publication-type limiter unverified; no CINAHL headings yet |
+All three deliver directly to the private KB inbox; UQ receives the Worker copy.
+Embase runs on day 1 with RIS attachments, all available content and a 500-record
+maximum. An attachment at that cap is treated as partial: a full export is needed,
+even when the email supplies no total. CINAHL runs monthly, expires on
+11 December 2027, and has its RSS URL stored only in the private feed registry.
+First actual publication delivery is still unverified.
 
-These are mechanical translations. They are **not part of the protocol**, have not
-been run, and are not imported even if an alert with that name arrives. Before use
-each needs benchmark validation in its database, subject headings where the
-database has them, and a v7 protocol amendment that adds the string to
-`screening/strategies.yaml`. Only then is the registry entry set to `active`.
+**Historical baseline imports remain outstanding** for these three new sources.
+Saved alerts cover future updates; they do not import all pre-existing results.
+The all-year query hit counts (11,968 WoS; 29,641 Embase; 3,943 CINAHL) are not
+new-paper counts or evidence that these records entered screening. Complete
+exports need deduplication against the existing KB and a documented import.
+The 2000-onward eligibility window is applied during import; unknown years stay
+for screening rather than being silently discarded.
+
+Future draft searches remain fail-closed until syntax/benchmark checking,
+a documented protocol amendment, saved-alert verification and registry activation.
 
 ## Subscription databases: access and vendor guidance
 

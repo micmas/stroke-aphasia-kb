@@ -937,7 +937,7 @@ def strategy(strategies: dict, sid: str) -> dict:
         out = {"id": ALL_QUESTIONS, "question": "all question families (q1–q5) in one search",
                "buckets": sorted({b for s in qs for b in s.get("buckets") or []}),
                "for": sorted({f for s in qs for f in s.get("for") or []})}
-        for db in ("pubmed", "openalex", "scopus", "psycinfo", "embase", "web_of_science"):
+        for db in ("pubmed", "openalex", "scopus", "psycinfo", "embase", "cinahl", "web_of_science"):
             if qs and all(s.get(db) for s in qs):
                 out[db] = " OR ".join(f"({' '.join(str(s[db]).split())})" for s in qs)
         return out
@@ -953,7 +953,7 @@ def expand_query(strategies: dict, sid: str, db: str) -> str:
     st = strategy(strategies, sid)
     q = st.get(db)
     if not q:
-        dbs = [k for k in ("pubmed", "openalex", "scopus", "embase", "psycinfo", "web_of_science") if st.get(k)]
+        dbs = [k for k in ("pubmed", "openalex", "scopus", "embase", "psycinfo", "cinahl", "web_of_science") if st.get(k)]
         raise KeyError(f"strategy {sid} has no {db} query (it has: {', '.join(dbs) or 'none'})")
     blocks = dict((strategies.get("blocks") or {}).get(db) or {})
     try:

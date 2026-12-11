@@ -1,0 +1,20 @@
+{
+ "citation": null,
+ "name": "1-s2.0-S0911604423000520-main.pdf",
+ "bytes": 3242281,
+ "sha256": "575bcdff5cbb2dd41b5aaa3a38cb22dd64ce49a1c7953e5e0a38387fa28f6b68",
+ "bucket": "stroke-aphasia-kb-uploads",
+ "object": "uploads/C16962_upload.pdf",
+ "replaced": false,
+ "kind": "pdf",
+ "id": "C16962",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-11T04:43:31.232Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "papers/C16962_1-s2.0-S0911604423000520-main.pdf ← stroke-aphasia-kb-uploads/uploads/C16962_upload.pdf (3166 KB) by michele; linked to C16962",
+  "at": "2026-12-11T05:14:58+00:00"
+ }
+}

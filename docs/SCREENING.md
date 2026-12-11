@@ -154,7 +154,8 @@ trial design, response, predictor, synthesis), written once per database
 title + abstract filter, no wildcards) and Scopus (`TITLE-ABS-KEY`).
 `screen.py strategies --show <id> --db <db>` prints the expanded string.
 
-Databases: **PubMed**, **Scopus** and **PsycINFO** for every question
+Databases (amendment v7): **PubMed**, **Scopus**, **PsycINFO**, **Embase**,
+**CINAHL Complete** and **Web of Science Core Collection** for every question
 strategy (much of the aphasia literature, e.g. *Aphasiology*, is not in
 MEDLINE). **OpenAlex** is not searched (amendment v3: PsycINFO, the third
 database, added no benchmark paper beyond PubMed and Scopus; v2 had made
@@ -174,6 +175,30 @@ prognosis, 2000 also marks contemporary stroke care (stroke units,
 thrombolysis). PubMed and OpenAlex runs apply the window as a filter;
 the Scopus string carries it (`PUBYEAR > 1999`). No language filter in
 the search (language is a screening reason).
+
+The three v7 additions preserve the v6 question concepts. Embase uses
+explicit verified Emtree expansions plus title/abstract/keyword terms; CINAHL
+uses verified subject headings plus title/abstract and publication types;
+Web of Science uses Topic fields and the Review document type. These additions
+are saved as monthly alerts without a fixed final publication year. Alert
+imports retain the 2000-onward eligibility window. A saved alert covers future
+updates; it does not constitute a completed historic baseline import.
+
+The 2026-12-11 translation check used the existing DOI benchmark and the
+platforms' available indexing. Retrieval in the recorded indexed benchmark subset was 104/116 for Web of
+Science (89.7%), 99/108 for Embase with Emtree (91.7%; text words alone 95/108),
+and 60/65 for CINAHL with headings (92.3%). These are descriptive per-database
+checks, not a claim that the 95% combined holdout stopping rule has been met.
+The recovered subset includes C0076 despite its v5 exclusion, and separately
+labels four papers unreachable; eligibility labels need reconciliation before
+these percentages can be called in-scope recall. Browser verification was
+performed by Fable and Codex agents under the user’s setup authorization; it is
+not recorded as independent human methodological validation.
+Known misses remain documented in the benchmark; eligibility categories and
+indexing denominators are not interchangeable. All-year result counts were
+11,968, 29,641 and 3,943 respectively. Overlap and eligible additions must be
+measured at import, not inferred from these hit counts.
+
 
 ### 3.2 Locking and amendments
 

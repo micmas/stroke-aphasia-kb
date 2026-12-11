@@ -9,6 +9,7 @@ and manually uploaded RIS/NBIB/CSV exports, and stages their records for
     archive  after delivery was pushed: file the processed messages, update the ledger
     import   upload a complete export for one saved alert (picked up by the next collect)
     release  move a quarantined message back to the inbox after a person checked it
+    coverage audit which core databases each chapter is searched in (--strict, --publish)
 
 Raw messages, feed addresses and licensed abstracts stay in the private bucket. An
 alert that cannot be tied to exactly one active entry of screening/monthly-alerts.json
@@ -342,6 +343,142 @@ def public_registry(alerts):
     """What Coverage shows: no query text, no private addresses (none are stored)."""
     keys = ('id', 'chapter', 'database', 'platform', 'strategy', 'name', 'delivery', 'set_up', 'expires', 'status')
     return [{k: a.get(k) for k in keys} for a in alerts]
+
+
+# Common-core coverage (coverage_policy in the registry): which core databases each chapter is
+# really searched in. Only these states count as searched; every other state is a gap.
+SEARCHED = ('active', 'connected', 'configured')
+DATABASE_NAMES = {'pubmed': 'PubMed', 'scopus': 'Scopus', 'psycinfo': 'APA PsycINFO', 'embase': 'Embase', 'cinahl': 'CINAHL',
+                  'web_of_science': 'Web of Science', 'medline': 'MEDLINE (EBSCOhost)', 'central': 'Cochrane CENTRAL', 'cdsr': 'Cochrane reviews'}
+STATE_WORDS = {'draft': 'draft translation, not validated or saved', 'not_set_up': 'no saved alert', 'missing': 'no search defined',
+               'expired': 'saved alert expired', 'failed': 'last run failed', 'not_run': 'no completed run recorded'}
+
+
+def load_policy(root=ROOT):
+    policy = json.loads((root / REGISTRY).read_text()).get('coverage_policy') or {}
+    for key in ('core_databases', 'pubmed_searches', 'alert_searches'):
+        if not policy.get(key):
+            raise ValueError(f'coverage_policy.{key} is missing from {REGISTRY}')
+    if 'pubmed' not in policy['core_databases'] or set(policy['pubmed_searches']) != set(policy['alert_searches']):
+        raise ValueError('coverage_policy must name PubMed and the same chapters for PubMed and saved alerts')
+    return policy
+
+
+def history_evidence(history):
+    """What the published delivery history proves: ({(chapter, strategy): 'connected' | 'failed'}
+    from the newest PubMed run of each search, {alert ids that have delivered at least once})."""
+    newest, received = {}, set()
+    for run in (history or {}).get('runs') or []:
+        for chapter, part in (run.get('chapters') or {}).items():
+            for row in part.get('searches') or []:
+                if row.get('alert_id'):
+                    if row.get('status') in ('complete', 'partial'):
+                        received.add(row['alert_id'])
+                elif row.get('database') == 'pubmed' and row.get('strategy'):
+                    key = (chapter, row['strategy'])
+                    if key not in newest or str(row.get('date') or '') > str(newest[key].get('date') or ''):
+                        newest[key] = row
+    return {k: 'connected' if r.get('status') in ('complete', 'baseline') else 'failed' for k, r in newest.items()}, received
+
+
+def coverage_audit(alerts, policy, pubmed, received=None, today=None):
+    """Core-database coverage of every chapter, from the registry and the evidence given.
+
+    `pubmed` maps (chapter, strategy) to 'configured', 'connected' or 'failed'; a search that is
+    absent is 'missing'. A saved alert counts only while it is active and unexpired: draft,
+    not_set_up, expired and absent entries are gaps, and so is a core database with two
+    entries for one search (nothing is guessed). `received` (alert ids that have delivered) only
+    separates confirmed alerts from those still awaiting a first delivery; it never fills a gap.
+    Entries outside the core are listed under `additional`, untouched."""
+    today = today or now()[:10]
+    core = list(policy['core_databases'])
+    chapters = {}
+    for chapter in policy['alert_searches']:
+        databases, gaps, unconfirmed = [], [], []
+        for database in core:
+            cells = []
+            if database == 'pubmed':
+                for strategy in policy['pubmed_searches'][chapter]:
+                    cells.append({'strategy': strategy, 'state': pubmed.get((chapter, strategy), 'missing')})
+            else:
+                for strategy in policy['alert_searches'][chapter]:
+                    found = [a for a in alerts if (a['chapter'], a['database'], a['strategy']) == (chapter, database, strategy)]
+                    if len(found) > 1:
+                        raise ValueError(f'Several registry entries for {chapter} / {database} / {strategy}')
+                    if not found:
+                        cells.append({'strategy': strategy, 'state': 'missing'})
+                        continue
+                    alert = found[0]
+                    state = alert['status'] if alert['status'] != 'active' else 'expired' if alert.get('expires') and alert['expires'] < today else 'active'
+                    cell = {'strategy': strategy, 'state': state, 'alert_id': alert['id'], 'expires': alert.get('expires')}
+                    if state == 'active' and received is not None:
+                        cell['received'] = alert['id'] in received
+                        if not cell['received']:
+                            unconfirmed.append({'database': database, 'strategy': strategy, 'alert_id': alert['id']})
+                    cells.append(cell)
+            missing = [c for c in cells if c['state'] not in SEARCHED]
+            gaps.extend({'database': database, 'strategy': c['strategy'], 'state': c['state']} for c in missing)
+            databases.append({'database': database, 'searched': not missing, 'searches': cells})
+        additional = [{'database': a['database'], 'strategy': a['strategy'], 'alert_id': a['id'], 'state': a['status']}
+                      for a in alerts if a['chapter'] == chapter and a['database'] not in core]
+        chapters[chapter] = {'complete': not gaps, 'searched': sum(d['searched'] for d in databases), 'required': len(core),
+                             'databases': databases, 'gaps': gaps, 'unconfirmed': unconfirmed, 'additional': additional}
+    unknown = sorted({a['chapter'] for a in alerts} - set(chapters))
+    if unknown:
+        raise ValueError('Registry chapters without a coverage policy: ' + ', '.join(unknown))
+    return {'applies_from': policy.get('applies_from'), 'checked': today, 'core_databases': core, 'chapters': chapters}
+
+
+def coverage_lines(audit):
+    """The audit in plain sentences, one per chapter that has a gap; used wherever coverage is
+    described (delivery scope, summary, email), so an incomplete core is always named."""
+    names = ', '.join(DATABASE_NAMES.get(d, d) for d in audit['core_databases'])
+    lines = []
+    for chapter, part in audit['chapters'].items():
+        if part['complete']:
+            continue
+        grouped = {}
+        for gap in part['gaps']:
+            grouped.setdefault((gap['database'], gap['state']), []).append(gap['strategy'])
+        listed = '; '.join(f"{DATABASE_NAMES.get(db, db)} ({STATE_WORDS.get(state, state)}"
+                           + (f": {', '.join(found)}" if len(found) < len(next(d for d in part['databases'] if d['database'] == db)['searches']) else '') + ')'
+                           for (db, state), found in grouped.items())
+        lines.append(f"{chapter.capitalize()}: core coverage INCOMPLETE, {part['searched']} of {part['required']} core databases searched. Not searched: {listed}.")
+    if not lines:
+        lines.append(f'All chapters are searched in every core database ({names}).')
+    waiting = sum(len(part['unconfirmed']) for part in audit['chapters'].values())
+    if waiting:
+        lines.append(f'{waiting} saved alerts have not delivered yet, so their set-up is unconfirmed.')
+    return lines
+
+
+def pubmed_configured():
+    """(chapter, strategy) -> 'configured' for every PubMed search the monthly re-query runs."""
+    import monthly_search
+    return {(spec['chapter'], spec['strategy']): 'configured' for spec in monthly_search.queries()}
+
+
+def coverage_report(root=ROOT, publish=False):
+    """(audit, text). The static audit: PubMed searches as configured, overlaid with the newest
+    published run of each, and the saved-alert registry. `publish` refreshes the registry copy
+    and the audit in explorer/monthly-search.json without touching any run."""
+    path = root / 'explorer/monthly-search.json'
+    history = json.loads(path.read_text()) if path.exists() else {'runs': []}
+    alerts, policy = load_registry(root), load_policy(root)
+    ran, received = history_evidence(history)
+    audit = coverage_audit(alerts, policy, {**pubmed_configured(), **ran}, received)
+    rows = []
+    for chapter, part in audit['chapters'].items():
+        rows.append(f"{chapter}: {'complete' if part['complete'] else 'INCOMPLETE'} ({part['searched']}/{part['required']} core databases)")
+        for entry in part['databases']:
+            for cell in entry['searches']:
+                waiting = ' (awaiting first alert)' if cell.get('received') is False else ''
+                rows.append(f"  {'ok ' if cell['state'] in SEARCHED else 'GAP'} {entry['database']:<15} {cell['strategy']:<38} {cell['state']}{waiting}")
+        rows.extend(f"  +   {extra['database']:<15} {extra['strategy']:<38} {extra['state']} (additional source)" for extra in part['additional'])
+    if publish:
+        history['alerts'], history['coverage'] = public_registry(alerts), audit
+        path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + '\n')
+    return audit, '\n'.join(rows + coverage_lines(audit))
 
 
 def platform_of(sender, text):
@@ -844,7 +981,7 @@ def parse_export(raw, name='', fmt=None):
 
 
 def parse_email(platform, message):
-    """Structured attachments are complete and win; else the best reading of the body."""
+    """Prefer structured attachments; a vendor attachment cap does not prove completeness."""
     best = ([], None, True)
     for name, raw in message['attachments']:
         fmt = export_format(name, raw)
@@ -860,7 +997,10 @@ def parse_email(platform, message):
             from_body = result
     if best[0]:
         expected = from_body[1] if from_body[1] is not None else best[1]
-        return best[0], expected, bool(best[2] or (expected and len(best[0]) < expected))
+        capped = platform == 'embase' and len(best[0]) >= 500
+        if capped and from_body[1] is None:
+            expected = None
+        return best[0], expected, bool(capped or best[2] or (expected and len(best[0]) < expected))
     return from_body
 
 
@@ -1424,9 +1564,16 @@ def main(argv=None):
     i = commands.add_parser('import'); i.add_argument('--alert', required=True); i.add_argument('--file', type=Path, required=True)
     i.add_argument('--expected-total', type=int); i.add_argument('--dry-run', action='store_true')
     r = commands.add_parser('release'); r.add_argument('id'); r.add_argument('--alert')
+    v = commands.add_parser('coverage', help='audit common-core database coverage of every chapter')
+    v.add_argument('--strict', action='store_true', help='exit 1 when any core database is not searched')
+    v.add_argument('--publish', action='store_true', help='refresh the registry copy and audit in explorer/monthly-search.json')
     args = parser.parse_args(argv)
     if args.wrangler:
         os.environ['STROKE_KB_WRANGLER'] = args.wrangler
+    if args.command == 'coverage':
+        audit, text = coverage_report(publish=args.publish)
+        print(text)
+        return int(args.strict and not all(part['complete'] for part in audit['chapters'].values()))
     if args.command == 'collect':
         collect(args.output, enrich_seconds=args.enrich_minutes * 60)
     elif args.command == 'archive':
