@@ -15,7 +15,7 @@ def route_conflicts(card, patient_measurement=None):
         if card.get('target_kind') not in {'impairment', 'prognosis'}:
             reasons.append('route_conflict:region_target')
         identifier = card.get('entity_id', '')
-        if re.search(r'^(?:(?:total_|overall_)?lesion_(?:volume|size)|age|sex|gender|time_(?:since|post)_stroke)(?:_|$)', identifier):
+        if re.search(r'^(?:(?:total_|overall_)?lesion_(?:volume|size)|total_lesion|age|sex|gender|time_(?:since|post)(?:_(?:stroke|onset))?|education|handedness|stroke_severity|initial_aphasia)(?:_|$)', identifier):
             reasons.append('route_conflict:global_predictor')
         if patient_measurement == 'non_imaging':
             reasons.append('route_conflict:non_imaging_region')
@@ -31,12 +31,12 @@ def region_catalog(root):
     result = {}
     for path in sorted((Path(root) / 'regions').glob('*.md')):
         fm, _ = parse_markdown(path)
-        result[fm['id']] = {'id': fm['id'], 'name': fm.get('name', ''), 'aliases': fm.get('aliases') or []}
+        result[fm['id']] = {'id': fm['id'], 'name': fm.get('name', ''), 'aliases': fm.get('aliases') or [], 'canonical_file': True}
     mapping = Path(root) / 'atlas_mapping/kb_regions.yaml'
     if mapping.exists():
         data = yaml.safe_load(mapping.read_text()) or {}
         for key in (data.get('regions') or {}):
-            result.setdefault(key, {'id': key, 'name': '', 'aliases': []})
+            result.setdefault(key, {'id': key, 'name': key.replace('_', ' '), 'aliases': [], 'canonical_file': False})
     return result
 
 

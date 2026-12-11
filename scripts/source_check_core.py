@@ -15,6 +15,7 @@ from convert_relationship_review import build,digest,load_review
 from aphasia_kb import METHOD_VOCAB,DIRECTION_VOCAB,EVIDENCE_VOCAB,RELATIONSHIP_VOCAB,parse_markdown
 
 VERSION='core-source-check-v4'
+_NON_IMAGING={'behavioral_only','clinical_RCT','meta-analysis','computational_model','narrative_review'}
 TEXT={'type':'string'}
 STRINGS={'type':'array','items':TEXT}
 def obj(properties):return {'type':'object','additionalProperties':False,'required':list(properties),'properties':properties}
@@ -80,23 +81,41 @@ def call(prompt,schema,model,path,binding,budget,host='http://localhost:11434'):
     if r.get('truncated_input') or r.get('truncated_output'):raise ValueError('Truncated output held')
     value=load_json(r['text']);jsonschema.validate(value,schema);return value
 def make_entry(c,date,model):
+    import lesion_mapping as _lm
     notes='Exposure measurement: '+c['definition'].rstrip('. ')+'. '
     notes+='; '.join(q.rstrip('.; ') for q in c['qualifications'])+'.' if c['qualifications'] else ''
-    omitted=['statistics','confounders_controlled','confounders_not_controlled','region_definition','imaging_details.reference_space','imaging_details.atlases_used','lesion_mapping','sample.phase','strength']
-    if c['sample_n'] is None:omitted.append('sample.n')
+    is_narrative=c['method']=='narrative_review'
+    needs_imaging=c['method'] not in _NON_IMAGING
+    needs_lm=(not is_narrative) and _lm.is_lesion_mapping({'method':c['method']})
+    needs_region_def=(not is_narrative) and (c.get('bucket')=='regions' or c.get('kind') in {'network','tract','atlas','classical'} or c.get('target_kind')=='region')
+    if is_narrative:
+        omitted=['strength']
+    else:
+        omitted=['statistics','confounders_controlled','confounders_not_controlled','sample.phase','strength']
+        if needs_region_def:
+            omitted.append('region_definition')
+        if needs_imaging:
+            omitted.extend(['imaging_details.reference_space','imaging_details.atlases_used'])
+        if needs_lm:
+            omitted.append('lesion_mapping')
+        if c['sample_n'] is None:
+            omitted.append('sample.n')
     if not c['limitations']:omitted.append('author_limitations')
     omitted+=c.get('_pending_fields',[])
-    pending=list(dict.fromkeys(c['optional_pending']+['Detailed statistics, atlas/reference-space and structured confounder metadata not transcribed.','Recovery phase is not classified; use the reported timing words.','Evidence-strength rating is a conservative draft placeholder pending human review.']))
+    pending=list(dict.fromkeys(c['optional_pending']+['Detailed statistics and structured confounder metadata not transcribed.']+(['Imaging atlas/reference-space metadata not transcribed.'] if needs_imaging else [])+['Recovery phase is not classified; use the reported timing words.','Evidence-strength rating is a conservative draft placeholder pending human review.']))
+    region_desc='Not transcribed; see source passages and claim.' if needs_region_def else 'Not applicable (non-anatomical finding).'
     finding={'id':'f1','target':c['target'],'target_kind':c['target_kind'],'claim':c['claim'],
       'direction':c['direction'],'relationship':c['relationship'],'method':c['method'],
       'sample':{'n':c['sample_n'] if c['sample_n'] is not None else 'not_reported','population':c['population'],'phase':'not_reported','time_post_onset':c['timing']},
       'statistics':{'threshold':'not_transcribed'},'confounders_controlled':[],'confounders_not_controlled':[],
-      'region_definition':{'kind':'not_reported','description':'Not transcribed; see source passages and claim.'},
+      'region_definition':{'kind':'not_reported','description':region_desc},
       'author_limitations':c['limitations'],'evidence_quality':c['evidence_quality'],'strength':'weak',
       'notes':notes+' Additional metadata has not been transcribed; review the pending-field flags before approval.',
-      'imaging_details':{'reference_space':'not_reported','atlases_used':[]},
-      'lesion_mapping':{},
       'provenance':{'extracted_by':'model:'+model,'extracted_on':date,'paper_section':'Main paper; qualitative core draft','confidence':'low','flags':['core_profile_machine_prepared','human_approval_pending','core_text_check_only','paper_completeness_pending','pdf_visual_review_pending']+['not_transcribed:'+field for field in omitted]}}
+    if needs_imaging:
+        finding['imaging_details']={'reference_space':'not_reported','atlases_used':[]}
+    if needs_lm:
+        finding['lesion_mapping']={}
     if c.get('therapy'):finding['therapy']=c['therapy']
     finding['provenance']['flags'].extend(c.get('_routing_flags', []))
     for field in ('analysis_scope','intervention_context','quantity_kind'):

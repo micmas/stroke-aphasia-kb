@@ -43,7 +43,7 @@ def correction_schema(finding, required):
     if 'outcome_measurement' in fields:
         props=fields['outcome_measurement']['properties']
         props['status']=dict(enum=['identified','needs_source_review','not_applicable'])
-        props['instruments']=dict(type='array',items=dict(type='object',properties={'name':dict(type='string',minLength=1)},required=['name']))
+        props['instruments']=dict(type='array',items=dict(type='object',properties={'name':dict(type='string',minLength=1,pattern=r'\S')},required=['name']))
     if 'region_definition' in fields:
         fields['region_definition']['properties']['kind']=dict(enum=sorted(REGION_DEF_KIND_VOCAB))
     import lesion_mapping as lm
@@ -172,11 +172,15 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         'not reported and unknown; never turn missing transcription into a claim that a paper did not report it. '
         'Keep nulls and sensitivity results. If any material issue is unresolved, return defer. '
         'Resolve EVERY listed preparation flag with a source-specific explanation and PDF page number(s). '
+        'For every required flag (including confounders_not_controlled or any not-applicable field), cite the actual physical Methods or Results PDF page(s) inspected (never leave pages empty). '
+        'For outcome_measurement, set status=identified only when instruments contains at least one named instrument/task; otherwise use needs_source_review or not_applicable with instruments=[]. '
         'A not-applicable or not-reported resolution still needs the actual Methods or Results pages inspected, '
         'and an explanation of why that field is inapplicable or unavailable for this specific analysis. '
         'Never leave pages empty or invent a page to satisfy the schema; defer if source support is unavailable. '
         'For proposed_concept flags, verify the unchanged target construct actually corresponds to the tested outcome. '
-        'Keep exact source quotations with correct physical PDF pages. Do not include provenance or review approvals '
+        'Preserve every existing source_passages quote and physical PDF page verbatim (copy them unchanged); '
+        'only append additional verbatim quotes copied from the === PDF PAGE N === text above when needed, '
+        'using the physical PDF page N (never journal page numbers). Do not include provenance or review approvals '
         'in corrected_finding; the caller preserves provenance and records your role. Return JSON: '
         '{"decision":"ready" or "defer","reason":"...","resolutions":{flag:{"resolved":true,"pages":[1],"note":"..."}},'
         '"corrected_finding":{complete corrected finding fields}}. No invented evidence.\n'

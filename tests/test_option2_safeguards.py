@@ -41,7 +41,7 @@ def test_damaged_bhogal_text_keeps_unknown_statistic_sign_held():
     assert numeric.numbers('–0.34') == {Decimal('-0.34')}
 
 
-@pytest.mark.parametrize('identifier', ['age','age_at_stroke','sex','gender','time_since_stroke','lesion_volume','total_lesion_volume','lesion_size_non_language_activation'])
+@pytest.mark.parametrize('identifier', ['age','age_at_stroke','sex','gender','time_since_stroke','time_post_onset','education','handedness','stroke_severity','initial_aphasia_severity','total_lesion','lesion_volume','total_lesion_volume','lesion_size_non_language_activation'])
 def test_demographic_and_global_metrics_never_become_regions(identifier):
     card=dict(kind='classical', bucket='regions', entity_id=identifier, target_kind='impairment', method='LSM')
     assert 'route_conflict:global_predictor' in routing.route_conflicts(card)

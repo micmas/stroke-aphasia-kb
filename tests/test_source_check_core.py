@@ -88,6 +88,77 @@ class CoreTests(unittest.TestCase):
         self.assertIn('human_approval_pending',flags)
         self.assertTrue(pending)
 
+    def test_make_entry_conditional_flags_and_schema_validity(self):
+        from aphasia_kb import _validate_v2_entry
+
+        def check_valid(entry, bucket):
+            wrapped = dict(
+                entry,
+                schema_version=2.9,
+                status='draft',
+                created_by='agent:relationship-converter',
+                created_on='2026-12-12',
+            )
+            wrapped['findings'][0]['citation'] = '@Test2026'
+            wrapped['findings'][0]['source_passages'] = [
+                {'section': 'Results', 'page': 1, 'quote': 'Measured association reported.', 'supports': 'claim'}
+            ]
+            issues = []
+            _validate_v2_entry(wrapped, f'drafts/{bucket}/{wrapped["id"]}__Test2026__R001.md', issues)
+            self.assertEqual(issues, [], f'{bucket} issues: {issues}')
+
+        base = dict(
+            entity_id='age', name='Age', kind='predictor', predictor_type='demographic',
+            definition='Age in years', assessment=[], target='anomia', target_kind='impairment',
+            claim='Age was not associated with naming.', direction='no_effect',
+            relationship='correlational', therapy=None, sample_n=40,
+            population='Stroke cohort', timing='Chronic', qualifications=[], limitations=[],
+            optional_pending=[], evidence_quality='cohort',
+        )
+
+        # 1. behavioral_only predictor: no imaging_details, lesion_mapping, or region_definition flags
+        beh, _ = core.make_entry({**base, 'bucket': 'predictors', 'method': 'behavioral_only'}, '2026-12-12', 'mapper')
+        beh_f = beh['findings'][0]
+        beh_flags = beh_f['provenance']['flags']
+        self.assertNotIn('imaging_details', beh_f)
+        self.assertNotIn('lesion_mapping', beh_f)
+        self.assertEqual(beh_f['region_definition']['kind'], 'not_reported')
+        self.assertFalse(any(fl.startswith(('not_transcribed:imaging_details', 'not_transcribed:lesion_mapping', 'not_transcribed:region_definition')) for fl in beh_flags))
+        check_valid(beh, 'predictors')
+
+        # 2. fMRI_activation predictor: has imaging_details flags, not lesion_mapping or region_definition
+        fmri, _ = core.make_entry({**base, 'bucket': 'predictors', 'method': 'fMRI_activation', 'predictor_type': 'imaging_metric'}, '2026-12-12', 'mapper')
+        fmri_f = fmri['findings'][0]
+        fmri_flags = fmri_f['provenance']['flags']
+        self.assertIn('imaging_details', fmri_f)
+        self.assertNotIn('lesion_mapping', fmri_f)
+        self.assertIn('not_transcribed:imaging_details.reference_space', fmri_flags)
+        self.assertIn('not_transcribed:imaging_details.atlases_used', fmri_flags)
+        self.assertNotIn('not_transcribed:lesion_mapping', fmri_flags)
+        self.assertNotIn('not_transcribed:region_definition', fmri_flags)
+        check_valid(fmri, 'predictors')
+
+        # 3. LSM region: has imaging_details, lesion_mapping, and region_definition flags
+        reg, _ = core.make_entry({**base, 'bucket': 'regions', 'entity_id': 'left_stg', 'name': 'Left STG', 'kind': 'atlas', 'method': 'LSM'}, '2026-12-12', 'mapper')
+        reg_f = reg['findings'][0]
+        reg_flags = reg_f['provenance']['flags']
+        self.assertIn('imaging_details', reg_f)
+        self.assertIn('lesion_mapping', reg_f)
+        for req in ('not_transcribed:imaging_details.reference_space', 'not_transcribed:imaging_details.atlases_used', 'not_transcribed:lesion_mapping', 'not_transcribed:region_definition'):
+            self.assertIn(req, reg_flags)
+        check_valid(reg, 'regions')
+
+        # 4. narrative_review: minimal omitted flags
+        rev, _ = core.make_entry({**base, 'bucket': 'reviews', 'entity_id': 'aphasia_review', 'name': 'Aphasia review', 'kind': 'review', 'method': 'narrative_review', 'relationship': 'synthesis', 'evidence_quality': 'narrative-review'}, '2026-12-12', 'mapper')
+        rev_f = rev['findings'][0]
+        rev_flags = rev_f['provenance']['flags']
+        self.assertNotIn('imaging_details', rev_f)
+        self.assertNotIn('lesion_mapping', rev_f)
+        self.assertIn('not_transcribed:strength', rev_flags)
+        self.assertIn('not_transcribed:author_limitations', rev_flags)
+        self.assertFalse(any(fl in rev_flags for fl in ('not_transcribed:statistics', 'not_transcribed:confounders_controlled', 'not_transcribed:sample.phase')))
+        check_valid(rev, 'reviews')
+
 if __name__=='__main__':unittest.main()
 
 class CoreConflictTests(unittest.TestCase):

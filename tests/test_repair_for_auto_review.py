@@ -87,3 +87,19 @@ def test_resolution_schema_requires_evidence_pages_even_when_not_applicable():
     resolution['pages'] = [0]
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(resolution, schema)
+
+
+def test_correction_schema_rejects_whitespace_only_instrument_name():
+    import jsonschema
+    finding = dict(
+        id='f1',
+        citation='@Test',
+        target='language',
+        target_kind='impairment',
+        strength='weak',
+        outcome_measurement={'status': 'identified', 'instruments': [{'name': 'WAB-AQ'}]},
+    )
+    inst_schema = repair.correction_schema(finding, [])['properties']['corrected_finding']['properties']['outcome_measurement']['properties']['instruments']
+    jsonschema.validate([{'name': 'WAB-AQ'}], inst_schema)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate([{'name': '   '}], inst_schema)
