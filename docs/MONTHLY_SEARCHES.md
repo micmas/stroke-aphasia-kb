@@ -247,6 +247,36 @@ python scripts/monthly_alerts.py --wrangler portal/node_modules/.bin/wrangler \
 If an alert was renamed in the database, add the new name to `aliases` in the
 registry instead.
 
+### Vendor notices about an alert
+
+Databases also send mail *about* a saved alert: EBSCOhost when an alert is created,
+modified, renewed or about to expire, Web of Science to confirm a subscription,
+Scopus and Embase when an alert is set up or changed. These are filed in
+`monthly-alerts/archive/` as administrative notices and recorded in the ledger.
+They create no Coverage entry, no search record and no warning, and a run that
+finds only such notices commits nothing.
+
+A message is treated this way only when it has no attachment, comes from one of
+those alert systems, uses that vendor's own wording for the notice, and contains
+nothing that reads like a result: no count of new records, no "0 new results",
+no "Showing X of Y", no numbered or `Title:` listing, no record link. A genuine
+alert with no hits, or one cut off part-way, is always delivered as a result.
+
+### Checking the inbox, quarantine and feeds
+
+```sh
+python3 scripts/monthly_alerts.py --wrangler portal/node_modules/.bin/wrangler status
+python3 scripts/monthly_alerts.py --wrangler portal/node_modules/.bin/wrangler status --recent 25
+```
+
+`status` only reads. It prints how many messages are in `monthly-alerts/inbox/`,
+`quarantine/` and `archive/`, the size of the ledger, the configured RSS feeds by
+alert id with their last delivery, and for each waiting or quarantined message
+(and the most recently filed ones) its id, time received, sender, trust and
+authentication result, subject and quarantine reason. It never prints a feed
+address, a message body, an abstract or a credential, and never downloads a raw
+message.
+
 ### What is done to alert records
 
 - **Journal or snippet.** A Web of Science alert lists a title, a journal and a

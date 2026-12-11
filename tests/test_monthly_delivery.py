@@ -210,6 +210,45 @@ def test_alerts_mode_with_nothing_pending_changes_nothing(tmp_path, buckets):
     assert buckets == before and not (tmp_path / 'explorer').exists() and not (tmp_path / 'screening').exists()
     assert m.deliver(tmp_path / 'missing', '301', tmp_path, Bucket, kind='alerts') is None
 
+def test_alerts_mode_with_only_notices_or_duplicates_adds_no_run_and_changes_no_tracked_file(tmp_path, buckets):
+    (tmp_path / 'screening').mkdir(); S.save_candidates([], tmp_path)
+    out = tmp_path / 'out'; stage_alerts(out, [alert_row(LONG)])
+    assert m.deliver(out, '310', tmp_path, Bucket, kind='alerts')['added'] == 1          # an earlier, ordinary delivery
+    tracked = [tmp_path / 'explorer/monthly-search.json', tmp_path / 'screening/monthly-searches.json', tmp_path / 'screening/monthly-candidates.json']
+    assert all(path.exists() for path in tracked)
+    committed, stored = [path.read_bytes() for path in tracked], copy.deepcopy(buckets)
+
+    # Ten vendor notices and a duplicate were pending: nothing to record, the mail is still filed.
+    quiet = tmp_path / 'quiet'
+    items = [dict(id=f'n{i}', kind='email', disposition='archive', administrative=True, reason='vendor alert creation notification') for i in range(10)]
+    stage_alerts(quiet, [], pending=11, administrative=10)
+    report = m.read(quiet / 'alerts-report.json', {}); report['items'] = items + [dict(id='d', kind='email', disposition='archive', duplicate=True)]
+    m.write(quiet / 'alerts-report.json', report)
+    assert m.deliver(quiet, '311', tmp_path, Bucket, kind='alerts') is None
+    assert [path.read_bytes() for path in tracked] == committed and buckets == stored
+    assert [run['run_id'] for run in m.read(tracked[0], {})['runs']] == ['310']
+    assert m.read(quiet / 'screening-candidates.json', None) == [] and not (quiet / 'delivery.json').exists()
+    note = (quiet / 'summary.txt').read_text()
+    assert 'no search results to deliver' in note and '10 administrative vendor notices' in note and 'No coverage entry' in note
+    assert m.read(quiet / 'alerts-report.json', {})['items'] == report['items']                   # `archive` still files them
+
+    # A quarantined message, a failed feed or a real search keeps the full delivery, so it is seen.
+    for number, problem in enumerate((dict(quarantined=1), dict(failed=1))):
+        loud = tmp_path / f'loud{number}'; stage_alerts(loud, [], pending=11, administrative=10)
+        m.write(loud / 'alerts-report.json', dict(m.read(loud / 'alerts-report.json', {}), **problem))
+        summary = m.deliver(loud, f'32{number}', tmp_path, Bucket, kind='alerts')
+        assert summary is not None and m.read(tracked[0], {})['runs'][0]['run_id'] == f'32{number}'
+        assert f'{problem.get("quarantined", 0)} quarantined; {problem.get("failed", 0)} feeds failed' in (loud / 'summary.txt').read_text()
+    # So do records an earlier run stored without its commit reaching main.
+    stranded = tmp_path / 'stranded'; stage_alerts(stranded, [alert_row('Another synthetic title that is long enough to be matched safely', batch='c' * 32)])
+    m.deliver(stranded, '330', tmp_path, Bucket, kind='alerts')
+    history = m.read(tracked[0], {}); history['runs'] = [run for run in history['runs'] if run['run_id'] != '330']; m.write(tracked[0], history)
+    again = tmp_path / 'again'; stage_alerts(again, [], pending=10, administrative=10)
+    assert m.unpublished(tmp_path, Bucket) == 1 and m.deliver(again, '331', tmp_path, Bucket, kind='alerts') is not None
+    # A full (first-of-month) run always records its PubMed searches, notices or not.
+    full = tmp_path / 'full'; stage_alerts(full, [], pending=10, administrative=10)
+    assert m.deliver(full, '340', tmp_path, Bucket, kind='full') is not None
+
 def test_full_and_alert_runs_share_history_and_pdf_counts_attach(tmp_path, buckets):
     (tmp_path / 'screening').mkdir(); S.save_candidates([], tmp_path)
     full = tmp_path / 'full'; full.mkdir()
