@@ -134,23 +134,18 @@ findings:
     section: Original source P2-S4-C13
     supports: sample
   - page: 2
-    quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest\
+    quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest\
       \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
       \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken word\
-      \ comprehension subtest of the Comprehensive Aphasia Test (Swinburn et al.,\
-      \ 2004); (iii) relatively spared ability to repeat single \nmonosyllabic words\
-      \ from the Psycholinguistic Assessments of Language \nProcessing in Aphasia\
-      \ (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia\
-      \ Battery for Adults (Dabul, 2000)."
+      \ comprehension subtest of the Comprehensive Aphasia Test"
     section: Original source P2-S5-C3
     supports: sample
   - section: Original source P3-S1-C1
     page: 3
-    quote: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004); (iii)\
-      \ relatively spared ability to repeat single \nmonosyllabic words from the Psycholinguistic\
-      \ Assessments of Language \nProcessing in Aphasia (Kay, 1992); (iv) absence\
-      \ of speech apraxia as \ndetermined by the Apraxia Battery for Adults (Dabul,\
-      \ 2000)."
+    quote: "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single\
+      \ \nmonosyllabic words from the Psycholinguistic Assessments of Language \n\
+      Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined\
+      \ by the Apraxia Battery for Adults (Dabul, 2000)."
     supports: sample
   - section: Original source P3-S1-C8
     page: 3
@@ -229,6 +224,63 @@ findings:
           \ \ndetermined by the Apraxia Battery for Adults (Dabul, 2000)."
         section: Original source P2-S5-C3
         supports: sample
+  - by: agent:gpt-6-astra
+    date: '2026-12-11'
+    fields:
+    - source_passages
+    record: logs/source_corrections/5b895935831ba115f841450142ce7de0eac300c0bd71561957c8a7e69745ec97.json
+    authorization:
+      purpose: source_location_correction
+      scientific_approval: false
+      confirmed: true
+      proposal_sha256: d626f2f994bf545ac21d148fe3d6fd8c6b1e2d92acfe88ed1e5d7a9737c88779
+      authorized_by: user (explicit decision relayed by parent agent)
+      decision_reference: '2026-12-11 parent agent relayed explicit user approval:
+        "Apply correction and then consolidate" for this exact Broca page 2/3 source-location
+        proposal, preserving criteria, claim and history. Consolidation requires separate
+        technical review of the regenerated plan and updated application tool.'
+    source_pdf_sha256: 84a00ab74d2b971ceb854a33aa548a335443cae5658f32e4cc3444237e344e40
+    original_passages:
+    - page: 2
+      quote: "In­clusion criteria were: (i) anomia as determined by the naming subtest\
+        \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
+        \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken\
+        \ word comprehension subtest of the Comprehensive Aphasia Test (Swinburn et\
+        \ al., 2004); (iii) relatively spared ability to repeat single \nmonosyllabic\
+        \ words from the Psycholinguistic Assessments of Language \nProcessing in\
+        \ Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined by the\
+        \ Apraxia Battery for Adults (Dabul, 2000)."
+      section: Original source P2-S5-C3
+      supports: sample
+    - section: Original source P3-S1-C1
+      page: 3
+      quote: "\nNeuroImage: Clinical 39 (2023) 103452\n3\n(Swinburn et al., 2004);\
+        \ (iii) relatively spared ability to repeat single \nmonosyllabic words from\
+        \ the Psycholinguistic Assessments of Language \nProcessing in Aphasia (Kay,\
+        \ 1992); (iv) absence of speech apraxia as \ndetermined by the Apraxia Battery\
+        \ for Adults (Dabul, 2000)."
+      supports: sample
+    proposed_passages:
+    - page: 2
+      quote: "In­\nclusion criteria were: (i) anomia as determined by the naming subtest\
+        \ of \nthe Comprehensive Aphasia Test (Swinburn et al., 2004); (ii) good single\
+        \ \nword comprehension as indexed by an accuracy score>70% on the \nspoken\
+        \ word comprehension subtest of the Comprehensive Aphasia Test"
+      section: Original source P2-S5-C3
+      supports: sample
+    - section: Original source P3-S1-C1
+      page: 3
+      quote: "(Swinburn et al., 2004); (iii) relatively spared ability to repeat single\
+        \ \nmonosyllabic words from the Psycholinguistic Assessments of Language \n\
+        Processing in Aphasia (Kay, 1992); (iv) absence of speech apraxia as \ndetermined\
+        \ by the Apraxia Battery for Adults (Dabul, 2000)."
+      supports: sample
+    passage_indices_zero_based:
+    - 5
+    - 6
+    scientific_approval: false
+    note: User-authorized source-location correction; original claims, flags and approval
+      history preserved.
   review:
     reviewer: human:michele
     reviewed_on: '2026-12-03'
