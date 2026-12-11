@@ -1,6 +1,62 @@
 {
   "runs": [
     {
+      "run_id": "48708538237",
+      "kind": "alerts",
+      "date": "2026-12-11T03:49:01+00:00",
+      "month": "2026-12",
+      "chapters": {
+        "aphasia": {
+          "added": 0,
+          "already_present": 0,
+          "total_added": 0,
+          "searches": []
+        },
+        "dysphagia": {
+          "added": 0,
+          "already_present": 0,
+          "total_added": 0,
+          "searches": []
+        },
+        "practice": {
+          "added": 0,
+          "already_present": 1,
+          "total_added": 0,
+          "searches": [
+            {
+              "chapter": "practice",
+              "database": "web_of_science",
+              "chapter_database": "web_of_science",
+              "strategy": "q1",
+              "alert_id": "practice-web-of-science-q1",
+              "alert_name": "Stroke KB Practice q1",
+              "query": "(TS=(aphasi* OR dysphasi*) AND TS=(qualitative OR interview* OR \"focus group*\" OR ethnograph* OR phenomenolog* OR \"grounded theory\" OR \"thematic analys*\" OR \"content analys*\" OR \"mixed method*\" OR \"action research\" OR \"participatory research\" OR \"lived experience*\" OR perspective* OR experience* OR perception* OR preference* OR attitude* OR opinion* OR view* OR hope* OR wish* OR \"patient report*\" OR \"self report*\") AND TS=(\"living well\" OR \"living successfully\" OR \"successful living\" OR \"personal recovery\" OR recovery OR meaningful* OR \"quality of life\" OR wellbeing OR \"well-being\" OR \"well being\" OR participat* OR \"everyday life\" OR \"daily life\" OR \"life role*\" OR identity OR adjust* OR adapt* OR coping OR autonomy OR independence OR relationship* OR friend* OR \"social support\" OR \"social inclusion\" OR \"return to work\" OR \"return to employment\" OR \"self management\" OR \"self efficacy\" OR goal* OR priorit* OR need* OR \"life satisfaction\" OR \"emotional wellbeing\" OR \"emotional well-being\"))",
+              "date": "2026-12-11T03:47:49.262Z",
+              "via": "forward",
+              "batch": "3945f8c9f32d",
+              "id": "monthly-alert-web_of_science-q1-3945f8c9f32d",
+              "status": "complete",
+              "truncated": false,
+              "hits": 1,
+              "retrieved": 1,
+              "new_unique": 1,
+              "outside_window": 0
+            }
+          ]
+        }
+      },
+      "added": 0,
+      "failed_searches": 0,
+      "scope": "PubMed is re-queried monthly. Saved Scopus, Embase, Web of Science and EBSCOhost alerts are imported when their emails, feeds or exports arrive. Added means new screening candidates, not included studies or approved findings.",
+      "alerts": {
+        "processed": 1,
+        "records": 1,
+        "quarantined": 0,
+        "failed": 0,
+        "truncated": []
+      }
+    },
+    {
       "run_id": "48493993716",
       "date": "2026-12-10T07:18:54.770460+00:00",
       "month": "2026-12",
@@ -639,6 +695,354 @@
       "added": 0,
       "failed_searches": 0,
       "scope": "PubMed imports only. Subscription database email alerts are not automatically imported. Added means new screening candidates, not included studies or approved findings."
+    }
+  ],
+  "alerts": [
+    {
+      "id": "aphasia-scopus",
+      "chapter": "aphasia",
+      "database": "scopus",
+      "platform": "scopus",
+      "strategy": "all_questions",
+      "name": "Stroke KB Aphasia questions v6",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "aphasia-psycinfo",
+      "chapter": "aphasia",
+      "database": "psycinfo",
+      "platform": "ebscohost",
+      "strategy": "all_questions",
+      "name": "Stroke KB Aphasia questions v6 - PsycINFO",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "aphasia-web-of-science",
+      "chapter": "aphasia",
+      "database": "web_of_science",
+      "platform": "web_of_science",
+      "strategy": "all_questions",
+      "name": "Stroke KB Aphasia questions v6",
+      "delivery": [
+        "email"
+      ],
+      "set_up": null,
+      "expires": null,
+      "status": "draft"
+    },
+    {
+      "id": "aphasia-embase",
+      "chapter": "aphasia",
+      "database": "embase",
+      "platform": "embase",
+      "strategy": "all_questions",
+      "name": "Stroke KB Aphasia questions v6",
+      "delivery": [
+        "email"
+      ],
+      "set_up": null,
+      "expires": null,
+      "status": "draft"
+    },
+    {
+      "id": "aphasia-cinahl",
+      "chapter": "aphasia",
+      "database": "cinahl",
+      "platform": "ebscohost",
+      "strategy": "all_questions",
+      "name": "Stroke KB Aphasia questions v6 - CINAHL",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": null,
+      "expires": null,
+      "status": "draft"
+    },
+    {
+      "id": "dysphagia-scopus",
+      "chapter": "dysphagia",
+      "database": "scopus",
+      "platform": "scopus",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "dysphagia-embase",
+      "chapter": "dysphagia",
+      "database": "embase",
+      "platform": "embase",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "dysphagia-web-of-science",
+      "chapter": "dysphagia",
+      "database": "web_of_science",
+      "platform": "web_of_science",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "dysphagia-cinahl",
+      "chapter": "dysphagia",
+      "database": "cinahl",
+      "platform": "ebscohost",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2 - CINAHL",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "dysphagia-psycinfo",
+      "chapter": "dysphagia",
+      "database": "psycinfo",
+      "platform": "ebscohost",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2 - PsycINFO",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "dysphagia-central",
+      "chapter": "dysphagia",
+      "database": "central",
+      "platform": "cochrane",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2 - CENTRAL",
+      "delivery": [
+        "email"
+      ],
+      "set_up": null,
+      "expires": null,
+      "status": "not_set_up"
+    },
+    {
+      "id": "dysphagia-cdsr",
+      "chapter": "dysphagia",
+      "database": "cdsr",
+      "platform": "cochrane",
+      "strategy": "stroke_swallowing",
+      "name": "Stroke KB Dysphagia pilot v0.2 - CDSR",
+      "delivery": [
+        "email"
+      ],
+      "set_up": null,
+      "expires": null,
+      "status": "not_set_up"
+    },
+    {
+      "id": "practice-scopus-q1",
+      "chapter": "practice",
+      "database": "scopus",
+      "platform": "scopus",
+      "strategy": "q1",
+      "name": "Stroke KB Practice q1",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "practice-embase-q1",
+      "chapter": "practice",
+      "database": "embase",
+      "platform": "embase",
+      "strategy": "q1",
+      "name": "Stroke KB Practice q1",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "practice-web-of-science-q1",
+      "chapter": "practice",
+      "database": "web_of_science",
+      "platform": "web_of_science",
+      "strategy": "q1",
+      "name": "Stroke KB Practice q1",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "practice-cinahl-q1",
+      "chapter": "practice",
+      "database": "cinahl",
+      "platform": "ebscohost",
+      "strategy": "q1",
+      "name": "Stroke KB Practice q1 - CINAHL",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "practice-psycinfo-q1",
+      "chapter": "practice",
+      "database": "psycinfo",
+      "platform": "ebscohost",
+      "strategy": "q1",
+      "name": "Stroke KB Practice q1 - PsycINFO",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "practice-medline-q1",
+      "chapter": "practice",
+      "database": "medline",
+      "platform": "ebscohost",
+      "strategy": "q1",
+      "name": "Stroke KB Practice q1 - MEDLINE",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "practice-scopus-q2",
+      "chapter": "practice",
+      "database": "scopus",
+      "platform": "scopus",
+      "strategy": "q2",
+      "name": "Stroke KB Practice q2",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "practice-embase-q2",
+      "chapter": "practice",
+      "database": "embase",
+      "platform": "embase",
+      "strategy": "q2",
+      "name": "Stroke KB Practice q2",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "practice-web-of-science-q2",
+      "chapter": "practice",
+      "database": "web_of_science",
+      "platform": "web_of_science",
+      "strategy": "q2",
+      "name": "Stroke KB Practice q2",
+      "delivery": [
+        "email"
+      ],
+      "set_up": "2026-12-10",
+      "expires": null,
+      "status": "active"
+    },
+    {
+      "id": "practice-cinahl-q2",
+      "chapter": "practice",
+      "database": "cinahl",
+      "platform": "ebscohost",
+      "strategy": "q2",
+      "name": "Stroke KB Practice q2 - CINAHL",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "practice-psycinfo-q2",
+      "chapter": "practice",
+      "database": "psycinfo",
+      "platform": "ebscohost",
+      "strategy": "q2",
+      "name": "Stroke KB Practice q2 - PsycINFO",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
+    },
+    {
+      "id": "practice-medline-q2",
+      "chapter": "practice",
+      "database": "medline",
+      "platform": "ebscohost",
+      "strategy": "q2",
+      "name": "Stroke KB Practice q2 - MEDLINE",
+      "delivery": [
+        "email",
+        "rss"
+      ],
+      "set_up": "2026-12-10",
+      "expires": "2027-12-10",
+      "status": "active"
     }
   ]
 }
