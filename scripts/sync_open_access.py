@@ -18,14 +18,14 @@ def receipts(store,id):
     return [store.decision(item) for item in store.entries(f'{oa.PREFIX}decisions/{id}/')]
 
 def kept(record,decisions):
-    if record.get('duplicate_of'):return False
+    if record.get('duplicate_of') or record.get('excluded'):return False
     selected=[]
     for stage in STAGES:
-        remote=[d for d in decisions if d.get('stage')==stage]
+        local=[d for d in record.get('screening',[]) if d.get('stage')==stage and not d.get('role')]
+        if local and local[-1].get('decision')=='exclude':return False
+        remote=[d for d in decisions if d.get('stage')==stage and not d.get('role')]
         if remote:selected.extend(d.get('decision') for d in remote)
-        else:
-            local=[d for d in record.get('screening',[]) if d.get('stage')==stage and not d.get('role')]
-            if local:selected.append(local[-1].get('decision'))
+        elif local:selected.append(local[-1].get('decision'))
     return 'include' in selected and 'exclude' not in selected
 
 def filename(record):

@@ -1,6 +1,10 @@
 // Isolated staging D1 database with per-reviewer state and append-only audit events.
 import {syncOaDecisions,serveOpenAccess} from '../../../../portal/lib/open-access.js';
 export const BRANCH = 'feat/dysphagia-screening-staging';
+export async function liveExclusions(db,id){
+  const rows=await db.prepare('SELECT reviewer,value FROM screening_decisions WHERE record_id = ? UNION ALL SELECT reviewer,value FROM fulltext_decisions WHERE record_id = ?').bind(id,id).all();
+  return rows.results.filter(row=>JSON.parse(row.value).decision==='exclude');
+}
 export function validate(body) {
   if (!body || !Array.isArray(body.decisions) || body.decisions.length > 100) return 'Send 1–100 decisions at a time.';
   if (!body.decisions.length) return 'No decisions supplied.';
@@ -34,8 +38,10 @@ export async function onRequest({request,env,data}, stage = 'title_abstract') {
         if(JSON.parse(ta?.value||'{}').decision!=='include')return Response.json({error:'Include the paper at title/abstract screening first.'},{status:400});
         if(d.decision==='include'){
           const uploaded=await env.PRIVATE.head(`uploads/${d.id}.pdf`);
+          if(uploaded)continue;
+          if((await liveExclusions(env.SCREENING,d.id)).length)return Response.json({error:'A screening exclusion blocks this collected PDF.'},{status:400});
           const collected=await serveOpenAccess(new Request(`https://review.dysphagia-kb.app/api/open-access?id=${d.id}`),env.PRIVATE);
-          if(!uploaded && (await collected.json()).status!=='available')return Response.json({error:'Full-text inclusion requires an available PDF.'},{status:400});
+          if((await collected.json()).status!=='available')return Response.json({error:'Full-text inclusion requires an available PDF.'},{status:400});
         }
       }
     }

@@ -54,3 +54,31 @@ test('available index reconciles excluded and missing copies before full-text sc
  const response=await serveOpenAccess(new Request('https://review/api/open-access?available=1'),b);
  assert.deepEqual(Object.keys((await response.json()).papers),['C1235']);
 });
+
+import {openAccessNote,loadAvailablePdfs} from '../../web/open-access.js';
+
+test('a failed bulk check can be retried and successful refresh replaces stale entries',async()=>{
+ const cache=new Map([['C1',{}]]);
+ assert.equal(await loadAvailablePdfs(async()=>{throw Error('offline');},cache),false);
+ assert.equal(cache.size,0);
+ assert.equal(await loadAvailablePdfs(async()=>({papers:{C2:{source:{provider:'PMC'}}}}),cache),true);
+ assert.deepEqual([...cache.keys()],['C2']);
+ assert.equal(cache.get('C2').source.provider,'PMC');
+});
+
+test('per-paper status clears an earlier positive for exclusions, misses and outages',async t=>{
+ const old=globalThis.document;
+ globalThis.document={createElement:()=>({replaceChildren(){},append(){}}),createTextNode:value=>value};
+ t.after(()=>{if(old===undefined)delete globalThis.document;else globalThis.document=old;});
+ let response;
+ t.mock.method(globalThis,'fetch',async()=>response);
+ function lookup(){
+  return new Promise(resolve=>{openAccessNote('C1',resolve);});
+ }
+ response=Response.json({status:'available',source:{provider:'OpenAlex'}});
+ assert.match((await lookup()).url,/file=1$/);
+ for(const status of ['excluded','not_found','retry','pending']){
+  response=Response.json({status});assert.equal(await lookup(),null);
+ }
+ response=new Response('unavailable',{status:503});assert.equal(await lookup(),null);
+});

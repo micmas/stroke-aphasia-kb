@@ -58,3 +58,19 @@ test('full-text decisions require TA inclusion and a PDF, preserve TA and use se
  assert.equal(storage.db.prepare('SELECT COUNT(*) n FROM fulltext_events').get().n,2);
  storage.db.close();
 });
+
+test('an unsynchronised D1 exclusion blocks an otherwise available collected copy',async()=>{
+ const storage=database(),data={reviewer:{email:'reader@test'}};
+ const files=new Map([[`open-access/pdf/${d.id}.pdf`,'pdf'],[`open-access/status/${d.id}.json`,{status:'available'}]]);
+ const bucket={async head(k){return files.has(k)?{}:null;},async get(k){return files.has(k)?{json:async()=>files.get(k)}:null;},
+  async list(){return{objects:[]};},async put(){return{};},async delete(){}};
+ const env={PRIVATE:bucket,SCREENING:storage,GITHUB_BRANCH:BRANCH};
+ const save=()=>onRequest({request:new Request('https://preview/api/full-text',{method:'POST',body:JSON.stringify({sha:0,decisions:[d]})}),env,data},'full_text');
+ try{
+  storage.db.prepare('INSERT INTO screening_decisions VALUES (?,?,?)').run(data.reviewer.email,d.id,JSON.stringify(d));
+  storage.db.prepare('INSERT INTO fulltext_decisions VALUES (?,?,?)').run('other@test',d.id,JSON.stringify({...d,decision:'exclude'}));
+  assert.equal((await save()).status,400);
+  storage.db.prepare('DELETE FROM fulltext_decisions WHERE reviewer=?').run('other@test');
+  assert.equal((await save()).status,200);
+ }finally{storage.db.close();}
+});

@@ -1,4 +1,8 @@
+import copy
+import io
+import json
 import sys
+import zipfile
 from pathlib import Path
 import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
@@ -71,10 +75,10 @@ def test_missing_ids_require_unambiguous_title_year_author_match(monkeypatch):
 
 def test_practice_candidates_use_their_own_ready_import():
     class ImportStore:
-        def get(self,key):
+        def get(self,key,default=None):
             return {'open-access/decisions-ready.json':{'at':'ready'},
                     'screening/records.json':{'chunks':['records-000.json']},
-                    'screening/records-000.json':[{'id':'PLE-0123456789abcdef','title':'Practice paper'}]}[key]
+                    'screening/records-000.json':[{'id':'PLE-0123456789abcdef','title':'Practice paper'}]}.get(key,default)
     rows=oa.candidates('practice',ImportStore())
     assert rows[0]['id']=='PLE-0123456789abcdef' and oa.ID.fullmatch(rows[0]['id'])
     assert oa.BUCKETS['practice'] not in [oa.BUCKETS['aphasia'],oa.BUCKETS['dysphagia']]
@@ -95,13 +99,6 @@ def test_collections_start_together_and_one_failure_does_not_stop_the_others(mon
 
 
 def test_interrupted_collection_saves_records_before_the_ten_record_checkpoint(monkeypatch):
-    class MemoryStore:
-        def __init__(self):self.files={}
-        def get(self,key,default=None):return self.files.get(key,default)
-        def put(self,key,value):self.files[key]=value.copy()
-        def delete(self,key):self.files.pop(key,None)
-        def entries(self,prefix):return []
-        def keys(self,prefix):return []
     store=MemoryStore();rows=[{'id':'C'+str(n)} for n in range(5)];calls=[]
     def collect(store,row,old):
         if len(calls)==2:raise KeyboardInterrupt
@@ -114,3 +111,349 @@ def test_interrupted_collection_saves_records_before_the_ten_record_checkpoint(m
     assert set(store.files[oa.PREFIX+'index.json'])=={'C0','C1'}
     assert store.files[oa.PREFIX+'summary.json']['processed_this_run']==2
     assert store.files[oa.PREFIX+'summary.json']['running'] is False
+
+
+class MemoryStore:
+    def __init__(self,files=None):
+        self.files=copy.deepcopy(files or {})
+        self.versions={key:1 for key in self.files}
+        self.before_put=None
+    def get(self,key,default=None): return copy.deepcopy(self.files.get(key,default))
+    def get_with_etag(self,key,default=None):
+        return self.get(key,default),self.versions.get(key)
+    def put(self,key,value):
+        self.files[key]=copy.deepcopy(value)
+        self.versions[key]=self.versions.get(key,0)+1
+    def put_if_match(self,key,value,etag):
+        if self.before_put: self.before_put(key)
+        if self.versions.get(key)!=etag: raise oa.PreconditionFailed(key)
+        self.put(key,value)
+    def delete(self,key):
+        self.files.pop(key,None);self.versions.pop(key,None)
+    def delete_if_match(self,key,etag):
+        if self.versions.get(key)!=etag: raise oa.PreconditionFailed(key)
+        self.delete(key)
+    def decision(self,item): return self.get(item['key'])
+    blocked=oa.R2.blocked
+    def exists(self,key): return key in self.files
+    def entries(self,prefix): return [{'key':k,'etag':self.versions[k]} for k in self.keys(prefix)]
+    def keys(self,prefix): return [k for k in self.files if k.startswith(prefix)]
+    def call(self,method,key,data=None,**kwargs):
+        if method=='GET': return self.get(key)
+        assert method=='PUT'
+        self.put(key,data)
+    def verify_conditions(self): pass
+
+
+CHAPTER_IDS={'aphasia':'C101','dysphagia':'DYS-0123456789abcdef','practice':'PLE-0123456789abcdef'}
+INDEX=oa.PREFIX+'index.json'
+SUMMARY=oa.PREFIX+'summary.json'
+READY=oa.PREFIX+'decisions-ready.json'
+
+def aphasia_register(root,base,monthly):
+    folder=root/'screening';folder.mkdir()
+    (folder/'candidates.yaml').write_text(oa.yaml.safe_dump({'candidates':base}))
+    (folder/'monthly-candidates.json').write_text(json.dumps(monthly))
+
+def test_monthly_aphasia_register_and_latest_primary_receipts(tmp_path,monkeypatch):
+    monkeypatch.setattr(oa,'ROOT',tmp_path)
+    aphasia_register(tmp_path,[{'id':'C1','title':'base'},{'id':'C3','duplicate_of':'C1'}],
+                     [{'id':'C1','title':'overlay'},{'id':'C2','title':'monthly'}])
+    inbox=tmp_path/'logs/portal/inbox';inbox.mkdir(parents=True)
+    for name,stamp,decision,role in [('z',1,'exclude',''),('a',2,'include',''),('b',3,'exclude','check')]:
+        event=dict(id='C2',stage='title_abstract',decision=decision,role=role,submitted=f'2026-12-01T00:00:0{stamp}Z')
+        (inbox/f'{name}_screen_test.json').write_text(json.dumps(event))
+    rows={r['id']:r for r in oa.candidates('aphasia',None)}
+    assert rows['C1']['title']=='base' and rows['C2']['kept'] and not rows['C2']['excluded']
+    assert rows['C3']['excluded']
+
+@pytest.mark.parametrize('chapter',['dysphagia','practice'])
+def test_monthly_remote_merge_preserves_base_and_detects_collision(chapter):
+    id=CHAPTER_IDS[chapter]
+    base=dict(id=id,doi='10.1234/one',title='Base title')
+    monthly=dict(base,id=id[:-1]+'0',doi='10.1234/two')
+    store=MemoryStore({READY:{'at':'now','version':2},'screening/records.json':{'chunks':['base']},
+                       'screening/base':[base],'monthly/records.json':[dict(base,title='Formatting change'),monthly]})
+    assert oa.candidates(chapter,store)==[base,monthly]
+    store.put('monthly/records.json',[dict(base,doi='10.1234/different')])
+    with pytest.raises(ValueError,match='Conflicting papers'):oa.candidates(chapter,store)
+
+def test_validates_whole_worklist_before_r2_and_writes_empty_summary(tmp_path,monkeypatch):
+    path=tmp_path/'in.json';out=tmp_path/'out.json'
+    row=dict(id='C1',chapter='aphasia')
+    monkeypatch.setattr(oa,'R2',lambda *args:pytest.fail('Opened R2'))
+    monkeypatch.setattr(sys,'argv',['collect','--candidates-file',str(path),'--summary-out',str(out)])
+    path.write_text('[]');oa.main()
+    summary=json.loads(out.read_text())
+    assert summary['records']=={} and set(summary['chapters'])==set(CHAPTER_IDS)
+    assert all(not any(v.values()) for v in summary['chapters'].values())
+    path.write_text(json.dumps([row,row]));assert oa.worklist(path,'aphasia')==[row]
+    for invalid in [dict(row,id='C1\n'),dict(row,chapter='practice'),dict(row,title='conflict'),dict(row,id='U'+'a'*32)]:
+        path.write_text(json.dumps([row,invalid]))
+        with pytest.raises(SystemExit):oa.main()
+        assert json.loads(out.read_text())==summary
+    path.write_text(json.dumps([row]))
+    with pytest.raises(ValueError):oa.worklist(path,'practice')
+
+@pytest.mark.parametrize('chapter',CHAPTER_IDS)
+def test_targeted_cooldown_cached_excluded_and_unrelated_backlog(chapter,tmp_path,monkeypatch):
+    id=CHAPTER_IDS[chapter]
+    prefix='C' if chapter=='aphasia' else id.split('-')[0]+'-'
+    def record(n):return dict(chapter=chapter,id=prefix+(str(n) if chapter=='aphasia' else f'{n:016x}'),title=f'Paper {n}')
+    rows=[record(n) for n in range(1,5)]
+    first,cached,blocked,untouched=[r['id'] for r in rows]
+    source=dict(provider='Europe PMC',licence='cc-by',version='publishedVersion')
+    receipt=dict(status='available',source=source)
+    index={first:dict(status='not_found',checked_at=oa.now()),cached:receipt,untouched:receipt}
+    store=MemoryStore({INDEX:index,READY:{'version':2,'at':'now'},SUMMARY:{'running':True,'candidates':50000},
+                       f'open-access/status/{blocked}.json':receipt,f'open-access/pdf/{cached}.pdf':b'cached',
+                       f'open-access/pdf/{blocked}.pdf':b'excluded',f'open-access/decisions/{blocked}/primary.json':{'decision':'exclude'}})
+    monkeypatch.setattr(oa,'R2',lambda bucket:store)
+    monkeypatch.setattr(oa,'ROOT',tmp_path)
+    aphasia_register(tmp_path,[],rows)
+    attempts=[]
+    def retrieve(row):
+        attempts.append(row['id']);return None,None,[]
+    monkeypatch.setattr(oa,'retrieve',retrieve)
+    out=tmp_path/'out.json'
+    assert not oa.run_targeted(rows[:3],out,10,oa.time.monotonic()+60)
+    report=json.loads(out.read_text())
+    assert attempts==[first]
+    assert report['chapters'][chapter]==dict(attempted=1,not_found=1,available=1,retry=0,excluded=1)
+    assert report['records'][cached]==dict(chapter=chapter,status='available',**source)
+    assert report['records'][blocked]['provider']=='Europe PMC'
+    assert not store.exists(f'open-access/pdf/{blocked}.pdf')
+    assert store.get(INDEX)[untouched]==receipt
+    assert store.get(SUMMARY)=={'running':True,'candidates':50000}
+
+@pytest.mark.parametrize('chapter,ready',[('dysphagia',{'at':'legacy'}),('practice',None)])
+def test_targeted_readiness_preserves_all_objects(chapter,ready,tmp_path,monkeypatch):
+    row=dict(id=CHAPTER_IDS[chapter],chapter=chapter)
+    files={INDEX:{row['id']:{'status':'available'}},READY:ready}
+    store=MemoryStore(files);monkeypatch.setattr(oa,'R2',lambda bucket:store)
+    out=tmp_path/'summary'
+    assert oa.run_targeted([row],out,100,oa.time.monotonic()+60)
+    counts=json.loads(out.read_text())['chapters'][chapter]
+    assert counts['attempted']==0 and counts['retry']==1 and store.files==files
+
+@pytest.mark.parametrize('limit,delta,attempted',[(0,60,0),(5,-1,0),(1,60,1)])
+def test_target_deadline_and_global_cap_report_unstarted_ids(limit,delta,attempted,tmp_path,monkeypatch):
+    rows=[dict(chapter=c,id=CHAPTER_IDS[c]) for c in ('dysphagia','practice')]
+    stores={b:MemoryStore({READY:dict(version=2,at='now')}) for b in oa.BUCKETS.values()}
+    monkeypatch.setattr(oa,'R2',stores.__getitem__);monkeypatch.setattr(oa,'retrieve',lambda r:(None,None,[]))
+    out=tmp_path/'summary'
+    assert oa.run_targeted(rows,out,limit,oa.time.monotonic()+delta)
+    report=json.loads(out.read_text())
+    assert sum(c['attempted'] for c in report['chapters'].values())==attempted
+    assert sum(c['retry'] for c in report['chapters'].values())==2-attempted
+
+def test_index_conflict_merges_only_dirty_ids_and_preserves_deletions(monkeypatch):
+    old=dict(id='C1',status='retry')
+    store=MemoryStore({INDEX:{'C1':old,'C2':old,'C3':old}})
+    def concurrent(key):
+        if key!=INDEX:return
+        store.before_put=None
+        store.put(INDEX,{'C9':dict(status='retry'),'C3':dict(status='available',source={'licence':'cc0'})})
+        store.put('open-access/pdf/C3.pdf',b'concurrent')
+        store.put('open-access/decisions/C4/a',dict(decision='exclude'))
+    store.before_put=concurrent
+    dirty={'C1':(old,dict(old,status='not_found')),'C3':(old,dict(old,status='not_found')),
+           'C4':(None,dict(id='C4',status='not_found'))}
+    result=oa.commit_index(store,dirty)
+    assert set(result)=={'C3','C4','C9'} and result['C3']['status']=='available'
+    assert result['C4']['status']=='excluded' and not dirty
+
+def test_summary_conflict_cannot_replace_newer_finished_pass():
+    store=MemoryStore({INDEX:{'C1':{'status':'available'}}})
+    def newer(key):
+        assert key==SUMMARY
+        store.before_put=None
+        store.put(INDEX,{'C2':{'status':'excluded'}})
+        oa.publish_summary(store,dict(running=False),11)
+    store.before_put=newer
+    oa.publish_summary(store,dict(running=True),10)
+    assert store.get(SUMMARY)==dict(revision=11,running=False,counts={'excluded':1})
+
+def test_retry_cleanup_preserves_newer_marker():
+    key='open-access/retry/C1.json'
+    store=MemoryStore({key:{'at':'old'}})
+    _,etag=store.get_with_etag(key)
+    store.put(key,{'at':'new'})
+    oa.clear_retry(store,'C1',etag)
+    assert store.get(key)=={'at':'new'}
+    oa.clear_retry(store,'C1',store.versions[key])
+    assert not store.exists(key)
+
+def test_normal_priority_orders_by_retry_kept_then_newest_discoveries():
+    rows=[dict(id='C1'),dict(id='C2',discovered_at='2026-11-01'),dict(id='C3',discovered_at='2026-12-01'),
+          dict(id='C4',kept=True),dict(id='C5')]
+    assert [r['id'] for r in sorted(rows,key=lambda r:oa.priority(r,{'C5'}))]==['C5','C4','C3','C2','C1']
+
+
+def test_europe_pmc_crosschecks_ids_oa_flags_and_article_level_jats(monkeypatch):
+    record={'doi':'10.1234/test','pmid':'5678'}
+    row=dict(pmcid='PMC3525259',pmid='5678',doi=record['doi'],isOpenAccess='Y',hasPDF='Y')
+    def lookup(url):
+        query=oa.U.parse_qs(oa.U.urlsplit(url).query)
+        assert query['resultType']==['core'] and query['query']==['EXT_ID:5678 AND SRC:MED']
+        return {'resultList':{'result':[row]}}
+    monkeypatch.setattr(oa,'get_json',lookup)
+    xml=b'<article><front><article-meta/></front><back><permissions><license>cc-by</license></permissions></back></article>'
+    monkeypatch.setattr(oa,'public_get',lambda url:(xml,url))
+    assert oa.europe_pmc_locations(record)==[]
+    xml=b'<article><front><article-meta><permissions><license xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front></article>'
+    found,=oa.europe_pmc_locations(record)
+    assert found['licence']=='cc-by' and found['url'].endswith('PMCxxxx353/PMC3525259.zip')
+    for field,value in [('doi','10.1000/wrong'),('pmid','987'),('isOpenAccess','N'),('hasPDF','N'),('pmcid','invalid')]:
+        old=row[field];row[field]=value
+        assert not oa.europe_pmc_locations(record)
+        row[field]=old
+
+def test_archive_reads_only_exact_member_and_enforces_both_byte_limits(monkeypatch):
+    def archive(members):
+        out=io.BytesIO()
+        with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
+            for name,content in members:z.writestr(name,content)
+        return out.getvalue()
+    monkeypatch.setattr(oa,'MAX_PDF',400)
+    name='PMC123.pdf'
+    data=archive([('other.pdf',b'a'*3000),(name,b'expected')])
+    assert oa.archive_pdf(data,'PMC123')==b'expected'
+    with pytest.raises(ValueError):oa.archive_pdf(archive([('../'+name,b'a')]),'PMC123')
+    with pytest.raises(ValueError):oa.archive_pdf(archive([(name,b'a'*401)]),'PMC123')
+    with pytest.raises(ValueError):oa.archive_pdf(data+b' '*400,'PMC123')
+
+def test_openalex_locations_check_supplied_ids_licence_and_location_oa(monkeypatch):
+    loc=dict(pdf_url='https://publisher.test/oa',license='cc-by',is_oa=True,version='acceptedVersion')
+    data=dict(ids={'pmid':'https://pubmed.ncbi.nlm.nih.gov/123'},doi='https://doi.org/10.1234/test',
+              open_access={'is_oa':True},best_oa_location=loc,
+              locations=[dict(loc),dict(loc,pdf_url='http://x'),dict(loc,license=None),dict(loc,is_oa=False)])
+    urls=[];monkeypatch.setattr(oa,'get_json',lambda url:urls.append(url) or data)
+    record={'pmid':'123','doi':'10.1234/test'}
+    found,=oa.openalex_locations(record)
+    assert '/works/doi:10.1234/test' in urls[-1] and found['licence_text']=='cc-by' and found['version']=='acceptedVersion'
+    assert oa.openalex_locations({'pmid':'123'}) and '/works/pmid:123' in urls[-1]
+    assert not oa.openalex_locations(dict(record,pmid='999'))
+    assert not oa.openalex_locations(dict(record,doi='10.1234/wrong'))
+    data['open_access']['is_oa']=False
+    assert not oa.openalex_locations(record)
+
+@pytest.mark.parametrize('provider',['Crossref','OpenAlex'])
+def test_compound_family_exact_title_lookup_rejects_ambiguous_and_truncated(provider,monkeypatch):
+    record={'authors':['de la Cruz, Ana'],'title':'An exact article title with enough words','year':2024}
+    url_part='crossref.org' if provider=='Crossref' else 'openalex.org'
+    if provider=='Crossref':
+        hit={'title':[record['title']],'published':{'date-parts':[[2024]]},'author':[{'family':'de la Cruz'}],'DOI':'10.1234/test'}
+        response=lambda rows,count:{'message':{'items':rows,'total-results':count}}
+    else:
+        hit={'title':record['title'],'publication_year':2024,'authorships':[{'author':{'display_name':'Ana de la Cruz'}}],
+             'ids':{'doi':'https://doi.org/10.1234/test'}}
+        response=lambda rows,count:{'results':rows,'meta':{'count':count}}
+    for rows,total,expected in [([hit],1,True),([hit,hit],2,False),([hit],2,False)]:
+        monkeypatch.setattr(oa,'get_json',lambda url:response(rows,total) if url_part in url else {})
+        found=oa.identify(record)
+        if expected: assert found['doi']=='10.1234/test' and found['identifier_match']['provider']==provider
+        else: assert found==record
+
+@pytest.mark.parametrize('code,retry',[(404,False),(429,True),(503,True)])
+def test_http_miss_and_transient_resolver_failures(code,retry,monkeypatch):
+    def fail(url):raise oa.urllib.error.HTTPError(url,code,'provider',{},None)
+    monkeypatch.setattr(oa,'get_json',fail)
+    content,source,errors=oa.retrieve({'pmid':'123'})
+    assert (content,source)==(None,None) and bool(errors)==retry
+
+def test_r2_wire_conditions_and_precondition_failure(monkeypatch):
+    monkeypatch.setenv('CLOUDFLARE_ACCOUNT_ID','account')
+    monkeypatch.setenv('CLOUDFLARE_API_TOKEN','test')
+    monkeypatch.delenv('STROKE_KB_WRANGLER',raising=False)
+    store=oa.R2('test');store.conditional_delete=True;headers=[]
+    class Response(io.BytesIO):
+        def __init__(self):super().__init__(b'{}');self.headers={'ETag':'"abc"'}
+    def send(req,timeout):
+        headers.append({k.lower():v for k,v in req.header_items()})
+        if len(headers)==4:raise oa.urllib.error.HTTPError(req.full_url,412,'changed',{},None)
+        return Response()
+    monkeypatch.setattr(oa.H,'urlopen',send)
+    assert store.get_with_etag(INDEX)==({},'"abc"')
+    store.put_if_match(INDEX,{},'"abc"');store.put_if_match(INDEX,{},None)
+    with pytest.raises(oa.PreconditionFailed):store.delete_if_match(INDEX,'abc')
+    assert headers[1]['if-match']=='"abc"' and headers[2]['if-none-match']=='*' and headers[3]['if-match']=='"abc"'
+
+
+def test_normal_cleanup_removes_orphans_and_reappearing_excluded_pdfs(monkeypatch):
+    source={'provider':'PMC','sha256':'digest'}
+    store=MemoryStore({INDEX:{'C2':dict(id='C2',status='excluded',source=source)},
+                       'open-access/status/C1.json':dict(id='C1',status='available',source=source),
+                       'open-access/decisions/C3/a':{'decision':'exclude'}})
+    for id in ('C1','C2','C3'):store.put(f'open-access/pdf/{id}.pdf',b'orphan')
+    monkeypatch.setattr(oa,'R2',lambda b:store)
+    monkeypatch.setattr(oa,'candidates',lambda *args:[dict(id='C1',excluded=True),dict(id='C2',excluded=True)])
+    oa.run('aphasia',0,0)
+    for id in ('C1','C2','C3'):
+        assert not store.exists(f'open-access/pdf/{id}.pdf')
+        assert store.get(INDEX)[id]['status']==store.get(f'open-access/status/{id}.json')['status']=='excluded'
+    assert store.get(INDEX)['C1']['source']==store.get(INDEX)['C2']['source']==source
+
+def test_transport_that_ignores_conditions_cannot_write_the_index(monkeypatch):
+    monkeypatch.setenv('CLOUDFLARE_ACCOUNT_ID','test')
+    monkeypatch.delenv('R2_ACCESS_KEY_ID',raising=False)
+    store=oa.R2('test');files={INDEX:'preserve'}
+    def call(method,key,data=None,**options):
+        if method=='PUT':files[key]=data
+        if method=='DELETE':files.pop(key,None)
+    monkeypatch.setattr(store,'call',call)
+    with pytest.raises(RuntimeError,match='ignored a conditional PUT'):store.verify_conditions()
+    assert files=={INDEX:'preserve'}
+
+def test_unpaywall_does_not_bridge_a_conflicting_pmid(monkeypatch):
+    article=dict(doi='10.1234/test',is_oa=True,oa_locations=[dict(url_for_pdf='https://publisher.test/p.pdf',license='cc-by')])
+    row=dict(doi='10.1234/other',pmid='123')
+    monkeypatch.setattr(oa,'get_json',lambda url:article if 'unpaywall' in url else {'resultList':{'result':[row]}})
+    assert not oa.unpaywall_locations({'doi':article['doi'],'pmid':'123'})
+    row['doi']=article['doi']
+    assert oa.unpaywall_locations({'doi':article['doi'],'pmid':'123'})
+
+def test_late_index_commit_refreshes_counts_without_restoring_old_running_state():
+    store=MemoryStore({INDEX:{'C1':{'status':'available'}}})
+    oa.publish_summary(store,{'running':False},20)
+    store.put(INDEX,{'C1':{'status':'available'},'C2':{'status':'excluded'}})
+    newer=oa.publish_summary(store,{'running':True},19)
+    assert newer['revision']>20 and not newer['running']
+    assert newer['counts']=={'available':1,'excluded':1}
+
+
+def test_s3_adapter_preserves_etags_and_creation_conditions(monkeypatch):
+    from types import SimpleNamespace
+    class ClientError(Exception):
+        def __init__(self,code):self.response={'ResponseMetadata':{'HTTPStatusCode':code}}
+    monkeypatch.setitem(sys.modules,'botocore.exceptions',SimpleNamespace(ClientError=ClientError))
+    calls=[]
+    class Client:
+        def get_object(self,**kwargs):
+            if kwargs['Key']=='missing': raise ClientError(404)
+            return {'Body':io.BytesIO(b'{"works":true}'),'ETag':'"abc"'}
+        def put_object(self,**kwargs):
+            calls.append(kwargs)
+            if kwargs.get('IfMatch')=='"stale"':raise ClientError(412)
+    monkeypatch.setenv('CLOUDFLARE_ACCOUNT_ID','account')
+    store=oa.R2('test');store.s3=Client()
+    assert store.get_with_etag('missing',{})==({},None)
+    assert store.get_with_etag(INDEX)==({'works':True},'"abc"')
+    store.put_if_match(INDEX,{},None)
+    assert calls[-1]['IfNoneMatch']=='*' and calls[-1]['Bucket']=='test'
+    with pytest.raises(oa.PreconditionFailed):store.put_if_match(INDEX,{},'stale')
+
+def test_stale_inbox_include_does_not_override_newer_registered_exclusion(tmp_path,monkeypatch):
+    monkeypatch.setattr(oa,'ROOT',tmp_path)
+    aphasia_register(tmp_path,[dict(id='C1',screening=[dict(stage='full_text',decision='exclude',date='2026-12-03')])],[])
+    inbox=tmp_path/'logs/portal/inbox';inbox.mkdir(parents=True)
+    (inbox/'old_screen_include.json').write_text(json.dumps(dict(id='C1',stage='full_text',decision='include',submitted='2026-12-01T00:00:00Z')))
+    row,=oa.candidates('aphasia',None)
+    assert row['excluded'] and not row['kept']
+
+def test_concurrent_per_id_exclusion_deletes_late_bytes_even_if_index_lags():
+    old=dict(id='C1',status='not_found')
+    excluded=dict(old,status='excluded',source={'sha256':'previous'})
+    store=MemoryStore({INDEX:{'C1':old},'open-access/status/C1.json':excluded,'open-access/pdf/C1.pdf':b'late'})
+    result=oa.commit_index(store,{'C1':(old,dict(old,status='available'))})
+    assert result['C1']==excluded and not store.exists('open-access/pdf/C1.pdf')

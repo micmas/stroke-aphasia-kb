@@ -62,6 +62,35 @@ export async function reconcileOpenAccess(env){
  const last=rows.results.at(-1);
  if(last)await env.PRIVATE.put('open-access/decision-cursor.json',JSON.stringify({event:last.event_id,item:last.item_index}));
  if(rows.results.length<100)await env.PRIVATE.put('open-access/decisions-ready.json',JSON.stringify({at:new Date().toISOString()}));
+ else await env.PRIVATE.delete('open-access/decisions-ready.json');
+}
+export async function openAccess(request,env){
+ const url=new URL(request.url);
+ if(url.searchParams.get('available')==='1'){
+  if(!await env.PRIVATE.head('open-access/decisions-ready.json')){
+   await reconcileOpenAccess(env);
+   if(!await env.PRIVATE.head('open-access/decisions-ready.json'))return Response.json({error:'Screening decisions are still being reconciled.'},{status:503,headers:{'Cache-Control':'no-store'}});
+  }
+  const response=await serveOpenAccess(request,env.PRIVATE);
+  if(!response.ok)return response;
+  const data=await response.json();
+  const blocked=await env.SCREENING.prepare("SELECT DISTINCT record_id FROM practice_decisions WHERE stage IN ('title_abstract','full_text') AND json_extract(value,'$.decision')='exclude'").bind().all();
+  for(const row of blocked.results)delete data.papers[row.record_id];
+  return Response.json(data,{headers:response.headers});
+ }
+ const id=url.searchParams.get('id');
+ const rows=await env.SCREENING.prepare('SELECT reviewer,value FROM practice_decisions WHERE record_id = ?').bind(id).all();
+ const exclusions=rows.results.filter(row=>{
+  const d=JSON.parse(row.value);
+  return d.decision==='exclude'&&['title_abstract','full_text'].includes(d.stage);
+ });
+ for(const row of exclusions)await syncOaDecisions(env.PRIVATE,row.reviewer,[JSON.parse(row.value)]);
+ if(exclusions.length){
+  const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'};
+  if(url.searchParams.get('file')==='1')return new Response('Copy removed after exclusion.',{status:404,headers});
+  return Response.json({id,status:'excluded'},{headers});
+ }
+ return serveOpenAccess(request,env.PRIVATE);
 }
 export default {async scheduled(controller,env){await reconcileOpenAccess(env);},async fetch(request,env){
  const url=new URL(request.url);let reviewer;
@@ -69,15 +98,9 @@ export default {async scheduled(controller,env){await reconcileOpenAccess(env);}
  try{const token=request.headers.get('Cf-Access-Jwt-Assertion');if(!token)throw Error();const identity=await verifyAccessJwt(token,env);reviewer=String(identity.email).toLowerCase();}catch{return new Response('Sign in through Cloudflare Access.',{status:401});}
  try{
   if(url.pathname==='/api/decisions')return await decisions(request,env,reviewer);
-  if(url.pathname==='/api/open-access'){
-   if(!await env.PRIVATE.head('open-access/decisions-ready.json'))await reconcileOpenAccess(env);
-   const id=url.searchParams.get('id');
-   const rows=await env.SCREENING.prepare('SELECT reviewer,value FROM practice_decisions WHERE record_id = ?').bind(id).all();
-   for(const row of rows.results){const d=JSON.parse(row.value);if(d.decision==='exclude')await syncOaDecisions(env.PRIVATE,row.reviewer,[d]);}
-   return serveOpenAccess(request,env.PRIVATE);
-  }
+  if(url.pathname==='/api/open-access')return await openAccess(request,env);
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
-  if(url.pathname==='/records-monthly.json')return Response.json((await monthlyRecords(env.PRIVATE)).sort((a,b)=>b.discovered_at.localeCompare(a.discovered_at)),{headers:{'Cache-Control':'no-store'}});
+  if(url.pathname==='/records-monthly.json')return Response.json((await monthlyRecords(env.PRIVATE)).sort((a,b)=>String(b.discovered_at||'').localeCompare(String(a.discovered_at||''))),{headers:{'Cache-Control':'no-store'}});
   if(url.pathname==='/records.json'){
    const manifest=await env.PRIVATE.get('screening/records.json');
    if(!manifest)return new Response('Records unavailable',{status:503});
