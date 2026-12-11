@@ -103,6 +103,9 @@ def existing_findings(citation):
 
 
 def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None):
+    if execute:
+        from automatic_approval import require_enabled
+        require_enabled(ar.ROOT)
     import pymupdf
     from quote_check import find_paper
     from ollama_client import chat
@@ -179,6 +182,13 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         if resolution.get('resolved') is not True or len(resolution.get('note','').strip())<30 or not pages or any(type(p) is not int or not 1<=p<=len(images) for p in pages):
             problems.append('Unresolved preparation flag: '+flag)
     fixed = result.get('corrected_finding') or {}
+    old_notes = old.get('notes') or []
+    old_notes = old_notes if isinstance(old_notes, list) else [old_notes]
+    new_notes = fixed.get('notes') or []
+    new_notes = new_notes if isinstance(new_notes, list) else [new_notes]
+    for note in old_notes:
+        if str(note).strip() and not any(str(note).strip() in str(new) for new in new_notes):
+            problems.append('Existing source caveat removed from notes; retain it for human review')
     if fixed.get('strength')!=old.get('strength'):
         problems.append('Evidence strength changed; needs separate review')
     old_content={k:v for k,v in old.items() if k not in {'provenance','edits','review'}}

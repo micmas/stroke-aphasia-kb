@@ -13,6 +13,9 @@ def recover(root, journal):
     record = json.loads(journal.read_text())
     if record['done']:
         return
+    if 'MODEL-APPROVED' in record.get('line', '') or 'reviewer: model:' in record.get('line', '').lower():
+        from automatic_approval import require_enabled
+        require_enabled(root)
     draft, canonical, log = (root / record[k] for k in ('draft', 'canonical', 'log'))
     # A journal must never be a route outside this repository.
     for path in (draft, canonical, log):

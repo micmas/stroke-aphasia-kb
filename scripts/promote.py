@@ -199,6 +199,9 @@ def cmd_diff(args):
 
 
 def cmd_approve(args):
+    if str(args.reviewer).lower().startswith("model:"):
+        from automatic_approval import require_enabled
+        require_enabled(ROOT)
     import fcntl
     from promotion_transaction import recover_pending
     draft = Path(args.approve).resolve()
@@ -250,6 +253,9 @@ def automatic_source_mark(mark, reviewer):
 
 
 def _approve_locked(args):
+    if str(args.reviewer).lower().startswith("model:"):
+        from automatic_approval import require_enabled
+        require_enabled(ROOT)
     draft = Path(args.approve).resolve()
     fm, body, _ = _read(draft)
     bucket = _bucket_for(draft)

@@ -1221,6 +1221,9 @@ def review_one(draft_path: Path,
     `tier_reasons` and `extractor`, which `review_many` needs to call
     promote.py correctly. `allow_local_override` is deprecated/ignored.
     """
+    if llm_review and model_approve:
+        from automatic_approval import require_enabled
+        require_enabled(ROOT)
     fm, _ = parse_markdown(draft_path)
     checks = run_deterministic_checks(fm, draft_path, papers_dir=papers_dir)
     verdict = compute_verdict(

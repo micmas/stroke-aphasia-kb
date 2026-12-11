@@ -30,6 +30,12 @@ def validate(review, finding, binding, approver, root):
 
 def apply_record(root, record, by, approver, execute, promote, *, automatic_audit=None):
     root = Path(root)
+    if by.startswith('model:'):
+        from automatic_approval import require_enabled
+        try:
+            require_enabled(root)
+        except ValueError as exc:
+            return 'blocked', str(exc)
     match = PATH.fullmatch(str(record.get('id', '')))
     if not match or record.get('chapter') != 'dysphagia':
         return 'blocked', 'Invalid chapter or finding path'

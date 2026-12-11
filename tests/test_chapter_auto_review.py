@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
-def automatic(tmp_path):
+def automatic(tmp_path, automatic_approval_enabled):
     (tmp_path/'scripts').mkdir()
     (tmp_path/'scripts/validate_chapter_review.mjs').symlink_to(ROOT/'scripts/validate_chapter_review.mjs')
     pdf = tmp_path/'source.pdf'

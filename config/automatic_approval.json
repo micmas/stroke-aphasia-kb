@@ -1,0 +1,9 @@
+{
+  "status": "paused",
+  "reason": "The December human audit required substantive corrections; automatic resumption has not been authorized.",
+  "audit_records": [
+    "logs/auto_review/human_audits/2026-12-08/submission.json",
+    "logs/auto_review/human_audits/2026-12-08-completion/submission.json",
+    "logs/auto_review/human_audits/2026-12-08-final/submission.json"
+  ]
+}

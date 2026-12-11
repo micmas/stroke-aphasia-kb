@@ -192,3 +192,28 @@ def test_phase_check_failure_is_not_silently_ready():
         out=B.classify(entry(),Path('/tmp/kb/drafts/predictors/age.md'),Path('/tmp/kb'),checks=checks)
     assert out['state']=='hold_infra'
     assert 'phase_check_failed' in out['auto_remaining']
+
+
+def test_resolve_then_verdict_keeps_surplus_ack_as_note(tmp_path):
+    import portal_import as PI
+    from review_binding import finding_ids
+    from test_schema_v28 import ENTRY
+    fm=copy.deepcopy(ENTRY);fm['findings'][0]['relationship']='correlational'
+    fm['reviewer_marks']=[{'id':'m1','by':'human:test-reviewer','status':'pending','note':'Check sample'}]
+    draft=tmp_path/'drafts/predictors/sample.md';draft.parent.mkdir(parents=True)
+    draft.write_text('---\n'+yaml.safe_dump(fm)+'---\n')
+    rec={'id':'drafts/predictors/sample.md','draft_digest':review_digest(fm),'finding_ids':finding_ids(fm),'reviewer':'test@example.test','portal':'local'}
+    pdf=AR.Check('pdf_quote_match',True,True,['matched 1/1'])
+    with patch.object(PI,'ROOT',tmp_path),patch.object(AR,'check_pdf_quote_match',return_value=pdf),patch.object(AR,'screening_block',return_value=None),patch.object(AR,'apply_manual_verdict',return_value=(AR.Verdict.APPROVE,[])) as promote:
+        assert PI.apply_resolution({**rec,'resolutions':[{'id':'m1','confirmed':True,'note':'Verified sample page 3'}]},'test-reviewer',True,True,{}).status=='applied'
+        result=PI.apply_verdict({**rec,'verdict':'approve','per_finding':[{'id':'f1','verdict':'agree'}],'blocker_ack':{'code':'unresolved_mark:m1','confirmed':True,'note':'Verified sample page 3'}},'test-reviewer',True,True,True,{})
+        assert result.status=='applied'
+        promote.assert_called_once()
+        saved,_=PI.parse_markdown(draft)
+        assert saved['portal_reviews'][-1]['portal']=='local'
+
+
+def test_clean_dry_run_repair_never_projects_materialized_readiness():
+    fm=entry();fm['findings'][0]['provenance'].update(confidence='low',flags=['core_text_check_only'])
+    out=classify(fm,repair_audit={'problems':[],'response':{'decision':'ready'}})
+    assert out['state']=='hold_infra' and not out['verified']

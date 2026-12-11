@@ -296,3 +296,12 @@ Open a pull request that edits this file and, in the same PR, the code
 that enforces it (`auto_review.py` tier classification, `promote.py`
 stamps, `aphasia_kb_rag.py` filters). A policy the scripts do not
 enforce is not a policy. Record the change and date at the top.
+
+## Automatic approval pause (December 2026)
+
+`config/automatic_approval.json` records the failed-audit pause. Missing, malformed,
+paused or unattested state refuses model approval, including interrupted promotion
+recovery, automatic chapter review and execution of source repair for automatic
+review. Deterministic inspection and human review remain available. Resumption
+requires a new explicit human decision recorded with its evidence; this change
+records no resumption and grants no approval.

@@ -42,8 +42,9 @@ def test_screening_uses_finding_citation_not_unit_suffix(tmp_path, monkeypatch):
     assert 'not in the screening register' in ar.screening_block(path)
 
 
-def test_model_disagreement_stays_in_deferred_queue(tmp_path, monkeypatch):
+def test_model_disagreement_stays_in_deferred_queue(tmp_path, monkeypatch, automatic_approval_enabled):
     import auto_review as ar
+    monkeypatch.setattr(ar, 'ROOT', tmp_path)
     monkeypatch.setattr(ar, 'parse_markdown', lambda p: ({}, ''))
     monkeypatch.setattr(ar, 'run_deterministic_checks', lambda *a, **k: [])
     monkeypatch.setattr(ar, 'compute_verdict', lambda *a, **k: ar.Verdict.ELIGIBLE)
