@@ -666,3 +666,36 @@ checked for unchanged page count and text before being committed to the cache.
 - **My reviews → Download all browser review work** creates a recovery copy of this browser’s reviews, earlier draft versions and your shared passage checks. It does not submit or approve anything. Keep this file when moving browsers or reconciling older work.
 
 A source review by an agent is recorded separately from human decisions. If a scientific finding changes, the earlier decision remains in history and does not approve the new wording. Conflicting browser edits should be preserved in a backup before reconciliation, not silently overwritten.
+
+### Focused review queues
+
+The existing draft filter includes **Ready to confirm** (no remaining classified
+blockers) and **One thing to check** (one human source-check obligation). These are
+review aids, not approval decisions. Both require completed checks against the
+current draft and source PDF. Missing PDFs, unfinished preparation, stale model
+reports and interrupted model reviews stay outside these filters; structural
+problems and multiple human obligations remain in the full queue.
+
+For a focused finding, open **Show in paper**, verify the concern, and record what
+you checked, including pages and any caveats. Confirm the acknowledgement before
+requesting approval. The importer and promotion boundary recompute the blocker;
+a stale or mismatched acknowledgement cannot approve it. Existing per-finding,
+source-passage and reviewer-mark checks still apply. If resolving a mark changes
+the remaining obligations, reload the current draft before submitting a new
+focused acknowledgement. Local and hosted portals accept the same resolution
+and acknowledgement records.
+
+Agent source repairs and model opinions do not count as human scientific
+approval. The agent-source-repair hold cannot be cleared by machine preparation.
+Approved findings retain the focused acknowledgement and resolved source-check
+notes in their review provenance. This feature does not resume automatic approval
+or apply saved repair proposals to drafts.
+
+The focused acknowledgement applies to the focused route. General human review
+of a draft with multiple obligations retains its existing approval rules; the
+focused filters do not grant or remove scientific authority. A valid extra
+acknowledgement is retained as a note when the same submission has already
+resolved the last blocker. Importer metadata writes record byte hashes and
+content digests in `logs/portal/source_lineage/`: comments, opinions and mark
+resolutions preserve matching model-review history, while scientific edits break
+that chain and require a fresh source review.

@@ -70,7 +70,7 @@ class Publish(unittest.TestCase):
             saved = P.licences
             P.licences = lambda root=None: lic
             try:
-                out = P.sync_pdfs(papers, "test-bucket", index_path=index, put=put, delete=delete, abstracts_path=abstracts)
+                out = P.sync_pdfs(papers, "test-bucket", index_path=index, put=put, delete=delete, abstracts_path=abstracts, fulltext={})
                 self.assertEqual(sorted(bucket), ["cc/Open2020_annotated.pdf", "pdf/Closed2021_annotated.pdf", "pdf/Unknown2022_annotated.pdf", "private/abstracts.jsonl"])
                 self.assertEqual(out["abstracts"]["object"], "private/abstracts.jsonl")
                 self.assertTrue(out["papers"]["@Open2020"]["public"])
@@ -80,13 +80,13 @@ class Publish(unittest.TestCase):
                 self.assertTrue(index.exists())
                 # nothing changed → nothing uploaded
                 calls.clear()
-                P.sync_pdfs(papers, "test-bucket", index_path=index, put=put, delete=delete, abstracts_path=abstracts)
+                P.sync_pdfs(papers, "test-bucket", index_path=index, put=put, delete=delete, abstracts_path=abstracts, fulltext={})
                 self.assertEqual(calls, [])
                 # licence changes → the object moves; a re-annotated file is re-put; a removed one is deleted
                 lic["@Open2020"] = {"category": "rights_reserved"}
                 (papers / "Closed2021_annotated.pdf").write_bytes(b"%PDF-1.4 Closed2021 v2")
                 (papers / "Unknown2022_annotated.pdf").unlink()
-                out = P.sync_pdfs(papers, "test-bucket", index_path=index, put=put, delete=delete, abstracts_path=abstracts)
+                out = P.sync_pdfs(papers, "test-bucket", index_path=index, put=put, delete=delete, abstracts_path=abstracts, fulltext={})
                 self.assertEqual(sorted(bucket), ["pdf/Closed2021_annotated.pdf", "pdf/Open2020_annotated.pdf", "private/abstracts.jsonl"])
                 self.assertIn(("delete", "cc/Open2020_annotated.pdf"), calls)
                 self.assertIn(("put", "pdf/Closed2021_annotated.pdf"), calls)
@@ -94,7 +94,7 @@ class Publish(unittest.TestCase):
                 # a dry run touches nothing
                 calls.clear(); before = index.read_text()
                 (papers / "New2023_annotated.pdf").write_bytes(b"%PDF-1.4 new")
-                P.sync_pdfs(papers, "test-bucket", dry=True, index_path=index, put=put, delete=delete, abstracts_path=abstracts)
+                P.sync_pdfs(papers, "test-bucket", dry=True, index_path=index, put=put, delete=delete, abstracts_path=abstracts, fulltext={})
                 self.assertEqual(calls, []); self.assertEqual(index.read_text(), before)
                 # the build reads the index, not the papers folder
                 loaded = P.load_index(index)

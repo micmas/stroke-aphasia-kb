@@ -15,7 +15,7 @@ import yaml
 import auto_review as ar
 from chapter_auto_review import source_checks
 
-PREPARATION_FLAGS = {'core_profile_machine_prepared','core_text_check_only','pdf_visual_review_pending','agent_source_repair_pending_human_review'}
+PREPARATION_FLAGS = {'core_profile_machine_prepared','core_text_check_only','pdf_visual_review_pending'}
 
 
 def repairable(flag):
@@ -102,7 +102,31 @@ def existing_findings(citation):
     return rows
 
 
+def caveat_problems(old, fixed):
+    def retained(before, after):
+        if isinstance(before, dict):
+            return isinstance(after, dict) and all(key in after and retained(value, after[key]) for key, value in before.items())
+        if isinstance(before, list):
+            return isinstance(after, list) and all(any(retained(value, new) for new in after) for value in before)
+        if before in (None, ''):
+            return True
+        if isinstance(before, str):
+            return isinstance(after, str) and before.strip() in after
+        return type(before) is type(after) and before == after
+    problems = ['Existing source caveat removed from '+field+'; retain it for human review'
+                for field in ('notes', 'author_limitations', 'contradictions', 'confounders_not_controlled')
+                if old.get(field) and not retained(old[field], fixed.get(field))]
+    for field in ('population', 'time_post_onset'):
+        before = (old.get('sample') or {}).get(field)
+        if before and not retained(before, (fixed.get('sample') or {}).get(field)):
+            problems.append('Existing source caveat removed from sample.'+field+'; retain it for human review')
+    return problems
+
+
 def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None):
+    if execute:
+        from automatic_approval import require_enabled
+        require_enabled(ar.ROOT)
     import pymupdf
     from quote_check import find_paper
     from ollama_client import chat
@@ -179,6 +203,7 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         if resolution.get('resolved') is not True or len(resolution.get('note','').strip())<30 or not pages or any(type(p) is not int or not 1<=p<=len(images) for p in pages):
             problems.append('Unresolved preparation flag: '+flag)
     fixed = result.get('corrected_finding') or {}
+    problems.extend(caveat_problems(old, fixed))
     if fixed.get('strength')!=old.get('strength'):
         problems.append('Evidence strength changed; needs separate review')
     old_content={k:v for k,v in old.items() if k not in {'provenance','edits','review'}}

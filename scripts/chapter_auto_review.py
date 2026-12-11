@@ -177,6 +177,8 @@ def validate_automatic_audit(root, packet, finding, binding, record, reviewer, a
 
 
 def review_finding(packet, finding, pdf, audit_context, model, model_digest, *, execute=False, screening_manifest=None):
+    from automatic_approval import require_enabled
+    require_enabled(ROOT)
     import pymupdf
     from ollama_client import chat
     binding = packet['bindings'][finding['source_path']]

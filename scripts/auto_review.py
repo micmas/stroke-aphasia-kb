@@ -194,6 +194,7 @@ class Verdict:
                                            # papers/. Does NOT trigger promote.
     DEFER       = "defer_to_human"
     REJECT      = "auto_reject"
+    INCOMPLETE  = "review_incomplete"
 
 
 @dataclass
@@ -769,16 +770,23 @@ def _one_llm_pass(prompt: str, model: str, host: str, expected_ids: list[str],
                   temperature: float, seed: int | None,
                   max_tokens: int = 4000) -> dict:
     """Single review pass. Returns {verdict, parsed, raw, problems, error}."""
-    from ollama_client import OllamaError, chat
+    from ollama_client import OllamaError, ThinkingBudgetExceeded, chat
+    from model_config import review_profile
+    profile = review_profile(model, max_tokens)
+    fallback = None
+    kwargs = dict(model=model, system=LLM_SYSTEM_PROMPT, host=host,
+                  temperature=temperature, seed=seed, fmt=LLM_RESPONSE_SCHEMA, verbose=False)
     try:
-        qwen4 = model.split(":", 1)[0] == "qwen4"
-        res = chat(prompt, model=model, system=LLM_SYSTEM_PROMPT,
-                   max_tokens=max(max_tokens, 16000) if qwen4 else max_tokens,
-                   host=host, temperature=temperature, think=True if qwen4 else None,
-                   seed=seed, fmt=LLM_RESPONSE_SCHEMA, verbose=False)
+        try:
+            res = chat(prompt, **kwargs, think=profile['think'],
+                       max_think_tokens=profile['think_budget'],
+                       max_tokens=profile['answer_budget'] + (profile['think_budget'] if profile['think'] else 0))
+        except ThinkingBudgetExceeded as exc:
+            fallback = str(exc)
+            res = chat(prompt, **kwargs, think=False, max_tokens=profile['answer_budget'])
     except OllamaError as e:
         return {"error": str(e), "verdict": None, "parsed": None, "raw": "",
-                "problems": ["transport error"]}
+                "problems": ["transport error"], "incomplete": True, "thinking_fallback": fallback}
 
     raw = res["text"]
     try:
@@ -792,13 +800,16 @@ def _one_llm_pass(prompt: str, model: str, host: str, expected_ids: list[str],
         parsed = None
 
     problems = _validate_llm_payload(parsed, expected_ids)
+    if fallback:
+        problems.append('Uncalibrated non-thinking fallback; retained for inspection, not a valid approval vote')
     if res.get("truncated_output"):
         problems.append("response truncated at num_predict")
     if res.get("truncated_input"):
         problems.append("prompt truncated at num_ctx — paper not fully read")
     return {"error": None,
             "verdict": (parsed or {}).get("overall_verdict"),
-            "parsed": parsed, "raw": raw, "problems": problems}
+            "parsed": parsed, "raw": raw, "problems": problems,
+            "incomplete": bool(problems), "thinking_fallback": fallback}
 
 
 def llm_second_opinion(fm: dict, det_checks: list[Check],
@@ -852,14 +863,13 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
 
     from review_identity import recorded_extractor
     extractor = extractor or recorded_extractor(fm)
-    independent = reviewer_is_independent(extractor, model)
-    for finding in fm.get('findings') or []:
-        corrector = (finding.get('provenance') or {}).get('source_repaired_by')
-        if corrector and not reviewer_is_independent(corrector, model):
-            independent = False
-    if not independent:
-        guardrails.append(f"reviewer {model!r} is not independent of the "
-                          f"extractor {extractor!r}; cannot approve")
+    from review_identity import independence
+    independent, identity_reasons = independence(fm, model)
+    guardrails.extend(identity_reasons)
+    # A caller-supplied extractor can add an obligation, never replace lineage.
+    if extractor and not reviewer_is_independent(extractor, model):
+        independent = False
+        guardrails.append(f'reviewer {model!r} is not independent of the supplied extractor {extractor!r}')
 
     missing: list[str] = []
     if paper_text is None:
@@ -883,13 +893,16 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
         if not review_pass.get('error') and not review_pass.get('problems'):
             review_pass['parsed'] = normalize_review(review_pass.get('parsed'), fm, paper_text)
         if not review_pass.get('error'):
-            review_pass['problems'].extend(validate_numeric_evidence(review_pass.get('parsed'), fm, paper_text))
+            numeric_problems = validate_numeric_evidence(review_pass.get('parsed'), fm, paper_text)
+            review_pass['numeric_problems'] = numeric_problems
+            review_pass['problems'].extend(p['detail'] for p in numeric_problems)
 
     transport_errs = [p["error"] for p in passes if p["error"]]
     if len(transport_errs) == len(passes):
         return {"model": model, "error": transport_errs[0],
                 "verdict_override": None, "parsed": None,
-                "guardrails": ["all passes failed to reach Ollama"]}
+                "guardrails": ["all passes failed to reach Ollama"], "incomplete": True,
+                "vote_reviews": passes}
 
     good = [p for p in passes if not p["error"] and not p["problems"]]
     rejected = [p for p in passes if p["problems"] and not p["error"]]
@@ -900,10 +913,11 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
         return {"model": model, "parsed": (passes[0] or {}).get("parsed"),
                 "raw_response": passes[0].get("raw", ""),
                 "verdict_override": None,
-                "error": "no structurally valid response; leaving deferred",
+                "error": "no structurally valid response; leaving deferred" if any(p.get("incomplete") for p in passes) else None,
+                "incomplete": any(p.get('incomplete') for p in passes),
                 "guardrails": guardrails, "tier": tier,
                 "extractor": extractor, "independent": independent,
-                "vote_reviews": [{k: p.get(k) for k in ('parsed','problems','error')} for p in passes]}
+                "vote_reviews": [{k: p.get(k) for k in ('parsed','problems','error','incomplete','thinking_fallback','numeric_problems')} for p in passes]}
 
     verdicts = {p["verdict"] for p in good}
     unanimous = len(verdicts) == 1 and len(good) == votes
@@ -940,8 +954,9 @@ def llm_second_opinion(fm: dict, det_checks: list[Check],
     return {"model": model, "raw_response": best["raw"],
             "parsed": parsed, "verdict_override": override,
             "votes": votes, "vote_verdicts": [p["verdict"] for p in passes],
-            "vote_reviews": [{k: p.get(k) for k in ("parsed", "problems", "error")} for p in passes],
+            "vote_reviews": [{k: p.get(k) for k in ("parsed", "problems", "error", "incomplete", "thinking_fallback", "numeric_problems")} for p in passes],
             "unanimous": unanimous, "guardrails": guardrails, "error": None,
+            "incomplete": any(p.get('incomplete') for p in passes),
             "tier": tier, "extractor": extractor, "independent": independent,
             "papers_missing": missing}
 
@@ -1112,6 +1127,8 @@ def write_report(draft_path: Path, verdict: str, checks: list[Check],
             "parsed":            llm_result.get("parsed"),
             "raw_preview":       (raw or "")[:800],
             "error":             llm_result.get("error"),
+            "incomplete":        llm_result.get("incomplete", False),
+            "preflight_hold":    llm_result.get("preflight_hold", False),
             # Guardrail audit trail: which safety nets fired, how the
             # votes split, and whether they agreed. Keep this — it's how
             # you decide later whether the local model is trustworthy
@@ -1221,6 +1238,9 @@ def review_one(draft_path: Path,
     `tier_reasons` and `extractor`, which `review_many` needs to call
     promote.py correctly. `allow_local_override` is deprecated/ignored.
     """
+    if llm_review and model_approve:
+        from automatic_approval import require_enabled
+        require_enabled(ROOT)
     fm, _ = parse_markdown(draft_path)
     checks = run_deterministic_checks(fm, draft_path, papers_dir=papers_dir)
     verdict = compute_verdict(
@@ -1231,6 +1251,23 @@ def review_one(draft_path: Path,
     tier, tier_reasons = classify_tier(fm, checks, draft_path)
 
     llm_result = None
+    if llm_review and model_approve:
+        from review_identity import independence
+        from promote import automatic_source_mark
+        independent, reasons = independence(fm, model)
+        pending = [m.get('id', '?') for m in fm.get('reviewer_marks') or []
+                   if m.get('status', 'pending') not in ('done', 'dismissed')
+                   and not automatic_source_mark(m, 'model:' + model)]
+        if not independent or pending:
+            reasons += ['Pending human source task: ' + str(mark) for mark in pending]
+            llm_result = dict(model=model, independent=independent, tier=tier,
+                              tier_reasons=tier_reasons, guardrails=reasons,
+                              vote_reviews=[], verdict_override=None, preflight_hold=True)
+            verdict = Verdict.DEFER if verdict != Verdict.REJECT else verdict
+            if write_sidecar:
+                write_report(draft_path, verdict, checks, llm_result, dry_run=dry_run,
+                             tier=tier, tier_reasons=tier_reasons)
+            return verdict, checks, llm_result
     # The model reviewer runs on anything the deterministic checks did
     # not reject: ELIGIBLE (clean) and DEFER (soft/blocker flagged). It
     # can approve only Tier A; reject is always honoured.
@@ -1254,6 +1291,8 @@ def review_one(draft_path: Path,
             llm_result["verdict_override"] = None
         elif ov == "reject":
             verdict = Verdict.REJECT
+        if llm_result.get('incomplete'):
+            verdict = Verdict.INCOMPLETE
         if verdict == Verdict.ELIGIBLE:
             verdict = Verdict.DEFER  # A completed model review did not approve.
 
@@ -1467,7 +1506,7 @@ def apply_worksheet(path: Path, *,
     items = data.get("drafts") or []
 
     counts = {Verdict.ELIGIBLE: 0, Verdict.APPROVE: 0,
-              Verdict.PROVISIONAL: 0, Verdict.DEFER: 0, Verdict.REJECT: 0}
+              Verdict.PROVISIONAL: 0, Verdict.DEFER: 0, Verdict.REJECT: 0, Verdict.INCOMPLETE: 0}
     skipped: list[str] = []
     promoted: list[str] = []
 
@@ -1561,7 +1600,7 @@ def select_drafts(*, draft: Path | None = None,
                 report = yaml.safe_load(r.read_text(encoding="utf-8")) or {}
             except Exception:
                 continue
-            if report.get("latest_verdict") == target:
+            if report.get("latest_verdict") in ({target, Verdict.INCOMPLETE} if deferred_only else {target}):
                 keep.append(d)
         return keep
     if all_drafts:
@@ -1591,7 +1630,7 @@ def review_many(drafts: list[Path], *,
     here (a person approves through the worksheet path).
     """
     counts = {Verdict.ELIGIBLE: 0, Verdict.APPROVE: 0,
-              Verdict.PROVISIONAL: 0, Verdict.DEFER: 0, Verdict.REJECT: 0}
+              Verdict.PROVISIONAL: 0, Verdict.DEFER: 0, Verdict.REJECT: 0, Verdict.INCOMPLETE: 0}
     tiers = {"A": 0, "B": 0}
     promoted: list[Path] = []
     failed_to_promote: list[Path] = []
@@ -1640,7 +1679,7 @@ def review_many(drafts: list[Path], *,
                      "auto_approve":        "✓",
                      "provisional_approve": "◐",
                      "defer_to_human":      "⚠",
-                     "auto_reject":         "✗"}[verdict]
+                     "auto_reject":         "✗", "review_incomplete": "◌"}[verdict]
             mode  = "+LLM" if llm else "    "
             print(f"  {emoji} [{mode}] {verdict}  · tier {tier}")
             for c in checks:

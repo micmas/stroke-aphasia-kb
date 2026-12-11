@@ -10,8 +10,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import repair_for_auto_review as repair
 
 
-@pytest.mark.parametrize('failure',[None,'unresolved','truncated','identity','scientific_flag'])
-def test_repair_requires_source_resolution_before_writing(tmp_path,monkeypatch,failure):
+@pytest.mark.parametrize('failure',[None,'unresolved','truncated','identity','scientific_flag','caveat_removed'])
+def test_repair_requires_source_resolution_before_writing(tmp_path,monkeypatch,failure,automatic_approval_enabled):
     pdf=tmp_path/'paper.pdf';doc=pymupdf.open();page=doc.new_page()
     page.insert_text((50,50),'Age was associated with score.');doc.save(pdf);doc.close()
     path=tmp_path/'drafts/predictors/age__Test.md';path.parent.mkdir(parents=True)
@@ -19,6 +19,7 @@ def test_repair_requires_source_resolution_before_writing(tmp_path,monkeypatch,f
         claim='Age was associated with score.',source_passages=[dict(page=1,quote='Age was associated with score.')],
         provenance=dict(extracted_by='model:gemma4:31b',confidence='low',flags=['core_text_check_only','human_approval_pending']))
     if failure=='scientific_flag':finding['provenance']['flags'].append('unresolved cohort overlap')
+    if failure=='caveat_removed':finding['notes']='Sample denominator discrepancy remains unresolved.'
     fm=dict(id='age',findings=[finding]);original='---\n'+yaml.safe_dump(fm)+'---\n'
     path.write_text(original)
     fixed=copy.deepcopy(finding);fixed.pop('provenance')
@@ -26,6 +27,7 @@ def test_repair_requires_source_resolution_before_writing(tmp_path,monkeypatch,f
         resolutions={'core_text_check_only':dict(resolved=True,pages=[1],note='Page 1 text and image report the same age-score association.')})
     if failure=='unresolved':result['resolutions']={}
     if failure=='identity':fixed['target']='different_outcome'
+    if failure=='caveat_removed':fixed.pop('notes')
     monkeypatch.setattr(repair.ar,'ROOT',tmp_path)
     import quote_check,ollama_client
     monkeypatch.setattr(quote_check,'find_paper',lambda *a:pdf)

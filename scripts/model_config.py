@@ -205,3 +205,14 @@ def _main() -> int:
 
 if __name__ == "__main__":
     sys.exit(_main())
+
+
+def review_profile(model: str, answer_budget: int = 4000) -> dict:
+    """Exact-tag profiles; unknown models default to bounded non-thinking review."""
+    spec = (load_config().get('review_profiles') or {}).get(model, {})
+    result = dict(think=spec.get('think', False),
+                  think_budget=spec.get('think_budget', 2048),
+                  answer_budget=spec.get('answer_budget', answer_budget))
+    if type(result['think']) is not bool or any(type(result[k]) is not int or result[k] < 1 for k in ('think_budget', 'answer_budget')):
+        raise ValueError('Review profile requires boolean think and positive integer budgets')
+    return result

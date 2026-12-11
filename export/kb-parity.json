@@ -156,7 +156,7 @@
       "@Akkad2023"
      ],
      "contributing_regions": [
-      "brocas_area_executive_function"
+      "brocas_area"
      ],
      "direction": "ambiguous",
      "n_findings": 1,
@@ -215,14 +215,14 @@
      "contribution": 0.0,
      "design_w": 0.6400000000000001,
      "direction": "no_effect",
-     "finding_id": "f1",
+     "finding_id": "f3",
      "lesion_pct": 15.0,
      "predicts": "linguistic_executive_function",
      "predicts_kind": "impairment",
-     "region": "brocas_area_executive_function",
+     "region": "brocas_area",
      "region_pct": 85.71428571428571,
      "side": "left",
-     "source_id": "brocas_area_executive_function"
+     "source_id": "brocas_area"
     },
     {
      "citation": "@Biondo2024",

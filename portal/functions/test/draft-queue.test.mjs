@@ -55,3 +55,10 @@ test('approval requests stay distinct from ordinary submitted assessments',()=>{
  assert.equal(reviewProgress(d,b,[{...receipt,verdict:'agree_defer'}]).approvalRequested,false);
  assert.equal(reviewProgress(d,b,[{...receipt,draft_digest:'old'}]).approvalRequested,false);
 });
+
+test('focused filters exclude projected and infrastructure states', () => {
+  const items = ['ready','one','projected','infra','missing'].map(path => ({path, citation:'@P', findings:[]}));
+  const triage = {ready:{state:'ready_0',verified:true},one:{state:'focused_1',verified:true},projected:{state:'ready_0',verified:false},infra:{state:'hold_infra',verified:false}};
+  assert.deepEqual(selectDrafts(items,{filter:'ready',triage}).items.map(x=>x.path),['ready']);
+  assert.deepEqual(selectDrafts(items,{filter:'one',triage}).items.map(x=>x.path),['one']);
+});

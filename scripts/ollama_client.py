@@ -43,6 +43,10 @@ class OllamaError(RuntimeError):
     """Raised for any failure talking to the local Ollama server."""
 
 
+class ThinkingBudgetExceeded(OllamaError):
+    """The stream exceeded its approximate thinking budget before answering."""
+
+
 class RepetitionLoop(OllamaError):
     """The model started repeating itself. `.partial` holds the text
     generated up to the point the stream was cut, `.tokens` how many."""
@@ -180,6 +184,7 @@ def chat(prompt: str,
          progress_every: float = 120.0,
          extra_options: dict | None = None,
          think: bool | None = None,
+         max_think_tokens: int | None = None,
          images: list[bytes] | None = None) -> dict:
     """POST /api/chat (streamed) and return a result dict.
 
@@ -255,6 +260,7 @@ def chat(prompt: str,
     chunks: list[str] = []
     n_chunks = 0
     n_think = 0
+    thinking_chars = 0
     body: dict = {}
     t0 = time.monotonic()
     state = {"out": 0, "think": 0}
@@ -290,6 +296,12 @@ def chat(prompt: str,
                     if msg.get("thinking"):
                         n_think += 1
                         state["think"] = n_think
+                        # Ollama does not expose per-chunk token counts; use the
+                        # larger of chunk count and cumulative char/4 estimate.
+                        thinking_chars += len(msg["thinking"])
+                        used = max(n_think, (thinking_chars + 3) // 4)
+                        if max_think_tokens is not None and used > max_think_tokens and not chunks and not piece:
+                            raise ThinkingBudgetExceeded(f"Thinking budget exceeded ({used} estimated tokens)")
                     if piece:
                         chunks.append(piece)
                         n_chunks += 1

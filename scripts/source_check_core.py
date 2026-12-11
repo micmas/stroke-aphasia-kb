@@ -14,13 +14,15 @@ from source_check_relationships import scoped_source_document
 from convert_relationship_review import build,digest,load_review
 from aphasia_kb import METHOD_VOCAB,DIRECTION_VOCAB,EVIDENCE_VOCAB,RELATIONSHIP_VOCAB,parse_markdown
 
-VERSION='core-source-check-v3'
+VERSION='core-source-check-v4'
 TEXT={'type':'string'}
 STRINGS={'type':'array','items':TEXT}
 def obj(properties):return {'type':'object','additionalProperties':False,'required':list(properties),'properties':properties}
 def enum(items):return {'enum':sorted(items)}
 FIELDS={
  'decision':enum(['draft','hold']),'reason':TEXT,
+ 'region_anchor':TEXT,'analysis_scope':TEXT,'intervention_context':TEXT,
+ 'quantity_kind':enum(['behavioral_association','spatial_overlap','model_performance','other']),
  'bucket':enum(['regions','predictors','impairments','therapies','ingredients','reviews']),
  'entity_id':{'type':'string','pattern':'^[a-z0-9][a-z0-9_]*$'},'name':TEXT,'kind':enum(['network','tract','atlas','classical','predictor','impairment','therapy','ingredient','review']),
  'predictor_type':enum(['behavioural','clinical','demographic','imaging_metric']),
@@ -41,6 +43,7 @@ Keep: the tested imaging/personal/clinical exposure, measured outcome, detected 
 Use cautious plain language. Distinguish model performance from comparisons, independent predictors from features inside a model, adjustment/sensitivity from a separate personal-factor effect, concurrent association from future prediction, internal validation from external validation, voxel cluster labels from whole parcels, and tract-template overlap from patient tractography/disconnection.
 Keep material eligibility and timing bounds. A mean/median or author label does not establish every participant's recovery phase; preserve the reported timing in words. Do not infer absent distributions. Preserve nulls and loss of significance. A changed/relaxed threshold after adjustment MUST be explicit in claim or qualifications; do not simplify it away. Preserve structural MRI limitations for white-matter labels. Retain limitations that constrain clinical use.
 Do NOT transcribe optional p-values, effect sizes, performance scores, coordinates, atlas names, generic significance thresholds or nuisance metadata. They stay explicitly not_transcribed in the draft. Quantities that define the finding (e.g. a changed threshold, essential eligibility/time bound or outcome cutoff) must remain with their qualification; if ambiguous, HOLD rather than invent or omit them. Sample N can be null when not resolved, with a pending detail. Only hold the entire finding if its core meaning or a material qualifier is unresolved; optional metadata is not a reason to hold. Do not claim complete paper coverage.
+Set analysis_scope to the exact outcome, model/comparison and analysed sample, not the whole paper. intervention_context must describe treatment and assessment timing, or explicitly not applicable/unknown. quantity_kind separates descriptive spatial ROI overlap from behavioral associations; spatial percentages are not behavioral effects. region_anchor is an existing canonical ID, new, or not_applicable for non-regions. Never mint outcome-specific region names or infer atlas mappings.
 Return draft only for a directly supported and interpretable core relationship, including useful null findings. It remains unapproved and requires human PDF review. For hold explain the unresolved core issue. No free-form statistical field or atlas field is requested.
 An anatomical entry names the exposure region/cluster and targets the measured clinical outcome, not another anatomical entity. Do not substitute an aphasia syndrome for a measured symptom. Identifiers use lowercase_snake. Predictor entries describe a measured predictor or whole model, never falsely an individual feature effect. When features were tested separately, say 'when used alone', not 'independent predictor'. A sensitivity analysis targets the original outcome, not age/time unless their effects were actually tested. If a unit ONLY says adding covariates did not change other associations, HOLD it for attachment as a qualification to those findings; do not invent a standalone no_effect predictor. For a predefined ROI lesion-load correlation use method=LSM and describe the ROI correlation explicitly, not the parent paper's voxelwise method or a data-driven cluster.
 Select exact source IDs with claim, sample, method and needed qualifier/limitation evidence. The program copies quotes and page numbers. At least one claim source must be among this unit's own result IDs; do not substitute a sibling analysis. Do not treat flattened tables or corrupted OCR as reliable quantitative evidence.
@@ -95,11 +98,14 @@ def make_entry(c,date,model):
       'lesion_mapping':{},
       'provenance':{'extracted_by':'model:'+model,'extracted_on':date,'paper_section':'Main paper; qualitative core draft','confidence':'low','flags':['core_profile_machine_prepared','human_approval_pending','core_text_check_only','paper_completeness_pending','pdf_visual_review_pending']+['not_transcribed:'+field for field in omitted]}}
     if c.get('therapy'):finding['therapy']=c['therapy']
+    finding['provenance']['flags'].extend(c.get('_routing_flags', []))
+    for field in ('analysis_scope','intervention_context','quantity_kind'):
+        if c.get(field):finding['notes'] += ' '+field+': '+c[field]+'.'
     entry={'id':c['entity_id'],'name':c['name'],'kind':c['kind'],'findings':[finding]}
     if c['kind']=='predictor':entry.update(predictor_type=c['predictor_type'],short_definition=c['definition'],assessment=c['assessment'])
     return entry,pending
 
-def prepare_card(card,unit,evidence):
+def prepare_card(card,unit,evidence,catalog=None):
     """Keep primary result evidence; permit supporting Methods/definition quotes.
 
     Unbound optional sample N becomes pending, never a guessed replacement.
@@ -116,19 +122,55 @@ def prepare_card(card,unit,evidence):
     bucket={'network':'regions','tract':'regions','atlas':'regions','classical':'regions',
         'predictor':'predictors','impairment':'impairments','therapy':'therapies',
         'ingredient':'ingredients','review':'reviews'}[card['kind']]
-    if card['bucket']!=bucket:
-        changes.append({'field':'bucket','original':card['bucket'],'action':'route_from_kind','value':bucket})
-        card['bucket']=bucket
+    from source_routing import route_conflicts, anchor_region
+    holds = route_conflicts(card)
+    for passage in card['passages']:
+        source = byid[passage['source_id']]
+        labels = set((source.get('classifications') or {}).values())
+        role = passage['supports']
+        if role == 'method' and labels and labels != {'methods'}:
+            holds.append('evidence_role_conflict:method:' + passage['source_id'])
+        if role == 'limitation' and labels:
+            # Interpretation is not a stated limitation merely because it is
+            # in Discussion. Require an explicit limitation cue as well.
+            text = source['source']['text']
+            if 'prior_study' in labels or not re.search(r'\b(limitations?|caution|cannot|unable|restricted|small sample)\b', text, re.I):
+                holds.append('evidence_role_conflict:limitation:' + passage['source_id'])
+    if card.get('direction') == 'no_effect':
+        for sentence in re.split(r'[.;]', card.get('claim', '')):
+            if re.search(r'\bsignificant(?:ly)?\b', sentence, re.I) and not re.search(r'\b(no|not|non|without|lost|loss|failed)\b', sentence, re.I):
+                holds.append('direction_wording_check')
+    selected_text = ' '.join(byid[p['source_id']]['source']['text'] for p in card['passages'])
+    if re.search(r'\b(therapy|treatment|tDCS|intervention)\b', selected_text, re.I) and not card.get('intervention_context', '').strip():
+        holds.append('intervention_context_missing')
+    if card['bucket'] != bucket:
+        holds.append('route_conflict:kind_bucket')
+    if catalog is not None:
+        original_id = card.get('entity_id')
+        holds.extend(anchor_region(card, catalog))
+        if card.get('entity_id') != original_id:
+            changes.append({'field': 'entity_id', 'original': original_id,
+                            'replacement': card['entity_id'], 'action': 'canonical_anchor',
+                            'reason': 'Unique exact canonical name or alias match; no inferred anatomical mapping'})
+    if card.get('quantity_kind') == 'spatial_overlap':
+        holds.append('quantity_kind:spatial_overlap_not_behavioral_association')
+    if holds:
+        card.update(decision='hold', reason='; '.join(holds))
+        return card, changes
     # An image correction supersedes the damaged text for number grounding,
     # while the original quotation remains unchanged in the exported draft.
     selected=[]
+    sample_evidence=[]
     for p in card['passages']:
         sid=p['source_id'];visual=evidence.get('visual_readings',{}).get(sid)
         if visual and visual.get('status')!='agreed_model_transcription':continue
-        selected.append(visual['transcription'] if visual else byid[sid]['source']['text'])
+        reading = visual['transcription'] if visual else byid[sid]['source']['text']
+        selected.append(reading)
+        if p['supports'] == 'sample':
+            sample_evidence.append(reading)
     selected=' '.join(selected)
     n=card['sample_n']
-    if n is not None and (n<1 or not number_present(n,selected)):
+    if n is not None and (n<1 or not number_present(n,' '.join(sample_evidence))):
         changes.append({'field':'sample.n','original':n,'action':'not_transcribed','reason':'Not supported by selected quotations'})
         card['sample_n']=None;card['optional_pending'].append('Sample size requires source confirmation; it has not been transcribed.')
     for field,flag in [('population','sample.population'),('timing','sample.time_post_onset')]:
@@ -145,14 +187,10 @@ def numbers(text):
     return {str(Decimal(n).normalize()) for n in re.findall(r'(?<!\w)\d+(?:\.\d+)?(?!\w)',text)}
 
 def number_present(n,text):
-    if str(n) in {str(int(float(x))) for x in numbers(text) if float(x).is_integer()}:return True
-    # Common sample sizes written in words; other forms remain pending.
-    small='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
-    tens='zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
-    if not 0<n<100:return False
-    word=small[n] if n<20 else tens[n//10]+(' '+small[n%10] if n%10 else '')
-    normalized=re.sub(r'[-–—\s]+',' ',text.casefold())
-    return re.search(r'\b'+re.escape(word)+r'\b',normalized) is not None
+    # Use the same complete-cardinal and signed-numeral boundary as review
+    # evidence. Unsupported larger written forms remain pending, not guessed.
+    from review_numeric_evidence import source_contains_number
+    return source_contains_number(text, str(n))
 
 def source_context(unit,evidence):
     anchor=set(unit['evidence_ids'])|set(unit.get('qualifier_ids',[]))
@@ -252,6 +290,9 @@ def review_decision(review,card=None,unit=None,evidence=None):
         issues.append({'issue':'No-effect label conflicts with the independently identified detected result.','source_ids':own})
     if card and review['patient_measurement']=='template_lesion_overlap' and card['method'] in {'DTI','NODDI','tractography'}:
         issues.append({'issue':'Reference-template construction must not be coded as diffusion/tractography measured in patients.','source_ids':own})
+    if card:
+        from source_routing import route_conflicts
+        issues.extend({'issue': reason, 'source_ids': own} for reason in route_conflicts(card, review['patient_measurement']))
     if card and unit is not None and evidence is not None:
         issues.extend(source_conflicts(card,unit,evidence,review))
     return {**review,'verdict':'hold' if issues else 'draft',
@@ -300,6 +341,8 @@ def run_paper(row,args,identity,targets):
     binding={'profile':'core','version':VERSION,'model':args.model,'model_digest':identity,
         'checker_model':args.checker_model,'checker_digest':args.checker_digest,'host':args.host,
         'pdf_sha256':digest(pdf),'review_sha256':digest(review/paper/'status.json'),
+        'routing_sha256':digest(Path(__file__).with_name('source_routing.py')),
+        'region_catalog_sha256':hashlib.sha256(json.dumps(__import__('source_routing').region_catalog(args.repo),sort_keys=True).encode()).hexdigest(),
         'code_sha256':digest(Path(__file__)),'source_helpers_sha256':digest(Path(__file__).with_name('source_check_relationships.py')),
         'converter_sha256':digest(Path(__file__).with_name('convert_relationship_review.py')),
         'table_helpers_sha256':digest(Path(__file__).with_name('source_check_facets.py')),
@@ -343,9 +386,11 @@ def run_paper(row,args,identity,targets):
         try:
             context,valid=source_context(unit,evidence)
             schema=obj(copy.deepcopy(FIELDS));schema['properties']['passages']['items']['properties']['source_id']=enum(valid)
-            prompt=RULES+'\nREQUIRED JSON SCHEMA '+json.dumps(schema)+'\nSELECTED ANALYSIS '+json.dumps(unit,ensure_ascii=False)+'\nORIGINAL SOURCE\n'+context
+            from source_routing import region_catalog
+            catalog=region_catalog(args.repo)
+            prompt=RULES+'\nCANONICAL REGIONS (reuse exact identifiers; ambiguous anatomy must hold) '+json.dumps(list(catalog.values()))+'\nREQUIRED JSON SCHEMA '+json.dumps(schema)+'\nSELECTED ANALYSIS '+json.dumps(unit,ensure_ascii=False)+'\nORIGINAL SOURCE\n'+context
             raw=call(prompt,schema,args.model,unitdir/'mapping.json',binding,binding['mapper_budget'],args.host)
-            card,changes=prepare_card(raw,unit,evidence);write(unitdir/'normalizations.json',changes)
+            card,changes=prepare_card(raw,unit,evidence,catalog);write(unitdir/'normalizations.json',changes)
             if card['decision']=='hold':outcome['reason']=card['reason']
             else:
                 rschema=review_schema(valid,set(unit['evidence_ids'])&valid)

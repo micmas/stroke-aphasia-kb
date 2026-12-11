@@ -33,6 +33,10 @@ function check(body) {
     const rows = body.resolutions;
     if (!Array.isArray(rows) || !rows.length || rows.length > 100 || rows.some(r => !r || typeof r.id !== 'string' || !r.id || r.id.length > 200 || r.confirmed !== true || typeof r.note !== 'string' || !r.note.trim() || r.note.length > 10000) || new Set(rows.map(r => r.id)).size !== rows.length) return 'each resolution needs a unique flag id, explicit confirmation and a source-check note';
   }
+  if (kind === 'verdict' && body.blocker_ack != null) {
+    const a = body.blocker_ack;
+    if (typeof a !== 'object' || typeof a.code !== 'string' || !a.code.trim() || a.code.trim().length > 120 || a.confirmed !== true || typeof a.note !== 'string' || !a.note.trim() || a.note.length > 2000) return 'blocker_ack requires code, confirmed=true and a non-empty note';
+  }
   return { kind, id, body };
 }
 

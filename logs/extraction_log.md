@@ -896,6 +896,7 @@ add an `EXTRACTED` line for every run.
 2026-12-08 | APPROVED | @Brady2022 | slt_frequency_moderate_severe_aphasia | reviewer: human:Michele | tier: A | operation: 9181964c116e65255ff2e04169e528f1ed03d94e4aec842bda3ba22cd8cef449
 
 2026-12-08 | HUMAN-AUDIT-REMEDIATION-COMPLETE | Michele | all 20 original batch findings now human reviewed and reconciled; original audit failure retained; no automatic worker resumed | logs/auto_review/human_audits/2026-12-08-final/reconciliation.json
+2026-12-11 | SOURCE-CORRECTED | @Akkad2023 | brocas_area_executive_function f1 | operator: agent:gpt-6-astra | record: logs/source_corrections/5b895935831ba115f841450142ce7de0eac300c0bd71561957c8a7e69745ec97.json | operation: ed82765f07c460818be4db41f7b36d34dcbae5df99097fe97d8edaffb3b198b6
 2026-12-11 | PORTAL-APPLIED | — | 35 record(s) | pdf 35 | by: michele
 2026-12-11 | PDFS-PROCESSED | — | screening register | 0 linked, 35 renamed, 2 not matching their record
 2026-12-11 | PORTAL-APPLIED | — | 78 record(s) | screen 78 | by: michele

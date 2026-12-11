@@ -4,7 +4,7 @@
 /** An empty review of the draft version `digest`. */
 export const freshReview = (digest) => ({ verdict: '', rationale: '', findings: {}, marks: [], comments: {}, resolutions: {}, digest: digest || null });
 
-const touched = (x) => Boolean(x && (x.verdict || x.rationale || Object.keys(x.findings || {}).length || (x.marks || []).length || Object.keys(x.resolutions || {}).length));
+const touched = (x) => Boolean(x && (x.blocker_ack || x.verdict || x.rationale || Object.keys(x.findings || {}).length || (x.marks || []).length || Object.keys(x.resolutions || {}).length));
 
 /**
  * The saved review state for a draft whose current version is `digest`. Decisions belong to the

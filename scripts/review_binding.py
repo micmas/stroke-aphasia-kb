@@ -77,4 +77,10 @@ def drafts_bindings(root: Path) -> dict[str, dict]:
             continue
         if isinstance(fm, dict):
             out[rel] = binding(fm)
+            from review_blockers import classify_draft_file
+            try:
+                out[rel]["triage"] = classify_draft_file(p, root)
+            except Exception:
+                out[rel]["triage"] = {"state": "hold_infra", "verified": False,
+                                     "blockers": [], "auto_remaining": ["classification_failed"]}
     return out

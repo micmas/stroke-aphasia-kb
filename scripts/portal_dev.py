@@ -39,8 +39,57 @@ INBOX = ROOT / "logs" / "portal" / "inbox"
 APPLIED = ROOT / "logs" / "portal" / "applied"
 UPLOADS = ROOT / "portal" / ".uploads"
 PAPERS = ROOT / "papers"
-KINDS = {"screen", "verdict", "edit", "mark", "comment"}
+KINDS = {"screen", "verdict", "edit", "mark", "comment", "resolve"}
+MAX_BATCH = 200
+MAX_RECORD_BYTES = 200_000
+DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 MAX_UPLOAD = 60 * 1024 * 1024
+
+
+def validate_record(body: object) -> str | None:
+    """Validate one /api/reviews record with the same contract as functions/api/reviews.js."""
+    if not isinstance(body, dict):
+        return "record object expected"
+    kind = str(body.get("kind") or "")
+    cid = str(body.get("id") or "")
+    if kind not in KINDS:
+        return f"kind must be one of {', '.join(sorted(KINDS))}"
+    if not cid:
+        return "id is required (candidate id, or draft path for a draft review)"
+    if len(json.dumps(body, ensure_ascii=False)) > MAX_RECORD_BYTES:
+        return "record too large"
+    if kind in ("verdict", "resolve"):
+        if not DIGEST_RE.fullmatch(str(body.get("draft_digest") or "")):
+            return "a verdict must carry draft_digest (reload the portal: the page is older than the review binding)"
+        ids = body.get("finding_ids")
+        if not isinstance(ids, list) or len(ids) > 500 or not all(isinstance(x, str) and len(x) <= 40 for x in ids):
+            return "a verdict must carry finding_ids, the ids of the findings reviewed"
+    if kind == "resolve":
+        rows = body.get("resolutions")
+        seen: set[str] = set()
+        if not isinstance(rows, list) or not rows or len(rows) > 100:
+            return "each resolution needs a unique flag id, explicit confirmation and a source-check note"
+        for row in rows:
+            if not isinstance(row, dict):
+                return "each resolution needs a unique flag id, explicit confirmation and a source-check note"
+            rid = row.get("id")
+            note = row.get("note")
+            if (not isinstance(rid, str) or not rid or len(rid) > 200 or rid in seen
+                    or row.get("confirmed") is not True or not isinstance(note, str)
+                    or not note.strip() or len(note) > 10000):
+                return "each resolution needs a unique flag id, explicit confirmation and a source-check note"
+            seen.add(rid)
+    if kind == "verdict" and body.get("blocker_ack") is not None:
+        ack = body.get("blocker_ack")
+        if not isinstance(ack, dict):
+            return "blocker_ack must be an object with code, confirmed and note"
+        code = ack.get("code")
+        note = ack.get("note")
+        if (not isinstance(code, str) or not code.strip() or len(code.strip()) > 120
+                or ack.get("confirmed") is not True
+                or not isinstance(note, str) or not note.strip() or len(note) > 2000):
+            return "blocker_ack requires code, confirmed=true and a non-empty note"
+    return None
 
 
 def _slug(s: str) -> str:
@@ -65,12 +114,12 @@ def make_handler(email: str, name: str):
             self.end_headers()
             self.wfile.write(body)
 
-        def _record(self, body: dict, kind: str, cid: str) -> str:
-            now = dt.datetime.now(dt.timezone.utc)
-            stamp = now.strftime("%Y%m%dT%H%M%SZ") + f"{now.microsecond // 1000:03d}"
+        def _record(self, body: dict, kind: str, cid: str, now=None, index=0) -> str:
+            now = now or dt.datetime.now(dt.timezone.utc)
+            stamp = now.strftime("%Y%m%dT%H%M%SZ") + f"{now.microsecond:06d}"
             rec = {**body, "kind": kind, "id": cid, "reviewer": email, "reviewer_name": name,
-                   "submitted": now.isoformat(timespec="seconds"), "portal": "local"}
-            fname = f"{stamp}_{kind}_{_slug(email.split('@')[0])}_{_slug(cid.replace('drafts/', '').replace('.md', ''))}.json"
+                   "submitted": now.isoformat(timespec="microseconds"), "portal": "local"}
+            fname = f"{stamp}-{index:03d}_{kind}_{_slug(email.split('@')[0])}_{_slug(cid.replace('drafts/', '').replace('.md', ''))}.json"
             INBOX.mkdir(parents=True, exist_ok=True)
             (INBOX / fname).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             return f"logs/portal/inbox/{fname}"
@@ -108,8 +157,35 @@ def make_handler(email: str, name: str):
                 n = len(list(INBOX.glob("*.json"))) if INBOX.is_dir() else 0
                 return self._json({"maintainer": True, "inbox": n, "run": None, "local": True})
             if self.path.startswith("/api/reviews"):
-                return self._json({"inbox": sorted(p.name for p in INBOX.glob("*.json")) if INBOX.is_dir() else [],
-                                   "applied": sorted(p.name for p in APPLIED.glob("*.json")) if APPLIED.is_dir() else []})
+                inbox_names = sorted(p.name for p in INBOX.glob("*.json")) if INBOX.is_dir() else []
+                applied_names = sorted(p.name for p in APPLIED.glob("*.json")) if APPLIED.is_dir() else []
+                receipts = []
+                passage_reviews = []
+                for name_ in inbox_names:
+                    if "_verdict_" not in name_ and "_edit_" not in name_:
+                        continue
+                    try:
+                        rec = json.loads((INBOX / name_).read_text(encoding="utf-8"))
+                    except (OSError, ValueError):
+                        continue
+                    if rec.get("reviewer") == email:
+                        passage_reviews.append(rec)
+                    if rec.get("kind") == "verdict":
+                        receipts.append({
+                            "verdict": rec.get("verdict"),
+                            "id": rec.get("id"),
+                            "draft_digest": rec.get("draft_digest"),
+                            "reviewer_name": rec.get("reviewer_name") or rec.get("reviewer"),
+                            "per_finding": [{"id": f.get("id"), "verdict": f.get("verdict")}
+                                            for f in (rec.get("per_finding") or []) if isinstance(f, dict)],
+                        })
+                return self._json({
+                    "inbox": inbox_names,
+                    "applied": applied_names,
+                    "review_receipts": receipts,
+                    "passage_reviews": passage_reviews,
+                    "review_receipts_incomplete": False,
+                })
             if self.path.startswith("/api/upload?file="):          # one upload's bytes (functions/api/upload.js)
                 cid = parse_qs(urlsplit(self.path).query).get("file", [""])[0]
                 f = UPLOADS / f"{_slug(cid)}.pdf"
@@ -153,13 +229,17 @@ def make_handler(email: str, name: str):
                 body = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
             except ValueError:
                 return self._json({"error": "JSON body expected"}, 400)
-            batch = body.get("records") if isinstance(body.get("records"), list) else [body]
+            batch = body.get("records") if isinstance(body, dict) and isinstance(body.get("records"), list) else [body]
             if not batch:
                 return self._json({"error": "no records"}, 400)
+            if len(batch) > MAX_BATCH:
+                return self._json({"error": f"at most {MAX_BATCH} records per send"}, 413)
             for rec in batch:
-                if not isinstance(rec, dict) or str(rec.get("kind") or "") not in KINDS or not str(rec.get("id") or ""):
-                    return self._json({"error": "kind and id are required"}, 400)
-            files = [self._record(rec, str(rec["kind"]), str(rec["id"])) for rec in batch]
+                err = validate_record(rec)
+                if err:
+                    return self._json({"error": err}, 413 if err == "record too large" else 400)
+            now = dt.datetime.now(dt.timezone.utc)
+            files = [self._record(rec, str(rec["kind"]), str(rec["id"]), now, i) for i, rec in enumerate(batch)]
             return self._json({"ok": True, "file": files[0], "files": files, "commit": "local"})
 
         def _upload(self):

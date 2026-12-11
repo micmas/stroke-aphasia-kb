@@ -100,7 +100,12 @@ def who(email: str, table: dict[str, dict]) -> tuple[str, bool, bool]:
 
 def _write(path: Path, fm: dict, body: str) -> None:
     text = yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, default_flow_style=False, width=100)
-    path.write_text(f"---\n{text}---\n{body}", encoding="utf-8")
+    output = f"---\n{text}---\n{body}"
+    if path.exists():
+        from review_lineage import record_write
+        before_fm, _ = parse_markdown(path)
+        record_write(ROOT, path, path.read_bytes(), before_fm, output.encode("utf-8"), fm)
+    path.write_text(output, encoding="utf-8")
 
 
 def _draft(rel: str) -> Path | None:
@@ -436,7 +441,7 @@ def apply_resolution(rec: dict, by: str, approver: bool, execute: bool, state: d
         applied_ids.append(resolution["id"])
     if applied_ids:
         fm.setdefault("portal_resolutions", []).append({"by": f"human:{by}",
-            "reviewer": str(rec.get("reviewer") or "").lower(), "submitted": rec.get("submitted"),
+            "reviewer": str(rec.get("reviewer") or "").lower(), "submitted": rec.get("submitted"), "portal": rec.get("portal"),
             "before_digest": before_digest, "after_digest": RB.review_digest(fm),
             "ids": applied_ids, "record": rid})
     if execute:
@@ -532,9 +537,18 @@ def apply_verdict(rec: dict, by: str, approver: bool, execute: bool, promote: bo
     rid = _record_id(rec)
     per = [x for x in rec.get("per_finding") or [] if isinstance(x, dict)]
     problem = _binding_problem(rec, p, fm, state)
+    ack_problem = None
+    triage = None
+    if not problem:
+        from review_blockers import classify_draft_file, acknowledgement_problem
+        triage = classify_draft_file(p, ROOT)
+        if 'source_lineage_invalid' in triage.get('auto_remaining', []):
+            return Outcome(triage.get('diagnostic', 'Invalid source lineage'), 'blocked')
+        if rec.get("verdict") == "approve" and (triage["state"] == "focused_1" or rec.get("blocker_ack") is not None):
+            ack_problem = acknowledgement_problem(triage, rec.get("blocker_ack"))
     if not _has_record(fm.get("portal_reviews"), rid):
         entry = {"by": f"human:{by}", "date": str(rec.get("submitted") or "")[:10], "verdict": rec.get("verdict"),
-                 "rationale": rec.get("rationale") or "", "approver": approver,
+                 "rationale": rec.get("rationale") or "", "approver": approver, "portal": rec.get("portal"),
                  "findings": [{k: x.get(k) for k in ("id", "verdict", "concern") if x.get(k) not in (None, "")}
                               | ({"passages": x["passages"]} if x.get("passages") else {})
                               | ({"passage_check_sources": x["passage_check_sources"]} if isinstance(x.get("passage_check_sources"), dict) and x["passage_check_sources"] else {}) for x in per]}
@@ -544,6 +558,13 @@ def apply_verdict(rec: dict, by: str, approver: bool, execute: bool, promote: bo
             entry["stale"] = problem
         if rid:
             entry["record"] = rid
+        if rec.get("blocker_ack") is not None:
+            if triage and triage['state'] == 'ready_0':
+                entry['surplus_source_note'] = rec['blocker_ack']
+            else:
+                entry["blocker_ack"] = rec["blocker_ack"]
+            if not problem and not ack_problem and triage:
+                entry["blocker_digest"] = RB.review_digest(fm)
         fm.setdefault("portal_reviews", []).append(entry)
         if execute:
             _write(p, fm, body)
@@ -558,6 +579,8 @@ def apply_verdict(rec: dict, by: str, approver: bool, execute: bool, promote: bo
             return Outcome(summary + " — recorded as an opinion (not an approver)", "recorded")
         return Outcome(summary, "recorded")
     if rec.get("verdict") == "approve":
+        if ack_problem:
+            return Outcome(summary + " — not promoted: " + ack_problem, "blocked")
         ids = RB.finding_ids(fm)
         said = {str(x.get("id")): x.get("verdict") for x in per}
         if not ids:

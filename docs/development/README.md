@@ -61,6 +61,20 @@ the original portal record with its resolution. Recoverable promotion journals
 prevent duplicate evidence after interruption. This is not a route to approve new
 findings or make substantive changes to approved claims.
 
+For an exact replacement of existing passage quotations/pages, use
+`scripts/canonical_source_correction.py --proposal /outside/proposal.json
+--authorization /outside/authorization.json --actor agent:NAME` (preview by default;
+`--execute` applies it). The user authorization binds the proposal file SHA-256,
+uses `purpose: source_location_correction`, and explicitly records
+`scientific_approval: false`. The proposal binds the full canonical preimage and
+PDF hash, passage indices, original and proposed objects. Every new quotation must
+occur exactly once on its stated PDF page; other passage metadata cannot change.
+Inspect the pages before execution. Original/proposed excerpts and authorization
+remain in finding edit history and `logs/source_corrections/`; the existing
+promotion journal records the recoverable write. Pending transactions block a
+new correction and require explicit recovery. Claims, unrelated flags, finding
+IDs, and historical approvals remain unchanged.
+
 CALMaR pins this repository as a submodule. Updating the KB does not automatically
 update that consumer; bump its pointer only after the intended KB revision is
 available on its integration branch.

@@ -24,7 +24,7 @@ class Promotion(unittest.TestCase):
 if __name__=='__main__': unittest.main()
 
 
-def test_model_report_is_bound_to_current_draft(tmp_path, monkeypatch):
+def test_model_report_is_bound_to_current_draft(tmp_path, monkeypatch, automatic_approval_enabled):
     import hashlib
     fm = copy.deepcopy(ENTRY)
     fm['created_by'] = 'agent:ollama-extract-cli/gemma4:31b'

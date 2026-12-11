@@ -296,3 +296,56 @@ Open a pull request that edits this file and, in the same PR, the code
 that enforces it (`auto_review.py` tier classification, `promote.py`
 stamps, `aphasia_kb_rag.py` filters). A policy the scripts do not
 enforce is not a policy. Record the change and date at the top.
+
+## Automatic approval pause (December 2026)
+
+`config/automatic_approval.json` records the failed-audit pause. Missing, malformed,
+paused or unattested state refuses model approval, including interrupted promotion
+recovery, automatic chapter review and execution of source repair for automatic
+review. Deterministic inspection and human review remain available. Resumption
+requires a new explicit human decision recorded with its evidence; this change
+records no resumption and grants no approval.
+
+## Source review safeguards (December 2026 follow-up)
+
+Independence covers every recorded content author: entry creator, each finding's
+extractor, source repairer, reconstruction author, original mapper, and machine
+edit authors. The mechanical relationship converter is not a content author;
+its findings must record their extractors. An unversioned agent label is unknown,
+not an independent model. No model identity attestation is inferred from a name.
+Automatic review checks this lineage and pending human source tasks before model
+calls. Explicit opinion-only review still cannot approve while the pause is active.
+
+Exact model-tag profiles in `models.yaml` configure thinking and answer budgets.
+The streaming thinking limit uses a conservative estimate (chunks or characters/4,
+whichever is larger), because the stream does not expose exact intermediate token
+counts. Exhaustion closes the stream and retries once without thinking, preserving
+the prompt and seed. Failed or truncated readings are `review_incomplete`, not
+scientific disagreements, and remain in the deferred retry queue.
+
+Numerical review records structured field/page problems. Missing operators may be
+noted for `n9` sample sizes and explicitly named p thresholds, without inferring an
+operator. Missing signs on statistics remain a human PDF-image check. Repairs must
+retain notes, author limitations, contradictions and uncontrolled confounders,
+including structured values; a removed caveat is a held repair, not permission to
+replace it. Historical repair audits do not themselves authorize application.
+
+Core source-check v4 holds conflicting bucket/kind, behavioral imaging, global
+predictor and region-target routing. Canonical region IDs and exact unique aliases
+are preferred; ambiguous aliases, outcome-specific anatomical slugs and semantic
+model-selected anchors require reconciliation. New region proposals stay flagged.
+Analysis scope, intervention context and quantity kind remain explicit. A spatial
+ROI percentage is not a behavioral effect. Source evidence classified as background
+cannot silently become method evidence. These checks prepare drafts only; existing
+canonical moves, consolidation and atlas judgments still require exact recorded
+human decisions.
+
+A focused portal acknowledgement binds the current blocker payload and supporting
+model review as well as the draft content. A changed concern requires a fresh
+acknowledgement even if its generic code is unchanged. CLI promotion of a focused
+draft requires the current acknowledgement submitted through the portal; it does
+not synthesize one. Surplus acknowledgements are retained as opinions, not scientific
+resolutions. Detailed source-check records remain in the internal canonical audit;
+public exports expose only the selected review identity, dates and tier fields.
+Paused model transaction journals remain intact. Human writes may proceed only
+when they do not overlap a pending draft or canonical destination.

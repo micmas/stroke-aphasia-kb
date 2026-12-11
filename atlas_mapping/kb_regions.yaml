@@ -6,9 +6,9 @@
 # remain pending assessment in the explorer; never infer a mapping from a name.
 # tests/test_kb_atlas_mapping.py validates units, labels and verified aliases.
 # Fields:
-#   units    one or more unit ids; the region counts as damaged when ANY of its
-#            units holds at least the report's minimum share of the lesion
-#            (README.md, "Rules")
+#   units    one or more unit ids; sum lesion shares across units within each
+#            atlas, take the larger pooled share across atlases, then compare
+#            with the report's minimum share (README.md, "Rules")
 #   side     left | right | both (both = either hemisphere)
 #   basis    why: the entry's definition, aliases or source paper
 #   review   true = a judgement call rather than a same-name match

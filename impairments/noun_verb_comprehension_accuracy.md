@@ -1,13 +1,13 @@
 ---
-id: noun_verb_naming_error_type
-name: noun vs verb naming error cluster
-kind: network
+id: noun_verb_comprehension_accuracy
+name: noun versus verb comprehension accuracy
+kind: impairment
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: naming_error_type
+    original_target: comprehension_accuracy
     reason: Label names a behaviour or language construct; its exact operational definition
       and measurement still need source review.
     audited_on: '2026-11-25'
@@ -15,25 +15,24 @@ findings:
   outcome_measurement:
     status: identified
     instruments:
-    - name: Naming-error classification; omissions excluded and semantic/rare categories
-        collapsed (Table3)
-    note: 'Table 3: after removing omissions and collapsing categories, semantic errors
-      were 43.01% for nouns versus 28.97% for verbs; partial-name errors were 9.32%
-      versus 22.41%. These are proportions of non-omission errors, not all responses
-      or participants. Both chi-square comparisons p<.05; two outcomes need separate
-      approval consideration. Agent source verification; not human approval.'
-  target: naming_error_type
+    - name: Picture-to-word matching with matched noun/verb items (32 per class; five
+        written choices with simultaneous spoken presentation)
+    note: 'Remove the repeated group-level result in R001. Individual comparisons
+      are distinct: MD had a verb advantage (chi-square=5.32, p=.021); 47/48 had no
+      significant difference. Do not interpret individual non-significance as equivalence.
+      Agent source verification; not human approval.'
+  target: comprehension_accuracy
   target_kind: impairment
-  claim: The proportion of semantic errors was greater for nouns compared to verbs,
-    while partial name errors (naming parts of the picture other than the target)
-    were more frequent for verbs compared to nouns.
-  direction: likely
+  claim: In individual comparisons of matched noun and verb picture-to-word matching
+    accuracy, 47 of 48 participants had no significant word-class difference; one
+    participant (MD) had a significant verb advantage (chi-square(1)=5.32, p=0.021).
+  direction: no_effect
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left hemispheric
-      stroke)
+    population: patients with chronic post-stroke aphasia (single left ischaemic or
+      haemorrhagic stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -43,17 +42,15 @@ findings:
   region_definition:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
-  author_limitations:
-  - 'Not transcribed: specific percentages of error categories'
+  author_limitations: []
   evidence_quality: cohort
   strength: weak
-  notes: 'Table 3: after removing omissions and collapsing categories, semantic errors
-    were 43.01% for nouns versus 28.97% for verbs; partial-name errors were 9.32%
-    versus 22.41%. These are proportions of non-omission errors, not all responses
-    or participants. Both chi-square comparisons p<.05; two outcomes need separate
-    approval consideration. Sample: 48 people with chronic aphasia after a single
-    left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
-    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Remove the repeated group-level result in R001. Individual comparisons are
+    distinct: MD had a verb advantage (chi-square=5.32, p=.021); 47/48 had no significant
+    difference. Do not interpret individual non-significance as equivalence. Sample:
+    48 people with chronic aphasia after a single left-hemisphere stroke, at least12
+    months post-stroke. Concurrent assessment, not treatment response. Source review:
+    logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -76,33 +73,32 @@ findings:
     - not_transcribed:lesion_mapping
     - not_transcribed:sample.phase
     - not_transcribed:strength
+    - not_transcribed:author_limitations
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:naming_error_type
+    - proposed_concept:comprehension_accuracy
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P6-S4-C2
+  - section: Original source P6-S2-C15
     page: 6
-    quote: 'The
+    quote: 'There was no signiﬁcant diﬀerence between the
 
-      results as illustrated in Table 3 revealed signiﬁcant diﬀerences between
+      noun and verb picture-to-word matching comprehension tests for the
 
-      two error classes.'
+      group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
+
+      and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
     supports: claim
-  - section: Original source P6-S4-C3
+  - section: Original source P6-S3-C2
     page: 6
-    quote: 'First, the proportion of semantic errors was greater
+    quote: 'Furthermore,
 
-      for nouns compared to verbs.'
-    supports: claim
-  - section: Original source P6-S4-C4
-    page: 6
-    quote: 'Second, partial name errors (name parts
+      the performance of each participant was investigated, and only one
 
-      of the picture other than the target, either the object or an action other
+      patient (MD) showed a signiﬁcant verb advantage (χ2(1) = 5.32,
 
-      than the target verb) were more frequent for verbs compared to nouns.
+      p = 0.021), while the remaining 47 patients showed no signiﬁcant
 
-      3.1.1.3.'
+      diﬀerence between noun and verb comprehension.'
     supports: claim
   - section: Original source P3-S2-C4
     page: 3
@@ -134,17 +130,13 @@ findings:
 
       image.'
     supports: method
-  - section: Original source P6-S3-C14
-    page: 6
-    quote: 'In further analysis, omissions were re-
+  - section: Original source P3-S3-C12
+    page: 3
+    quote: 'This
 
-      moved as they account for over half of the proportion of errors; rare
+      picture-to-word matching test involved the target picture above ﬁve
 
-      errors (< 10%: word class, preservations, initial phoneme and mixed
-
-      errors) were collapsed into one category (others), and all four semantic
-
-      error classes were collapsed to form one category (semantic errors).'
+      written-word choices.'
     supports: method
   edits:
   - by: agent:codex
@@ -165,7 +157,7 @@ created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R006
+  proposal_id: R003
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -372,19 +364,16 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R006
+    id: R003
     exposure:
       text: word class (nouns vs verbs)
     outcome:
-      text: type of errors (semantic vs partial name)
-    analysis_label: Error type analysis (naming)
+      text: comprehension accuracy
+    analysis_label: Single-case noun-verb comprehension
     relation: association
     evidence_ids:
-    - P6-S4-C2
-    - P6-S4-C3
-    - P6-S4-C4
-    qualifier_ids:
-    - P7-S2-C6
+    - P6-S3-C2
+    qualifier_ids: []
     context_ids: []
     table_ids: []
     approved: false
@@ -1277,62 +1266,60 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S4-C2
-      - P6-S4-C3
-      - P6-S4-C4
-      source_result: The study found significant differences in the types of naming
-        errors between nouns and verbs. Specifically, the proportion of semantic errors
-        was greater for nouns compared to verbs, while partial name errors (naming
-        parts of the picture other than the target) were more frequent for verbs compared
-        to nouns. This analysis was conducted after removing omissions and collapsing
-        rare error categories.
-      result_status: detected
+      - P6-S3-C2
+      source_result: The study found no significant difference between noun and verb
+        picture-to-word matching comprehension accuracy for the group as a whole.
+        At the single-case level, only one patient (MD) showed a significant verb
+        advantage, while the remaining 47 patients showed no significant difference.
+      result_status: not_detected
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the 'Type of errors' section
-            (3.1.1.2) in the source, specifically the analysis of naming errors after
-            removing omissions and collapsing categories, as described in P6-S3-C14
-            and P6-S4-C2.
+          reason: The selected analysis R003 correctly identifies the single-case
+            noun-verb comprehension analysis. The source P6-S3-C2 explicitly describes
+            the investigation of individual participant performance on the comprehension
+            test, distinguishing it from the group-level analysis in P6-S2-C15.
           source_ids:
-          - P6-S3-C14
-          - P6-S4-C2
+          - P6-S3-C2
+          - P6-S2-C15
         direction:
           answer: fits
-          reason: The draft correctly states that semantic errors were greater for
-            nouns and partial name errors were more frequent for verbs, matching the
-            direction reported in P6-S4-C3 and P6-S4-C4.
+          reason: The draft correctly characterizes the result as 'no_effect' (no
+            significant difference) for the group and the vast majority of patients.
+            It accurately notes the exception of one patient with a verb advantage,
+            preserving the nuance of the single-case finding without overgeneralizing
+            it to the group.
           source_ids:
-          - P6-S4-C3
-          - P6-S4-C4
+          - P6-S3-C2
         construct:
           answer: fits
-          reason: The exposure (word class) and outcome (error type) are correctly
-            identified. The measurement is behavioral (naming errors), not imaging-based,
-            so 'non_imaging' is the correct patient_measurement classification.
+          reason: 'The exposure (word class: nouns vs verbs) and outcome (comprehension
+            accuracy via picture-to-word matching) are correctly identified. The patient
+            measurement is correctly classified as non_imaging, as this is a behavioral
+            result from the neuropsychological battery, not a neuroimaging correlation
+            (VBCM) result. The draft does not conflate this with the lesion-symptom
+            mapping analyses described elsewhere in the paper.'
           source_ids:
-          - P6-S3-C10
-          - P6-S3-C11
-          - P6-S3-C12
+          - P3-S3-C12
+          - P6-S3-C2
         qualifications:
           answer: fits
-          reason: The draft includes the qualification that omissions were removed,
-            which is a material methodological detail from P6-S3-C14. The draft does
-            not incorrectly attribute imaging findings to this behavioral result.
+          reason: The draft includes the qualification that one patient showed a significant
+            verb advantage, which is a material detail from the source P6-S3-C2. It
+            does not omit this exception, which is crucial for a faithful representation
+            of the single-case analysis.
           source_ids:
-          - P6-S3-C14
+          - P6-S3-C2
         missing_material_caveat:
           answer: fits
-          reason: No material caveats are missing. The draft correctly notes the removal
-            of omissions and does not conflate this behavioral finding with the VBCM
-            imaging results or the lack of overall accuracy differences.
+          reason: No material caveats are missing. The draft correctly reflects the
+            behavioral nature of the result and the specific finding regarding the
+            single patient. It does not incorrectly apply neuroimaging caveats (like
+            lesion volume covariates) to this behavioral result.
           source_ids:
-          - P6-S3-C14
-          - P6-S3-C3
-      optional_pending:
-      - Specific percentages of error categories (semantic vs partial name) are not
-        transcribed in the draft, but the qualitative direction is captured.
+          - P6-S3-C2
+      optional_pending: []
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
@@ -1341,27 +1328,22 @@ relationship_review:
       not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    - Specific percentages of error categories (semantic vs partial name) are not
-      transcribed in the draft, but the qualitative direction is captured.
     normalizations:
     - field: bucket
       original: impairments
       action: route_from_kind
       value: regions
     analysis_identity:
-      id: R006
+      id: R003
       exposure:
         text: word class (nouns vs verbs)
       outcome:
-        text: type of errors (semantic vs partial name)
-      analysis_label: Error type analysis (naming)
+        text: comprehension accuracy
+      analysis_label: Single-case noun-verb comprehension
       relation: association
       evidence_ids:
-      - P6-S4-C2
-      - P6-S4-C3
-      - P6-S4-C4
-      qualifier_ids:
-      - P7-S2-C6
+      - P6-S3-C2
+      qualifier_ids: []
       context_ids: []
       table_ids: []
       approved: false
