@@ -1,13 +1,13 @@
 ---
-id: word_class_comprehension
-name: word class (nouns vs verbs) comprehension
-kind: classical
+id: noun_verb_naming_error_type
+name: noun vs verb naming error cluster
+kind: impairment
 findings:
 - id: f1
   target_audit:
     status: behaviour_label_present
     category: behaviour_or_language_construct
-    original_target: comprehension_accuracy
+    original_target: naming_error_type
     reason: Label names a behaviour or language construct; its exact operational definition
       and measurement still need source review.
     audited_on: '2026-11-25'
@@ -15,22 +15,25 @@ findings:
   outcome_measurement:
     status: identified
     instruments:
-    - name: Picture-to-word matching with matched noun/verb items (32 per class; five
-        written choices with simultaneous spoken presentation)
-    note: Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58),
-      verb mean 28.7/32 (SD 3.78); no significant difference reported. Lack of significance
-      is not demonstrated equivalence. Agent source verification; not human approval.
-  target: comprehension_accuracy
+    - name: Naming-error classification; omissions excluded and semantic/rare categories
+        collapsed (Table3)
+    note: 'Table 3: after removing omissions and collapsing categories, semantic errors
+      were 43.01% for nouns versus 28.97% for verbs; partial-name errors were 9.32%
+      versus 22.41%. These are proportions of non-omission errors, not all responses
+      or participants. Both chi-square comparisons p<.05; two outcomes need separate
+      approval consideration. Agent source verification; not human approval.'
+  target: naming_error_type
   target_kind: impairment
-  claim: There was no significant difference between noun and verb picture-to-word
-    matching comprehension accuracy for the group as a whole when materials were matched
-    on multiple psycholinguistic features.
-  direction: no_effect
+  claim: The proportion of semantic errors was greater for nouns compared to verbs,
+    while partial name errors (naming parts of the picture other than the target)
+    were more frequent for verbs compared to nouns.
+  direction: likely
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia
+    population: patients with chronic post-stroke aphasia (single left hemispheric
+      stroke)
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -40,13 +43,16 @@ findings:
   region_definition:
     kind: not_reported
     description: Not transcribed; see source passages and claim.
-  author_limitations: []
+  author_limitations:
+  - 'Not transcribed: specific percentages of error categories'
   evidence_quality: cohort
   strength: weak
-  notes: 'Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58),
-    verb mean 28.7/32 (SD 3.78); no significant difference reported. Lack of significance
-    is not demonstrated equivalence. Sample: 48 people with chronic aphasia after
-    a single left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
+  notes: 'Table 3: after removing omissions and collapsing categories, semantic errors
+    were 43.01% for nouns versus 28.97% for verbs; partial-name errors were 9.32%
+    versus 22.41%. These are proportions of non-omission errors, not all responses
+    or participants. Both chi-square comparisons p<.05; two outcomes need separate
+    approval consideration. Sample: 48 people with chronic aphasia after a single
+    left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
     not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
@@ -70,29 +76,34 @@ findings:
     - not_transcribed:lesion_mapping
     - not_transcribed:sample.phase
     - not_transcribed:strength
-    - not_transcribed:author_limitations
     - prior_paper_decisions_reconciliation_pending
-    - proposed_concept:comprehension_accuracy
+    - proposed_concept:naming_error_type
   citation: '@Alyahya2018NounVerb'
   source_passages:
-  - section: Original source P6-S2-C15
+  - section: Original source P6-S4-C2
     page: 6
-    quote: 'There was no signiﬁcant diﬀerence between the
+    quote: 'The
 
-      noun and verb picture-to-word matching comprehension tests for the
+      results as illustrated in Table 3 revealed signiﬁcant diﬀerences between
 
-      group as whole: noun test (Mean = 28.3, SD = 4.58, range = 15–32)
-
-      and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
+      two error classes.'
     supports: claim
-  - section: Original source P3-S2-C8
-    page: 3
-    quote: 'They were recruited on the basis that they
+  - section: Original source P6-S4-C3
+    page: 6
+    quote: 'First, the proportion of semantic errors was greater
 
-      had a single left hemispheric stroke and were at least 12 months post-
+      for nouns compared to verbs.'
+    supports: claim
+  - section: Original source P6-S4-C4
+    page: 6
+    quote: 'Second, partial name errors (name parts
 
-      stroke.'
-    supports: sample
+      of the picture other than the target, either the object or an action other
+
+      than the target verb) were more frequent for verbs compared to nouns.
+
+      3.1.1.3.'
+    supports: claim
   - section: Original source P3-S2-C4
     page: 3
     quote: 'Participants
@@ -103,30 +114,38 @@ findings:
 
       females).'
     supports: sample
-  - section: Original source P2-S3-C7
-    page: 2
-    quote: 'In the current study, these methodological challenges were ad-
+  - section: Original source P3-S2-C8
+    page: 3
+    quote: 'They were recruited on the basis that they
 
-      dressed by investigating noun and verb processing using a noun-verb
+      had a single left hemispheric stroke and were at least 12 months post-
 
-      set matched on multiple psycholinguistic variables simultaneously in-
+      stroke.'
+    supports: sample
+  - section: Original source P3-S2-C14
+    page: 3
+    quote: 'Materials
 
-      cluding word imageability, frequency, familiarity, age-of-acquisition,
+      A noun and verb set was created, which included 32 items in each
 
-      length and visual complexity.'
+      word class matched pairwise on word imageability, frequency, famil-
+
+      iarity, age-of-acquisition, length and visual complexity of the pictorial
+
+      image.'
     supports: method
-  - section: Original source P6-S3-C2
+  - section: Original source P6-S3-C14
     page: 6
-    quote: 'Furthermore,
+    quote: 'In further analysis, omissions were re-
 
-      the performance of each participant was investigated, and only one
+      moved as they account for over half of the proportion of errors; rare
 
-      patient (MD) showed a signiﬁcant verb advantage (χ2(1) = 5.32,
+      errors (< 10%: word class, preservations, initial phoneme and mixed
 
-      p = 0.021), while the remaining 47 patients showed no signiﬁcant
+      errors) were collapsed into one category (others), and all four semantic
 
-      diﬀerence between noun and verb comprehension.'
-    supports: claim
+      error classes were collapsed to form one category (semantic errors).'
+    supports: method
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -146,7 +165,7 @@ created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R001
+  proposal_id: R006
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -353,18 +372,19 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R001
+    id: R006
     exposure:
       text: word class (nouns vs verbs)
     outcome:
-      text: comprehension accuracy
-    analysis_label: Noun and verb picture-to-word matching comprehension
+      text: type of errors (semantic vs partial name)
+    analysis_label: Error type analysis (naming)
     relation: association
     evidence_ids:
-    - P6-S2-C15
+    - P6-S4-C2
+    - P6-S4-C3
+    - P6-S4-C4
     qualifier_ids:
-    - P1-S1-C10
-    - P13-S1-C2
+    - P7-S2-C6
     context_ids: []
     table_ids: []
     approved: false
@@ -1257,66 +1277,62 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S2-C15
-      source_result: No significant difference in picture-to-word matching comprehension
-        accuracy between nouns and verbs for the group as a whole (N=48) when materials
-        were matched on multiple psycholinguistic features including imageability.
-      result_status: not_detected
+      - P6-S4-C2
+      - P6-S4-C3
+      - P6-S4-C4
+      source_result: The study found significant differences in the types of naming
+        errors between nouns and verbs. Specifically, the proportion of semantic errors
+        was greater for nouns compared to verbs, while partial name errors (naming
+        parts of the picture other than the target) were more frequent for verbs compared
+        to nouns. This analysis was conducted after removing omissions and collapsing
+        rare error categories.
+      result_status: detected
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis corresponds to the group-level comparison
-            of noun vs. verb comprehension accuracy using the matched picture-to-word
-            matching test, as described in P6-S2-C15.
+          reason: The selected analysis corresponds to the 'Type of errors' section
+            (3.1.1.2) in the source, specifically the analysis of naming errors after
+            removing omissions and collapsing categories, as described in P6-S3-C14
+            and P6-S4-C2.
           source_ids:
-          - P6-S2-C15
-          - P3-S3-C15
+          - P6-S3-C14
+          - P6-S4-C2
         direction:
           answer: fits
-          reason: The source explicitly states 'no significant difference' (P6-S2-C15),
-            which aligns with the 'no_effect' direction in the draft. The draft correctly
-            identifies this as a null result for the group.
+          reason: The draft correctly states that semantic errors were greater for
+            nouns and partial name errors were more frequent for verbs, matching the
+            direction reported in P6-S4-C3 and P6-S4-C4.
           source_ids:
-          - P6-S2-C15
-          - P13-S1-C2
+          - P6-S4-C3
+          - P6-S4-C4
         construct:
           answer: fits
-          reason: The exposure is word class (nouns vs verbs) and the outcome is comprehension
-            accuracy. The method is correctly identified as a behavioral picture-to-word
-            matching test. The patient measurement is non-imaging (behavioral accuracy),
-            distinct from the lesion-symptom mapping analyses also present in the
-            paper.
+          reason: The exposure (word class) and outcome (error type) are correctly
+            identified. The measurement is behavioral (naming errors), not imaging-based,
+            so 'non_imaging' is the correct patient_measurement classification.
           source_ids:
-          - P3-S3-C12
-          - P6-S2-C15
+          - P6-S3-C10
+          - P6-S3-C11
+          - P6-S3-C12
         qualifications:
           answer: fits
-          reason: The draft includes the critical qualification that materials were
-            matched on psycholinguistic features (including imageability), which is
-            the condition under which the null result was observed (P1-S1-C10, P13-S1-C2).
-            It also notes the single-case exception (P6-S3-C2).
+          reason: The draft includes the qualification that omissions were removed,
+            which is a material methodological detail from P6-S3-C14. The draft does
+            not incorrectly attribute imaging findings to this behavioral result.
           source_ids:
-          - P1-S1-C10
-          - P13-S1-C2
-          - P6-S3-C2
+          - P6-S3-C14
         missing_material_caveat:
           answer: fits
-          reason: 'The draft captures the essential context: the null result is specific
-            to the matched materials. The source notes that unmatched materials showed
-            differences (P1-S1-C11, P13-S1-C6), but the selected analysis is specifically
-            the matched one. The draft''s qualifications adequately reflect the conditions
-            of the null finding without omitting material caveats that would change
-            the interpretation of this specific result.'
+          reason: No material caveats are missing. The draft correctly notes the removal
+            of omissions and does not conflate this behavioral finding with the VBCM
+            imaging results or the lack of overall accuracy differences.
           source_ids:
-          - P13-S1-C2
-          - P13-S1-C6
+          - P6-S3-C14
+          - P6-S3-C3
       optional_pending:
-      - Specific statistical test used for the group comparison (e.g., paired t-test
-        vs. Wilcoxon) is not explicitly named in the source snippet P6-S2-C15, only
-        the means/SDs and the lack of significance are reported.
-      - Exact p-value for the group comparison is not transcribed in the source snippet,
-        only 'no significant difference'.
+      - Specific percentages of error categories (semantic vs partial name) are not
+        transcribed in the draft, but the qualitative direction is captured.
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
@@ -1325,29 +1341,27 @@ relationship_review:
       not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
-    - Specific statistical test used for the group comparison (e.g., paired t-test
-      vs. Wilcoxon) is not explicitly named in the source snippet P6-S2-C15, only
-      the means/SDs and the lack of significance are reported.
-    - Exact p-value for the group comparison is not transcribed in the source snippet,
-      only 'no significant difference'.
+    - Specific percentages of error categories (semantic vs partial name) are not
+      transcribed in the draft, but the qualitative direction is captured.
     normalizations:
     - field: bucket
       original: impairments
       action: route_from_kind
       value: regions
     analysis_identity:
-      id: R001
+      id: R006
       exposure:
         text: word class (nouns vs verbs)
       outcome:
-        text: comprehension accuracy
-      analysis_label: Noun and verb picture-to-word matching comprehension
+        text: type of errors (semantic vs partial name)
+      analysis_label: Error type analysis (naming)
       relation: association
       evidence_ids:
-      - P6-S2-C15
+      - P6-S4-C2
+      - P6-S4-C3
+      - P6-S4-C4
       qualifier_ids:
-      - P1-S1-C10
-      - P13-S1-C2
+      - P7-S2-C6
       context_ids: []
       table_ids: []
       approved: false
@@ -1364,38 +1378,6 @@ relationship_review:
         version: candidate-inventory-v1
     paper_complete: false
     visual_prose_readings:
-      P3-S2-C8:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P3-S2-C8
-          page: 3
-          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: agreed_model_transcription
-        original_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        anchor_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        excluded_fragments: []
-        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
-        transcription: '. They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke'
       P3-S2-C4:
         binding:
           version: prose-images-v14
@@ -1432,6 +1414,38 @@ relationship_review:
 
           Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
           with chronic aphasia participated in this study (34 males and 14 females)'
+      P3-S2-C8:
+        binding:
+          version: prose-images-v14
+          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
+          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
+          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
+          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+          source_id: P3-S2-C8
+          page: 3
+          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          models: *id001
+          model_digests: *id002
+          host: http://localhost:11434
+        status: agreed_model_transcription
+        original_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        anchor_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        excluded_fragments: []
+        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
+        transcription: '. They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke'
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment

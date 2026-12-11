@@ -160,7 +160,7 @@
      "cohort_group": "University of South Carolina",
      "contribution": 0.0,
      "design_w": 0.8,
-     "direction": "no_effect",
+     "direction": "mixed",
      "finding_id": "f1",
      "lesion_pct": 15.0,
      "predicts": "form_to_articulation",

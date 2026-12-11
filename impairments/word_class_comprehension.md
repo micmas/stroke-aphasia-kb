@@ -1,7 +1,7 @@
 ---
-id: noun_verb_comprehension_accuracy
-name: noun versus verb comprehension accuracy
-kind: classical
+id: word_class_comprehension
+name: word class (nouns vs verbs) comprehension
+kind: impairment
 findings:
 - id: f1
   target_audit:
@@ -17,22 +17,20 @@ findings:
     instruments:
     - name: Picture-to-word matching with matched noun/verb items (32 per class; five
         written choices with simultaneous spoken presentation)
-    note: 'Remove the repeated group-level result in R001. Individual comparisons
-      are distinct: MD had a verb advantage (chi-square=5.32, p=.021); 47/48 had no
-      significant difference. Do not interpret individual non-significance as equivalence.
-      Agent source verification; not human approval.'
+    note: Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58),
+      verb mean 28.7/32 (SD 3.78); no significant difference reported. Lack of significance
+      is not demonstrated equivalence. Agent source verification; not human approval.
   target: comprehension_accuracy
   target_kind: impairment
-  claim: In individual comparisons of matched noun and verb picture-to-word matching
-    accuracy, 47 of 48 participants had no significant word-class difference; one
-    participant (MD) had a significant verb advantage (chi-square(1)=5.32, p=0.021).
+  claim: There was no significant difference between noun and verb picture-to-word
+    matching comprehension accuracy for the group as a whole when materials were matched
+    on multiple psycholinguistic features.
   direction: no_effect
   relationship: correlational
   method: behavioral_only
   sample:
     n: 48
-    population: patients with chronic post-stroke aphasia (single left ischaemic or
-      haemorrhagic stroke)
+    population: patients with chronic post-stroke aphasia
     phase: not_reported
     time_post_onset: at least 12 months post-stroke
   statistics:
@@ -45,12 +43,11 @@ findings:
   author_limitations: []
   evidence_quality: cohort
   strength: weak
-  notes: 'Remove the repeated group-level result in R001. Individual comparisons are
-    distinct: MD had a verb advantage (chi-square=5.32, p=.021); 47/48 had no significant
-    difference. Do not interpret individual non-significance as equivalence. Sample:
-    48 people with chronic aphasia after a single left-hemisphere stroke, at least12
-    months post-stroke. Concurrent assessment, not treatment response. Source review:
-    logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
+  notes: 'Group-level matched comprehension comparison. Noun mean 28.3/32 (SD 4.58),
+    verb mean 28.7/32 (SD 3.78); no significant difference reported. Lack of significance
+    is not demonstrated equivalence. Sample: 48 people with chronic aphasia after
+    a single left-hemisphere stroke, at least12 months post-stroke. Concurrent assessment,
+    not treatment response. Source review: logs/source-review/2026-12-04/Alyahya2018NounVerb.json.'
   imaging_details:
     reference_space: not_reported
     atlases_used: []
@@ -88,6 +85,36 @@ findings:
 
       and verb test (Mean = 28.7, SD = 3.78, range = 17–32).'
     supports: claim
+  - section: Original source P3-S2-C8
+    page: 3
+    quote: 'They were recruited on the basis that they
+
+      had a single left hemispheric stroke and were at least 12 months post-
+
+      stroke.'
+    supports: sample
+  - section: Original source P3-S2-C4
+    page: 3
+    quote: 'Participants
+
+      Forty-eight stroke patients (single left ischaemic or haemorrhagic
+
+      stroke) with chronic aphasia participated in this study (34 males and 14
+
+      females).'
+    supports: sample
+  - section: Original source P2-S3-C7
+    page: 2
+    quote: 'In the current study, these methodological challenges were ad-
+
+      dressed by investigating noun and verb processing using a noun-verb
+
+      set matched on multiple psycholinguistic variables simultaneously in-
+
+      cluding word imageability, frequency, familiarity, age-of-acquisition,
+
+      length and visual complexity.'
+    supports: method
   - section: Original source P6-S3-C2
     page: 6
     quote: 'Furthermore,
@@ -100,44 +127,6 @@ findings:
 
       diﬀerence between noun and verb comprehension.'
     supports: claim
-  - section: Original source P3-S2-C4
-    page: 3
-    quote: 'Participants
-
-      Forty-eight stroke patients (single left ischaemic or haemorrhagic
-
-      stroke) with chronic aphasia participated in this study (34 males and 14
-
-      females).'
-    supports: sample
-  - section: Original source P3-S2-C8
-    page: 3
-    quote: 'They were recruited on the basis that they
-
-      had a single left hemispheric stroke and were at least 12 months post-
-
-      stroke.'
-    supports: sample
-  - section: Original source P3-S2-C14
-    page: 3
-    quote: 'Materials
-
-      A noun and verb set was created, which included 32 items in each
-
-      word class matched pairwise on word imageability, frequency, famil-
-
-      iarity, age-of-acquisition, length and visual complexity of the pictorial
-
-      image.'
-    supports: method
-  - section: Original source P3-S3-C12
-    page: 3
-    quote: 'This
-
-      picture-to-word matching test involved the target picture above ﬁve
-
-      written-word choices.'
-    supports: method
   edits:
   - by: agent:codex
     date: '2026-12-04'
@@ -157,7 +146,7 @@ created_by: agent:relationship-converter
 created_on: '2026-11-20'
 relationship_review:
   paper: Alyahya2018NounVerb
-  proposal_id: R003
+  proposal_id: R001
   review_status_sha256: 96374fe2449ea251783e78b2bcdb417e3a992d90c97052592a64b2c568ab14ae
   review_binding:
     version: candidate-inventory-v1
@@ -364,16 +353,18 @@ relationship_review:
       version: candidate-inventory-v1
     packet_preparation_script_sha256: 758ad70c485d03e6c5870cdbcec7d72f889a388fabed4b3393d3be05f1121872
   proposal:
-    id: R003
+    id: R001
     exposure:
       text: word class (nouns vs verbs)
     outcome:
       text: comprehension accuracy
-    analysis_label: Single-case noun-verb comprehension
+    analysis_label: Noun and verb picture-to-word matching comprehension
     relation: association
     evidence_ids:
-    - P6-S3-C2
-    qualifier_ids: []
+    - P6-S2-C15
+    qualifier_ids:
+    - P1-S1-C10
+    - P13-S1-C2
     context_ids: []
     table_ids: []
     approved: false
@@ -1266,60 +1257,66 @@ relationship_review:
     approved: false
     core_review:
       own_result_source_ids:
-      - P6-S3-C2
-      source_result: The study found no significant difference between noun and verb
-        picture-to-word matching comprehension accuracy for the group as a whole.
-        At the single-case level, only one patient (MD) showed a significant verb
-        advantage, while the remaining 47 patients showed no significant difference.
+      - P6-S2-C15
+      source_result: No significant difference in picture-to-word matching comprehension
+        accuracy between nouns and verbs for the group as a whole (N=48) when materials
+        were matched on multiple psycholinguistic features including imageability.
       result_status: not_detected
       patient_measurement: non_imaging
       checks:
         analysis_identity:
           answer: fits
-          reason: The selected analysis R003 correctly identifies the single-case
-            noun-verb comprehension analysis. The source P6-S3-C2 explicitly describes
-            the investigation of individual participant performance on the comprehension
-            test, distinguishing it from the group-level analysis in P6-S2-C15.
+          reason: The selected analysis corresponds to the group-level comparison
+            of noun vs. verb comprehension accuracy using the matched picture-to-word
+            matching test, as described in P6-S2-C15.
           source_ids:
-          - P6-S3-C2
           - P6-S2-C15
+          - P3-S3-C15
         direction:
           answer: fits
-          reason: The draft correctly characterizes the result as 'no_effect' (no
-            significant difference) for the group and the vast majority of patients.
-            It accurately notes the exception of one patient with a verb advantage,
-            preserving the nuance of the single-case finding without overgeneralizing
-            it to the group.
+          reason: The source explicitly states 'no significant difference' (P6-S2-C15),
+            which aligns with the 'no_effect' direction in the draft. The draft correctly
+            identifies this as a null result for the group.
           source_ids:
-          - P6-S3-C2
+          - P6-S2-C15
+          - P13-S1-C2
         construct:
           answer: fits
-          reason: 'The exposure (word class: nouns vs verbs) and outcome (comprehension
-            accuracy via picture-to-word matching) are correctly identified. The patient
-            measurement is correctly classified as non_imaging, as this is a behavioral
-            result from the neuropsychological battery, not a neuroimaging correlation
-            (VBCM) result. The draft does not conflate this with the lesion-symptom
-            mapping analyses described elsewhere in the paper.'
+          reason: The exposure is word class (nouns vs verbs) and the outcome is comprehension
+            accuracy. The method is correctly identified as a behavioral picture-to-word
+            matching test. The patient measurement is non-imaging (behavioral accuracy),
+            distinct from the lesion-symptom mapping analyses also present in the
+            paper.
           source_ids:
           - P3-S3-C12
-          - P6-S3-C2
+          - P6-S2-C15
         qualifications:
           answer: fits
-          reason: The draft includes the qualification that one patient showed a significant
-            verb advantage, which is a material detail from the source P6-S3-C2. It
-            does not omit this exception, which is crucial for a faithful representation
-            of the single-case analysis.
+          reason: The draft includes the critical qualification that materials were
+            matched on psycholinguistic features (including imageability), which is
+            the condition under which the null result was observed (P1-S1-C10, P13-S1-C2).
+            It also notes the single-case exception (P6-S3-C2).
           source_ids:
+          - P1-S1-C10
+          - P13-S1-C2
           - P6-S3-C2
         missing_material_caveat:
           answer: fits
-          reason: No material caveats are missing. The draft correctly reflects the
-            behavioral nature of the result and the specific finding regarding the
-            single patient. It does not incorrectly apply neuroimaging caveats (like
-            lesion volume covariates) to this behavioral result.
+          reason: 'The draft captures the essential context: the null result is specific
+            to the matched materials. The source notes that unmatched materials showed
+            differences (P1-S1-C11, P13-S1-C6), but the selected analysis is specifically
+            the matched one. The draft''s qualifications adequately reflect the conditions
+            of the null finding without omitting material caveats that would change
+            the interpretation of this specific result.'
           source_ids:
-          - P6-S3-C2
-      optional_pending: []
+          - P13-S1-C2
+          - P13-S1-C6
+      optional_pending:
+      - Specific statistical test used for the group comparison (e.g., paired t-test
+        vs. Wilcoxon) is not explicitly named in the source snippet P6-S2-C15, only
+        the means/SDs and the lack of significance are reported.
+      - Exact p-value for the group comparison is not transcribed in the source snippet,
+        only 'no significant difference'.
       verdict: draft
       reason: All five core checks fit the source.
       material_issues: []
@@ -1328,22 +1325,29 @@ relationship_review:
       not transcribed.
     - Recovery phase is not classified; use the reported timing words.
     - Evidence-strength rating is a conservative draft placeholder pending human review.
+    - Specific statistical test used for the group comparison (e.g., paired t-test
+      vs. Wilcoxon) is not explicitly named in the source snippet P6-S2-C15, only
+      the means/SDs and the lack of significance are reported.
+    - Exact p-value for the group comparison is not transcribed in the source snippet,
+      only 'no significant difference'.
     normalizations:
     - field: bucket
       original: impairments
       action: route_from_kind
       value: regions
     analysis_identity:
-      id: R003
+      id: R001
       exposure:
         text: word class (nouns vs verbs)
       outcome:
         text: comprehension accuracy
-      analysis_label: Single-case noun-verb comprehension
+      analysis_label: Noun and verb picture-to-word matching comprehension
       relation: association
       evidence_ids:
-      - P6-S3-C2
-      qualifier_ids: []
+      - P6-S2-C15
+      qualifier_ids:
+      - P1-S1-C10
+      - P13-S1-C2
       context_ids: []
       table_ids: []
       approved: false
@@ -1360,6 +1364,38 @@ relationship_review:
         version: candidate-inventory-v1
     paper_complete: false
     visual_prose_readings:
+      P3-S2-C8:
+        binding:
+          version: prose-images-v14
+          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
+          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
+          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
+          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+          source_id: P3-S2-C8
+          page: 3
+          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
+          models: *id001
+          model_digests: *id002
+          host: http://localhost:11434
+        status: agreed_model_transcription
+        original_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        anchor_text: 'They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke.'
+        excluded_fragments: []
+        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
+        transcription: '. They were recruited on the basis that they
+
+          had a single left hemispheric stroke and were at least 12 months post-
+
+          stroke'
       P3-S2-C4:
         binding:
           version: prose-images-v14
@@ -1396,38 +1432,6 @@ relationship_review:
 
           Forty-eight stroke patients (single left ischaemic or haemorrhagic stroke)
           with chronic aphasia participated in this study (34 males and 14 females)'
-      P3-S2-C8:
-        binding:
-          version: prose-images-v14
-          code_sha256: e3a753f28fa59991e5048d54458af0dad5ae3161412a06fbd2ae3c8dfae57cd1
-          pdf_sha256: 5ed1039a01ab3cfc667a78c7b356bbe093a4c29145b49409590d3fd9a46f60f5
-          layout_sha256: d3ffc5761ad06f5cab9d484f62a160200a0fd6f6f8dae0563b2358a6b246ea3d
-          anchor_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          exclusions_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-          source_id: P3-S2-C8
-          page: 3
-          text_layer_sha256: 916094b0baf5c81aacb244cad405aafb0cfa2e4559a080f4577e4e0916f53063
-          models: *id001
-          model_digests: *id002
-          host: http://localhost:11434
-        status: agreed_model_transcription
-        original_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        anchor_text: 'They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke.'
-        excluded_fragments: []
-        image_sha256: 9aafbaf39304f181b4e4ef6dbccede9593d5288a816815388279a29f89dd6ce3
-        transcription: '. They were recruited on the basis that they
-
-          had a single left hemispheric stroke and were at least 12 months post-
-
-          stroke'
     remaining:
     - Human PDF review and approval
     - Pending metadata enrichment

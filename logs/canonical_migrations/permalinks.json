@@ -1,0 +1,11 @@
+{
+  "entries": {},
+  "findings": {
+    "noun_verb_comprehension_accuracy/f1": "impairments/noun_verb_comprehension_accuracy.md/f1",
+    "noun_verb_naming_error_type/f1": "impairments/noun_verb_naming_error_type.md/f1",
+    "regions/noun_verb_comprehension_accuracy.md/f1": "impairments/noun_verb_comprehension_accuracy.md/f1",
+    "regions/noun_verb_naming_error_type.md/f1": "impairments/noun_verb_naming_error_type.md/f1",
+    "regions/word_class_comprehension.md/f1": "impairments/word_class_comprehension.md/f1",
+    "word_class_comprehension/f1": "impairments/word_class_comprehension.md/f1"
+  }
+}
