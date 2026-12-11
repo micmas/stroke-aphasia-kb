@@ -4505,7 +4505,7 @@
       "43144338",
       "43157212"
     ],
-    "last_success": "2026-12-11T04:17:30.792624+00:00",
+    "last_success": "2026-12-11T05:46:30.021738+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q1b_language_lesion_mapping": {
@@ -6679,7 +6679,7 @@
       "43137439",
       "43157754"
     ],
-    "last_success": "2026-12-11T04:18:08.264068+00:00",
+    "last_success": "2026-12-11T05:47:10.363026+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q1c_cognition_prosody_lesion": {
@@ -7738,9 +7738,10 @@
       "43094912",
       "43101817",
       "43134193",
-      "43134717"
+      "43134717",
+      "43166168"
     ],
-    "last_success": "2026-12-11T04:18:29.783003+00:00",
+    "last_success": "2026-12-11T05:47:32.082055+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q2b_therapy_response_neural": {
@@ -9151,7 +9152,7 @@
       "43101276",
       "43157212"
     ],
-    "last_success": "2026-12-11T04:18:40.926227+00:00",
+    "last_success": "2026-12-11T05:47:44.517253+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q2c_therapy_response_patient_factors": {
@@ -10311,7 +10312,7 @@
       "43147743",
       "43162733"
     ],
-    "last_success": "2026-12-11T04:18:54.185331+00:00",
+    "last_success": "2026-12-11T05:47:58.442160+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q3_predictor_outcome": {
@@ -12382,7 +12383,7 @@
       "43144338",
       "43157212"
     ],
-    "last_success": "2026-12-11T04:19:05.703418+00:00",
+    "last_success": "2026-12-11T05:48:10.118033+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q4_synthesis": {
@@ -14120,7 +14121,7 @@
       "43159817",
       "43164567"
     ],
-    "last_success": "2026-12-11T04:19:25.349669+00:00",
+    "last_success": "2026-12-11T05:48:29.362775+00:00",
     "reconciliation_version": 1
   },
   "aphasia:q5_recruitment_meta": {
@@ -15057,7 +15058,7 @@
       "43150260",
       "43161677"
     ],
-    "last_success": "2026-12-11T04:19:42.254573+00:00",
+    "last_success": "2026-12-11T05:48:46.161674+00:00",
     "reconciliation_version": 1
   },
   "dysphagia:stroke_swallowing": {
@@ -19853,7 +19854,7 @@
       "43164085",
       "43164567"
     ],
-    "last_success": "2026-12-11T04:19:52.871419+00:00",
+    "last_success": "2026-12-11T05:48:57.451876+00:00",
     "reconciliation_version": 1
   },
   "practice:q2": {
@@ -20659,7 +20660,7 @@
       "9870810",
       "9972439"
     ],
-    "last_success": "2026-12-11T04:20:53.536557+00:00",
+    "last_success": "2026-12-11T05:49:58.096594+00:00",
     "reconciliation_version": 1
   },
   "practice:q1": {
@@ -22808,7 +22809,7 @@
       "9846241",
       "9863683"
     ],
-    "last_success": "2026-12-11T04:20:32.629621+00:00",
+    "last_success": "2026-12-11T05:49:37.909110+00:00",
     "reconciliation_version": 1
   }
 }
