@@ -116,3 +116,55 @@ class CoreConflictTests(unittest.TestCase):
         self.assertEqual(len(core.source_conflicts(card,unit,evidence,review)),1)
         card['qualifications']=['Three models tied for best performance.']
         self.assertEqual(core.source_conflicts(card,unit,evidence,review),[])
+
+
+class CardinalGroundingTests(unittest.TestCase):
+    def test_complete_cardinals_not_suffixes(self):
+        for text, components in [
+            ('Thirty-six participants', [6, 30]),
+            ('Thirty six participants', [6, 30]),
+            ('One hundred and thirty-six participants', [1, 6, 30, 36]),
+            ('One hundred thirty six participants', [1, 6, 30, 36]),
+            ('Two thousand and thirty-six participants', [2, 6, 30, 36]),
+            ('Two thousand one hundred and thirty six participants', [1, 2, 6, 30, 36]),
+        ]:
+            for n in components:
+                with self.subTest(text=text, n=n):
+                    self.assertFalse(core.number_present(n, text))
+        for text in ['Thirty-six participants', 'Thirty six participants']:
+            self.assertTrue(core.number_present(36, text))
+        self.assertTrue(core.number_present(6, 'Thirty-six patients and six controls'))
+        self.assertTrue(core.number_present(36, 'One hundred participants; thirty-six controls'))
+        self.assertTrue(core.number_present(136, 'There were 136 participants'))
+        for text in ['−36 participants', '36.5 participants', '136 participants', '3.6e2 participants']:
+            self.assertFalse(core.number_present(36, text))
+
+    def test_only_selected_sample_evidence_can_ground_n_without_invention(self):
+        for text, n, supported in [
+            ('Thirty-six participants were studied.', 6, False),
+            ('One hundred and thirty-six participants were studied.', 36, False),
+            ('One thousand and thirty six participants were studied.', 36, False),
+            ('Thirty six participants were studied.', 36, True),
+            ('Thirty-six patients and six controls were studied.', 6, True),
+            ('Thirty-six participants were studied.', None, False),
+        ]:
+            for selected in [True, False]:
+                with self.subTest(text=text, n=n, selected=selected):
+                    rows = {'passages': [
+                        {'evidence_id': 'result', 'source': {'text': 'An association was detected.'}},
+                        {'evidence_id': 'sample', 'source': {'text': text}},
+                        {'evidence_id': 'unselected', 'source': {'text': 'Six and thirty-six participants.'}},
+                    ]}
+                    card = {'decision': 'draft', 'kind': 'predictor', 'bucket': 'predictors',
+                            'sample_n': n, 'population': 'Selected cohort', 'timing': 'Concurrent',
+                            'claim': 'An association', 'qualifications': [], 'optional_pending': [],
+                            'passages': [{'source_id': 'result', 'supports': 'claim'},
+                                         {'source_id': 'sample', 'supports': 'sample' if selected else 'method'},
+                                         {'source_id': 'result', 'supports': 'method' if selected else 'sample'}]}
+                    original = copy.deepcopy(card)
+                    prepared, changes = core.prepare_card(card, {'evidence_ids': ['result']}, rows)
+                    self.assertEqual(card, original)
+                    self.assertEqual(prepared['sample_n'], n if supported and selected else None)
+                    if n is not None and not (supported and selected):
+                        self.assertTrue(any(c['field'] == 'sample.n' and c['action'] == 'not_transcribed' for c in changes))
+                        self.assertTrue(prepared['optional_pending'])

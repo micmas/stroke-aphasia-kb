@@ -78,3 +78,20 @@ def test_source_ci_sign_reversal_is_rejected_even_when_reviewer_approves():
     fm['findings'][0]['statistics']['upper']='-.12'
     row.update(claim_number='-.12',source_number='-.12')
     assert not validate({'overall_verdict':'approve','numeric_evidence':[row]},fm,'=== PAGE 1 ===\n'+quote)
+
+
+def test_spaced_and_attached_signs_and_scientific_notation():
+    from decimal import Decimal
+    from review_numeric_evidence import numbers, MINUS_SIGNS
+    for sign in MINUS_SIGNS:
+        for fragment in (f'{sign}0.45', f'{sign} 0.45', f'r{sign}0.45',
+                         f'({sign} 0.45)', f'{sign}(0.45)', f'{sign}4.5e-1'):
+            for separator in (', ', ' ', '; '):
+                text = 'r = 0.32' + separator + fragment
+                assert numbers(text) == {Decimal('.32'), Decimal('-.45')}, text
+    assert numbers('r = − 4.5E−1; p=1e−3') == {Decimal('-.45'), Decimal('.001')}
+    assert numbers('r = + 0.45; (0.32)') == {Decimal('.45'), Decimal('.32')}
+    assert numbers('r = − − 0.45') == set()
+    assert numbers('r = − + 0.45') == set()
+    assert numbers('1e-3') == {Decimal('.001')}
+    assert numbers('1e-') == set()

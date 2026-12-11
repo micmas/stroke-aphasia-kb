@@ -266,3 +266,45 @@ def test_malformed_current_report_payload_is_held_not_ready():
     run={'draft_sha256':'current','llm_review':'malformed payload'}
     out=classify(report={'runs':[run]},draft_sha256='current')
     assert out['state']=='hold_infra' and not out['verified']
+
+
+@pytest.mark.parametrize('fragment', [
+    '− 0.45', 'r−0.45', '(− 0.45)', '−4.5e-1', '– 0.45',
+    '— 0.45', '‑ 0.45', '− − 0.45', '− + 0.45',
+])
+def test_source_sign_validation_reaches_classifier(fragment):
+    from review_numeric_evidence import validate
+    quote = f'The reported correlations were r = 0.32, {fragment} in the adjusted model.'
+    fm = entry(); fm['findings'][0]['statistics'] = {'r': '.45'}
+    parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
+        finding_id='f1', field='statistics.r', claim_number='.45', source_number='.45',
+        matches=True, page=1, source_quote=quote)]}
+    problems = validate(parsed, fm, '=== PAGE 1 ===\n' + quote)
+    assert problems
+    vote = {'parsed': parsed, 'numeric_problems': problems,
+            'problems': [p['detail'] for p in problems], 'incomplete': False}
+    run = {'draft_sha256': 'current', 'llm_review': {
+        'independent': True, 'model': 'reviewer:1', 'vote_reviews': [vote]}}
+    out = classify(fm, report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] == 'hold_infra' and not out['verified']
+    assert out['model_opinion']['agree'] == 0
+    assert any(b['code'].startswith('numeric_') for b in out['blockers'])
+
+
+@pytest.mark.parametrize('claimed', ['.45', '-.45'])
+def test_ambiguous_decimal_range_requires_explicit_source_check(claimed):
+    from review_numeric_evidence import validate
+    quote = 'The reported correlations were 0.32 – 0.45 in the adjusted model.'
+    fm = entry(); fm['findings'][0]['statistics'] = {'r': claimed}
+    parsed = {'overall_verdict': 'approve', 'numeric_evidence': [dict(
+        finding_id='f1', field='statistics.r', claim_number=claimed, source_number=claimed,
+        matches=True, page=1, source_quote=quote)]}
+    problems = validate(parsed, fm, '=== PAGE 1 ===\n' + quote)
+    assert problems[0]['code'] == 'numeric_text_layer_damaged'
+    vote = {'parsed': parsed, 'numeric_problems': problems, 'problems': [p['detail'] for p in problems]}
+    run = {'draft_sha256': 'current', 'llm_review': {
+        'independent': True, 'model': 'reviewer:1', 'vote_reviews': [vote]}}
+    out = classify(fm, report={'runs': [run]}, draft_sha256='current')
+    assert out['state'] == 'focused_1'
+    assert out['blockers'][0]['code'] == 'numeric_text_layer_damaged'
+    assert out['model_opinion']['agree'] == 0

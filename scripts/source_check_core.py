@@ -187,14 +187,10 @@ def numbers(text):
     return {str(Decimal(n).normalize()) for n in re.findall(r'(?<!\w)\d+(?:\.\d+)?(?!\w)',text)}
 
 def number_present(n,text):
-    if str(n) in {str(int(float(x))) for x in numbers(text) if float(x).is_integer()}:return True
-    # Common sample sizes written in words; other forms remain pending.
-    small='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
-    tens='zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
-    if not 0<n<100:return False
-    word=small[n] if n<20 else tens[n//10]+(' '+small[n%10] if n%10 else '')
-    normalized=re.sub(r'[-–—\s]+',' ',text.casefold())
-    return re.search(r'\b'+re.escape(word)+r'\b',normalized) is not None
+    # Use the same complete-cardinal and signed-numeral boundary as review
+    # evidence. Unsupported larger written forms remain pending, not guessed.
+    from review_numeric_evidence import source_contains_number
+    return source_contains_number(text, str(n))
 
 def source_context(unit,evidence):
     anchor=set(unit['evidence_ids'])|set(unit.get('qualifier_ids',[]))
