@@ -1,9 +1,17 @@
 name: Monthly bibliographic searches
 on:
   schedule:
-    # 23:00 UTC on month-end = 09:00 Brisbane on the first. Guard below.
+    # 23:00 UTC on month-end = 09:00 Brisbane on the first: PubMed re-queries plus saved alerts. Guard below.
     - cron: '0 23 28-31 * *'
+    # 20:17 UTC = 06:17 Brisbane, daily: saved-alert emails, feeds and uploaded exports only.
+    - cron: '17 20 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto: full on the first of the month (Brisbane), otherwise alerts. full: PubMed + saved alerts. alerts: saved alerts only.'
+        type: choice
+        options: [auto, full, alerts]
+        default: auto
 permissions:
   contents: write
 concurrency:
@@ -14,12 +22,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Check Brisbane calendar
+      - name: Check Brisbane calendar and choose the mode
         id: calendar
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "$GITHUB_REF" != refs/heads/main ]; then echo "Monthly delivery runs on main only"; exit 1; fi
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(TZ=Australia/Brisbane date +%d)" = 01 ]; then
+          first=false
+          if [ "$(TZ=Australia/Brisbane date +%d)" = 01 ]; then first=true; fi
+          mode=''
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            mode="${INPUT_MODE:-auto}"
+            if [ "$mode" = auto ]; then if $first; then mode=full; else mode=alerts; fi; fi
+          elif [ "$SCHEDULE" = '17 20 * * *' ]; then
+            mode=alerts
+          elif $first; then
+            mode=full
+          fi
+          if [ -n "$mode" ]; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
+            echo "mode=$mode" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         with:
@@ -35,9 +58,9 @@ jobs:
           node-version: '22'
       - name: Install search dependencies
         if: steps.calendar.outputs.run == 'true'
-        run: pip install PyYAML pandas
+        run: pip install PyYAML pandas pymupdf
       - name: Load identifier-only search state
-        if: steps.calendar.outputs.run == 'true'
+        if: steps.calendar.outputs.mode == 'full'
         run: |
           mkdir -p search-state
           if git ls-remote --exit-code --heads origin monthly-search-state; then
@@ -45,21 +68,44 @@ jobs:
             git show FETCH_HEAD:state.json > search-state/state.json
           fi
       - name: Retrieve PubMed references
-        if: steps.calendar.outputs.run == 'true'
+        if: steps.calendar.outputs.mode == 'full'
         id: retrieve
         continue-on-error: true
         run: python scripts/monthly_search.py --output monthly-results --state search-state/state.json
-      - name: Deliver new references and publish coverage
+      - name: Collect saved-alert emails, feeds and exports
         if: steps.calendar.outputs.run == 'true'
+        id: alerts
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Private feed addresses, as JSON {"<alert id>": "<address>"}; never printed or stored in results.
+          ALERT_RSS_FEEDS: ${{ secrets.ALERT_RSS_FEEDS }}
+        run: python scripts/monthly_alerts.py collect --output monthly-results
+      - name: Decide whether there is anything to deliver
+        if: steps.calendar.outputs.run == 'true'
+        id: decide
+        env:
+          MODE: ${{ steps.calendar.outputs.mode }}
+          PENDING: ${{ steps.alerts.outputs.pending }}
+        run: |
+          if [ "$MODE" = full ] || [ "${PENDING:-0}" != 0 ]; then
+            echo 'deliver=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No saved-alert messages pending; nothing to deliver.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Deliver new references and publish coverage
+        if: steps.decide.outputs.deliver == 'true'
         id: deliver
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MODE: ${{ steps.calendar.outputs.mode }}
         run: |
           git config user.name micmas
           git config user.email michelemt8@gmail.com
           for attempt in 1 2 3; do
-            python scripts/monthly_delivery.py --output monthly-results --run-id "$GITHUB_RUN_ID"
+            python scripts/monthly_delivery.py --output monthly-results --run-id "$GITHUB_RUN_ID" --kind "$MODE"
             git add screening/monthly-candidates.json screening/monthly-searches.json explorer/monthly-search.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'Deliver monthly screening candidates and search coverage'
@@ -68,16 +114,17 @@ jobs:
             git reset --hard origin/main
           done
           exit 1
-      - name: Save results for local screening
-        if: always() && steps.calendar.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: monthly-search-results
-          path: monthly-results/
-          retention-days: 90
-          if-no-files-found: error
+      - name: File delivered alert messages
+        # Only after the delivery commit is on main: until then the inbox is left untouched.
+        if: steps.deliver.outcome == 'success' && steps.alerts.outcome == 'success'
+        id: archive
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python scripts/monthly_alerts.py archive --output monthly-results --run-id "$GITHUB_RUN_ID"
       - name: Persist successful searches only
-        if: steps.deliver.outcome == 'success' && hashFiles('search-state/state.json') != ''
+        if: steps.calendar.outputs.mode == 'full' && steps.deliver.outcome == 'success' && hashFiles('search-state/state.json') != ''
         run: |
           cp search-state/state.json "$RUNNER_TEMP/state.json"
           git config user.name micmas
@@ -100,8 +147,54 @@ jobs:
             git commit -m 'Update monthly PubMed identifier state'
             git push origin HEAD:monthly-search-state
           fi
+      - name: Look for open-access PDFs of the new candidates
+        if: steps.deliver.outcome == 'success'
+        id: pdfs
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python scripts/collect_open_access.py --candidates-file monthly-results/screening-candidates.json --summary-out monthly-results/pdf-summary.json --minutes 30
+      - name: Record PDF counts on coverage
+        if: steps.deliver.outcome == 'success' && hashFiles('monthly-results/pdf-summary.json') != ''
+        id: pdfcounts
+        continue-on-error: true
+        run: |
+          git config user.name micmas
+          git config user.email michelemt8@gmail.com
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/monthly_delivery.py --attach-pdf-summary monthly-results/pdf-summary.json --run-id "$GITHUB_RUN_ID"
+            git add explorer/monthly-search.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Record open-access PDF counts for monthly candidates'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
+      - name: Remove licensed abstracts before upload
+        # This repository's artifacts are public. Only PubMed abstracts may leave; the complete
+        # candidates stay in the private bucket. No upload unless this step succeeded.
+        if: always() && steps.decide.outputs.deliver == 'true'
+        id: sanitize
+        run: python scripts/monthly_delivery.py --sanitize-artifact monthly-results
+      - name: Save results for local screening
+        if: always() && steps.sanitize.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-search-results
+          path: monthly-results/
+          retention-days: 90
+          if-no-files-found: error
       - name: Report coverage
         if: always() && steps.calendar.outputs.run == 'true'
+        env:
+          MODE: ${{ steps.calendar.outputs.mode }}
         run: |
-          cat monthly-results/summary.txt >> "$GITHUB_STEP_SUMMARY"
-          test '${{ steps.retrieve.outcome }}' = success
+          for file in monthly-results/alerts-summary.txt monthly-results/summary.txt; do
+            if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+          if [ "$MODE" = full ]; then test '${{ steps.retrieve.outcome }}' = success; fi
+          test '${{ steps.alerts.outcome }}' = success
+          case '${{ steps.archive.outcome }}' in success|skipped|'') ;; *) echo 'Alert messages were delivered but not filed; the next run retries.'; exit 1 ;; esac
+          case '${{ steps.pdfcounts.outcome }}' in success|skipped|'') ;; *) echo 'PDF counts were not recorded on coverage.'; exit 1 ;; esac

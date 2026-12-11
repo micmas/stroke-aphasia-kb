@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Monthly reference discovery. Never changes screening decisions or KB findings."""
+"""Monthly PubMed reference discovery. Never changes screening decisions or KB findings.
+
+Subscription databases are covered by saved alerts (screening/monthly-alerts.json),
+collected by monthly_alerts.py; their status on Coverage comes from that registry."""
 import argparse
 import datetime as dt
 import hashlib
@@ -8,9 +11,9 @@ import subprocess
 from pathlib import Path
 import screen
 import screening as S
+from monthly_alerts import family_name
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE = ['pubmed', 'scopus', 'psycinfo', 'embase', 'cinahl', 'web_of_science']
 
 
 def queries():
@@ -69,16 +72,15 @@ def collect(output, state_path, fetch=screen.pubmed_search, specs=None):
                 if baseline or pmid not in new:
                     continue
                 rid = spec['chapter'] + ':' + pmid
-                target = candidates.setdefault(rid, dict(row, id=rid, chapter=spec['chapter'], sources=[]))
+                authors = row.get('authors') or []
+                target = candidates.setdefault(rid, dict(row, id=rid, chapter=spec['chapter'], sources=[],
+                    first_author=family_name(authors[0]) if isinstance(authors, list) and authors else '',
+                    **({'abstract_source': 'pubmed'} if row.get('abstract') else {})))
                 target['sources'].append({'strategy': spec['strategy'], 'fingerprint': fingerprint, 'database': 'pubmed'})
             state[key] = {'fingerprint': fingerprint, 'pmids': sorted(ids | seen), 'last_success': record['date']}
         except (Exception, SystemExit) as exc:
             record.update(status='failed', error=str(exc))
         report.append(record)
-    for chapter in ('aphasia', 'dysphagia', 'practice'):
-        for db in CORE[1:] + (['central', 'cdsr'] if chapter == 'dysphagia' else []):
-            report.append({'chapter': chapter, 'database': db, 'status': 'blocked',
-                           'reason': 'Institutional bibliographic search API entitlement and credentials not verified; use saved search/export until confirmed.'})
     (output/'candidates.json').write_text(json.dumps(list(candidates.values()), indent=2)+'\n')
     (output/'report.json').write_text(json.dumps(report, indent=2)+'\n')
     state_path.parent.mkdir(parents=True, exist_ok=True)
