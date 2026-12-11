@@ -66,6 +66,8 @@ do not edit by hand. Rules and decisions: [README.md](README.md). ⚑ = judgemen
 | Region | Side | Units | Basis |
 |---|---|---|---|
 | ⚑ `bilateral_middle_frontal_gyrus_recovery` | both | `middle_frontal_gyrus` | The entry concerns the middle frontal gyrus of both hemispheres. Its aliases also list right temporo-occipital MTG and right supramarginal gyrus, which are not mapped here. |
+| ⚑ `brocas_area` | left | `ifg_pars_opercularis`, `ifg_pars_triangularis` | Akkad2023 computes lesion load within BA44/45 (p5) and names Broca's area as pars triangularis and pars opercularis (p7); Bates2003 uses an a priori anatomical Broca ROI. Left by sample. Gyral parcels approximate the Brodmann areas, not the study masks. |
+| ⚑ `brocas_area_executive_function` | left | `ifg_pars_opercularis`, `ifg_pars_triangularis` | Same BA44/45 lesion-load ROI and source sentence as brocas_area (Akkad2023 p5); separate entry only because the outcome differs (queued for governed consolidation in Option 2). |
 | ⚑ `corpus_callosum` | both | `forceps` | Only the callosal forceps are labelled in JHU (units.yaml, forceps). |
 | `ho-cort_44` | left | `ifg_pars_opercularis` | Legacy entry for HarvardOxford cortical label 44 region (IFG pars opercularis, BA 44); the entry is the left one. |
 | `left_angular_gyrus` | left | `angular_gyrus` | Same structure (BA 39). |
@@ -102,6 +104,7 @@ do not edit by hand. Rules and decisions: [README.md](README.md). ⚑ = judgemen
 | `left_paracingulate_gyrus` | left | `paracingulate_gyrus` | Same structure. |
 | ⚑ `left_parietal_association_cortex` | left | `smg_anterior`, `smg_posterior`, `angular_gyrus`, `superior_parietal_lobule` | Parietal association cortex = inferior parietal lobule (supramarginal, angular) and superior parietal lobule. |
 | `left_parietal_operculum_cortex` | left | `parietal_operculum` | Same structure. |
+| ⚑ `left_parietal_phonology_cluster` | left | `superior_parietal_lobule` | Akkad2023 Table 3, single peak in left superior parietal lobe (-34 -54 58), 175 voxels, Harvard-Oxford labels. Intraparietal sulcus has no label; inferior parietal extent is prose only and not mapped. |
 | `left_planum_temporale` | left | `planum_temporale` | Same structure. |
 | `left_postcentral_gyrus` | left | `postcentral_gyrus` | Same structure. |
 | ⚑ `left_posterior_arcuate_fasciculus` | left | `arcuate_fasciculus` | The posterior (temporo-parietal) segment has no XTRACT label; XTRACT's arcuate is the closest tract. |
@@ -140,6 +143,7 @@ do not edit by hand. Rules and decisions: [README.md](README.md). ⚑ = judgemen
 | ⚑ `left_temporobasal__Goldenberg1994` | left | `itg`, `fusiform_gyrus` | Basal temporal cortex (Goldenberg 1994) = inferior temporal and fusiform gyri. |
 | ⚑ `left_temporoparietal_junction` | left | `stg_posterior`, `smg_posterior`, `angular_gyrus` | The temporoparietal junction has no atlas label; taken as the posterior superior temporal, posterior supramarginal and angular gyri. |
 | `left_uncinate_fasciculus` | left | `uncinate_fasciculus` | Same tract. |
+| ⚑ `lifc_executive_cluster` | left | `ifg_pars_triangularis`, `ifg_pars_orbitalis`, `middle_frontal_gyrus` | Akkad2023 Table 3, one 1563-voxel cluster with Harvard-Oxford peaks in left IFG pars triangularis, pars orbitalis and middle frontal gyrus (DLPFC). Association weakened when lesion volume was covaried (p6). |
 | `right_anterior_middle_temporal_gyrus` | right | `mtg_anterior` | Same structure, right hemisphere. |
 | `right_anterior_superior_temporal_gyrus` | right | `stg_anterior` | Same structure, right hemisphere. |
 | `right_arcuate_fasciculus` | right | `arcuate_fasciculus` | XTRACT arcuate fasciculus, right hemisphere. |
@@ -153,7 +157,10 @@ do not edit by hand. Rules and decisions: [README.md](README.md). ⚑ = judgemen
 | `right_pars_triangularis_ba45` | right | `ifg_pars_triangularis` | Same structure (right BA 45). |
 | ⚑ `right_posterior_perisylvian_cortex` | right | `stg_posterior`, `planum_temporale`, `smg_anterior`, `smg_posterior` | Posterior perisylvian cortex taken as the posterior superior temporal gyrus, planum temporale and supramarginal gyrus. |
 | `right_precentral_gyrus` | right | `precentral_gyrus` | Same structure, right hemisphere. |
+| ⚑ `semantic_factor_cluster` | left | `temporal_pole`, `stg_anterior`, `stg_posterior`, `mtg_anterior`, `mtg_posterior` | Akkad2023 Table 3, Harvard-Oxford peaks in superior/middle temporal pole (209 voxels) and superior/middle temporal gyrus (2343 voxels). Anterior/posterior divisions not stated, so whole STG and MTG are used; insula extent is prose only and not mapped. |
 | ⚑ `superior_tip_precentral_gyrus_insula` | left | `insula` | Hillis2004 names the superior tip of the left precentral gyrus of the insula, explicitly referring to the previously reported apraxia region. Inherits the existing whole-insula approximation; the superior tip is not separately labelled. |
+| ⚑ `verb_comprehension_cluster` | left | `postcentral_gyrus`, `smg_anterior` | Alyahya2018NounVerb Table 5, verb-over-noun comprehension contrast, 1347 voxels, Harvard-Oxford peaks in left postcentral gyrus and anterior supramarginal gyrus. Anterior arcuate label describes a T1 cluster and is not mapped. |
+| ⚑ `verbal_working_memory_cluster` | left | `stg_posterior` | Akkad2023 Table 3, 5262-voxel cluster; cortical peak in left posterior STG (Harvard-Oxford). SLF and posterior thalamic radiation peaks are not mapped (authors note scans were not optimised for white matter). |
 
 ## Not mappable
 
@@ -167,4 +174,12 @@ do not edit by hand. Rules and decisions: [README.md](README.md). ⚑ = judgemen
 | `left_perisylvian_network` | A network, not a single anatomical structure. |
 | `left_posterior_middle_temporal_white_matter` | White matter under the posterior middle temporal gyrus; no tract label. |
 | `left_posterior_temporal_bottleneck` | As left_frontal_white_matter_bottleneck. |
+| `naming_vs_comprehension_cluster` | Alyahya2018NounVerb study-defined contrast cluster across parietal, temporal and frontal cortex (11,607 + 441 voxels, seven peaks). Requires the source cluster mask or a separately reviewed spatial definition, not the union of whole structures. |
+| `noun_verb_comprehension_accuracy` | Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool. |
+| `noun_verb_comprehension_network` | Alyahya2018NounVerb overlap of two whole-brain maps across temporo-parietal, occipito-temporal and precuneus tissue (Dice 0.43); a network, not a single anatomical structure. |
+| `noun_verb_naming_error_type` | Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool. |
+| `noun_verb_naming_overlap` | Alyahya2018NounVerb overlap of two whole-brain maps from angular gyrus to temporal pole with white matter (Dice 0.77); a network, not a single anatomical structure. |
 | `posterior_bottleneck_cluster` | Study-defined posterior white-matter bottleneck; whole tract labels do not reproduce the convergence region. Requires the source ROI mask or a separately reviewed spatial definition. |
+| `posterior_superior_temporal_lobe_ifg_pars_triangularis` | Adezati2022 p4 mass-univariate VLSM cluster (4142 voxels across posterior superior temporal lobe and a smaller IFG pars triangularis cluster) is described in prose and Fig. 2 only, with no peak coordinate table. Requires the source cluster mask or a separately reviewed spatial definition. |
+| `sentence_comprehension_sccan_cluster` | Adezati2022 p4 sparse multivariate SCCAN solution spanning posterior superior temporal cortex, IFG pars triangularis and corona radiata, described in prose and Fig. 2 only with no peak table (same sample and outcome as the VLSM entry). Requires the source spatial map rather than a union of whole structures. |
+| `word_class_comprehension` | Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool. |

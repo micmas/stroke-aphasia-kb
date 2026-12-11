@@ -13,8 +13,11 @@
 #   basis    why: the entry's definition, aliases or source paper
 #   review   true = a judgement call rather than a same-name match
 #
-# Review: every judgement call (review: true) in this file and in units.yaml
-# was approved by Michèle Masson-Trottier on 2026-10-21 (README.md, "Review").
+# Review: the 2026-10-21 judgement calls (review: true) in this file and in
+# units.yaml were reviewed and approved by Michèle Masson-Trottier (README.md,
+# "Review"). On 2026-12-11, Michèle Masson-Trottier completed a Tier B curated
+# review approving the 7 new `review: true` mappings and 8 `unmapped`
+# dispositions for the December 2026 approved findings.
 regions:
 
   # ── Inferior frontal gyrus ────────────────────────────────────────────────
@@ -46,6 +49,28 @@ regions:
     units: [ifg_pars_orbitalis]
     side: left
     basis: Same structure (BA 47).
+  brocas_area:
+    units: [ifg_pars_opercularis, ifg_pars_triangularis]
+    side: left
+    basis: >-
+      Akkad2023 computes lesion load within BA44/45 (p5) and names Broca's area as pars triangularis and pars
+      opercularis (p7); Bates2003 uses an a priori anatomical Broca ROI. Left by sample. Gyral parcels approximate
+      the Brodmann areas, not the study masks.
+    review: true
+  brocas_area_executive_function:
+    units: [ifg_pars_opercularis, ifg_pars_triangularis]
+    side: left
+    basis: >-
+      Same BA44/45 lesion-load ROI and source sentence as brocas_area (Akkad2023 p5); separate entry only because
+      the outcome differs (queued for governed consolidation in Option 2).
+    review: true
+  lifc_executive_cluster:
+    units: [ifg_pars_triangularis, ifg_pars_orbitalis, middle_frontal_gyrus]
+    side: left
+    basis: >-
+      Akkad2023 Table 3, one 1563-voxel cluster with Harvard-Oxford peaks in left IFG pars triangularis, pars
+      orbitalis and middle frontal gyrus (DLPFC). Association weakened when lesion volume was covaried (p6).
+    review: true
 
   # ── Other frontal ─────────────────────────────────────────────────────────
   left_middle_frontal_gyrus:
@@ -272,6 +297,21 @@ regions:
     units: [hippocampus]
     side: left
     basis: Same structure.
+  semantic_factor_cluster:
+    units: [temporal_pole, stg_anterior, stg_posterior, mtg_anterior, mtg_posterior]
+    side: left
+    basis: >-
+      Akkad2023 Table 3, Harvard-Oxford peaks in superior/middle temporal pole (209 voxels) and superior/middle
+      temporal gyrus (2343 voxels). Anterior/posterior divisions not stated, so whole STG and MTG are used; insula
+      extent is prose only and not mapped.
+    review: true
+  verbal_working_memory_cluster:
+    units: [stg_posterior]
+    side: left
+    basis: >-
+      Akkad2023 Table 3, 5262-voxel cluster; cortical peak in left posterior STG (Harvard-Oxford). SLF and posterior
+      thalamic radiation peaks are not mapped (authors note scans were not optimised for white matter).
+    review: true
 
   # ── Parietal, occipital, cingulate ────────────────────────────────────────
   left_supramarginal_gyrus:
@@ -333,6 +373,21 @@ regions:
     units: [stg_posterior, planum_temporale, smg_anterior, smg_posterior]
     side: right
     basis: Posterior perisylvian cortex taken as the posterior superior temporal gyrus, planum temporale and supramarginal gyrus.
+    review: true
+  left_parietal_phonology_cluster:
+    units: [superior_parietal_lobule]
+    side: left
+    basis: >-
+      Akkad2023 Table 3, single peak in left superior parietal lobe (-34 -54 58), 175 voxels, Harvard-Oxford
+      labels. Intraparietal sulcus has no label; inferior parietal extent is prose only and not mapped.
+    review: true
+  verb_comprehension_cluster:
+    units: [postcentral_gyrus, smg_anterior]
+    side: left
+    basis: >-
+      Alyahya2018NounVerb Table 5, verb-over-noun comprehension contrast, 1347 voxels, Harvard-Oxford peaks in left
+      postcentral gyrus and anterior supramarginal gyrus. Anterior arcuate label describes a T1 cluster and is not
+      mapped.
     review: true
 
   # ── Subcortical ───────────────────────────────────────────────────────────
@@ -432,3 +487,30 @@ unmapped:
   left_anterior_prefrontal_bottleneck: As left_frontal_white_matter_bottleneck.
   left_posterior_temporal_bottleneck: As left_frontal_white_matter_bottleneck.
   left_perisylvian_network: A network, not a single anatomical structure.
+  posterior_superior_temporal_lobe_ifg_pars_triangularis: >-
+    Adezati2022 p4 mass-univariate VLSM cluster (4142 voxels across posterior superior temporal lobe and a smaller
+    IFG pars triangularis cluster) is described in prose and Fig. 2 only, with no peak coordinate table. Requires
+    the source cluster mask or a separately reviewed spatial definition.
+  sentence_comprehension_sccan_cluster: >-
+    Adezati2022 p4 sparse multivariate SCCAN solution spanning posterior superior temporal cortex, IFG pars
+    triangularis and corona radiata, described in prose and Fig. 2 only with no peak table (same sample and
+    outcome as the VLSM entry). Requires the source spatial map rather than a union of whole structures.
+  naming_vs_comprehension_cluster: >-
+    Alyahya2018NounVerb study-defined contrast cluster across parietal, temporal and frontal cortex (11,607 + 441
+    voxels, seven peaks). Requires the source cluster mask or a separately reviewed spatial definition, not the
+    union of whole structures.
+  noun_verb_naming_overlap: >-
+    Alyahya2018NounVerb overlap of two whole-brain maps from angular gyrus to temporal pole with white matter
+    (Dice 0.77); a network, not a single anatomical structure.
+  noun_verb_comprehension_network: >-
+    Alyahya2018NounVerb overlap of two whole-brain maps across temporo-parietal, occipito-temporal and precuneus
+    tissue (Dice 0.43); a network, not a single anatomical structure.
+  noun_verb_comprehension_accuracy: >-
+    Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind
+    routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool.
+  noun_verb_naming_error_type: >-
+    Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind
+    routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool.
+  word_class_comprehension: >-
+    Not an anatomical region. Behavioural-only finding with no lesion variable, filed under regions/ by kind
+    routing. Not an atlas gap; queued to be re-bucketed to impairments/ via a governed migration tool.
