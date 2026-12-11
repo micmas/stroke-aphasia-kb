@@ -554,8 +554,8 @@ finding IDs and distinct-outcome decisions with a person. Resolve schema issues
 and incoming references before any future application. Run `--check plan.json`
 to reject tampering or changes to the canonical snapshot; a successful check is
 not approval. Keep the human decision bound to the plan digest. Multiple proposals
-share the permalink registry and must be combined and regenerated before applying;
-do not concatenate or blindly apply their separate patches.
+share the permalink registry; pass plans from the same unchanged snapshot to the
+batch application command below. Do not concatenate or blindly apply their patches.
 
 The exporter and explorer understand `logs/canonical_migrations/permalinks.json`
 with `entries` and `findings` maps. Finding keys are `bucket/entry.md/f<n>`;
@@ -564,3 +564,32 @@ chains are flattened in the proposal. Aliases never create extra evidence rows,
 overwrite live routes or redirect an ambiguous legacy finding link. Canonical
 reorganization requires a separately reviewed application transaction; there is
 intentionally no apply switch in the proposal command.
+
+
+After independent review of the application tool, use
+`scripts/canonical_migration_apply.py --plan /outside/plan.json` (repeat `--plan`
+for a batch), `--authorization /outside/authorization.json`, and
+`--technical-review /outside/review.json`. Authorization must contain
+`purpose: "organizational_migration"`, `scientific_approval: false`,
+`confirmed: true`, `authorized_by`, `decision_reference`, and the exact sorted
+`plan_sha256s` list. Record the actual user decision and its attribution; this is
+organizational authorization, not a new scientific review. The independent tool
+review receipt contains `approved: true`, `reviewed_by`, `review_reference`, and
+`tool_sha256s` matching `--tool-hashes`. Do not fabricate a review receipt.
+
+The application acquires the existing promotion lock, revalidates every plan,
+refuses unresolved schema/reference obligations and overlapping canonical writes,
+merges permalink aliases, and saves all original records plus both receipts in
+`logs/canonical_migrations/transactions/<hash>.json`. Existing finding reviews are
+preserved. It neither resumes automatic approval nor promotes drafts. A normal
+write failure rolls back the batch; a process interruption leaves a pending
+journal. Inspect that journal and run `--rollback <hash>` to restore its before
+state. Recovery refuses unexpected concurrent content instead of overwriting it.
+Pending migration or promotion transactions block another migration batch.
+
+This is a recoverable multi-file transaction, not a filesystem snapshot swap:
+readers that do not take the promotion lock can see intermediate files. Stop
+publication and other canonical writers during application and recovery. The
+receipt fields are local audit attestations, not cryptographic authentication.
+Tool changes invalidate the technical review receipt; canonical changes invalidate
+the organizational plan hashes and require a fresh proposal comparison.
