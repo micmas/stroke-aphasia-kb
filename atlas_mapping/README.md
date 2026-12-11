@@ -22,6 +22,18 @@ Bottleneck labels retain a documented gap: matching entire constituent tracts
 would not reproduce their convergence ROI. Remaining new clusters require source
 ROI definitions/masks, hemisphere and atlas provenance before mapping decisions.
 
+On 2026-12-11, Michèle Masson-Trottier completed a Tier B curated mapping pass
+across the 15 remaining approved `regions/` slugs: 7 were mapped with `review:
+true` (`brocas_area` and `brocas_area_executive_function` as aliases to left
+pars opercularis + pars triangularis pending governed consolidation, plus 5
+Harvard-Oxford peak-table-grounded clusters from Akkad2023 Table 3 and
+Alyahya2018NounVerb Table 5), and 8 were documented under `unmapped` (2
+Adezati2022 clusters described without peak tables, 3 Alyahya2018NounVerb
+multi-lobar networks, and 3 Alyahya2018NounVerb `behavioral_only` findings
+queued for governed re-bucketing to `impairments/`). This brings approved
+location-finding coverage to 11/19 mapped and 8/19 documented unmappable (0
+pending).
+
 ## Why this exists
 
 A report needs to know which brain regions a lesion damages, and which KB findings concern those regions. The lesion is measured against brain atlases (one overlap table per atlas, from the reporting job). The KB names regions in its own words (`left_ifg_pars_opercularis`, `left_arcuate_fasciculus`, …).
@@ -104,6 +116,8 @@ Two levels keep it maintainable. The 90 region names in the KB (84 mapped, 6 not
 ## Review
 
 All judgement calls (⚑: 23 regions and 2 units) and the rules above were reviewed and approved by Michèle Masson-Trottier on 2026-10-21. A judgement call keeps its ⚑ in `MAPPING.md` and in reports, to show it is a judgement rather than a same-name match. A new or changed judgement call needs its own review; record it here with the date.
+
+On 2026-12-11, Michèle Masson-Trottier reviewed and approved (Tier B) the 7 new `review: true` judgement calls and 8 `unmapped` dispositions for the December 2026 approved findings, bringing `kb_regions.yaml` to 96 mapped regions (34 with `review: true`) and 17 `unmapped` entries.
 
 ## Not mappable (17 findings)
 

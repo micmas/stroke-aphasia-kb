@@ -3705,5 +3705,34 @@
     "abstract_source": "pubmed",
     "discovered_at": "2026-12-11T04:21:04+00:00",
     "discovery_run": "48712065080"
+  },
+  {
+    "pmid": "43166168",
+    "doi": "10.1016/j.pediatrneurol.2026.11.008",
+    "title": "Neural Correlates of Motor Function in Children With Perinatal Stroke: Insights From a Multivariate Lesion-Symptom Mapping Study",
+    "year": 2026,
+    "authors": "Lhermitte E, Brochard S, Proisy M, Araneda R, Bleyenheuft Y, Guzzetta A, Rousseau F, Dinomais M",
+    "journal": "Pediatric neurology",
+    "doc_type": "journal",
+    "doc_type_raw": "PubmedArticle",
+    "pub_types": [
+      "Journal Article"
+    ],
+    "id": "C22331",
+    "sources": [
+      {
+        "strategy": "q1c_cognition_prosody_lesion",
+        "fingerprint": "42ff564303ba2a44e9ee1457e05e4d7cb70c665917d96a6ec5e68047d355f17b",
+        "database": "pubmed",
+        "search": "monthly-48723143055-q1c_cognition_prosody_lesion",
+        "file": "pubmed/monthly/48723143055",
+        "record": "43166168",
+        "date": "2026-12-11T05:50:07+00:00"
+      }
+    ],
+    "first_author": "Lhermitte",
+    "abstract_source": "pubmed",
+    "discovered_at": "2026-12-11T05:50:07+00:00",
+    "discovery_run": "48723143055"
   }
 ]

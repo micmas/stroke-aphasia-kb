@@ -2421,3 +2421,379 @@ Treatment of verb tense morphology in agrammatic aphasia: A systematic review.
 doi:10.1016/j.jneuroling.2021.101045
 
 > Registered automatically from the PDF's DOI via Crossref on 2026-12-04 (file: screening C17210). Included by the screening register (C17210; docs/SCREENING.md). Check the entry.
+
+## @Li2026  [seed]
+Li C, Liu L, Wang L, Zhang W, Liu L, Xie Q, Liu Y.
+Venlafaxine modulates white matter integrity in dorsal and ventral language pathways after subcortical stroke: a longitudinal TBSS study.
+*Brain Injury*. 2026.
+doi:10.1080/02699052.2026.2748375
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0181). Included by the screening register (C0181; docs/SCREENING.md). Check the entry.
+
+## @Yu2026  [seed]
+Yu Q, Sun Y, Ju X, Liu K, Feng Q, Xu X.
+High-frequency rTMS applied to the right hemisphere promotes aphasia recovery and brain microstructural changes in subacute stroke.
+*Brain Research Bulletin*. 2026;238:111851.
+doi:10.1016/j.brainresbull.2026.111851
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0381). Included by the screening register (C0381; docs/SCREENING.md). Check the entry.
+
+## @Yu2025  [seed]
+Yu Q, Sun Y, Ye T, Liu K.
+Microstructural integrity of the dual-stream fiber pathways significantly affects language performance of individuals with subacute post-stroke aphasia.
+*NeuroImage: Clinical*. 2025;48:103909.
+doi:10.1016/j.nicl.2025.103909
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0499). Included by the screening register (C0499; docs/SCREENING.md). Check the entry.
+
+## @Pracar2025  [seed]
+Pracar AL, Biondo N, Dronkers NF, Ivanova MV.
+The neuroanatomy of Broca's aphasia.
+*Front. Lang. Sci.*. 2025;4.
+doi:10.3389/flang.2025.1496209
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C0726). Included by the screening register (C0726; docs/SCREENING.md). Check the entry.
+
+## @Schevenels2022  [seed]
+Schevenels K, Gerrits R, Lemmens R, De Smedt B, Zink I, Vandermosten M.
+Early white matter connectivity and plasticity in post stroke aphasia recovery.
+*NeuroImage: Clinical*. 2022;36:103271.
+doi:10.1016/j.nicl.2022.103271
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1153). Included by the screening register (C1153; docs/SCREENING.md). Check the entry.
+
+## @Schneider2022  [seed]
+Schneider HR, Wawrzyniak M, Stockert A, Klingbeil J, Saur D.
+fMRI informed voxel-based lesion analysis to identify lesions associated with right-hemispheric activation in aphasia recovery.
+*NeuroImage: Clinical*. 2022;36:103169.
+doi:10.1016/j.nicl.2022.103169
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1224). Included by the screening register (C1224; docs/SCREENING.md). Check the entry.
+
+## @Bae2022  [seed]
+Bae CR, Na Y, Cho M, Hwang YM, Tae WS, Pyun SB.
+Structural Changes in the Arcuate Fasciculus and Recovery of Post-stroke Aphasia: A 6-Month Follow-up Study using Diffusion Tensor Imaging.
+*Neurorehabil Neural Repair*. 2022;36(9):633-644.
+doi:10.1177/15459683221121752
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1225). Included by the screening register (C1225; docs/SCREENING.md). Check the entry.
+
+## @Braun2022  [seed]
+Braun EJ, Billot A, Meier EL, Pan Y, Parrish TB, Kurani AS, Kiran S.
+White matter microstructural integrity pre- and post-treatment in individuals with chronic post-stroke aphasia.
+*Brain and Language*. 2022;232:105163.
+doi:10.1016/j.bandl.2022.105163
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1251). Included by the screening register (C1251; docs/SCREENING.md). Check the entry.
+
+## @Hula2020  [seed]
+Hula WD, Panesar S, Gravier ML, Yeh FC, Dresang HC, Dickey MW, Fernandez-Miranda JC.
+Structural white matter connectometry of word production in aphasia: an observational study.
+*Brain*. 2020;143(8):2532-2544.
+doi:10.1093/brain/awaa193
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C1768). Included by the screening register (C1768; docs/SCREENING.md). Check the entry.
+
+## @Geva2015  [seed]
+Geva S, Correia MM, Warburton EA.
+Contributions of bilateral white matter to chronic aphasia symptoms as assessed by diffusion tensor MRI.
+*Brain and Language*. 2015;150:117-128.
+doi:10.1016/j.bandl.2015.09.001
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C2600). Included by the screening register (C2600; docs/SCREENING.md). Check the entry.
+
+## @Martin2025  [seed]
+Martin RC, Ding J, Alwani AI, Fung SH, Schnur TT.
+Recovery of Verbal Working Memory Depends on Left Hemisphere White Matter Tracts.
+*Neurobiology of Language*. 2025;6.
+doi:10.1162/nol.a.20
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C4605). Included by the screening register (C4605; docs/SCREENING.md). Check the entry.
+
+## @Papoutsi2011  [seed]
+Papoutsi M, Stamatakis EA, Griffiths J, Marslen-Wilson WD, Tyler LK.
+Is left fronto-temporal connectivity essential for syntax? Effective connectivity, tractography and performance in left-hemisphere damaged patients.
+*NeuroImage*. 2011;58(2):656-664.
+doi:10.1016/j.neuroimage.2011.06.036
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C5401). Included by the screening register (C5401; docs/SCREENING.md). Check the entry.
+
+## @Zhang2021Correlations  [seed]
+Zhang J, Zhong S, Zhou L, Yu Y, Tan X, Wu M, Sun P, Zhang W, Li J, Cheng R, Wu Y, Yu Y, et al.
+Correlations between Dual-Pathway White Matter Alterations and Language Impairment in Patients with Aphasia: A Systematic Review and Meta-analysis.
+*Neuropsychol Rev*. 2021;31(3):402-418.
+doi:10.1007/s11065-021-09482-8
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C7445). Included by the screening register (C7445; docs/SCREENING.md). Check the entry.
+
+## @Chenausky2020  [seed]
+Chenausky K, Paquette S, Norton A, Schlaug G.
+Apraxia of speech involves lesions of dorsal arcuate fasciculus and insula in patients with aphasia.
+*Neur Clin Pract*. 2020;10(2):162-169.
+doi:10.1212/cpj.0000000000000699
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-11 (file: screening C10676). Included by the screening register (C10676; docs/SCREENING.md). Check the entry.
+
+## @Kielar2026  [seed]
+Kielar A, Beeson PM.
+Phonological and semantic skills predict past tense verb inflection ability in perisylvian aphasia.
+*Neuropsychologia*. 2026;230:109528.
+doi:10.1016/j.neuropsychologia.2026.109528
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C0321). Included by the screening register (C0321; docs/SCREENING.md). Check the entry.
+
+## @Ren2026  [seed]
+Ren Q, Guan J, Xie X, Pan X, Gao Z, Li J, Zhan Y, Hu P, Wang K, Bai T.
+Lesion-dependent Cingulo-opercular Network and Language Network Integration in Post-stroke Aphasia.
+*Journal of Cognitive Neuroscience*. 2026;38(8):1633-1645.
+doi:10.1162/jocn.a.2523
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C0409). Included by the screening register (C0409; docs/SCREENING.md). Check the entry.
+
+## @Jacobs2026  [seed]
+Jacobs B, Olivé G, Rico-Pons I, Rodríguez-Fornells A, Peñaloza C.
+Discourse abilities in post-stroke aphasia: A multi-level analysis of macro and micro-structural discourse properties and their white matter neural correlates.
+*Cortex*. 2026;195:58-80.
+doi:10.1016/j.cortex.2025.12.005
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C0453). Included by the screening register (C0453; docs/SCREENING.md). Check the entry.
+
+## @Han2024  [seed]
+Han Y, Jing Y, Li X, Zhou H, Deng F.
+Clinical characteristics of post-stroke basal ganglia aphasia and the study of language-related white matter tracts based on diffusion spectrum imaging.
+*NeuroImage*. 2024;295:120664.
+doi:10.1016/j.neuroimage.2024.120664
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C0851). Included by the screening register (C0851; docs/SCREENING.md). Check the entry.
+
+## @Billot2022Structural  [seed]
+Billot A, Thiebaut de Schotten M, Parrish TB, Thompson CK, Rapp B, Caplan D, Kiran S.
+Structural disconnections associated with language impairments in chronic post-stroke aphasia using disconnectome maps.
+*Cortex*. 2022;155:90-106.
+doi:10.1016/j.cortex.2022.06.016
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1233). Included by the screening register (C1233; docs/SCREENING.md). Check the entry.
+
+## @Zigiotto2022  [seed]
+Zigiotto L, Vavassori L, Annicchiarico L, Corsini F, Avesani P, Rozzanigo U, Sarubbo S, Papagno C.
+Segregated circuits for phonemic and semantic fluency: A novel patient-tailored disconnection study.
+*NeuroImage: Clinical*. 2022;36:103149.
+doi:10.1016/j.nicl.2022.103149
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1237). Included by the screening register (C1237; docs/SCREENING.md). Check the entry.
+
+## @Matchin2022  [seed]
+Matchin W, den Ouden DB, Hickok G, Hillis AE, Bonilha L, Fridriksson J.
+The Wernicke conundrum revisited: evidence from connectome-based lesion-symptom mapping.
+*Brain*. 2022;145(11):3916-3930.
+doi:10.1093/brain/awac219
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1271). Included by the screening register (C1271; docs/SCREENING.md). Check the entry.
+
+## @Gleichgerrcht2021  [seed]
+Gleichgerrcht E, Roth R, Fridriksson J, den Ouden D, Delgaizo J, Stark B, Hickok G, Rorden C, Wilmskoetter J, Hillis A, Bonilha L.
+Neural bases of elements of syntax during speech production in patients with aphasia.
+*Brain and Language*. 2021;222:105025.
+doi:10.1016/j.bandl.2021.105025
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1454). Included by the screening register (C1454; docs/SCREENING.md). Check the entry.
+
+## @Chang2021  [seed]
+Chang AJ, Wilmskoetter J, Fridriksson J, McKinnon ET, Johnson LP, Basilakos A, Jensen JH, Rorden C, Bonilha L.
+Cortical microstructural changes associated with treated aphasia recovery.
+*Ann Clin Transl Neurol*. 2021;8(9):1884-1894.
+doi:10.1002/acn3.51445
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1472). Included by the screening register (C1472; docs/SCREENING.md). Check the entry.
+
+## @Lee2021  [seed]
+Lee JK, Ko MH, Park SH, Kim GW.
+Prediction of Aphasia Severity in Patients with Stroke Using Diffusion Tensor Imaging.
+*Brain Sciences*. 2021;11(3):304.
+doi:10.3390/brainsci11030304
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1605). Included by the screening register (C1605; docs/SCREENING.md). Check the entry.
+
+## @Zhao2020  [seed]
+Zhao Y, Halai AD, Lambon Ralph MA.
+Evaluating the granularity and statistical structure of lesions and behaviour in post-stroke aphasia.
+*Brain Communications*. 2020;2(2).
+doi:10.1093/braincomms/fcaa062
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1726). Included by the screening register (C1726; docs/SCREENING.md). Check the entry.
+
+## @Lee2020  [seed]
+Lee S, Na Y, Tae WS, Pyun SB.
+Clinical and neuroimaging factors associated with aphasia severity in stroke patients: diffusion tensor imaging study.
+*Sci Rep*. 2020;10(1).
+doi:10.1038/s41598-020-69741-1
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1763). Included by the screening register (C1763; docs/SCREENING.md). Check the entry.
+
+## @Yao2020  [seed]
+Yao J, Liu X, Lu X, Xu C, Chen H, Zhang Y.
+Changes in white matter microstructure related to non-linguistic cognitive impairment in post-stroke aphasia.
+*Neurological Research*. 2020;42(8):640-648.
+doi:10.1080/01616412.2020.1795578
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C1770). Included by the screening register (C1770; docs/SCREENING.md). Check the entry.
+
+## @Geller2019  [seed]
+Geller J, Thye M, Mirman D.
+Estimating effects of graded white matter damage and binary tract disconnection on post-stroke language impairment.
+*NeuroImage*. 2019;189:248-257.
+doi:10.1016/j.neuroimage.2019.01.020
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2036). Included by the screening register (C2036; docs/SCREENING.md). Check the entry.
+
+## @Tochadse2018  [seed]
+Tochadse M, Halai AD, Lambon Ralph MA, Abel S.
+Unification of behavioural, computational and neural accounts of word production errors in post-stroke aphasia.
+*NeuroImage: Clinical*. 2018;18:952-962.
+doi:10.1016/j.nicl.2018.03.031
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2144). Included by the screening register (C2144; docs/SCREENING.md). Check the entry.
+
+## @Griffis2017Linking  [seed]
+Griffis JC, Nenert R, Allendorfer JB, Szaflarski JP.
+Linking left hemispheric tissue preservation to fMRI language task activation in chronic stroke patients.
+*Cortex*. 2017;96:1-18.
+doi:10.1016/j.cortex.2017.08.031
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2260). Included by the screening register (C2260; docs/SCREENING.md). Check the entry.
+
+## @McKinnon2017  [seed]
+McKinnon ET, Fridriksson J, Glenn GR, Jensen JH, Helpern JA, Basilakos A, Rorden C, Shih AY, Spampinato MV, Bonilha L.
+Structural plasticity of the ventral stream and aphasia recovery.
+*Annals of Neurology*. 2017;82(1):147-151.
+doi:10.1002/ana.24983
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2313). Included by the screening register (C2313; docs/SCREENING.md). Check the entry.
+
+## @Griffis2017Canonical  [seed]
+Griffis JC, Nenert R, Allendorfer JB, Vannest J, Holland S, Dietz A, Szaflarski JP.
+The canonical semantic network supports residual language function in chronic post‐stroke aphasia.
+*Human Brain Mapping*. 2017;38(3):1636-1658.
+doi:10.1002/hbm.23476
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2393). Included by the screening register (C2393; docs/SCREENING.md). Check the entry.
+
+## @Koyama2016  [seed]
+Koyama T, Domen K.
+Reduced Diffusion Tensor Fractional Anisotropy in the Left Arcuate Fasciculus of Patients with Aphasia Caused by Acute Cerebral Infarct.
+*PRM*. 2016;1(0):n/a.
+doi:10.2490/prm.20160008
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2409). Included by the screening register (C2409; docs/SCREENING.md). Check the entry.
+
+## @Wang2013  [seed]
+Wang J, Marchina S, Norton AC, Wan CY, Schlaug G.
+Predicting speech fluency and naming abilities in aphasic patients.
+*Front. Hum. Neurosci.*. 2013;7.
+doi:10.3389/fnhum.2013.00831
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C2861). Included by the screening register (C2861; docs/SCREENING.md). Check the entry.
+
+## @Magnusdottir2013  [seed]
+Magnusdottir S, Fillmore P, den Ouden DB, Hjaltason H, Rorden C, Kjartansson O, Bonilha L, Fridriksson J.
+Damage to left anterior temporal cortex predicts impairment of complex syntactic processing: A lesion-symptom mapping study.
+*Hum. Brain Mapp.*. 2013;34(10):2715-2723.
+doi:10.1002/hbm.22096
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C3115). Included by the screening register (C3115; docs/SCREENING.md). Check the entry.
+
+## @Thothathiri2012  [seed]
+Thothathiri M, Kimberg DY, Schwartz MF.
+The Neural Basis of Reversible Sentence Comprehension: Evidence from Voxel-based Lesion Symptom Mapping in Aphasia.
+*Journal of Cognitive Neuroscience*. 2012;24(1):212-222.
+doi:10.1162/jocn_a_00118
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C3223). Included by the screening register (C3223; docs/SCREENING.md). Check the entry.
+
+## @Tyler2011  [seed]
+Tyler LK, Marslen-Wilson WD, Randall B, Wright P, Devereux BJ, Zhuang J, Papoutsi M, Stamatakis EA.
+Left inferior frontal cortex and syntax: function, structure and behaviour in patients with left hemisphere damage.
+*Brain*. 2011;134(2):415-431.
+doi:10.1093/brain/awq369
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C3303). Included by the screening register (C3303; docs/SCREENING.md). Check the entry.
+
+## @Sihvonen2026  [seed]
+Sihvonen AJ, Makkonen T, Särkämö T.
+Pitch as a Shared Code for Music and Speech: Behavioral and Neural Evidence From Stroke Patients.
+*Brain and Behavior*. 2026;16(6).
+doi:10.1002/brb3.71512
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C4574). Included by the screening register (C4574; docs/SCREENING.md). Check the entry.
+
+## @Riccardi2022  [seed]
+Riccardi N, Rorden C, Fridriksson J, Desai RH.
+Canonical Sentence Processing and the Inferior Frontal Cortex: Is There a Connection?.
+*Neurobiology of Language*. 2022;3(2):318-344.
+doi:10.1162/nol_a_00067
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C4831). Included by the screening register (C4831; docs/SCREENING.md). Check the entry.
+
+## @Valinejad2024  [seed]
+Valinejad V, Salehi Darjani M, Shekari E.
+Sentence comprehension deficits in aphasia disorders: A systematic review of mapping therapy.
+*Applied Neuropsychology: Adult*. 2024.
+doi:10.1080/23279095.2024.2394091
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C7054). Included by the screening register (C7054; docs/SCREENING.md). Check the entry.
+
+## @Radusheva2025  [seed]
+Radusheva KV, Ermakova NI, Buivolova OV.
+White Matter Tract Features as Predictors of Language Outcome in Post-Stroke Aphasia: a Systematic Review.
+*Her. Russ. Acad. Sci.*. 2025;95(6):1007-1024.
+doi:10.1134/s1019331626601374
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C8930). Included by the screening register (C8930; docs/SCREENING.md). Check the entry.
+
+## @Noh2021  [seed]
+Noh JS, Lee S, Na Y, Cho M, Hwang YM, Tae WS, Pyun SB.
+Integrity of arcuate fasciculus is a good predictor of language impairment after subcortical stroke.
+*Journal of Neurolinguistics*. 2021;58:100968.
+doi:10.1016/j.jneuroling.2020.100968
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C10379). Included by the screening register (C10379; docs/SCREENING.md). Check the entry.
+
+## @Turken2011  [seed]
+Turken AU, Dronkers NF.
+The Neural Architecture of the Language Comprehension Network: Converging Evidence from Lesion and Connectivity Analyses.
+*Front. Syst. Neurosci.*. 2011;5.
+doi:10.3389/fnsys.2011.00001
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C12496). Included by the screening register (C12496; docs/SCREENING.md). Check the entry.
+
+## @Horne2022  [seed]
+Horne A, Ding J, Schnur T, Martin R.
+White Matter Correlates of Domain-Specific Working Memory.
+*Brain Sciences*. 2022;13(1):19.
+doi:10.3390/brainsci13010019
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C13581). Included by the screening register (C13581; docs/SCREENING.md). Check the entry.
+
+## @Meyer2014  [seed]
+Meyer L, Cunitz K, Obleser J, Friederici AD.
+Sentence processing and verbal working memory in a white-matter-disconnection patient.
+*Neuropsychologia*. 2014;61:190-196.
+doi:10.1016/j.neuropsychologia.2014.06.014
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C14356). Included by the screening register (C14356; docs/SCREENING.md). Check the entry.
+
+## @Philippi2009  [seed]
+Philippi CL, Mehta S, Grabowski T, Adolphs R, Rudrauf D.
+Damage to Association Fiber Tracts Impairs Recognition of the Facial Expression of Emotion.
+*J. Neurosci.*. 2009;29(48):15089-15099.
+doi:10.1523/jneurosci.0796-09.2009
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C15551). Included by the screening register (C15551; docs/SCREENING.md). Check the entry.
+
+## @Kargar2024  [seed]
+Kargar Y, Jalilian M.
+Anatomo-functional profile of white matter tracts in relevance to language: A systematic review.
+*Journal of Neurolinguistics*. 2024;69:101175.
+doi:10.1016/j.jneuroling.2023.101175
+
+> Registered automatically from the PDF's DOI via Crossref on 2026-12-12 (file: screening C16962). Included by the screening register (C16962; docs/SCREENING.md). Check the entry.

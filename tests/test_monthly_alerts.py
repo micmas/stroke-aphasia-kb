@@ -1009,3 +1009,214 @@ def test_same_export_for_two_alerts_and_exports_with_rejected_rows(tmp_path):
     bad.put(f'{A.INBOX}bad.json', dict(id='bad', kind='export', format='ris', alert_id='practice-scopus-q1', filename='x.ris', received_at='2026-12-10T05:00:00Z'))
     summary = run_collect(tmp_path, bad)
     assert (summary['processed'], summary['quarantined'], summary['items'][0]['reason']) == (0, 1, 'unreadable: ValueError')
+
+
+# ------------------------------------------------------------------ vendor notices and status
+
+EBSCO_SENDER, WOS_SENDER = 'EBSCOhost <ephost@epnet.com>', 'Web of Science Alerts <noreply@clarivate.com>'
+# Layout of the vendors' own mail about a saved alert; names are the registry's, text is synthetic.
+NOTICES = [
+    (EBSCO_SENDER, 'EBSCO search alert creation notification',
+     'A search alert has been created for Stroke KB Practice q2 - CINAHL.\nFrequency: Once a month\nResults format: Brief',
+     'vendor alert creation notification', 'practice-cinahl-q2'),
+    # One notice naming two saved alerts: no single alert, and still not quarantined.
+    (EBSCO_SENDER, 'EBSCO Search Alert Modification Notification',
+     'The search alert\nStroke KB Practice q1 - MEDLINE\nStroke KB Practice q2 - MEDLINE\nhas been modified.',
+     'vendor alert modification notification', None),
+    (EBSCO_SENDER, 'EBSCO search alert expiration notification',
+     'Your search alert will expire on 10 December 2027: Stroke KB Dysphagia pilot v0.2 - CINAHL. Renew it in EBSCOhost.',
+     'vendor alert expiry notification', 'dysphagia-cinahl'),
+    (EBSCO_SENDER, 'EBSCOhost alert', 'The alert Stroke KB Practice q1 - PsycINFO has been renewed for one year.',
+     'vendor alert renewal notification', 'practice-psycinfo-q1'),
+    (WOS_SENDER, 'Web of Science Alert - confirming your subscription!',
+     'Greetings! You have been subscribed to an alert.\nA colleague has signed you up to receive a Saved search alert named "Stroke KB Practice q1".',
+     'vendor subscription confirmation', 'practice-web-of-science-q1'),
+    (WOS_SENDER, 'Web of Science Alert - confirming your unsubscription', 'You have been unsubscribed from the alert "Stroke KB Practice q2".',
+     'vendor unsubscription confirmation', 'practice-web-of-science-q2'),
+    ('Scopus <alerts@scopus.com>', 'Scopus: your search alert', 'Your search alert "Stroke KB Dysphagia pilot v0.2" has been created. It runs monthly.',
+     'vendor alert creation notification', 'dysphagia-scopus'),
+    ('Embase <embase-alerts@elsevier.com>', 'Embase email alert updated', 'Your Embase email alert "Stroke KB Practice q2" has been modified.',
+     'vendor alert modification notification', 'practice-embase-q2'),
+    # No saved alert named at all (a setup notice for an alert not in the registry).
+    ('Embase <embase-alerts@elsevier.com>', 'Embase email alert', 'Your Embase email alert "Something else" will expire in 30 days.',
+     'vendor alert expiry notification', None),
+]
+
+
+@pytest.mark.parametrize('sender,subject,body,reason,alert_id', NOTICES)
+def test_vendor_notices_are_filed_without_a_search_record(tmp_path, monkeypatch, sender, subject, body, reason, alert_id):
+    message = A.read_message(make_email(sender, subject, body))
+    assert A.administrative_notice(message, A.platform_of(message['sender'], subject + '\n' + body)) == reason
+    # A forward loses the vendor's address: the subject still names the alert system.
+    if 'EBSCO' in subject or 'Web of Science' in subject:
+        assert A.administrative_notice(dict(message, sender='someone@example.test'), None) == reason
+    monkeypatch.setattr(A, 'parse_email', lambda *a: pytest.fail('a notice must not be parsed as results'))
+    monkeypatch.setattr(A, 'stage', lambda *a, **k: pytest.fail('a notice must not stage records'))
+    store = Store()
+    inbox_id = store.deliver(make_email(sender, subject, body, message_id='<notice@vendor.test>'))
+    summary = run_collect(tmp_path, store)
+    assert (summary['pending'], summary['processed'], summary['records'], summary['quarantined'], summary['failed'], summary['administrative']) == (1, 0, 0, 0, 0, 1)
+    assert summary['searches'] == [] and summary['truncated'] == [] and json.loads((tmp_path / 'out/alert-candidates.json').read_text()) == []
+    item = summary['items'][0]
+    assert (item['disposition'], item['administrative'], item['reason'], item.get('alert')) == ('archive', True, reason, alert_id)
+    text = (tmp_path / 'out/alerts-summary.txt').read_text()
+    assert '0 delivered, 0 records staged, 0 quarantined, 0 feeds failed, 1 administrative.' in text and reason in text
+
+    assert A.archive(tmp_path / 'out', store, run_id='99') == 1
+    assert not store.keys(A.INBOX) and not store.keys(A.QUARANTINE) and f'{A.ARCHIVE}{inbox_id}.eml' in store.data
+    filed = store.get(A.LEDGER)['messages']
+    assert filed['<notice@vendor.test>'] == filed[item['content_key']] and filed['<notice@vendor.test>']['alert'] == alert_id
+    # The same notice arriving again is a duplicate, still without a search record.
+    store.deliver(make_email(sender, subject, body, message_id='<notice@vendor.test>') + b'\n')
+    again = run_collect(tmp_path, store)
+    assert (again['processed'], again['administrative'], again['items'][0]['duplicate']) == (0, 0, True)
+    assert 'administrative' not in (tmp_path / 'out/alerts-summary.txt').read_text()
+
+
+def test_result_alerts_are_never_taken_for_vendor_notices(tmp_path):
+    def notice(sender, subject, body, attachments=()):
+        message = A.read_message(make_email(sender, subject, body, attachments=attachments))
+        return A.administrative_notice(message, A.platform_of(message['sender'], subject + '\n' + body))
+    created = 'A search alert has been created for Stroke KB Practice q2 - CINAHL.'
+    subject = 'EBSCO search alert creation notification'
+    assert notice(EBSCO_SENDER, subject, created) == 'vendor alert creation notification'
+    # Any sign of a result wins over the wording of a notice, whatever the subject says.
+    for marker in ('0 new results', 'No new records since your last alert.', 'no results were found', 'Showing 25 of 40 results', 'has 1 new record',
+                   '3 new articles', 'Results: 2', '1. A numbered synthetic title about aphasia', 'Title: A labelled synthetic title',
+                   'https://research.ebsco.com/linkprocessor/plink?id=abc'):
+        assert notice(EBSCO_SENDER, subject, created + '\n' + marker) == '', marker
+    for name in ('results.ris', 'pubmed.nbib', 'export.csv'):
+        assert notice(EBSCO_SENDER, subject, created, attachments=[(name, RIS.encode())]) == '', name
+    # Real result layouts, complete, empty and cut off.
+    wos = 'Web of Science Alert - Stroke KB Practice q1'
+    empty = 'Greetings! You have a saved search alert.\n\nYour saved search, "Stroke KB Practice q1", has 0 new records since your last alert.'
+    cut = WOS_TEXT.replace('has 3 new records', 'has 47 new records').replace('Showing 3 of the 3', 'Showing 3 of the 47')
+    for sender, title, body in ((WOS_SENDER, wos, WOS_TEXT), (WOS_SENDER, wos, empty), (WOS_SENDER, wos, cut), (WOS_SENDER, wos, WOS_DEC10),
+                                (EBSCO_SENDER, 'EBSCOhost alert', EBSCO_TEXT), ('Scopus <alerts@scopus.com>', 'Scopus alert', scopus_text(25, 40)),
+                                ('Scopus <alerts@scopus.com>', 'Scopus alert', 'Your search alert called "Stroke KB Practice q1" has found 0 new results.')):
+        assert notice(sender, title, body) == ''
+    # Notice wording alone is not enough: an unknown sender, or ordinary mail from a vendor.
+    assert notice('someone@example.test', 'Hello', created) == ''
+    assert notice('news@clarivate.com', 'Product news', 'Nothing about a saved search.') == ''
+    assert notice(EBSCO_SENDER, 'EBSCOhost alert', 'Stroke KB Practice q2 - CINAHL\nA layout nobody has seen before.') == ''
+
+    # End to end: a 0-hit alert, a cut-off alert and a notice in one run. Only the notice is set aside.
+    store = Store()
+    store.deliver(make_email(WOS_SENDER, wos, empty, message_id='<zero@clarivate.test>'), received='2026-12-10T05:00:00.000Z')
+    store.deliver(make_email(WOS_SENDER, 'Web of Science Alert - Stroke KB Practice q2', cut.replace('Practice q1', 'Practice q2'), message_id='<cut@clarivate.test>'),
+                  received='2026-12-10T06:00:00.000Z')
+    store.deliver(make_email(WOS_SENDER, 'Web of Science Alert - confirming your subscription!',
+                             'Greetings! You have been subscribed to an alert named "Stroke KB Practice q1".', message_id='<confirm@clarivate.test>'),
+                  received='2026-12-10T07:00:00.000Z')
+    summary = run_collect(tmp_path, store)
+    assert (summary['pending'], summary['processed'], summary['administrative'], summary['quarantined']) == (3, 2, 1, 0)
+    assert [(s['alert_id'], s['status'], s['hits'], s['retrieved']) for s in summary['searches']] == \
+        [('practice-web-of-science-q1', 'complete', 0, 0), ('practice-web-of-science-q2', 'partial', 47, 3)]
+    assert summary['truncated'] == ['practice-web-of-science-q2']
+    assert [bool(i.get('administrative')) for i in summary['items']] == [False, False, True]
+
+
+def test_review_regressions_notices_wrappers_and_archive_order(tmp_path, monkeypatch):
+    def notice(sender, subject, body, attachments=()):
+        message = A.read_message(make_email(sender, subject, body, attachments=attachments))
+        return A.administrative_notice(message, A.platform_of(message['sender'], subject + '\n' + body))
+
+    # Scopus zero-hit with expiry footer -> NOT administrative.
+    scopus_sender = 'Scopus <alerts@scopus.com>'
+    scopus_zero = 'Your search alert "Stroke KB Practice q1".\nFound 0\n\nManage your alert before your account will expire.'
+    assert notice(scopus_sender, 'Scopus alert', scopus_zero) == ''
+
+    # Embase unnumbered result with creation footer -> NOT administrative.
+    embase_sender = 'Embase <embase-alerts@elsevier.com>'
+    embase_res = 'Your Embase email alert "Stroke KB Practice q2": 12 results.\n\nA stroke communication paper\nSmith J\nAphasiology 2026\n\nManage your alert: your account has been created.'
+    assert notice(embase_sender, 'Embase alert', embase_res) == ''
+
+    # Scopus "was successfully created" with an inline PNG logo -> archived as creation notification.
+    scopus_created = 'Your search alert "Stroke KB Dysphagia pilot v0.2" was successfully created.'
+    assert notice(scopus_sender, 'Scopus alert', scopus_created, attachments=[('logo.png', b'\x89PNG\r\n')]) == 'vendor alert creation notification'
+
+    # Outer forwarded .eml with sibling .ris attachment -> .ris preserved and vetoes administrative notice.
+    inner = EmailMessage()
+    inner['From'], inner['To'], inner['Subject'] = EBSCO_SENDER, 'u@uq.edu.au', 'EBSCO search alert creation notification'
+    inner.set_content('A search alert has been created for Stroke KB Practice q2 - CINAHL.')
+    wrapper = EmailMessage()
+    wrapper['From'], wrapper['To'], wrapper['Subject'] = 'researcher@uq.edu.au', 'alerts@example.test', 'Fwd: alert'
+    wrapper.set_content('Forwarding export.')
+    wrapper.add_attachment(inner.as_bytes(), maintype='message', subtype='rfc822', filename='alert.eml')
+    wrapper.add_attachment(b'TY  - JOUR\nTI  - Aphasia study\nER  - \n', maintype='application', subtype='octet-stream', filename='results.ris')
+    parsed_wrapper = A.read_message(wrapper.as_bytes())
+    assert [name for name, _ in parsed_wrapper['attachments']] == ['results.ris']
+    assert A.administrative_notice(parsed_wrapper, 'ebscohost') == ''
+
+    # Ledger put failure in archive() leaves INBOX objects intact.
+    store = Store()
+    inbox_id = store.deliver(make_email(WOS_SENDER, 'Web of Science Alert - confirming your subscription!',
+                                        'Greetings! You have been subscribed to an alert named "Stroke KB Practice q1".', message_id='<keep@clarivate.test>'))
+    run_collect(tmp_path, store)
+    real_put = store.put
+    def fail_ledger(key, value):
+        if key == A.LEDGER:
+            raise RuntimeError('simulated ledger write failure')
+        return real_put(key, value)
+    monkeypatch.setattr(store, 'put', fail_ledger)
+    with pytest.raises(RuntimeError, match='simulated ledger write failure'):
+        A.archive(tmp_path / 'out', store, run_id='100')
+    assert f'{A.INBOX}{inbox_id}.eml' in store.data and f'{A.INBOX}{inbox_id}.json' in store.data
+
+
+def test_status_reports_storage_without_feed_addresses_or_message_text(tmp_path, capsys, monkeypatch):
+    secret = 'https://research.ebsco.com/alerts/feed?token=' + 'k' * 40     # not even shaped like a feed address
+    store = Store()
+    store.put(A.FEEDS, {'practice-medline-q2': FEED, 'aphasia-cinahl': secret})
+    waiting = store.deliver(make_email(EBSCO_SENDER, 'EBSCO search alert creation notification', 'PRIVATE BODY TEXT ' + secret),
+                            header_from=EBSCO_SENDER, subject='EBSCO search alert creation notification', auth={'dkim': 'pass', 'spf': 'pass'},
+                            auth_results='PRIVATE HEADER', envelope_from='bounce@epnet.com')
+    held = store.deliver(make_email('news@clarivate.com', 'Product news', 'PRIVATE BODY TEXT', message_id='<held@x.test>'), trust='quarantine',
+                         header_from='news@clarivate.com', subject='Product news quoting ' + secret, quarantine_reason='no saved alert matches this message')
+    for suffix in ('.eml', '.json'):
+        store.data[f'{A.QUARANTINE}{held}{suffix}'] = store.data.pop(f'{A.INBOX}{held}{suffix}')
+    filed = {}
+    for day in range(1, 6):                                   # five filed alerts; only the newest are shown
+        raw = make_email(WOS_SENDER, f'Web of Science Alert - filed {day}', 'PRIVATE BODY TEXT', message_id=f'<filed-{day}@clarivate.test>')
+        inbox_id = store.deliver(raw, received=f'2026-11-0{day}T05:00:00.000Z', header_from=WOS_SENDER, subject=f'Web of Science Alert - filed {day}')
+        for suffix in ('.eml', '.json'):
+            store.data[f'{A.ARCHIVE}{inbox_id}{suffix}'] = store.data.pop(f'{A.INBOX}{inbox_id}{suffix}')
+        filed[f'<filed-{day}@clarivate.test>'] = dict(inbox_id=inbox_id, alert='practice-web-of-science-q1', run=str(day), processed_at=f'2026-11-0{day}T06:00:00+00:00')
+        filed['content:' + str(day)] = filed[f'<filed-{day}@clarivate.test>']
+    store.put(A.LEDGER, dict(messages=filed, updated='2026-11-05T06:00:00+00:00',
+                             feeds={'practice-medline-q2': {'seen': ['a', 'b'], 'last_delivery': '2026-12-01T00:00:00+00:00'}}))
+    before, read = dict(store.data), []
+    call, get = store.call, store.get
+    monkeypatch.setattr(store, 'call', lambda method, key='', *a, **k: read.append(key) or call(method, key, *a, **k))
+    monkeypatch.setattr(store, 'get', lambda key, default=None: read.append(key) or get(key, default))
+
+    report = A.status_report(store, recent=2)
+    assert store.data == before and all(key.endswith('.json') for key in read)        # read-only; no raw message is fetched
+    assert sum(key.startswith(A.ARCHIVE) for key in read) == 2                         # only the envelopes that are shown
+    assert (report['inbox']['count'], report['quarantine']['count'], report['archive']['count'], report['ledger']['messages']) == (1, 1, 5, 10)
+    assert report['feeds']['configured'] == ['aphasia-cinahl', 'practice-medline-q2']
+    assert report['feeds']['deliveries'] == {'practice-medline-q2': {'last_delivery': '2026-12-01T00:00:00+00:00', 'seen': 2}}
+    assert report['inbox']['items'] == [dict(id=waiting, received_at='2026-12-10T05:00:00.000Z', header_from=EBSCO_SENDER, trust='vendor',
+                                             auth={'dkim': 'pass', 'spf': 'pass'}, subject='EBSCO search alert creation notification')]
+    assert report['quarantine']['items'][0]['quarantine_reason'] == 'no saved alert matches this message'
+    assert [(row['subject'], row['run'], row['alert']) for row in report['archive']['recent']] == \
+        [('Web of Science Alert - filed 4', '4', 'practice-web-of-science-q1'), ('Web of Science Alert - filed 5', '5', 'practice-web-of-science-q1')]
+    assert A.status_report(store, recent=0)['archive'] == dict(count=5, recent=[])
+
+    text = '\n'.join(A.status_lines(report, REGISTRY))
+    assert 'inbox: 1 | quarantine: 1 | archive: 5 | ledger messages: 10' in text
+    assert "configured RSS feeds (2): ['aphasia-cinahl', 'practice-medline-q2']" in text
+    assert '- practice-medline-q2: configured, alert active, last delivery 2026-12-01T00:00:00+00:00, 2 records seen' in text
+    assert f'- {waiting} | 2026-12-10T05:00:00.000Z | from {EBSCO_SENDER} | trust=vendor | auth={{"dkim": "pass", "spf": "pass"}} | subject: EBSCO search alert creation notification' in text
+    assert 'quarantine reason: no saved alert matches this message' in text and 'Archive, most recent 2:' in text
+
+    # The command prints the same thing and nothing private, whatever an envelope quotes.
+    monkeypatch.setattr(A, 'storage', lambda: store)
+    assert A.main(['status', '--recent', '2']) == 0
+    printed = capsys.readouterr().out
+    assert 'inbox: 1 | quarantine: 1' in printed and store.data == before
+    for output in (json.dumps(report), text, printed):
+        assert 'https://' not in output and 'k' * 40 not in output and 'x' * 40 not in output
+        assert 'PRIVATE' not in output and 'bounce@epnet.com' not in output and A.WITHHELD in output
+    empty = A.status_lines(A.status_report(Store()))
+    assert 'inbox: 0 | quarantine: 0 | archive: 0 | ledger messages: 0 (updated never)' in empty[1] and empty[-3:] == ['Inbox: none', 'Quarantine: none', 'Archive, most recent 0: none']

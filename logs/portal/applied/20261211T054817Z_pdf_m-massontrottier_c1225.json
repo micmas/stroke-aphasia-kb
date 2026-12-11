@@ -1,0 +1,20 @@
+{
+ "citation": null,
+ "name": "bae-et-al-2022-structural-changes-in-the-arcuate-fasciculus-and-recovery-of-post-stroke-aphasia-a-6-month-follow-up.pdf",
+ "bytes": 603556,
+ "sha256": "62851e19c141710ee65a3621d282135d0f130b998fd53d964e3babce3130b95a",
+ "bucket": "stroke-aphasia-kb-uploads",
+ "object": "uploads/C1225_upload.pdf",
+ "replaced": false,
+ "kind": "pdf",
+ "id": "C1225",
+ "reviewer": "m.massontrottier@uq.edu.au",
+ "reviewer_name": null,
+ "submitted": "2026-12-11T05:48:17.182Z",
+ "portal": 1,
+ "_outcome": {
+  "status": "applied",
+  "message": "papers/C1225_Bae2022.pdf ← stroke-aphasia-kb-uploads/uploads/C1225_upload.pdf (589 KB) by michele",
+  "at": "2026-12-11T06:26:39+00:00"
+ }
+}

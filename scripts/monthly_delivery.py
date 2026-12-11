@@ -279,6 +279,14 @@ def deliver(output,run_id,root=ROOT,storage=R2,kind='full',alerts_file=None,aler
     alerts=read(alerts_report or output/'alerts-report.json',{})
     if kind=='alerts' and not alerts.get('pending') and not unpublished(root,storage):
         print('No saved-alert messages are pending; nothing to deliver.');return None
+    if kind=='alerts' and not alerts.get('searches') and not alerts.get('quarantined') and not alerts.get('failed') and not unpublished(root,storage):
+        # Only vendor notices about an alert, or copies of mail already delivered: there is no
+        # search to record. No run is added to Coverage and no tracked file changes; the two
+        # files the later workflow steps read are written, and `archive` then files the mail.
+        note=f'{alerts.get("pending",0)} saved-alert messages needed no delivery ({alerts.get("administrative",0)} administrative vendor notices; the rest were already delivered).'
+        write(output/'screening-candidates.json',[])
+        (output/'summary.txt').write_text(f'Saved alerts: no search results to deliver. {note}\nNo coverage entry or screening record was added; the messages are filed.\n')
+        print(note);return None
     staged=read(alerts_file or output/'alert-candidates.json',[])
     pubmed=kind!='alerts'
     candidates=(read(output/'candidates.json',[]) if pubmed else [])+staged

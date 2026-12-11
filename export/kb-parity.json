@@ -127,6 +127,19 @@
     },
     {
      "citations": [
+      "@Akkad2023"
+     ],
+     "contributing_regions": [
+      "brocas_area"
+     ],
+     "direction": "likely",
+     "n_findings": 1,
+     "score": 0.2742857142857143,
+     "target": "non_linguistic_executive_function",
+     "target_kind": "impairment"
+    },
+    {
+     "citations": [
       "@Basilakos2015"
      ],
      "contributing_regions": [
@@ -137,9 +150,80 @@
      "score": 0.0,
      "target": "form_to_articulation",
      "target_kind": "impairment"
+    },
+    {
+     "citations": [
+      "@Akkad2023"
+     ],
+     "contributing_regions": [
+      "brocas_area"
+     ],
+     "direction": "ambiguous",
+     "n_findings": 1,
+     "score": 0.0,
+     "target": "linguistic_executive_function",
+     "target_kind": "impairment"
+    },
+    {
+     "citations": [
+      "@Bates2003"
+     ],
+     "contributing_regions": [
+      "brocas_area"
+     ],
+     "direction": "ambiguous",
+     "n_findings": 1,
+     "score": 0.0,
+     "target": "speech_fluency",
+     "target_kind": "impairment"
     }
    ],
    "locationFindings": [
+    {
+     "citation": "@Akkad2023",
+     "cohort_group": "@Akkad2023",
+     "contribution": 0.2742857142857143,
+     "design_w": 0.6400000000000001,
+     "direction": "likely",
+     "finding_id": "f1",
+     "lesion_pct": 15.0,
+     "predicts": "non_linguistic_executive_function",
+     "predicts_kind": "impairment",
+     "region": "brocas_area",
+     "region_pct": 85.71428571428571,
+     "side": "left",
+     "source_id": "brocas_area"
+    },
+    {
+     "citation": "@Bates2003",
+     "cohort_group": "@Bates2003",
+     "contribution": 0.0,
+     "design_w": 0.6400000000000001,
+     "direction": "no_effect",
+     "finding_id": "f2",
+     "lesion_pct": 15.0,
+     "predicts": "speech_fluency",
+     "predicts_kind": "impairment",
+     "region": "brocas_area",
+     "region_pct": 85.71428571428571,
+     "side": "left",
+     "source_id": "brocas_area"
+    },
+    {
+     "citation": "@Akkad2023",
+     "cohort_group": "@Akkad2023",
+     "contribution": 0.0,
+     "design_w": 0.6400000000000001,
+     "direction": "no_effect",
+     "finding_id": "f3",
+     "lesion_pct": 15.0,
+     "predicts": "linguistic_executive_function",
+     "predicts_kind": "impairment",
+     "region": "brocas_area",
+     "region_pct": 85.71428571428571,
+     "side": "left",
+     "source_id": "brocas_area"
+    },
     {
      "citation": "@Biondo2024",
      "cohort_group": "Biondo2024",
@@ -236,6 +320,39 @@
      "region": "left_ifg_pars_orbitalis",
      "region_pct": 1.6666666666666667,
      "review": false,
+     "side": "left",
+     "units_hit": [
+      "ifg_pars_orbitalis"
+     ]
+    },
+    {
+     "lesion_pct": 15.0,
+     "measured": true,
+     "region": "brocas_area",
+     "region_pct": 85.71428571428571,
+     "review": true,
+     "side": "left",
+     "units_hit": [
+      "ifg_pars_opercularis"
+     ]
+    },
+    {
+     "lesion_pct": 15.0,
+     "measured": true,
+     "region": "brocas_area_executive_function",
+     "region_pct": 85.71428571428571,
+     "review": true,
+     "side": "left",
+     "units_hit": [
+      "ifg_pars_opercularis"
+     ]
+    },
+    {
+     "lesion_pct": 0.5,
+     "measured": true,
+     "region": "lifc_executive_cluster",
+     "region_pct": 1.6666666666666667,
+     "review": true,
      "side": "left",
      "units_hit": [
       "ifg_pars_orbitalis"
@@ -734,6 +851,28 @@
      "units_hit": []
     },
     {
+     "lesion_pct": 3.0,
+     "measured": true,
+     "region": "semantic_factor_cluster",
+     "region_pct": 15.0,
+     "review": true,
+     "side": "left",
+     "units_hit": [
+      "stg_posterior"
+     ]
+    },
+    {
+     "lesion_pct": 3.0,
+     "measured": true,
+     "region": "verbal_working_memory_cluster",
+     "region_pct": 15.0,
+     "review": true,
+     "side": "left",
+     "units_hit": [
+      "stg_posterior"
+     ]
+    },
+    {
      "lesion_pct": 0.0,
      "measured": true,
      "region": "left_supramarginal_gyrus",
@@ -859,6 +998,24 @@
      "region_pct": null,
      "review": true,
      "side": "right",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "left_parietal_phonology_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "verb_comprehension_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
      "units_hit": []
     },
     {
@@ -1041,7 +1198,10 @@
    ],
    "symptomImpairments": [
     "syntactic_processing",
-    "form_to_articulation"
+    "non_linguistic_executive_function",
+    "form_to_articulation",
+    "linguistic_executive_function",
+    "speech_fluency"
    ],
    "therapies": [],
    "unitDamage": [
@@ -2086,6 +2246,33 @@
     {
      "lesion_pct": 0.0,
      "measured": true,
+     "region": "brocas_area",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "brocas_area_executive_function",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "lifc_executive_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
      "region": "left_middle_frontal_gyrus",
      "region_pct": null,
      "review": false,
@@ -2536,6 +2723,24 @@
     {
      "lesion_pct": 0.0,
      "measured": true,
+     "region": "semantic_factor_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "verbal_working_memory_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
      "region": "left_supramarginal_gyrus",
      "region_pct": null,
      "review": false,
@@ -2657,6 +2862,24 @@
      "region_pct": null,
      "review": true,
      "side": "right",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "left_parietal_phonology_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "verb_comprehension_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
      "units_hit": []
     },
     {
@@ -3881,6 +4104,33 @@
     {
      "lesion_pct": 0.0,
      "measured": true,
+     "region": "brocas_area",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "brocas_area_executive_function",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "lifc_executive_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
      "region": "left_middle_frontal_gyrus",
      "region_pct": null,
      "review": false,
@@ -4338,6 +4588,24 @@
     {
      "lesion_pct": 0.0,
      "measured": true,
+     "region": "semantic_factor_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "verbal_working_memory_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
      "region": "left_supramarginal_gyrus",
      "region_pct": null,
      "review": false,
@@ -4459,6 +4727,24 @@
      "region_pct": null,
      "review": true,
      "side": "right",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "left_parietal_phonology_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
+     "units_hit": []
+    },
+    {
+     "lesion_pct": 0.0,
+     "measured": true,
+     "region": "verb_comprehension_cluster",
+     "region_pct": null,
+     "review": true,
+     "side": "left",
      "units_hit": []
     },
     {

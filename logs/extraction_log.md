@@ -899,3 +899,10 @@ add an `EXTRACTED` line for every run.
 2026-12-11 | SOURCE-CORRECTED | @Akkad2023 | brocas_area_executive_function f1 | operator: agent:gpt-6-astra | record: logs/source_corrections/5b895935831ba115f841450142ce7de0eac300c0bd71561957c8a7e69745ec97.json | operation: ed82765f07c460818be4db41f7b36d34dcbae5df99097fe97d8edaffb3b198b6
 2026-12-11 | PORTAL-APPLIED | — | 35 record(s) | pdf 35 | by: michele
 2026-12-11 | PDFS-PROCESSED | — | screening register | 0 linked, 35 renamed, 2 not matching their record
+2026-12-11 | PORTAL-APPLIED | — | 78 record(s) | screen 78 | by: michele
+2026-12-11 | PORTAL-APPLIED | — | 16 record(s) | screen 16 | by: michele
+2026-12-11 | REGISTERED | — | screening → citations.md | 14 entries appended, 0 linked to existing keys
+2026-12-11 | PORTAL-APPLIED | — | 11 record(s) | pdf 11 | by: michele
+2026-12-11 | REGISTERED | — | screening → citations.md | 0 entries appended, 0 linked to existing keys
+2026-12-12 | SCREENED | — | full_text:include 43 | 43 decisions | by: michele
+2026-12-12 | REGISTERED | — | screening → citations.md | 33 entries appended, 0 linked to existing keys
