@@ -9,6 +9,7 @@ and manually uploaded RIS/NBIB/CSV exports, and stages their records for
     archive  after delivery was pushed: file the processed messages, update the ledger
     import   upload a complete export for one saved alert (picked up by the next collect)
     release  move a quarantined message back to the inbox after a person checked it
+    status   read-only counts and message metadata for the inbox, quarantine, archive and feeds
     coverage audit which core databases each chapter is searched in (--strict, --publish)
 
 Raw messages, feed addresses and licensed abstracts stay in the private bucket. An
@@ -631,10 +632,31 @@ def _content(part):
 FORWARD_HEAD = re.compile(r'^>?\s*From:\s*(?P<sender>.+)$(?P<rest>(?:\n.*){0,6}?)\n>?\s*Subject:\s*(?P<subject>.+)$', re.M)
 
 
+def _outer_export_attachments(part, skip):
+    """Collect RIS/NBIB/CSV exports attached alongside an unwrapped .eml forward wrapper."""
+    if part is skip:
+        return []
+    if part.is_multipart():
+        if part.get_content_type() == 'message/rfc822':
+            return []
+        found = []
+        for child in part.get_payload():
+            found.extend(_outer_export_attachments(child, skip))
+        return found
+    name = str(part.get_filename() or '')
+    if name.lower().endswith('.eml'):
+        return []
+    if name or part.get_content_disposition() == 'attachment':
+        payload = part.get_payload(decode=True) or b''
+        if export_format(name, payload):
+            return [(name, payload)]
+    return []
+
+
 def read_message(raw):
     """The alert inside a captured message: unwraps attached and inline (Outlook) forwards."""
     outer = email.message_from_bytes(raw, policy=email.policy.default)
-    message, forwarded = outer, False
+    message, forwarded, unwrapped = outer, False, None
     for part in outer.walk():
         inner = None
         if part.get_content_type() == 'message/rfc822':
@@ -643,7 +665,7 @@ def read_message(raw):
         elif str(part.get_filename() or '').lower().endswith('.eml'):
             inner = email.message_from_bytes(part.get_payload(decode=True) or b'', policy=email.policy.default)
         if inner is not None:
-            message, forwarded = inner, True
+            message, forwarded, unwrapped = inner, True, part
             break
     texts, attachments = [], []
     for part in message.walk():
@@ -657,6 +679,8 @@ def read_message(raw):
             texts.append(tidy(_content(part)))
         elif kind == 'text/html':
             texts.append(html_to_text(_content(part)))
+    if forwarded and unwrapped is not None:
+        attachments.extend(_outer_export_attachments(outer, unwrapped))
     sender = email.utils.parseaddr(str(message.get('From') or ''))[1].lower()
     subject = ' '.join(str(message.get('Subject') or '').split())
     if not forwarded:
@@ -790,6 +814,104 @@ def listing(text, order):
         elif current is not None:
             current.append(line)
     return [r for r in (block_record(g, order) for g in groups) if r]
+
+
+# Vendor lifecycle mail (an alert was created, modified, renewed, confirmed, is expiring) is
+# about the alert, not from it. It is filed without a search record, but only while nothing in
+# it reads like a result: a 0-hit or cut-off alert must never be mistaken for one.
+VENDORS = ('ebscohost', 'web_of_science', 'scopus', 'embase')
+VENDOR_WORDS = {'ebscohost': ('ebsco',), 'web_of_science': ('web of science', 'clarivate'), 'scopus': ('scopus',), 'embase': ('embase',)}
+IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico', '.bmp', '.webp'}
+RESULT_MARKERS = (ZERO, SHOWING, re.compile(r'\bhas\s+[\d,]+\s+new\s+records?', re.I),
+                  re.compile(r'\bfound\s+[\d,]+\b', re.I),
+                  re.compile(r'\b[\d,]+\s+documents?\s+(?:were|was)\s+found\b', re.I),
+                  re.compile(r'\b[\d,]+\s+(?:new\s+)?(?:results?|records?|documents?|articles?)\b', re.I),
+                  re.compile(r'\b(?:results?|records?|articles?|documents?)\s*:\s*\d', re.I),
+                  re.compile(r'^\s*\d{1,3}[.)]\s+\S', re.M), re.compile(r'^\s*Title\s*:', re.I | re.M),
+                  re.compile(r'/full-record/|record/display\.uri|embase\.com/records|linkprocessor/plink', re.I))
+NOTICE_KINDS = {'creation': 'vendor alert creation notification', 'modification': 'vendor alert modification notification',
+                'deletion': 'vendor alert deletion notification', 'renewal': 'vendor alert renewal notification',
+                'expiry': 'vendor alert expiry notification', 'subscribed': 'vendor subscription confirmation',
+                'unsubscribed': 'vendor unsubscription confirmation'}
+# Same-clause alert reference: never crosses a non-version period, colon, semicolon or "account".
+_ALERT_LINE = r'\b(?:(?:saved\s+|e-?mail\s+)?search\s+|e-?mail\s+)?alert\b(?:(?!\baccount\b)(?:\.(?=\d)|[^.\n:;])){0,120}?'
+_ALERT_MULTI = r'\b(?:(?:saved\s+|e-?mail\s+)?search\s+|e-?mail\s+)?alert\b(?:(?!\baccount\b)(?:\.(?=\d)|[^.:;])){0,250}?'
+_EXPIRY = _ALERT_LINE + r'\b(?:will\s+expire|is\s+about\s+to\s+expire|has\s+expired|expires\s+(?:on|in|soon))\b'
+_ELSEVIER = (('creation', _ALERT_LINE + r'\b(?:has\s+been|was)\s+(?:successfully\s+)?(?:created|set\s+up|saved|activated)\b'),
+             ('creation', r'\byou\s+have\s+(?:successfully\s+)?(?:created|set\s+up|saved)\s+(?:an?|the|your)\b[^\n.;:]{0,80}?\balert\b'),
+             ('modification', _ALERT_LINE + r'\b(?:has\s+been|was)\s+(?:successfully\s+)?(?:modified|updated|edited|changed)\b'),
+             ('deletion', _ALERT_LINE + r'\b(?:has\s+been|was)\s+(?:successfully\s+)?(?:deleted|removed|cancelled|canceled)\b'),
+             ('expiry', _EXPIRY),
+             ('subscribed', r'\bconfirm(?:ing|ation\s+of|s)?\s+your\s+(?:subscription|(?:search\s+|e-?mail\s+)?alert)\b'),
+             ('subscribed', r'\byou\s+have\s+(?:been\s+)?(?:successfully\s+)?subscribed\s+to\b[^\n.;:]{0,80}?\balert\b'))
+# (kind, pattern); the first group, when it captures, names the kind (EBSCO's subject line).
+NOTICE_PATTERNS = {
+    'ebscohost': (('', r'\bEBSCO\s+search\s+alert\s+(creation|modification|deletion|renewal|expiration)\s+notification\b'),
+                  ('creation', r'\bA\s+search\s+alert\s+(?:has\s+been|was)\s+created\s+for\b'),
+                  ('creation', _ALERT_MULTI + r'\b(?:has\s+been|was)\s+created\b'),
+                  ('modification', _ALERT_MULTI + r'\b(?:has\s+been|was)\s+modified\b'),
+                  ('deletion', _ALERT_MULTI + r'\b(?:has\s+been|was)\s+deleted\b'),
+                  ('renewal', _ALERT_MULTI + r'\b(?:has\s+been|was)\s+renewed\b'),
+                  ('expiry', r'\balert\s+will\s+expire\b'), ('expiry', _EXPIRY)),
+    'web_of_science': (('unsubscribed', r'\bWeb\s+of\s+Science\s+Alert\s*[-–—:]\s*confirming\s+your\s+unsubscription\b'),
+                       ('unsubscribed', r'\byou\s+have\s+been\s+(?:successfully\s+)?unsubscribed\s+from\b[^\n.;:]{0,80}?\balert\b'),
+                       ('subscribed', r'\bWeb\s+of\s+Science\s+Alert\s*[-–—:]\s*confirming\s+your\s+subscription\b'),
+                       ('subscribed', r'\bYou\s+have\s+been\s+subscribed\s+to\s+an\s+alert\b'),
+                       ('subscribed', r'\bhas\s+signed\s+you\s+up\s+to\s+receive\s+a\s+Saved\s+search\s+alert\b')),
+    'scopus': _ELSEVIER, 'embase': _ELSEVIER}
+NOTICE_PATTERNS = {vendor: tuple((kind, re.compile(pattern, re.I)) for kind, pattern in patterns) for vendor, patterns in NOTICE_PATTERNS.items()}
+EBSCO_KINDS = {'expiration': 'expiry'}
+
+
+def _strip_footer(text):
+    """Drop trailing vendor footer boilerplate before testing notice wording."""
+    kept = []
+    for line in str(text or '').split('\n'):
+        if FOOTER.match(line.strip()):
+            break
+        kept.append(line)
+    return '\n'.join(kept)
+
+
+def _has_non_image_attachment(attachments):
+    for name, raw in attachments or ():
+        if export_format(name, raw):
+            return True
+        if Path(str(name or '')).suffix.lower() not in IMAGE_SUFFIXES:
+            return True
+    return False
+
+
+def administrative_notice(message, platform):
+    """Why a message is vendor housekeeping about a saved alert (set up, modified, renewed,
+    subscription confirmed, expiring) and not a delivery of results, else ''.
+
+    Every condition must hold: no export or non-image attachment; a vendor alert system named by
+    the platform, the sender or the subject; no result marker or vendor-parser hit of any kind;
+    and an explicit lifecycle or confirmation wording before any email footer. Anything else is
+    parsed as results."""
+    if _has_non_image_attachment(message.get('attachments')):
+        return ''
+    subject = str(message.get('subject') or '')
+    texts = list(message.get('texts') or [])
+    text = '\n'.join([subject, *texts])
+    if any(marker.search(text) for marker in RESULT_MARKERS):
+        return ''
+    vendors = [platform] if platform in VENDORS else []
+    if not vendors:
+        named = platform_of(message.get('sender'), '')
+        vendors = [named] if named in VENDORS else [v for v in VENDORS if any(w in subject.lower() for w in VENDOR_WORDS[v])]
+    notice_text = '\n'.join([subject, *(_strip_footer(part) for part in texts)])
+    for vendor in vendors:
+        parser = EMAIL_PARSERS.get(vendor)
+        if parser and any(parsed or expected is not None for parsed, expected, _ in (parser(part) for part in ([*texts, text]))):
+            return ''
+        for kind, pattern in NOTICE_PATTERNS[vendor]:
+            found = pattern.search(notice_text)
+            if found:
+                word = (found.group(1).lower() if pattern.groups else kind)
+                return NOTICE_KINDS[EBSCO_KINDS.get(word, word)]
+    return ''
 
 
 def _wos_shape(lines):
@@ -1400,6 +1522,15 @@ def collect(output, store=None, registry=None, get=fetch, feed_get=fetch_feed, e
                 text = '\n'.join([message['subject'], *message['texts']])
                 platform = platform_of(message['sender'], text)
                 alert, reason = map_alert(registry, platform, text, pinned=envelope.get('alert_id'))
+                notice = administrative_notice(message, platform)
+                if notice:
+                    # About an alert, not from it: filed and remembered, with no search record,
+                    # whether or not it names exactly one saved alert.
+                    seen_now.update(keys)
+                    item.update(disposition='archive', administrative=True, message_key=message_key, content_key=content, reason=notice)
+                    if alert:
+                        item['alert'] = alert['id']
+                    continue
                 if not alert:
                     item.update(disposition='quarantine', reason=reason)
                     continue
@@ -1463,13 +1594,16 @@ def collect(output, store=None, registry=None, get=fetch, feed_get=fetch_feed, e
 
     quarantined = [i for i in items if i['disposition'] == 'quarantine']
     failed = [i for i in items if i['disposition'] == 'failed']
+    administrative = [i for i in items if i.get('administrative')]
     summary = dict(collected_at=stamp, pending=len(items), processed=len(report), records=len(candidates),
-                   quarantined=len(quarantined), failed=len(failed), truncated=sorted({r['alert_id'] for r in report if r['truncated']}),
+                   quarantined=len(quarantined), failed=len(failed), administrative=len(administrative), truncated=sorted({r['alert_id'] for r in report if r['truncated']}),
                    searches=report, items=items)
-    lines = [f'Saved alerts: {len(report)} delivered, {len(candidates)} records staged, {len(quarantined)} quarantined, {len(failed)} feeds failed.']
+    lines = [f'Saved alerts: {len(report)} delivered, {len(candidates)} records staged, {len(quarantined)} quarantined, {len(failed)} feeds failed'
+             + (f', {len(administrative)} administrative' if administrative else '') + '.']
     lines += [f'- {r["chapter"]} / {r["database"]} / {r["strategy"]}: {r["status"]} ({r["retrieved"]} records'
               + (f', {r["rejected_rows"]} rows rejected' if r.get('rejected_rows') else '') + ')' for r in report]
     lines += [f'- quarantined {i["id"][:12]}: {i["reason"]}' for i in quarantined] + [f'- {i["alert"]}: {i["reason"]}' for i in failed]
+    lines += [f'- administrative {i["id"][:12]}: {i["reason"]}; filed without a search record' for i in administrative]
     candidates, summary, lines = withhold(candidates, clean), withhold(summary, clean), withhold(lines, clean)
     (output / 'alert-candidates.json').write_text(json.dumps(candidates, ensure_ascii=False, indent=2) + '\n')
     (output / 'alerts-report.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
@@ -1487,7 +1621,7 @@ def archive(output, store=None, run_id=''):
     summary = json.loads((output / 'alerts-report.json').read_text())
     ledger = store.get(LEDGER, {}) or {}
     messages, feeds = ledger.setdefault('messages', {}), ledger.setdefault('feeds', {})
-    moved = 0
+    moved, pending_deletes = 0, []
     for item in summary['items']:
         if item['disposition'] == 'feed':
             state = feeds.setdefault(item['alert'], {'seen': []})
@@ -1495,18 +1629,27 @@ def archive(output, store=None, run_id=''):
             state['last_delivery'] = summary['collected_at']
         elif item['disposition'] in ('archive', 'quarantine'):
             raw = ('.export',) if item['kind'] == 'export' else ('.eml',)
-            if item['disposition'] == 'quarantine':
-                envelope = store.get(INBOX + item['id'] + '.json')
-                if envelope is not None:
-                    store.put(INBOX + item['id'] + '.json', dict(envelope, quarantine_reason=item.get('reason'), quarantined_at=now()))
-            move(store, INBOX + item['id'], (QUARANTINE if item['disposition'] == 'quarantine' else ARCHIVE) + item['id'], raw)
+            source, target = INBOX + item['id'], (QUARANTINE if item['disposition'] == 'quarantine' else ARCHIVE) + item['id']
+            envelope = store.get(source + '.json')
+            for suffix in raw:
+                body = get_bytes(store, source + suffix)
+                if body is not None:
+                    put_bytes(store, target + suffix, body)
+            if envelope is not None:
+                if item['disposition'] == 'quarantine':
+                    envelope = dict(envelope, quarantine_reason=item.get('reason'), quarantined_at=now())
+                store.put(target + '.json', envelope)
+            pending_deletes.extend(source + suffix for suffix in (*raw, '.json'))
             moved += 1
             if item.get('message_key') and item['disposition'] == 'archive':
                 filed = dict(inbox_id=item['id'], alert=item.get('alert'), run=str(run_id), processed_at=now())
                 for key in dict.fromkeys(k for k in (item['message_key'], item.get('content_key')) if k):
                     messages[key] = filed
     ledger['updated'] = now()
+    # Persist the ledger before removing inbox objects so a ledger write failure leaves them recoverable.
     store.put(LEDGER, ledger)
+    for key in pending_deletes:
+        store.delete(key)
     print(f'{moved} messages filed; ledger updated.')
     return moved
 
@@ -1555,6 +1698,90 @@ def release(inbox_id, store=None, alert_id=None):
     print(f'{inbox_id}: released to the inbox' + (f' for {alert_id}' if alert_id else ''))
 
 
+STATUS_FIELDS = ('id', 'kind', 'received_at', 'header_from', 'trust', 'auth', 'subject', 'alert_id', 'filename',
+                 'quarantine_reason', 'quarantined_at', 'released_at')
+
+
+def status_report(store=None, recent=10):
+    """Read-only state of the private alert storage, safe to print.
+
+    Only envelopes (.json), the ledger and the *names* of the configured feeds are read: never a
+    raw message or export, a feed address, an abstract or a credential. Every string is passed
+    through the feed redactor as well, in case an envelope field quotes an address."""
+    store = store or storage()
+    feeds = store.get(FEEDS, {}) or {}
+    clean = redactor(feeds.values() if isinstance(feeds, dict) else ())
+    ledger = store.get(LEDGER, {}) or {}
+    messages, feed_state = ledger.get('messages') or {}, ledger.get('feeds') or {}
+    filed = {}                                             # inbox id -> its ledger entry (two keys may share one)
+    for entry in messages.values():
+        if isinstance(entry, dict) and entry.get('inbox_id'):
+            filed.setdefault(str(entry['inbox_id']), entry)
+
+    def folder(prefix, limit=None):
+        keys = sorted(k for k in store.keys(prefix) if k.endswith('.json'))
+        chosen = keys
+        if limit is not None:
+            # Only the envelopes that will be shown are fetched: the archive keeps growing. The
+            # ledger says which were filed last; a message it does not list (a filed duplicate)
+            # fills any remaining place.
+            order = sorted(filed, key=lambda inbox_id: str(filed[inbox_id].get('processed_at') or ''), reverse=True)
+            wanted = [k for k in (prefix + inbox_id + '.json' for inbox_id in order) if k in set(keys)]
+            chosen = (wanted + [k for k in keys if k not in set(wanted)])[:limit]
+        rows = []
+        for key in chosen:
+            envelope = store.get(key) or {}
+            row = {field: envelope[field] for field in STATUS_FIELDS if envelope.get(field) not in (None, '')}
+            row.setdefault('id', Path(key).stem)
+            entry = filed.get(str(row['id']))
+            if prefix == ARCHIVE and entry:
+                row.update({k: entry[k] for k in ('alert', 'run', 'processed_at') if entry.get(k)})
+            rows.append((_received(envelope), row))
+        return len(keys), [row for _, row in sorted(rows, key=lambda pair: (pair[0], pair[1]['id']))]
+
+    inbox_count, inbox = folder(INBOX)
+    quarantine_count, quarantine = folder(QUARANTINE)
+    archive_count, archived = folder(ARCHIVE, max(int(recent or 0), 0))
+    names = sorted(str(name) for name in feeds) if isinstance(feeds, dict) else []
+    report = dict(checked_at=now(), inbox=dict(count=inbox_count, items=inbox), quarantine=dict(count=quarantine_count, items=quarantine),
+                  archive=dict(count=archive_count, recent=archived),
+                  ledger=dict(messages=len(messages), updated=ledger.get('updated')),
+                  feeds=dict(configured=names, deliveries={name: {'last_delivery': state.get('last_delivery'), 'seen': len(state.get('seen') or [])}
+                                                           for name, state in sorted(feed_state.items()) if isinstance(state, dict)}))
+    return withhold(report, clean)
+
+
+def status_lines(report, registry=None):
+    """The status report as text. `registry` adds each feed's saved-alert status."""
+    by_id = {a['id']: a for a in registry or []}
+
+    def describe(row):
+        sender = row.get('header_from') or row.get('filename') or row.get('kind') or ''
+        parts = [f'- {row["id"]}', str(row.get('received_at') or 'no received time'), f'from {sender}' if sender else '',
+                 f'trust={row["trust"]}' if row.get('trust') else '', f'auth={json.dumps(row["auth"], ensure_ascii=False, sort_keys=True)}' if row.get('auth') else '',
+                 f'alert={row.get("alert") or row.get("alert_id")}' if row.get('alert') or row.get('alert_id') else '',
+                 f'run={row["run"]}' if row.get('run') else '', f'subject: {row["subject"]}' if row.get('subject') else '',
+                 f'quarantine reason: {row["quarantine_reason"]}' if row.get('quarantine_reason') else '']
+        return ' | '.join(' '.join(str(p).split()) for p in parts if p)
+
+    lines = [f'Saved-alert storage at {report["checked_at"]}',
+             f'inbox: {report["inbox"]["count"]} | quarantine: {report["quarantine"]["count"]} | archive: {report["archive"]["count"]} | '
+             f'ledger messages: {report["ledger"]["messages"]} (updated {report["ledger"].get("updated") or "never"})']
+    feeds = report['feeds']
+    lines.append(f'configured RSS feeds ({len(feeds["configured"])}): {feeds["configured"]}')
+    for name in sorted(set(feeds['configured']) | set(feeds['deliveries'])):
+        state = feeds['deliveries'].get(name) or {}
+        alert = by_id.get(name)
+        lines.append(f'- {name}: ' + ('configured' if name in feeds['configured'] else 'not configured')
+                     + (f', alert {alert["status"]}' if alert else (', not in the registry' if registry else ''))
+                     + f', last delivery {state.get("last_delivery") or "none"}, {state.get("seen", 0)} records seen')
+    for title, rows in (('Inbox', report['inbox']['items']), ('Quarantine', report['quarantine']['items']),
+                        (f'Archive, most recent {len(report["archive"]["recent"])}', report['archive']['recent'])):
+        lines.append(f'{title}:' + ('' if rows else ' none'))
+        lines += [describe(row) for row in rows]
+    return lines
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--wrangler', help='Path to a signed-in Wrangler (local use; CI uses CLOUDFLARE_API_TOKEN)')
@@ -1564,6 +1791,8 @@ def main(argv=None):
     i = commands.add_parser('import'); i.add_argument('--alert', required=True); i.add_argument('--file', type=Path, required=True)
     i.add_argument('--expected-total', type=int); i.add_argument('--dry-run', action='store_true')
     r = commands.add_parser('release'); r.add_argument('id'); r.add_argument('--alert')
+    s = commands.add_parser('status', help='read-only counts and message metadata; never prints a feed address or a message body')
+    s.add_argument('--recent', type=int, default=10, help='how many of the newest archived messages to list')
     v = commands.add_parser('coverage', help='audit common-core database coverage of every chapter')
     v.add_argument('--strict', action='store_true', help='exit 1 when any core database is not searched')
     v.add_argument('--publish', action='store_true', help='refresh the registry copy and audit in explorer/monthly-search.json')
@@ -1574,6 +1803,9 @@ def main(argv=None):
         audit, text = coverage_report(publish=args.publish)
         print(text)
         return int(args.strict and not all(part['complete'] for part in audit['chapters'].values()))
+    if args.command == 'status':
+        print('\n'.join(status_lines(status_report(recent=args.recent), load_registry())))
+        return 0
     if args.command == 'collect':
         collect(args.output, enrich_seconds=args.enrich_minutes * 60)
     elif args.command == 'archive':
