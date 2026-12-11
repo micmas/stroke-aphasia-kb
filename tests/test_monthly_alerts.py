@@ -120,6 +120,168 @@ def test_aphasia_translations_stay_drafts_until_the_protocol_is_amended():
         assert A.map_alert(REGISTRY, None, '', pinned=alert_id) == (None, f'alert {alert_id} is draft')
 
 
+# ------------------------------------------------------------------ common-core coverage
+
+POLICY = A.load_policy(ROOT)
+CORE = ['pubmed', 'scopus', 'psycinfo', 'embase', 'cinahl', 'web_of_science']
+KNOWN_GAPS = {('aphasia', 'embase', 'all_questions', 'draft'), ('aphasia', 'cinahl', 'all_questions', 'draft'),
+              ('aphasia', 'web_of_science', 'all_questions', 'draft')}
+
+
+def audit(alerts=REGISTRY, pubmed=None, received=None, today='2026-12-11'):
+    configured = {(c, s): 'configured' for c, found in POLICY['pubmed_searches'].items() for s in found}
+    return A.coverage_audit(alerts, POLICY, configured if pubmed is None else pubmed, received, today)
+
+
+def gaps(result):
+    return {(c, g['database'], g['strategy'], g['state']) for c, part in result['chapters'].items() for g in part['gaps']}
+
+
+def changed(alert_id, **fields):
+    return [dict(a, **fields) if a['id'] == alert_id else a for a in REGISTRY]
+
+
+def test_policy_names_the_same_core_databases_and_searches_for_every_chapter():
+    import monthly_search
+    assert POLICY['core_databases'] == CORE
+    assert set(POLICY['pubmed_searches']) == set(POLICY['alert_searches']) == {'aphasia', 'dysphagia', 'practice'} == {a['chapter'] for a in REGISTRY}
+    # The policy's PubMed searches are exactly the ones the monthly re-query runs: none unlisted, none unrun.
+    assert set(A.pubmed_configured()) == {(c, s) for c, found in POLICY['pubmed_searches'].items() for s in found} \
+        == {(q['chapter'], q['strategy']) for q in monthly_search.queries()}
+    assert POLICY['pubmed_searches']['aphasia'] == [s['id'] for s in S.question_strategies(S.load_strategies(ROOT))]
+    # Every saved-alert search of a chapter is required in every core database, not only where an entry happens to exist.
+    for chapter, required in POLICY['alert_searches'].items():
+        assert set(required) == {a['strategy'] for a in REGISTRY if a['chapter'] == chapter}
+
+
+def test_every_core_database_has_an_entry_and_the_only_gaps_are_the_known_drafts():
+    result = audit()
+    assert gaps(result) == KNOWN_GAPS                       # a new gap, or a draft promoted without review, fails here
+    assert not any(state == 'missing' for *_, state in gaps(result))     # every chapter has a query for every core database
+    assert {c: (p['complete'], p['searched'], p['required']) for c, p in result['chapters'].items()} == \
+        {'aphasia': (False, 3, 6), 'dysphagia': (True, 6, 6), 'practice': (True, 6, 6)}
+    for part in result['chapters'].values():
+        assert [d['database'] for d in part['databases']] == CORE and all(d['searches'] for d in part['databases'])
+    # Sources outside the core are kept and reported as additional, with their own status.
+    extra = {c: sorted((e['database'], e['strategy'], e['state']) for e in p['additional']) for c, p in result['chapters'].items()}
+    assert extra == {'aphasia': [], 'dysphagia': [('cdsr', 'stroke_swallowing', 'not_set_up'), ('central', 'stroke_swallowing', 'not_set_up')],
+                     'practice': [('medline', 'q1', 'active'), ('medline', 'q2', 'active')]}
+    listed = sum(len(d['searches']) for p in result['chapters'].values() for d in p['databases'] if d['database'] != 'pubmed') \
+        + sum(len(p['additional']) for p in result['chapters'].values())
+    assert listed == len(REGISTRY)                          # no registry entry is dropped from the report
+
+
+@pytest.mark.parametrize('fields,state', [({'status': 'draft'}, 'draft'), ({'status': 'not_set_up'}, 'not_set_up'),
+                                          ({'expires': '2026-12-10'}, 'expired')])
+def test_a_core_alert_that_is_not_running_is_never_counted_as_coverage(fields, state):
+    result = audit(changed('practice-embase-q1', **fields), received={'practice-embase-q1'})   # an earlier delivery does not fill the gap
+    part = result['chapters']['practice']
+    assert ('practice', 'embase', 'q1', state) in gaps(result)
+    assert (part['complete'], part['searched']) == (False, 5)
+    assert next(d for d in part['databases'] if d['database'] == 'embase')['searched'] is False     # q2 alone does not cover Embase
+    text = ' '.join(A.coverage_lines(result))
+    assert 'Practice: core coverage INCOMPLETE, 5 of 6' in text and f'Embase ({A.STATE_WORDS[state]}: q1)' in text
+    assert 'All chapters are searched' not in text
+
+
+def test_absent_entries_failed_pubmed_and_ambiguous_entries_are_gaps_or_errors():
+    without = [a for a in REGISTRY if a['id'] != 'dysphagia-cinahl']
+    assert ('dysphagia', 'cinahl', 'stroke_swallowing', 'missing') in gaps(audit(without))
+    configured = {(c, s): 'configured' for c, found in POLICY['pubmed_searches'].items() for s in found}
+    failed = audit(pubmed={**configured, ('practice', 'q2'): 'failed'})
+    assert ('practice', 'pubmed', 'q2', 'failed') in gaps(failed) and failed['chapters']['practice']['searched'] == 5
+    del configured[('dysphagia', 'stroke_swallowing')]
+    assert ('dysphagia', 'pubmed', 'stroke_swallowing', 'missing') in gaps(audit(pubmed=configured))
+    assert ('aphasia', 'pubmed', 'q4_synthesis', 'not_run') in gaps(audit(pubmed={k: 'not_run' for k in configured}))
+    with pytest.raises(ValueError, match='Several registry entries'):
+        audit(REGISTRY + [dict(BY_ID['practice-scopus-q1'], id='practice-scopus-q1-copy')])
+    with pytest.raises(ValueError, match='without a coverage policy'):
+        audit(REGISTRY + [dict(BY_ID['practice-scopus-q1'], id='new-chapter-scopus', chapter='neglect')])
+    # MEDLINE on EBSCOhost is an additional source: it never stands in for a core database.
+    medline_only = [a for a in REGISTRY if not (a['chapter'] == 'practice' and a['database'] == 'cinahl')]
+    assert audit(medline_only)['chapters']['practice']['complete'] is False
+
+
+def test_complete_is_only_said_when_every_chapter_is_and_unconfirmed_alerts_are_named():
+    everything = [dict(a, status='active') if a['database'] in CORE else a for a in REGISTRY]
+    result = audit(everything, received={'practice-web-of-science-q1'})
+    assert all(p['complete'] for p in result['chapters'].values())
+    lines = A.coverage_lines(result)
+    assert lines[0].startswith('All chapters are searched in every core database (PubMed, Scopus, APA PsycINFO, Embase, CINAHL, Web of Science)')
+    core_alerts = sum(a['database'] in CORE for a in REGISTRY)
+    assert lines[1] == f'{core_alerts - 1} saved alerts have not delivered yet, so their set-up is unconfirmed.'
+    assert {u['alert_id'] for u in result['chapters']['practice']['unconfirmed']} >= {'practice-scopus-q1'} \
+        and 'practice-web-of-science-q1' not in {u['alert_id'] for u in result['chapters']['practice']['unconfirmed']}
+    # The real registry: Aphasia is named, with each unsearched core database.
+    real = ' '.join(A.coverage_lines(audit()))
+    assert 'Aphasia: core coverage INCOMPLETE, 3 of 6 core databases searched.' in real
+    assert all(f'{name} (draft translation, not validated or saved)' in real for name in ('Embase', 'CINAHL', 'Web of Science'))
+
+
+def test_history_evidence_reads_the_newest_pubmed_run_and_delivered_alerts_only():
+    row = lambda date, status, **extra: dict(database='pubmed', strategy='q1', date=date, status=status, **extra)
+    history = {'runs': [
+        {'chapters': {'practice': {'searches': [row('2027-01-01T00:00:00+00:00', 'failed'),
+                                                {'alert_id': 'practice-scopus-q1', 'database': 'scopus', 'strategy': 'q1', 'status': 'partial'},
+                                                {'alert_id': 'practice-embase-q1', 'database': 'embase_com', 'strategy': 'q1', 'status': 'failed'}]}}},
+        {'chapters': {'practice': {'searches': [row('2026-12-01T00:00:00+00:00', 'complete')], },
+                      'dysphagia': {'searches': [dict(row('2026-12-01T00:00:00+00:00', 'baseline'), strategy='stroke_swallowing')]}}}]}
+    ran, received = A.history_evidence(history)
+    assert ran == {('practice', 'q1'): 'failed', ('dysphagia', 'stroke_swallowing'): 'connected'}     # an older success does not hide a newer failure
+    assert received == {'practice-scopus-q1'}
+    assert A.history_evidence({}) == ({}, set())
+
+
+def tokens(query):
+    """Search terms of a query, without field codes, limits or subject headings."""
+    text = query.replace("'", '"')
+    text = re.sub(r'AND PUBYEAR > \d+|DOCTYPE\(re\)|DT=\(Review\)|\[review\]/lim|(?:PT|ZC|DE|MH) "[^"]+"', ' ', text)
+    text = re.sub(r'TITLE-ABS-KEY|TS=|:ti,ab,kw|\bTI\b|\bAB\b', ' ', text)
+    return {t.strip('"').lower() for t in re.findall(r'"[^"]+"|[^\s()]+', text)} - {'or', 'and', 'not'}
+
+
+def test_draft_translations_carry_every_term_of_the_locked_query_and_stay_unsaved():
+    locked = BY_ID['aphasia-scopus']
+    assert locked['status'] == 'active' and len(tokens(locked['query'])) > 150
+    for alert in REGISTRY:
+        if alert['status'] != 'draft':
+            continue
+        assert alert['translated_from'] == 'scopus' and BY_ID[f"{alert['chapter']}-scopus"] is locked
+        assert tokens(alert['query']) == tokens(locked['query'])           # same concepts and terms; only the syntax differs
+        assert alert['query'].count('(') == alert['query'].count(')')
+        assert alert['query'].count(' AND ') == locked['query'].count(' AND ') - 1     # the Scopus year limit is applied in the database
+        assert alert['set_up'] is None and alert['expires'] is None and alert['years'] == locked['years']
+        assert 'not part of the protocol' in alert['note'] and 'benchmark validation' in alert['note']
+
+
+def test_a_protocol_amendment_can_supply_every_core_database_including_cinahl():
+    # What v7 has to provide: one string per question strategy and database. Until every question
+    # strategy has one, the combined search for that database does not exist (as for v6 today).
+    config = {'blocks': {}, 'years': '2000-', 'strategies': [{'id': 'q1', **{db: f'{db} one' for db in CORE}}, {'id': 'q2', **{db: f'{db} two' for db in CORE}}]}
+    for database in CORE:
+        assert S.query_for_run(config, S.ALL_QUESTIONS, database).startswith(f'(({database} one) OR ({database} two)' if database == 'scopus' else f'({database} one) OR ({database} two)')
+    del config['strategies'][1]['cinahl']
+    with pytest.raises(KeyError, match='no cinahl query'):
+        S.query_for_run(config, S.ALL_QUESTIONS, 'cinahl')
+    locked = S.strategy(S.load_strategies(ROOT), S.ALL_QUESTIONS)
+    assert [db for db in CORE if locked.get(db)] == ['pubmed', 'scopus', 'psycinfo']
+
+
+def test_coverage_command_reports_gaps_and_publishes_without_touching_runs(tmp_path, capsys):
+    assert A.main(['coverage']) == 0 and A.main(['coverage', '--strict']) == 1          # gaps exist today, so --strict fails
+    out = capsys.readouterr().out
+    assert 'aphasia: INCOMPLETE (3/6 core databases)' in out and 'dysphagia: complete (6/6 core databases)' in out
+    assert re.search(r'GAP embase\s+all_questions\s+draft', out) and re.search(r'\+\s+medline\s+q1\s+active \(additional source\)', out)
+    (tmp_path / 'screening').mkdir(); (tmp_path / 'explorer').mkdir()
+    (tmp_path / A.REGISTRY).write_text((ROOT / A.REGISTRY).read_text())
+    runs = [{'run_id': '1', 'chapters': {'practice': {'searches': [{'database': 'pubmed', 'strategy': 'q1', 'date': '2027-01-01', 'status': 'failed'}]}}}]
+    (tmp_path / 'explorer/monthly-search.json').write_text(json.dumps({'runs': runs}))
+    result, text = A.coverage_report(tmp_path, publish=True)
+    written = json.loads((tmp_path / 'explorer/monthly-search.json').read_text())
+    assert written['runs'] == runs and written['coverage'] == result and 'query' not in json.dumps(written['alerts'])
+    assert ('practice', 'pubmed', 'q1', 'failed') in gaps(result) and 'PubMed (last run failed: q1)' in text
+
+
 def test_registry_holds_no_private_address():
     text = (ROOT / A.REGISTRY).read_text()
     assert '/rss/' not in text and 'ebsco.com/' not in text

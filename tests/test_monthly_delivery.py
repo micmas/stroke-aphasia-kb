@@ -237,6 +237,70 @@ def test_full_and_alert_runs_share_history_and_pdf_counts_attach(tmp_path, bucke
     m.deliver(alerts, '401', tmp_path, Bucket, kind='alerts')
     assert m.read(tmp_path / 'explorer/monthly-search.json', {})['runs'][0]['chapters']['dysphagia']['pdf']['available'] == 1
 
+def test_delivery_names_every_unsearched_core_database_in_its_scope_and_on_coverage(tmp_path, buckets):
+    import monthly_alerts as A
+    policy = A.load_policy(m.ROOT)
+    (tmp_path / 'screening').mkdir(); S.save_candidates([], tmp_path)
+    full = tmp_path / 'full'; full.mkdir(); m.write(full / 'candidates.json', [])
+    report = [{'chapter': c, 'database': 'pubmed', 'strategy': s, 'query': 'q', 'new_unique': 0, 'hits': 1, 'date': DATE, 'status': 'complete'}
+              for c, found in policy['pubmed_searches'].items() for s in found]
+    report[-1]['status'] = 'failed'                                               # practice q2 failed this month
+    m.write(full / 'report.json', report)
+    summary = m.deliver(full, '500', tmp_path, Bucket)
+    history = m.read(tmp_path / 'explorer/monthly-search.json', {})
+    coverage = history['coverage']
+    assert {c: (p['complete'], p['searched']) for c, p in coverage['chapters'].items()} == {'aphasia': (False, 3), 'dysphagia': (True, 6), 'practice': (False, 5)}
+    assert {(g['database'], g['state']) for g in coverage['chapters']['aphasia']['gaps']} == {('embase', 'draft'), ('cinahl', 'draft'), ('web_of_science', 'draft')}
+    assert coverage['chapters']['practice']['gaps'] == [{'database': 'pubmed', 'strategy': 'q2', 'state': 'failed'}]
+    assert coverage['chapters']['dysphagia']['unconfirmed'] and 'query' not in json.dumps(coverage)     # active, but nothing has arrived yet
+    # The scope sentence travels with the run: Coverage, delivery.json, summary.txt and the email all read it.
+    for scope in (summary['scope'], history['runs'][0]['scope'], m.read(full / 'delivery.json', {})['scope'], (full / 'summary.txt').read_text()):
+        assert scope.count(m.SCOPE) == 1
+        assert 'Aphasia: core coverage INCOMPLETE, 3 of 6 core databases searched.' in scope and 'Embase (draft translation, not validated or saved)' in scope
+        assert 'Practice: core coverage INCOMPLETE, 5 of 6' in scope and 'PubMed (last run failed: q2)' in scope
+        assert 'All chapters are searched' not in scope and 'Dysphagia: core coverage' not in scope
+    # A later alert-only run has no PubMed rows of its own: PubMed is judged on the published history, not assumed.
+    alerts = tmp_path / 'alerts'; stage_alerts(alerts, [alert_row('Dysphagia synthetic alert record with a long title', chapter='dysphagia')])
+    later = m.deliver(alerts, '501', tmp_path, Bucket, kind='alerts')
+    assert 'PubMed (last run failed: q2)' in later['scope'] and 'no completed run recorded' not in later['scope']
+    # With no PubMed run on record at all, every chapter is incomplete rather than presumed covered.
+    (tmp_path / 'explorer/monthly-search.json').unlink()
+    first = m.deliver(alerts, '502', tmp_path, Bucket, kind='alerts')
+    assert all('PubMed (no completed run recorded)' in line for line in first['scope'].split('. Not searched: ')[1:])
+    assert first['scope'].count('core coverage INCOMPLETE') == 3
+
+def test_coverage_page_states_core_coverage_and_never_assumes_it():
+    import subprocess
+    script = '''
+      const {coreCoverage, monthlyCoverage} = await import(process.argv[1]);
+      const cell = (state, extra = {}) => ({strategy: 'q1', state, ...extra});
+      const base = ['pubmed', 'scopus', 'psycinfo', 'embase', 'cinahl', 'web_of_science'];
+      const part = (states) => ({databases: base.map((database, i) => ({database, searches: [].concat(states[i] ?? cell('active'))}))});
+      const coverage = {chapters: {
+        full: part([cell('connected')]),
+        waiting: part([cell('connected'), cell('active', {received: false}), cell('active', {received: true})]),
+        drafts: part([cell('connected'), cell('active'), cell('active'), cell('draft'), cell('draft'), cell('draft')]),
+        mixed: part([cell('failed'), [cell('active'), cell('not_set_up')], cell('active', {expires: '2027-12-10'})]),
+        empty: {databases: [{database: 'pubmed', searches: []}]},
+      }};
+      const run = {run_id: '1', month: '2027-01', date: '2027-01-02T00:00:00Z', scope: 's', chapters: {drafts: {added: 0, total_added: 0, searches: []}}};
+      console.log(JSON.stringify({
+        full: coreCoverage(coverage, 'full', '2027-01-01'), waiting: coreCoverage(coverage, 'waiting', '2027-01-01'),
+        drafts: coreCoverage(coverage, 'drafts', '2027-01-01'), mixed: coreCoverage(coverage, 'mixed', '2027-01-01'),
+        expired: coreCoverage(coverage, 'mixed', '2027-12-11'), empty: coreCoverage(coverage, 'empty', '2027-01-01'),
+        absent: [coreCoverage(undefined, 'full'), coreCoverage({chapters: {}}, 'full'), monthlyCoverage({runs: [run]}, 'drafts').core],
+        page: monthlyCoverage({runs: [run], coverage}, 'drafts').core,
+      }));'''
+    seen = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', script, (m.ROOT / 'explorer/monthly-search.js').as_uri()], text=True))
+    assert seen['full'] == 'Core databases: all 6 are searched for this chapter (PubMed, Scopus, APA PsycINFO, Embase, CINAHL, Web of Science).'
+    assert seen['waiting'].endswith('1 saved alerts have not delivered yet, so their set-up is unconfirmed.') and seen['waiting'].startswith('Core databases: all 6')
+    assert seen['drafts'] == seen['page'] == ('Core databases: INCOMPLETE. 3 of 6 are searched for this chapter. Not searched: Embase (draft translation, not validated or saved), '
+                                              'CINAHL (draft translation, not validated or saved), Web of Science (draft translation, not validated or saved).')
+    assert seen['mixed'] == 'Core databases: INCOMPLETE. 4 of 6 are searched for this chapter. Not searched: PubMed (last run failed), Scopus (no saved alert).'
+    assert 'APA PsycINFO (saved alert expired)' in seen['expired'] and '3 of 6' in seen['expired']       # expiry is judged on the day the page is read
+    assert 'INCOMPLETE' in seen['empty'] and 'PubMed (no search defined)' in seen['empty']
+    assert all(text.startswith('Core database coverage has not been audited in this report. Do not assume') for text in seen['absent'])
+
 def test_uncommitted_aphasia_id_is_renumbered_when_the_register_took_it(tmp_path, buckets):
     (tmp_path / 'screening').mkdir()
     S.save_candidates([dict(id='C0001', title='First register paper with a sufficiently long title', sources=[], screening=[])], tmp_path)
@@ -511,3 +575,69 @@ def test_coverage_reads_the_newest_result_by_date_and_keeps_partial_until_a_comp
     assert seen['partialExport'][1] == 'Scopus / q1: partial — full export needed · 30 records of 40 received 2027-01-10'
     assert seen['oldExport'][1].startswith('Scopus / q1: partial — full export needed · 9 records')                  # an export from before the partial alert
     assert seen['complete'][1] == 'Scopus / q1: connected · 40 records received 2027-01-10'
+
+def test_baseline_reconciliation_delivers_only_missing_records_with_provenance(tmp_path):
+    (tmp_path/'screening').mkdir()
+    existing=dict(row('1'),id='C0001',screening=[{'decision':'exclude'}])
+    S.save_candidates([existing],tmp_path)
+    out=tmp_path/'out';out.mkdir()
+    m.write(out/'candidates.json',[dict(row(p),chapter='aphasia') for p in ('1','2')])
+    m.write(out/'report.json',[dict(chapter='aphasia',database='pubmed',strategy='q1',status='baseline',
+        reconciliation=True,staged_unique=2,reconciliation_unique=2,new_unique=None,hits=2,
+        date='2026-12-11T04:00:00+00:00')])
+    stores={b:{'screening/records.json':{'chunks':['records-000.json']},'screening/records-000.json':[]} for b in m.BUCKETS.values()}
+    class Store:
+        def __init__(self,b): self.data=stores[b]
+        def get(self,k,default=None): return self.data.get(k,default)
+        def put(self,k,v): self.data[k]=v
+    first=m.deliver(out,'reconcile',tmp_path,Store)
+    assert first['added']==1
+    assert first['chapters']['aphasia']['already_present']==1
+    assert first['chapters']['aphasia']['searches'][0]['reconciled_added']==1
+    searches=m.read(tmp_path/'screening/monthly-searches.json',[])
+    assert len(searches)==1 and searches[0]['retrieved']==1 and searches[0]['hits']==2
+    assert 'not necessarily newly published' in first['scope']
+    assert m.deliver(out,'reconcile',tmp_path,Store)==first
+    assert S.load_candidates(tmp_path)[0]['screening']==[{'decision':'exclude'}]
+    assert [r['pmid'] for r in m.read(out/'screening-candidates.json',[])]==['2']
+
+@pytest.mark.parametrize('recover_kind', ['alerts', 'full'])
+def test_reconciliation_recovery_preserves_search_counts_after_failed_publication(tmp_path, buckets, recover_kind):
+    (tmp_path/'screening').mkdir()
+    S.save_candidates([dict(row('1'),id='C0001',screening=[{'decision':'exclude'}])],tmp_path)
+    out=tmp_path/'out';out.mkdir()
+    m.write(out/'candidates.json',[dict(row(p),chapter='aphasia') for p in ('1','2')])
+    m.write(out/'report.json',[dict(chapter='aphasia',database='pubmed',strategy='q1',status='baseline',
+        reconciliation=True,staged_unique=2,reconciliation_unique=2,new_unique=None,hits=2,
+        query='original PubMed query',date='2026-12-11T04:00:00+00:00')])
+    assert m.deliver(out,'initial',tmp_path,Bucket)['added']==1
+    assert buckets[m.PRIVATE_BUCKET]['monthly/runs/initial/searches.json'][0]['id']=='monthly-initial-q1'
+    def failed_publication():
+        for path in ('explorer/monthly-search.json','screening/monthly-candidates.json','screening/monthly-searches.json'):
+            (tmp_path/path).unlink()
+    failed_publication()
+    quiet=tmp_path/'quiet';quiet.mkdir()
+    recover=quiet if recover_kind=='alerts' else out
+    # Recovery has a new run ID; the daily route has no PubMed retrieval/report at all.
+    second=m.deliver(recover,'recovery',tmp_path,Bucket,kind=recover_kind)
+    assert second['added']==1
+    searches=m.read(tmp_path/'screening/monthly-searches.json',[])
+    original=next(s for s in searches if s['id']=='monthly-initial-q1')
+    assert original['retrieved']==1 and original['query']=='original PubMed query'
+    assert sum(s['retrieved'] for s in searches)==1
+    assert buckets[m.PRIVATE_BUCKET]['monthly/progress.json']=={'records':1,'added':1}
+    repeated=m.deliver(recover,'recovery',tmp_path,Bucket,kind=recover_kind)
+    assert repeated is None if recover_kind=='alerts' else repeated==second
+    # Even a second lost publication retains the original stable ID and its count.
+    failed_publication()
+    third=m.deliver(quiet,'daily-retry',tmp_path,Bucket,kind='alerts')
+    assert third['added']==1
+    assert buckets[m.PRIVATE_BUCKET]['monthly/progress.json']=={'records':1,'added':1}
+    recovered_searches=m.read(tmp_path/'screening/monthly-searches.json',[])
+    assert next(s['retrieved'] for s in recovered_searches if s['id']=='monthly-initial-q1')==1
+    assert sum(s['retrieved'] for s in recovered_searches)==1
+    # A later full reconciliation sees the committed record; it must not count it again.
+    final=m.deliver(out,'full-retry',tmp_path,Bucket)
+    assert final['added']==0 and final['chapters']['aphasia']['searches'][0]['reconciled_added']==0
+    assert buckets[m.PRIVATE_BUCKET]['monthly/progress.json']=={'records':1,'added':1}
+    assert S.load_candidates(tmp_path)[0]['screening']==[{'decision':'exclude'}]

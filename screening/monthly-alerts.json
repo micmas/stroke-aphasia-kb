@@ -1,7 +1,22 @@
 {
-  "schema": 1,
+  "schema": 2,
   "verified": "2026-12-10",
   "about": "Saved database alerts that feed monthly reference discovery (docs/MONTHLY_SEARCHES.md). status: active = saved alert exists; draft = translation awaiting validation, never imported; not_set_up = no alert yet. Private feed addresses and the inbound alert address are never stored here.",
+  "coverage_policy": {
+    "applies_from": "2026-12-11",
+    "about": "Common core: every chapter must be searched in each core database, for each of its searches below. A core database is covered only when PubMed re-queries it monthly or its saved alert is active and unexpired. A draft, not_set_up, expired or absent entry is a gap that is reported on Coverage and in every delivery summary; it is never counted as coverage. Databases outside the core (CENTRAL, Cochrane reviews, MEDLINE on EBSCOhost) are additional sources and are kept.",
+    "core_databases": ["pubmed", "scopus", "psycinfo", "embase", "cinahl", "web_of_science"],
+    "pubmed_searches": {
+      "aphasia": ["q1_lesion_impairment", "q1b_language_lesion_mapping", "q1c_cognition_prosody_lesion", "q2b_therapy_response_neural", "q2c_therapy_response_patient_factors", "q3_predictor_outcome", "q4_synthesis", "q5_recruitment_meta"],
+      "dysphagia": ["stroke_swallowing"],
+      "practice": ["q1", "q2"]
+    },
+    "alert_searches": {
+      "aphasia": ["all_questions"],
+      "dysphagia": ["stroke_swallowing"],
+      "practice": ["q1", "q2"]
+    }
+  },
   "alerts": [
     {
       "id": "aphasia-scopus",
