@@ -282,6 +282,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43134449",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-06a52c71b334",
+        "file": "alerts/web_of_science/06a52c71b334",
+        "date": "2026-12-11T22:39:42.057Z",
+        "record": "3",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": false
       }
     ],
     "first_author": "Iyyangar",
@@ -2372,6 +2382,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43134489",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-06a52c71b334",
+        "file": "alerts/web_of_science/06a52c71b334",
+        "date": "2026-12-11T22:39:42.057Z",
+        "record": "4",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": false
       }
     ],
     "first_author": "Chen",
@@ -3374,6 +3394,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43109398",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-06a52c71b334",
+        "file": "alerts/web_of_science/06a52c71b334",
+        "date": "2026-12-11T22:39:42.057Z",
+        "record": "1",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": false
       }
     ],
     "first_author": "Alzate-Grisales",
@@ -3734,5 +3764,34 @@
     "abstract_source": "pubmed",
     "discovered_at": "2026-12-11T05:50:07+00:00",
     "discovery_run": "48723143055"
+  },
+  {
+    "title": "Instructional supports that uphold the right to inclusive education for students with Attention-Deficit/Hyperactivity Disorder and/or Developmental Language Disorder: A scoping review",
+    "authors": "Tancredi, Haley, Killingly, Callula",
+    "first_author": "Tancredi",
+    "year": 2026,
+    "doi": "10.1007/s40474-026-00370-5",
+    "journal": "Current Developmental Disorders Reports",
+    "sources": [
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-06a52c71b334",
+        "file": "alerts/web_of_science/06a52c71b334",
+        "date": "2026-12-11T22:39:42.057Z",
+        "record": "2",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": false
+      }
+    ],
+    "abstract_source": "crossref",
+    "identifier_source": "crossref",
+    "enrichment": "crossref",
+    "enrichment_errors": [
+      "openalex: HTTPError"
+    ],
+    "id": "C22332",
+    "discovered_at": "2026-12-12T10:32:43+00:00",
+    "discovery_run": "48963677496"
   }
 ]
