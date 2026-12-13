@@ -103,3 +103,24 @@ def test_correction_schema_rejects_whitespace_only_instrument_name():
     jsonschema.validate([{'name': 'WAB-AQ'}], inst_schema)
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate([{'name': '   '}], inst_schema)
+
+
+def test_caveat_problems_allows_replacing_core_untranscribed_placeholders_only():
+    placeholder = repair._CORE_UNTRANSCRIBED_SAMPLE
+    notes_boilerplate = repair._CORE_UNTRANSCRIBED_NOTES
+
+    for field in ('population', 'time_post_onset'):
+        old = {'sample': {field: placeholder}}
+        assert repair.caveat_problems(old, {'sample': {field: '64 chronic stroke patients (>6 months post-stroke)'}}) == []
+        for bad in ('', '   ', None):
+            assert repair.caveat_problems(old, {'sample': {field: bad}})
+
+        real_old = {'sample': {field: 'Selected chronic cohort; >12 months post-stroke'}}
+        assert repair.caveat_problems(real_old, {'sample': {field: 'Stroke participants'}})
+
+    old_notes = {
+        'notes': f'Exposure measurement: X. Qual A. {notes_boilerplate} analysis_scope: Y.'
+    }
+    assert repair.caveat_problems(old_notes, {'notes': 'Exposure measurement: X. Qual A. analysis_scope: Y.'}) == []
+    assert repair.caveat_problems(old_notes, {'notes': 'analysis_scope: Y.'})
+    assert repair.caveat_problems(old_notes, {'notes': 'Exposure measurement: X. Qual A.'})

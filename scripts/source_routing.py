@@ -22,7 +22,14 @@ def route_conflicts(card, patient_measurement=None):
     if card.get('method') == 'behavioral_only':
         if card.get('predictor_type') == 'imaging_metric' or patient_measurement not in {None, 'non_imaging'}:
             reasons.append('route_conflict:behavioral_imaging_analysis')
-        if re.search(r'\b(MRI|DTI|lesion overlap|lesion load|disconnection|voxel)\b', card.get('definition', ''), re.I):
+        if re.search(
+            r'\b(MRI|fMRI|DTI|DWI|FLAIR|CT|PET|SPECT|EEG|MEG|ASL|T1[- ]?weighted|T2[- ]?weighted|'
+            r'Fazekas|leukoaraiosis|white[- ]matter hyperintensit\w*|WMH|'
+            r'lesion overlap|lesion load|lesion volume|lesion size|'
+            r'disconnection|tractography|fractional anisotropy|cortical thickness|brain atrophy|voxel|neuroimaging)\b',
+            card.get('definition', ''),
+            re.I,
+        ):
             reasons.append('route_conflict:behavioral_imaging_definition')
     return reasons
 

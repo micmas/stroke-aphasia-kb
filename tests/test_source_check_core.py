@@ -239,3 +239,62 @@ class CardinalGroundingTests(unittest.TestCase):
                     if n is not None and not (supported and selected):
                         self.assertTrue(any(c['field'] == 'sample.n' and c['action'] == 'not_transcribed' for c in changes))
                         self.assertTrue(prepared['optional_pending'])
+
+
+class RegionCatalogAndRoutingTests(unittest.TestCase):
+    def test_resolve_region_catalog_falls_back_to_root_for_staging_repo(self):
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'repo'
+            staging = Path(tmp) / 'staging'
+            (root / 'regions').mkdir(parents=True)
+            staging.mkdir(parents=True)
+            (root / 'regions/left_stg.md').write_text('---\nid: left_stg\nname: Left STG\n---\n')
+
+            with patch.object(core, 'ROOT', root):
+                catalog = core._resolve_region_catalog(staging)
+                self.assertIn('left_stg', catalog)
+
+                (staging / 'regions').mkdir(parents=True)
+                (staging / 'regions/custom_roi.md').write_text('---\nid: custom_roi\nname: Custom ROI\n---\n')
+                own_catalog = core._resolve_region_catalog(staging)
+                self.assertIn('custom_roi', own_catalog)
+                self.assertNotIn('left_stg', own_catalog)
+
+    def test_behavioral_only_flags_visual_mri_ct_and_lesion_volume_definitions(self):
+        from source_routing import route_conflicts
+
+        imaging_defs = [
+            'Total Fazekas score on T2-weighted MRI',
+            'Leukoaraiosis visual rating',
+            'White-matter hyperintensity (WMH) burden',
+            'Visual inspection of CT scans',
+            'Lesion volume segmented on MRI',
+        ]
+        for definition in imaging_defs:
+            card = {
+                'bucket': 'predictors',
+                'kind': 'predictor',
+                'entity_id': 'test_pred',
+                'method': 'behavioral_only',
+                'predictor_type': 'clinical',
+                'target_kind': 'impairment',
+                'definition': definition,
+            }
+            with self.subTest(definition=definition):
+                self.assertIn('route_conflict:behavioral_imaging_definition', route_conflicts(card, 'non_imaging'))
+
+        for definition in ('Age in years', 'Boston Naming Test score', 'WAB-AQ severity'):
+            card = {
+                'bucket': 'predictors',
+                'kind': 'predictor',
+                'entity_id': 'test_pred',
+                'method': 'behavioral_only',
+                'predictor_type': 'behavioural',
+                'target_kind': 'impairment',
+                'definition': definition,
+            }
+            with self.subTest(definition=definition):
+                self.assertEqual(route_conflicts(card, 'non_imaging'), [])

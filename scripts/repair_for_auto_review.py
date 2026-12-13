@@ -16,6 +16,8 @@ import auto_review as ar
 from chapter_auto_review import source_checks
 
 PREPARATION_FLAGS = {'core_profile_machine_prepared','core_text_check_only','pdf_visual_review_pending'}
+_CORE_UNTRANSCRIBED_SAMPLE = 'Not transcribed; confirm from the original PDF population and timing passages.'
+_CORE_UNTRANSCRIBED_NOTES = 'Additional metadata has not been transcribed; review the pending-field flags before approval.'
 
 
 def repairable(flag):
@@ -113,12 +115,26 @@ def caveat_problems(old, fixed):
         if isinstance(before, str):
             return isinstance(after, str) and before.strip() in after
         return type(before) is type(after) and before == after
-    problems = ['Existing source caveat removed from '+field+'; retain it for human review'
-                for field in ('notes', 'author_limitations', 'contradictions', 'confounders_not_controlled')
-                if old.get(field) and not retained(old[field], fixed.get(field))]
+    problems = []
+    for field in ('notes', 'author_limitations', 'contradictions', 'confounders_not_controlled'):
+        before = old.get(field)
+        if not before:
+            continue
+        after = fixed.get(field)
+        if field == 'notes' and isinstance(before, str) and _CORE_UNTRANSCRIBED_NOTES in before:
+            parts = [part.strip() for part in before.split(_CORE_UNTRANSCRIBED_NOTES) if part.strip()]
+            ok = isinstance(after, str) and (all(part in after for part in parts) if parts else bool(after.strip()))
+            if not ok:
+                problems.append('Existing source caveat removed from notes; retain it for human review')
+        elif not retained(before, after):
+            problems.append('Existing source caveat removed from '+field+'; retain it for human review')
     for field in ('population', 'time_post_onset'):
         before = (old.get('sample') or {}).get(field)
-        if before and not retained(before, (fixed.get('sample') or {}).get(field)):
+        after = (fixed.get('sample') or {}).get(field)
+        if isinstance(before, str) and before.strip() == _CORE_UNTRANSCRIBED_SAMPLE:
+            if not isinstance(after, str) or not after.strip():
+                problems.append('Existing source caveat removed from sample.'+field+'; retain it for human review')
+        elif before and not retained(before, after):
             problems.append('Existing source caveat removed from sample.'+field+'; retain it for human review')
     return problems
 
@@ -162,6 +178,7 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         'Use observed participant timing when reported; keep broader eligibility windows separately in notes. '
         'Use mixed for a range spanning recovery phases; an author calling a study acute does not mean all participants '
         'were within the acute 1–7-day band. Distinguish the full recruited cohort from each analysed denominator. '
+        'Record the analysis-specific analysed N in sample.n (not merely the overall recruited cohort N when a subset or outcome-specific N is reported). Check the Discussion and Limitations sections for every author-stated limitation constraining this specific analysis (e.g. lesion-coverage limits, small subgroup/cell N, exploratory caveats, digitized/visual-rating limits) and record them in author_limitations. Ensure method matches the actual exposure/analysis modality (use structural_MRI for MRI/CT visual ratings such as Fazekas/leukoaraiosis/WMH or lesion volume, never behavioral_only), [method] passages quote the analysis method, and [confounders] passages quote actual statistical adjustment/covariates. '
         'Preserve the existing conservative evidence strength; effect magnitude is not evidence certainty. '
         'For a nonanatomical finding, region_definition.kind is not_reported with a not-applicable explanation. '
         'Use the schema vocabulary exactly. If the source says MNI without specifying MNI152 or MNI305, '
@@ -180,7 +197,8 @@ def prepare(path, model, reviewer, *, execute=False, _attempt=0, _feedback=None)
         'For proposed_concept flags, verify the unchanged target construct actually corresponds to the tested outcome. '
         'Preserve every existing source_passages quote and physical PDF page verbatim (copy them unchanged); '
         'only append additional verbatim quotes copied from the === PDF PAGE N === text above when needed, '
-        'using the physical PDF page N (never journal page numbers). Do not include provenance or review approvals '
+        'using the physical PDF page N (never journal page numbers). '
+        'Even when a PDF page image shows a different glyph or OCR typo (e.g. "46" for ">6" or a control character), keep the exact PDF text-layer string verbatim in source_passages.quote and record the image reading in notes. Do not include provenance or review approvals '
         'in corrected_finding; the caller preserves provenance and records your role. Return JSON: '
         '{"decision":"ready" or "defer","reason":"...","resolutions":{flag:{"resolved":true,"pages":[1],"note":"..."}},'
         '"corrected_finding":{complete corrected finding fields}}. No invented evidence.\n'
