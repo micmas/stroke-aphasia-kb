@@ -2,7 +2,7 @@
 
 Internal implementation for kb.py source-check --profile core.
 """
-import copy, datetime, hashlib, json, re, sys, time
+import copy, datetime, hashlib, json, re, sys, time, unicodedata
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
@@ -17,16 +17,65 @@ from aphasia_kb import METHOD_VOCAB,DIRECTION_VOCAB,EVIDENCE_VOCAB,RELATIONSHIP_
 VERSION='core-source-check-v4'
 _NON_IMAGING={'behavioral_only','clinical_RCT','meta-analysis','computational_model','narrative_review'}
 _LIMITATION_CUE_RE = re.compile(
-    r'\b(limitations?|limited|caution|cannot|unable|restricted|small sample|'
+    r'\b(limitations?|limited|caution|cannot|unable|inability|restricted|'
+    r'small (?:sample|number of (?:patients|subjects|participants|cases|studies))|'
     r'caveat|shortcoming|drawback|weakness|indirect|mismatch|bias(?:ed)?|'
-    r'confound\w*|did not (?:use|include|control|account|measure|collect|assess)|'
-    r'not (?:fully )?account|excluded|errors? may|single[- ]fiber|hardly|'
+    r'confound\w*|overestimat\w*|underestimat\w*|inconsistent|preclud\w*|'
+    r'did not (?:use|include|control|account|measure|collect|assess|evaluate|test|examine|investigate|perform|differentiate|distinguish|cover|capture|consider)|'
+    r'do(?:es)? not (?:control|account|cover|distinguish|allow|permit|address|capture)|'
+    r'(?:was|were) not (?:performed|obtained|corrected|controlled|assessed|measured|evaluated|included|reported|intended|reconstructed)|'
+    r'not (?:fully )?account|not corrected for multiple|excluded|errors? may|single[- ]fib(?:er|re)|hardly|'
     r'(?:could|may) reduce|reduced validity|large deviations?|heterogene\w*|'
-    r'generaliz\w*|lack(?:s|ed|ing)?|only (?:predict|include|assess|measure|examined?)|'
-    r'underpowered|not reconstructed|not available|missing data|retrospective|'
-    r'cross[- ]sectional|uncontrolled|no control group|selection bias)\b',
+    r'generali[sz]\w*|lack(?:s|ed|ing)?|only (?:predict|include|assess|measure|examined?|evaluated|used)|'
+    r'relying solely|confined within|unexplored|exploratory|'
+    r'absence of (?:a )?control|absence of (?:this type of )?correction|prevents definitive|'
+    r'less sensitive|introduced noise|noise remain|lower signal[- ]to[- ]noise|'
+    r'(?:larger|future|further) studies are (?:needed|required|warranted)|larger (?:clinical )?sample|'
+    r'underpowered|not reconstructed|not available|missing data|retrospective(?:ly)?|'
+    r'cross[- ]sectional|uncontrolled|no control group|selection bias|risk of bias)\b',
     re.I,
 )
+_RISK_OF_BIAS_RE = re.compile(r'\b(risk of bias|avoiding bias)\b', re.I)
+
+def _normalize_cue_text(text):
+    normalized = unicodedata.normalize('NFKC', text.replace('\xad', ''))
+    normalized = re.sub(r'(?<=[A-Za-z])-\s*\n\s*(?=[A-Za-z])', '', normalized)
+    return re.sub(r'\s+', ' ', normalized)
+
+def _is_valid_limitation_passage(sid, byid):
+    source = byid[sid]
+    labels = set((source.get('classifications') or {}).values())
+    if not labels:
+        return True
+    if labels == {'prior_study'}:
+        return False
+    flagged = bool(source.get('contains_limitation'))
+    in_discussion = bool(source.get('discussion_location'))
+    if 'prior_study' in labels:
+        # Allow methodological/discussion limitations citing a reference (e.g. DTI/fMRI limits)
+        # only when Stage 2 explicitly flagged contains_limitation inside Discussion.
+        return flagged and in_discussion and bool(labels & {'methods', 'author_interpretation'})
+    text = _normalize_cue_text(source['source']['text'])
+    if labels == {'current_result'}:
+        # Block pure Results statements unless Stage 2 explicitly flagged a limitation
+        # (e.g. a Limitations heading or explicit caveat) or systematic-review risk of bias.
+        return flagged or bool(_RISK_OF_BIAS_RE.search(text))
+    if flagged or _LIMITATION_CUE_RE.search(text):
+        return True
+    # Enumerated continuation sentences inside an explicit Discussion Limitations paragraph.
+    src_id = (source.get('source') or {}).get('source_id')
+    if in_discussion and src_id:
+        for pid in (source.get('preceding_passage_ids') or []):
+            prev = byid.get(pid) or {}
+            if prev.get('contains_limitation') and (prev.get('source') or {}).get('source_id') == src_id:
+                return True
+        match = re.match(r'^(.*-C)(\d+)$', sid)
+        if match:
+            prefix, idx = match.group(1), int(match.group(2))
+            for k in range(max(1, idx - 6), idx):
+                if (byid.get(f'{prefix}{k}') or {}).get('contains_limitation'):
+                    return True
+    return False
 TEXT={'type':'string'}
 STRINGS={'type':'array','items':TEXT}
 def obj(properties):return {'type':'object','additionalProperties':False,'required':list(properties),'properties':properties}
@@ -162,14 +211,8 @@ def prepare_card(card,unit,evidence,catalog=None):
         role = passage['supports']
         if role == 'method' and labels and not (labels <= {'methods', 'population_or_timing'}):
             holds.append('evidence_role_conflict:method:' + passage['source_id'])
-        if role == 'limitation' and labels:
-            # Never cite prior-study claims or pure current-result statements as limitations.
-            # Require an explicit limitation/caveat cue or Stage 2 limitation flag so generic
-            # Discussion interpretation is not mislabeled as a stated limitation.
-            text = source['source']['text']
-            if ('prior_study' in labels or labels == {'current_result'}
-                    or (not source.get('contains_limitation') and not _LIMITATION_CUE_RE.search(text))):
-                holds.append('evidence_role_conflict:limitation:' + passage['source_id'])
+        if role == 'limitation' and not _is_valid_limitation_passage(passage['source_id'], byid):
+            holds.append('evidence_role_conflict:limitation:' + passage['source_id'])
     if card.get('direction') == 'no_effect':
         for sentence in re.split(r'[.;]', card.get('claim', '')):
             if re.search(r'\bsignificant(?:ly)?\b', sentence, re.I) and not re.search(r'\b(no|not|non|without|lost|loss|failed)\b', sentence, re.I):

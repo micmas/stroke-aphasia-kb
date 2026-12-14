@@ -417,3 +417,132 @@ class CoreRoleAndRulesTests(unittest.TestCase):
         self.assertIn('bucket and kind MUST match', core.RULES)
         self.assertIn('region_anchor MUST be an existing CANONICAL REGIONS id or "new"', core.RULES)
         self.assertIn('Never use region_anchor="not_applicable" for a region or cluster', core.RULES)
+
+    def test_limitation_role_handles_ligatures_flagged_limitations_and_discussion_continuations(self):
+        base_passages = [
+            {'evidence_id': 'res', 'source': {'text': 'Thirty-six patients showed an association.'},
+             'classifications': {'A': 'current_result', 'B': 'current_result'}},
+            {'evidence_id': 'meth', 'source': {'text': 'DTI was acquired at 3T.'},
+             'classifications': {'A': 'methods', 'B': 'methods'}},
+            {'evidence_id': 'P9-S2-C6', 'source': {'text': 'Several limitations merit discussion.', 'source_id': 'P9-S2'},
+             'classifications': {'A': 'author_interpretation', 'B': 'methods'},
+             'contains_limitation': True, 'discussion_location': True},
+            {'evidence_id': 'P9-S2-C7', 'source': {'text': 'First, only one center was sampled.', 'source_id': 'P9-S2'},
+             'classifications': {'A': 'population_or_timing', 'B': 'population_or_timing'},
+             'contains_limitation': False, 'discussion_location': True},
+        ]
+
+        accepted_cases = [
+            ('ligature_single_fibre', {
+                'evidence_id': 'ligature_single_fibre',
+                'source': {'text': 'These included the inherent assumption of a single\n\ufb01bre population within each voxel, and consequent inability to\nresolve \ufb01bre crossings.'},
+                'classifications': {'A': 'methods', 'B': 'methods'},
+                'contains_limitation': False,
+                'discussion_location': True,
+            }),
+            ('flagged_result_heading', {
+                'evidence_id': 'flagged_result_heading',
+                'source': {'text': 'Limitations\nThe main limitation is the small, heterogeneous sample size; tumor grade did not affect outcome.'},
+                'classifications': {'A': 'current_result', 'B': 'current_result'},
+                'contains_limitation': True,
+                'discussion_location': True,
+            }),
+            ('result_risk_of_bias', {
+                'evidence_id': 'result_risk_of_bias',
+                'source': {'text': 'Risk of bias\nThere is a high risk of bias for reviewed studies.'},
+                'classifications': {'A': 'current_result', 'B': 'current_result'},
+                'contains_limitation': False,
+                'discussion_location': False,
+            }),
+            ('mixed_prior_flagged_disc', {
+                'evidence_id': 'mixed_prior_flagged_disc',
+                'source': {'text': 'DTI cannot determine cortical terminations with certainty (Hagmann et al., 2006).'},
+                'classifications': {'A': 'methods', 'B': 'prior_study'},
+                'contains_limitation': True,
+                'discussion_location': True,
+            }),
+            ('P9-S2-C8', {
+                'evidence_id': 'P9-S2-C8',
+                'source': {'text': 'Second, DTI was performed using four different 3.0 T MRI devices.', 'source_id': 'P9-S2'},
+                'classifications': {'A': 'methods', 'B': 'methods'},
+                'contains_limitation': False,
+                'discussion_location': True,
+                'preceding_passage_ids': ['P9-S2-C6', 'P9-S2-C7'],
+            }),
+        ]
+        for sid, row in accepted_cases:
+            evidence = {'passages': base_passages + [row]}
+            card = self._base_card([
+                {'source_id': 'res', 'supports': 'claim'},
+                {'source_id': 'res', 'supports': 'sample'},
+                {'source_id': 'meth', 'supports': 'method'},
+                {'source_id': sid, 'supports': 'limitation'},
+            ])
+            with self.subTest(accepted=sid):
+                prepared, _ = core.prepare_card(card, {'evidence_ids': ['res']}, evidence)
+                self.assertEqual(prepared['decision'], 'draft')
+
+        rejected_cases = [
+            ('pure_prior_flagged', base_passages, {
+                'evidence_id': 'pure_prior_flagged',
+                'source': {'text': 'Prior studies noted sample size limitations.'},
+                'classifications': {'A': 'prior_study', 'B': 'prior_study'},
+                'contains_limitation': True,
+                'discussion_location': True,
+            }),
+            ('mixed_prior_unflagged', base_passages, {
+                'evidence_id': 'mixed_prior_unflagged',
+                'source': {'text': 'DTI cannot determine cortical terminations with certainty (Hagmann et al., 2006).'},
+                'classifications': {'A': 'methods', 'B': 'prior_study'},
+                'contains_limitation': False,
+                'discussion_location': True,
+            }),
+            ('mixed_prior_outside_disc', base_passages, {
+                'evidence_id': 'mixed_prior_outside_disc',
+                'source': {'text': 'DTI cannot determine cortical terminations with certainty (Hagmann et al., 2006).'},
+                'classifications': {'A': 'methods', 'B': 'prior_study'},
+                'contains_limitation': True,
+                'discussion_location': False,
+            }),
+            ('plain_current_result', base_passages, {
+                'evidence_id': 'plain_current_result',
+                'source': {'text': 'Mean FA was lower in the severe group than in the mild group.'},
+                'classifications': {'A': 'current_result', 'B': 'current_result'},
+                'contains_limitation': False,
+                'discussion_location': False,
+            }),
+            ('continuation_outside_disc', base_passages, {
+                'evidence_id': 'continuation_outside_disc',
+                'source': {'text': 'Second, DTI was performed using four different 3.0 T MRI devices.', 'source_id': 'P9-S2'},
+                'classifications': {'A': 'methods', 'B': 'methods'},
+                'contains_limitation': False,
+                'discussion_location': False,
+                'preceding_passage_ids': ['P9-S2-C6', 'P9-S2-C7'],
+            }),
+            ('P9-S3-C8', [
+                row for row in base_passages if not row['evidence_id'].startswith('P9-')
+            ] + [
+                {'evidence_id': 'P9-S3-C6', 'source': {'text': 'DTI data were acquired.', 'source_id': 'P9-S3'},
+                 'classifications': {'A': 'methods', 'B': 'methods'},
+                 'contains_limitation': False, 'discussion_location': True},
+            ], {
+                'evidence_id': 'P9-S3-C8',
+                'source': {'text': 'Second, DTI was performed using four different 3.0 T MRI devices.', 'source_id': 'P9-S3'},
+                'classifications': {'A': 'methods', 'B': 'methods'},
+                'contains_limitation': False,
+                'discussion_location': True,
+                'preceding_passage_ids': ['P9-S3-C6'],
+            }),
+        ]
+        for sid, extra_base, row in rejected_cases:
+            evidence = {'passages': extra_base + [row]}
+            card = self._base_card([
+                {'source_id': 'res', 'supports': 'claim'},
+                {'source_id': 'res', 'supports': 'sample'},
+                {'source_id': 'meth', 'supports': 'method'},
+                {'source_id': sid, 'supports': 'limitation'},
+            ])
+            with self.subTest(rejected=sid):
+                prepared, _ = core.prepare_card(card, {'evidence_ids': ['res']}, evidence)
+                self.assertEqual(prepared['decision'], 'hold')
+                self.assertIn('evidence_role_conflict:limitation:' + sid, prepared['reason'])
