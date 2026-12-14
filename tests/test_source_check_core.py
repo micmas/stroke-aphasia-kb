@@ -298,3 +298,122 @@ class RegionCatalogAndRoutingTests(unittest.TestCase):
             }
             with self.subTest(definition=definition):
                 self.assertEqual(route_conflicts(card, 'non_imaging'), [])
+
+
+class CoreRoleAndRulesTests(unittest.TestCase):
+    def _base_card(self, passages):
+        return {
+            'decision': 'draft',
+            'kind': 'predictor',
+            'bucket': 'predictors',
+            'method': 'DTI',
+            'predictor_type': 'imaging_metric',
+            'entity_id': 'af_fa',
+            'target_kind': 'impairment',
+            'sample_n': 36,
+            'population': 'Thirty-six patients',
+            'timing': 'Chronic',
+            'claim': 'AF integrity correlated with naming.',
+            'direction': 'likely',
+            'qualifications': [],
+            'optional_pending': [],
+            'passages': passages,
+        }
+
+    def test_limitation_role_accepts_explicit_author_caveats_and_blocks_misuse(self):
+        accepted_rows = [
+            ('indirect', {'A': 'author_interpretation', 'B': 'methods'}, False,
+             'Probability of disconnection is an indirect estimate that may reduce validity due to mismatch.'),
+            ('single_fiber', {'A': 'methods', 'B': 'author_interpretation'}, False,
+             'Single fiber modeling can cause errors may occur with crossing fibers, and we did not use lesion masks.'),
+            ('excluded_dev', {'A': 'population_or_timing', 'B': 'methods'}, False,
+             'Assessment times showed large deviations, and we excluded six patients whose tracts were not reconstructed.'),
+            ('flagged', {'A': 'author_interpretation', 'B': 'author_interpretation'}, True,
+             'Generalizability across hospital centers remains uncertain.'),
+        ]
+        for sid, cls, contains_lim, text in accepted_rows:
+            evidence = {'passages': [
+                {'evidence_id': 'res', 'source': {'text': 'Thirty-six patients showed an association.'},
+                 'classifications': {'A': 'current_result', 'B': 'current_result'}},
+                {'evidence_id': 'meth', 'source': {'text': 'DTI was acquired at 3T.'},
+                 'classifications': {'A': 'methods', 'B': 'methods'}},
+                {'evidence_id': sid, 'source': {'text': text},
+                 'classifications': cls, 'contains_limitation': contains_lim},
+            ]}
+            card = self._base_card([
+                {'source_id': 'res', 'supports': 'claim'},
+                {'source_id': 'res', 'supports': 'sample'},
+                {'source_id': 'meth', 'supports': 'method'},
+                {'source_id': sid, 'supports': 'limitation'},
+            ])
+            with self.subTest(accepted=sid):
+                prepared, _ = core.prepare_card(card, {'evidence_ids': ['res']}, evidence)
+                self.assertEqual(prepared['decision'], 'draft')
+
+        rejected_rows = [
+            ('prior', {'A': 'prior_study', 'B': 'prior_study'}, True,
+             'Prior studies noted sample size limitations.'),
+            ('result_only', {'A': 'current_result', 'B': 'current_result'}, False,
+             'Mean FA decreased in the excluded group due to restricted range.'),
+            ('routine_meth', {'A': 'methods', 'B': 'methods'}, False,
+             'Patients underwent 4 weeks of individualized speech rehabilitation.'),
+            ('plain_interp', {'A': 'author_interpretation', 'B': 'author_interpretation'}, False,
+             'These findings align with dual-stream models of language processing.'),
+        ]
+        for sid, cls, contains_lim, text in rejected_rows:
+            evidence = {'passages': [
+                {'evidence_id': 'res', 'source': {'text': 'Thirty-six patients showed an association.'},
+                 'classifications': {'A': 'current_result', 'B': 'current_result'}},
+                {'evidence_id': 'meth', 'source': {'text': 'DTI was acquired at 3T.'},
+                 'classifications': {'A': 'methods', 'B': 'methods'}},
+                {'evidence_id': sid, 'source': {'text': text},
+                 'classifications': cls, 'contains_limitation': contains_lim},
+            ]}
+            card = self._base_card([
+                {'source_id': 'res', 'supports': 'claim'},
+                {'source_id': 'res', 'supports': 'sample'},
+                {'source_id': 'meth', 'supports': 'method'},
+                {'source_id': sid, 'supports': 'limitation'},
+            ])
+            with self.subTest(rejected=sid):
+                prepared, _ = core.prepare_card(card, {'evidence_ids': ['res']}, evidence)
+                self.assertEqual(prepared['decision'], 'hold')
+                self.assertIn('evidence_role_conflict:limitation:' + sid, prepared['reason'])
+
+    def test_method_role_allows_population_or_timing_and_blocks_non_methods(self):
+        evidence = {'passages': [
+            {'evidence_id': 'res', 'source': {'text': 'Thirty-six patients showed an association.'},
+             'classifications': {'A': 'current_result', 'B': 'current_result'}},
+            {'evidence_id': 'm_timing', 'source': {'text': 'MRI scanning on a 3.0T scanner occurred at 1 and 6 months.'},
+             'classifications': {'A': 'population_or_timing', 'B': 'population_or_timing'}},
+            {'evidence_id': 'm_prior', 'source': {'text': 'Schlaug et al. reported AF changes.'},
+             'classifications': {'A': 'prior_study', 'B': 'prior_study'}},
+            {'evidence_id': 'm_res', 'source': {'text': 'FA decreased in 23 patients.'},
+             'classifications': {'A': 'current_result', 'B': 'current_result'}},
+            {'evidence_id': 'm_interp', 'source': {'text': 'This pattern reflects plasticity.'},
+             'classifications': {'A': 'author_interpretation', 'B': 'author_interpretation'}},
+        ]}
+        ok_card = self._base_card([
+            {'source_id': 'res', 'supports': 'claim'},
+            {'source_id': 'res', 'supports': 'sample'},
+            {'source_id': 'm_timing', 'supports': 'method'},
+        ])
+        prepared, _ = core.prepare_card(ok_card, {'evidence_ids': ['res']}, evidence)
+        self.assertEqual(prepared['decision'], 'draft')
+
+        for bad_sid in ('m_prior', 'm_res', 'm_interp'):
+            bad_card = self._base_card([
+                {'source_id': 'res', 'supports': 'claim'},
+                {'source_id': 'res', 'supports': 'sample'},
+                {'source_id': bad_sid, 'supports': 'method'},
+            ])
+            with self.subTest(bad_sid=bad_sid):
+                prepared, _ = core.prepare_card(bad_card, {'evidence_ids': ['res']}, evidence)
+                self.assertEqual(prepared['decision'], 'hold')
+                self.assertIn('evidence_role_conflict:method:' + bad_sid, prepared['reason'])
+
+    def test_rules_prompt_clarifies_bucket_kind_and_region_anchor(self):
+        self.assertNotIn('preferring entries with canonical_file=true', core.RULES)
+        self.assertIn('bucket and kind MUST match', core.RULES)
+        self.assertIn('region_anchor MUST be an existing CANONICAL REGIONS id or "new"', core.RULES)
+        self.assertIn('Never use region_anchor="not_applicable" for a region or cluster', core.RULES)
