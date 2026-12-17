@@ -42,7 +42,8 @@ _HEDGE_CUE_RE = re.compile(
     r'it is possible that|possibly|spurious|crude|simplified|difficult to|variability|'
     r'little or no|coverage is (?:also )?poor|not strictly|not designed|highly selected|'
     r'some doubt|not an exclusion criterion|could (?:also )?have (?:accounted|influenced|affected)|'
-    r'not identified|no adjustments?|did not have)\b',
+    r'not identified|no adjustments?|did not have|do(?:es)? not take into account|'
+    r'(?:not|neither|nor)\b[^.]{0,80}\bdirect measures?|mis-?estimat\w*)\b',
     re.I,
 )
 # Contrastive framing of the study's own design; only trusted inside Discussion.

@@ -572,6 +572,12 @@ class CoreRoleAndRulesTests(unittest.TestCase):
             'hedge_outside_discussion': row(
                 'Thus, it should be recognized that our tests may have missed subtle apraxia of speech.',
                 ['author_interpretation', 'author_interpretation']),
+            'indirect_measure_outside_discussion': row(
+                'Neither tract disconnection nor lesion load are direct measures of white matter integrity.',
+                ['author_interpretation', 'methods']),
+            'ignored_factor': row(
+                'Measures such as lesion load do not take into account surrounding grey matter damage.',
+                ['author_interpretation', 'methods']),
             'discussion_contrast': row(
                 'Ideally, we should use k-fold cross-validation, but we used leave-one-out cross-validation.',
                 ['methods', 'methods'], discussion=True),
