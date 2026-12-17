@@ -180,3 +180,25 @@ def test_dysphagia_keeps_literal_selection_and_prior_study_holds():
     assert not screened['units'] and len(held) == 1
     assert screened['accounting']['P1'] == 'prior_study'
     assert chapter_candidates(data, {'P1': row}) == (data, [])
+
+
+def test_repeated_source_id_padding_is_collapsed_without_hiding_other_errors(monkeypatch, tmp_path):
+    import json
+    import pytest
+    import relationship_review as r
+    ids = {'type': 'array', 'items': r.enum(['P1', 'P2']), 'maxItems': 8, 'uniqueItems': True}
+    schema = r.obj({'slots': r.obj({'limitations': ids, 'sample': ids})})
+    raw = '{"slots":{"limitations":["P2","P2","P2","P1","P2"],"sample":["P1"]}}'
+    monkeypatch.setattr(r, 'chat', lambda *a, **kw: {'text': raw})
+    output = tmp_path / 'call'
+    result = r.call('source', schema, output, 'test', 'local', 100)
+    assert result == {'slots': {'limitations': ['P2', 'P1'], 'sample': ['P1']}}
+    assert (output / 'raw.json').read_text() == raw
+    meta = json.loads((output / 'meta.json').read_text())
+    assert meta['repeated_id_collapse'] == [
+        {'path': '/slots/limitations', 'original_length': 5, 'kept': ['P2', 'P1']}]
+    assert json.loads((output / 'selected-attempt.json').read_text())['attempt'] == 1
+    # An unknown identifier is still rejected after repeats are collapsed.
+    monkeypatch.setattr(r, 'chat', lambda *a, **kw: {'text': '{"slots":{"limitations":["P3","P3"],"sample":[]}}'})
+    with pytest.raises(jsonschema.ValidationError):
+        r._call_once('source', schema, tmp_path / 'bad', 'test', 'local', 100)

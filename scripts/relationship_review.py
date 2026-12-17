@@ -116,6 +116,28 @@ def encode_json_string_controls(text):
     return ''.join(result), positions
 
 
+def collapse_repeated_ids(value, schema, path=''):
+    """Drop exact repeats of one identifier inside a uniqueItems string array.
+
+    Schema-constrained decoding cannot enforce uniqueItems, and a model can pad
+    a selection with one source ID repeated. A repeated identifier selects the
+    same passage and adds no information, so the first occurrence is kept. The
+    selected IDs, their order and every other schema check are unchanged.
+    """
+    changes = []
+    if isinstance(value, dict):
+        for key, child in (schema.get('properties') or {}).items():
+            if key in value:
+                value[key], found = collapse_repeated_ids(value[key], child, f'{path}/{key}')
+                changes.extend(found)
+    elif (isinstance(value, list) and schema.get('uniqueItems')
+          and all(isinstance(item, str) for item in value) and len(set(value)) < len(value)):
+        kept = list(dict.fromkeys(value))
+        changes.append({'path': path, 'original_length': len(value), 'kept': kept})
+        value = kept
+    return value, changes
+
+
 def _call_once(prompt, schema, directory, model, host, budget, retry=False, images=None):
     prompt += '\nREQUIRED RESPONSE SCHEMA:\n' + json.dumps(schema, separators=(',', ':'))
     directory.mkdir(parents=True)
@@ -149,6 +171,10 @@ def _call_once(prompt, schema, directory, model, host, budget, retry=False, imag
                 'characters': positions, 'file': 'encoding-repaired.json',
                 'sha256': digest(directory / 'encoding-repaired.json')}
             result = load_json(encoded)
+        result, repeats = collapse_repeated_ids(result, schema)
+        if repeats:
+            # raw.json keeps the exact model response; only the returned selection is collapsed.
+            meta['repeated_id_collapse'] = repeats
         jsonschema.validate(result, schema)
         meta['status'] = 'generated'
         return result
