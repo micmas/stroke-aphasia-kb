@@ -546,3 +546,108 @@ class CoreRoleAndRulesTests(unittest.TestCase):
                 prepared, _ = core.prepare_card(card, {'evidence_ids': ['res']}, evidence)
                 self.assertEqual(prepared['decision'], 'hold')
                 self.assertIn('evidence_role_conflict:limitation:' + sid, prepared['reason'])
+
+    def test_limitation_role_accepts_author_hedges_and_discussion_contrasts(self):
+        def decide(row):
+            evidence = {'passages': [
+                {'evidence_id': 'res', 'source': {'text': 'Thirty-six patients showed an association.'},
+                 'classifications': {'A': 'current_result', 'B': 'current_result'}},
+                {'evidence_id': 'meth', 'source': {'text': 'DTI was acquired at 3T.'},
+                 'classifications': {'A': 'methods', 'B': 'methods'}},
+                {'evidence_id': 'lim', **row},
+            ]}
+            card = self._base_card([
+                {'source_id': 'res', 'supports': 'claim'},
+                {'source_id': 'res', 'supports': 'sample'},
+                {'source_id': 'meth', 'supports': 'method'},
+                {'source_id': 'lim', 'supports': 'limitation'},
+            ])
+            return core.prepare_card(card, {'evidence_ids': ['res']}, evidence)[0]['decision']
+
+        def row(text, labels, flagged=False, discussion=False):
+            return {'source': {'text': text}, 'classifications': dict(zip('AB', labels)),
+                    'contains_limitation': flagged, 'discussion_location': discussion}
+
+        accepted = {
+            'hedge_outside_discussion': row(
+                'Thus, it should be recognized that our tests may have missed subtle apraxia of speech.',
+                ['author_interpretation', 'author_interpretation']),
+            'discussion_contrast': row(
+                'Ideally, we should use k-fold cross-validation, but we used leave-one-out cross-validation.',
+                ['methods', 'methods'], discussion=True),
+            'discussion_missing_information': row(
+                'Unfortunately, we did not have information regarding education for all participants.',
+                ['methods', 'population_or_timing'], discussion=True),
+            'cued_result_in_discussion': row(
+                'The analysis did not indicate an influence of aphasia type; however, the study was underpowered.',
+                ['current_result', 'current_result'], discussion=True),
+            'flagged_own_interpretation_citing_reference': row(
+                'Since adaptation changes over time,5 these findings also cannot be extrapolated to acute aphasia.',
+                ['author_interpretation', 'prior_study'], flagged=True),
+        }
+        for name, item in accepted.items():
+            with self.subTest(accepted=name):
+                self.assertEqual(decide(item), 'draft')
+
+        rejected = {
+            'contrast_outside_discussion': row(
+                'Patients were scanned at 3T, but controls were scanned at 1.5T.', ['methods', 'methods']),
+            'cued_result_outside_discussion': row(
+                'The study was underpowered for the interaction.', ['current_result', 'current_result']),
+            'plain_method_in_discussion': row(
+                'A normal human brain was dissected for comparison.', ['methods', 'methods'], discussion=True),
+            'contrast_result_in_discussion': row(
+                'Naming improved, but repetition did not.', ['current_result', 'current_result'], discussion=True),
+            'unflagged_interpretation_citing_reference': row(
+                'These findings cannot be extrapolated to acute aphasia (Smith, 2001).',
+                ['author_interpretation', 'prior_study']),
+            'pure_prior_with_cue': row(
+                'However, the effect size was small and limited.', ['prior_study', 'prior_study'],
+                flagged=True, discussion=True),
+        }
+        for name, item in rejected.items():
+            with self.subTest(rejected=name):
+                self.assertEqual(decide(item), 'hold')
+
+
+class CoreRecoveryTests(unittest.TestCase):
+    def _saved(self, root, prompt='PROMPT', text='{"decision": "hold"}', truncated=False):
+        unit = root / 'prior' / 'R001'
+        unit.mkdir(parents=True)
+        (unit / 'mapping.json').write_text(text)
+        (unit / 'mapping.prompt.txt').write_text(prompt)
+        core.write(unit / 'mapping.meta.json', {
+            'binding': {'code_sha256': 'old'}, 'seconds': 40,
+            'inference': {'truncated_output': truncated}, 'sha256': core.digest(unit / 'mapping.json')})
+        return unit
+
+    def test_recovery_reuses_only_intact_identical_prompt_responses(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = self._saved(root)
+            new = root / 'new' / 'R001'
+            new.mkdir(parents=True)
+            binding = {'code_sha256': 'new'}
+            core.recovered_mapping(unit, new, 'PROMPT', binding)
+            meta = core.read(new / 'mapping.meta.json')
+            self.assertEqual((new / 'mapping.json').read_text(), '{"decision": "hold"}')
+            self.assertEqual(meta['binding'], binding)
+            self.assertEqual(meta['original_binding'], {'code_sha256': 'old'})
+            self.assertEqual(meta['recovered_sha256'], core.digest(unit / 'mapping.json'))
+            schema = {'type': 'object'}
+            # The saved response is read back without any model call.
+            self.assertEqual(core.call('PROMPT', schema, 'unused-model', new / 'mapping.json', binding, 100),
+                             {'decision': 'hold'})
+            with self.assertRaisesRegex(ValueError, 'prompt differs'):
+                core.recovered_mapping(unit, root / 'other', 'CHANGED PROMPT', binding)
+            (unit / 'mapping.json').write_text('{"decision": "draft"}')
+            with self.assertRaisesRegex(ValueError, 'response changed'):
+                core.recovered_mapping(unit, root / 'other', 'PROMPT', binding)
+
+    def test_recovery_refuses_truncated_responses(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            unit = self._saved(Path(tmp), truncated=True)
+            with self.assertRaisesRegex(ValueError, 'Truncated'):
+                core.recovered_mapping(unit, Path(tmp) / 'new', 'PROMPT', {})

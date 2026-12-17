@@ -36,6 +36,18 @@ _LIMITATION_CUE_RE = re.compile(
     re.I,
 )
 _RISK_OF_BIAS_RE = re.compile(r'\b(risk of bias|avoiding bias)\b', re.I)
+# Author hedges that mark a study caveat without using a classic limitation word.
+_HEDGE_CUE_RE = re.compile(
+    r'\b(may have missed|should be (?:noted|recogni[sz]ed|acknowledged|interpreted)|'
+    r'it is possible that|possibly|spurious|crude|simplified|difficult to|variability|'
+    r'little or no|coverage is (?:also )?poor|not strictly|not designed|highly selected|'
+    r'some doubt|not an exclusion criterion|could (?:also )?have (?:accounted|influenced|affected)|'
+    r'not identified|no adjustments?|did not have)\b',
+    re.I,
+)
+# Contrastive framing of the study's own design; only trusted inside Discussion.
+_CONTRAST_CUE_RE = re.compile(r'\b(but|however|although|unfortunately|ideally)\b', re.I)
+_OWN_STUDY_LABELS = {'methods', 'population_or_timing', 'author_interpretation'}
 
 def _normalize_cue_text(text):
     normalized = unicodedata.normalize('NFKC', text.replace('\xad', ''))
@@ -51,16 +63,27 @@ def _is_valid_limitation_passage(sid, byid):
         return False
     flagged = bool(source.get('contains_limitation'))
     in_discussion = bool(source.get('discussion_location'))
+    text = _normalize_cue_text(source['source']['text'])
+    cued = bool(_LIMITATION_CUE_RE.search(text) or _HEDGE_CUE_RE.search(text))
     if 'prior_study' in labels:
         # Allow methodological/discussion limitations citing a reference (e.g. DTI/fMRI limits)
-        # only when Stage 2 explicitly flagged contains_limitation inside Discussion.
-        return flagged and in_discussion and bool(labels & {'methods', 'author_interpretation'})
-    text = _normalize_cue_text(source['source']['text'])
+        # only when Stage 2 explicitly flagged contains_limitation inside Discussion, or when
+        # the flagged sentence is the authors' own interpretation and carries an explicit cue.
+        if not flagged:
+            return False
+        if in_discussion and labels & {'methods', 'author_interpretation'}:
+            return True
+        return 'author_interpretation' in labels and cued
     if labels == {'current_result'}:
         # Block pure Results statements unless Stage 2 explicitly flagged a limitation
-        # (e.g. a Limitations heading or explicit caveat) or systematic-review risk of bias.
-        return flagged or bool(_RISK_OF_BIAS_RE.search(text))
-    if flagged or _LIMITATION_CUE_RE.search(text):
+        # (e.g. a Limitations heading or explicit caveat), systematic-review risk of bias,
+        # or an explicitly cued caveat located in the Discussion.
+        return flagged or bool(_RISK_OF_BIAS_RE.search(text)) or (in_discussion and cued)
+    if flagged or cued:
+        return True
+    # Discussion sentences contrasting the study's own design with an ideal
+    # ("Ideally ... but we used", "Unfortunately, ...") are author caveats.
+    if in_discussion and labels <= _OWN_STUDY_LABELS and _CONTRAST_CUE_RE.search(text):
         return True
     # Enumerated continuation sentences inside an explicit Discussion Limitations paragraph.
     src_id = (source.get('source') or {}).get('source_id')
@@ -405,6 +428,25 @@ def _resolve_region_catalog(repo_path):
     from source_routing import region_catalog
     return region_catalog(repo_path) or region_catalog(ROOT)
 
+_RECOVERY_FIELDS=['pdf_sha256','review_sha256','model_digest','checker_digest','routing_sha256','region_catalog_sha256','mapper_budget','reviewer_budget']
+def recovered_mapping(prior_unit,unitdir,prompt,binding):
+    """Reuse an earlier run's saved mapper response for a held candidate.
+
+    Only the deterministic role/routing filters and the independent checker
+    run again. The response is reused solely when the mapper prompt is
+    byte-identical and the saved response is intact and untruncated.
+    """
+    source=prior_unit/'mapping.json';meta=read(prior_unit/'mapping.meta.json')
+    if (prior_unit/'mapping.prompt.txt').read_text()!=prompt:raise ValueError('Recovery mapper prompt differs; not reused')
+    if meta.get('sha256')!=digest(source):raise ValueError('Recovery mapper response changed; not reused')
+    inference=meta.get('inference',{})
+    if inference.get('truncated_input') or inference.get('truncated_output'):raise ValueError('Truncated mapper response cannot be reused')
+    path=unitdir/'mapping.json'
+    if not path.exists():
+        path.with_suffix('.prompt.txt').write_text(prompt);path.write_bytes(source.read_bytes())
+        write(path.with_suffix('.meta.json'),{'binding':binding,'seconds':0,'inference':inference,'sha256':digest(path),
+            'recovered_from':str(source.resolve()),'recovered_sha256':digest(source),'original_binding':meta['binding']})
+
 def run_paper(row,args,identity,targets):
     import pymupdf
     from source_check_relationships import source_document,existing_proposals,preserved_reviews
@@ -414,6 +456,12 @@ def run_paper(row,args,identity,targets):
         raise ValueError('PDF differs from extraction/review source')
     with pymupdf.open(pdf) as document:pages=[p.get_text() for p in document]
     if len(pages)>50:raise ValueError('Source exceeds 50-page limit; manual source selection required')
+    recover_from=getattr(args,'recover_from',None);prior=None
+    if recover_from:
+        if args.refresh_candidates:raise ValueError('Recovery reuses the earlier candidate inventory; omit --refresh-candidates')
+        prior=read(recover_from/paper/'status.json')
+        if (recover_from/'candidate-review'/paper).exists():
+            review=recover_from/'candidate-review';state,proposals,evidence=load_review(review/paper)
     if args.refresh_candidates:
         from source_candidate_inventory import prepare_inventory
         review=prepare_inventory(row,review/paper,args.output_dir,args.model,args.host,pages,source_document)
@@ -433,6 +481,12 @@ def run_paper(row,args,identity,targets):
         binding['visual']={'models':args.visual_models,'digests':args.visual_digests,
             'code_sha256':digest(Path(__file__).with_name('source_prose_images.py')),
             'layout_sha256':digest(Path(__file__).with_name('source_pdf_layout.py'))}
+    if prior:
+        for field in _RECOVERY_FIELDS:
+            if prior['binding'].get(field)!=binding[field]:raise ValueError('Recovery source differs: '+field)
+        if prior['binding'].get('visual')!=binding.get('visual'):raise ValueError('Recovery source differs: visual')
+        binding['recovery_directory']=str(recover_from.resolve())
+        binding['recovery_status_sha256']=digest(recover_from/paper/'status.json')
     status_path=folder/'status.json';date=datetime.date.today().isoformat()
     if status_path.exists():
         saved=read(status_path)
@@ -440,7 +494,12 @@ def run_paper(row,args,identity,targets):
         date=saved['date']
     write(status_path,{'binding':binding,'date':date,'status':'running','approved':False})
     evidence=copy.deepcopy(evidence)
-    if args.visual_prose:
+    if prior:
+        # Saved readings keep the mapper prompt identical; no image is re-read.
+        saved_visual=recover_from/paper/'visual-context.json'
+        if saved_visual.exists():
+            evidence['visual_readings']=read(saved_visual);write(folder/'visual-context.json',evidence['visual_readings'])
+    elif args.visual_prose:
         from source_prose_images import prepare
         # Population/timing numbers are essential even when the text layer
         # has no warning. Read them once, not every numerical Results passage.
@@ -457,7 +516,13 @@ def run_paper(row,args,identity,targets):
     if args.max_proposals:units=units[:args.max_proposals]
     seen=existing_proposals(args.repo);preserved=preserved_reviews(args.repo,paper,binding['pdf_sha256'],binding['review_sha256'],seen)
     prior_material=any(p==paper for p,_ in existing_proposals(ROOT)) or any((ROOT/'logs/source-review').glob('*/'+paper+'.json'))
-    outcomes=[];items=[];claims={}
+    outcomes=[];items=[];claims={};prior_status={}
+    if prior:
+        prior_status={o['proposal']:o['status'] for o in prior.get('outcomes',[])}
+        for done,state_ in prior_status.items():
+            if state_=='draft' and (recover_from/paper/done/'mapping.json').exists():
+                earlier=read(recover_from/paper/done/'mapping.json').get('claim','')
+                claims[' '.join(earlier.casefold().split()).rstrip('.')]=done
     for number,unit in enumerate(units,1):
         uid=unit['id'];unitdir=folder/uid;unitdir.mkdir(exist_ok=True)
         print(f'  [{number}/{len(units)}] Core draft {uid}',flush=True);started=time.monotonic()
@@ -465,10 +530,14 @@ def run_paper(row,args,identity,targets):
         if (paper,uid) in seen and not (unitdir/'conversion.json').exists():
             outcomes.append({**outcome,'status':'existing_draft_preserved'});continue
         if uid in preserved:outcomes.append({**outcome,'status':'source_review_preserved','reason':preserved[uid]});continue
+        if prior and prior_status.get(uid)!='hold':
+            # Recovery rechecks held candidates only; other earlier outcomes stand.
+            outcomes.append({**outcome,'status':'earlier_outcome_preserved','reason':'Earlier outcome: '+str(prior_status.get(uid,'not checked'))});continue
         try:
             context,valid=source_context(unit,evidence)
             schema=obj(copy.deepcopy(FIELDS));schema['properties']['passages']['items']['properties']['source_id']=enum(valid)
             prompt=RULES+'\nCANONICAL REGIONS (reuse exact identifiers; ambiguous anatomy must hold) '+json.dumps(list(catalog.values()))+'\nREQUIRED JSON SCHEMA '+json.dumps(schema)+'\nSELECTED ANALYSIS '+json.dumps(unit,ensure_ascii=False)+'\nORIGINAL SOURCE\n'+context
+            if prior:recovered_mapping(recover_from/paper/uid,unitdir,prompt,binding)
             raw=call(prompt,schema,args.model,unitdir/'mapping.json',binding,binding['mapper_budget'],args.host)
             card,changes=prepare_card(raw,unit,evidence,catalog);write(unitdir/'normalizations.json',changes)
             if card['decision']=='hold':outcome['reason']=card['reason']

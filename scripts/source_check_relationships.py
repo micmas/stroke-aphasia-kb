@@ -771,7 +771,7 @@ def main(argv=None):
     p.add_argument('--review-dir',type=Path,required=True)
     p.add_argument('--output-dir',type=Path,required=True)
     p.add_argument('--repo',type=Path,default=ROOT)
-    p.add_argument('--recover-from',type=Path,help='Recheck saved mapper responses from an earlier run with matching PDF, review and mapper digest; never inherit approval')
+    p.add_argument('--recover-from',type=Path,help='Recheck saved mapper responses from an earlier run with matching PDF, review and mapper digest; never inherit approval. With --profile core, only earlier held candidates are rechecked')
     p.add_argument('--model',default='gemma4:31b')
     p.add_argument('--checker-model',default='qwen3.8:27b',help='Separate local model checking interpretation before conversion')
     p.add_argument('--checker-context',choices=['paper','passages','facets'],default='paper',help='Experimental pilot: passages uses a bounded source window; facets asks separate concept, method, analysis and population/timing questions. Neither certifies completeness')
@@ -792,8 +792,8 @@ def main(argv=None):
     p.add_argument('--run',action='store_true');p.add_argument('--convert',action='store_true',help='Create held drafts only for supported, validated checks')
     a=p.parse_args(argv)
     if a.profile=='core':a.visual_prose=True
-    if a.profile=='core' and (a.recover_from or a.consolidate or a.checker_think or a.retry_failed or a.checker_context!='paper' or a.mapper_context!='paper'):
-        p.error('core uses one bounded mapping and review; omit full-profile recovery, consolidation, context and thinking options')
+    if a.profile=='core' and (a.consolidate or a.checker_think or a.retry_failed or a.checker_context!='paper' or a.mapper_context!='paper'):
+        p.error('core uses one bounded mapping and review; omit full-profile consolidation, context and thinking options')
     if any(x is not None and x<1 for x in [a.limit,a.max_proposals,a.max_tokens,a.checker_max_tokens]):p.error('Limits must be positive')
     if a.max_tokens>10000 or a.checker_max_tokens>10000:p.error('Output budget must be <=10000')
     if a.convert and not a.run:p.error('--convert requires --run')
@@ -857,7 +857,7 @@ def main(argv=None):
             runner=run_paper
             if a.profile=='core':
                 from source_check_core import run_paper as runner
-            r=runner(row,a,identity,targets);summaries.append({'paper':row['key'],'status':r['status'],'counts':{s:sum(o['status']==s for o in r['outcomes']) for s in ['draft','ready_for_conversion','hold','exclude','failed','existing_draft_preserved','source_review_preserved','grouped_candidate']}})
+            r=runner(row,a,identity,targets);summaries.append({'paper':row['key'],'status':r['status'],'counts':{s:sum(o['status']==s for o in r['outcomes']) for s in ['draft','ready_for_conversion','hold','exclude','failed','existing_draft_preserved','source_review_preserved','grouped_candidate','earlier_outcome_preserved']}})
         except KeyboardInterrupt:
             paper_status=a.output_dir/row['key']/'status.json'
             if paper_status.exists():
