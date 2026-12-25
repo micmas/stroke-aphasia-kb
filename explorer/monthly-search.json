@@ -1,6 +1,126 @@
 {
   "runs": [
     {
+      "run_id": "51692358018",
+      "kind": "alerts",
+      "date": "2026-12-25T00:15:29+00:00",
+      "month": "2026-12",
+      "chapters": {
+        "aphasia": {
+          "added": 1,
+          "already_present": 4,
+          "total_added": 109,
+          "searches": [
+            {
+              "chapter": "aphasia",
+              "database": "web_of_science",
+              "chapter_database": "web_of_science",
+              "strategy": "all_questions",
+              "alert_id": "aphasia-web-of-science",
+              "alert_name": "Stroke KB Aphasia questions v7",
+              "query": "(TS=(aphasi* OR dysphasi* OR anomi* OR \"word finding\" OR \"word retrieval\" OR \"naming impairment*\" OR \"naming deficit*\" OR \"language impairment*\" OR \"language deficit*\" OR \"language disorder*\" OR \"apraxia of speech\" OR dysarthri*) AND TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\") AND TS=(lesion* OR \"symptom mapping\" OR \"voxel-based\" OR \"voxel-wise\" OR VLSM OR \"lesion load\" OR tractograph* OR \"diffusion tensor\" OR \"white matter\" OR fascicul* OR disconnect* OR connectom* OR \"neural correlate*\" OR neuroanatom* OR \"brain region*\" OR cortical OR subcortical OR MRI OR fMRI OR perfusion OR hypoperfusion OR plasticity OR reorgani*)) OR (TS=(alexi* OR dyslexi* OR agraphi* OR dysgraphi* OR agrammati* OR paraphasi* OR \"language comprehension\" OR \"speech comprehension\" OR \"sentence comprehension\" OR \"auditory comprehension\" OR \"verbal fluency\" OR \"speech fluency\" OR \"speech production\" OR naming OR \"semantic processing\" OR \"semantic cognition\" OR \"phonological processing\" OR \"speech perception\" OR language OR prosod*) AND TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\") AND TS=(\"symptom mapping\" OR VLSM OR \"voxel-based lesion*\" OR \"lesion-symptom\" OR \"lesion symptom\" OR \"lesion-behavio*\" OR \"lesion-deficit\" OR \"lesion mapping\" OR \"lesion analys*\" OR \"lesion location*\" OR \"lesion site*\" OR \"lesion load\" OR \"lesion stud*\" OR \"lesion pattern*\" OR \"lesion-based\" OR disconnect* OR tractograph* OR \"white matter\" OR \"brain damage*\" OR \"brain-damaged\" OR \"voxel-based\" OR \"voxel based\" OR \"lesion loci\" OR \"lesion locus\")) OR (((TS=(cogniti* OR executive OR \"working memory\" OR \"short-term memory\" OR \"cognitive control\" OR \"processing speed\" OR \"decision making\" OR \"problem solving\" OR reasoning OR \"attentional control\" OR prosod* OR \"emotion recognition\") AND TS=(\"symptom mapping\" OR VLSM OR \"voxel-based lesion*\" OR \"voxel-wise lesion*\" OR \"lesion-symptom\" OR \"lesion symptom\" OR \"lesion-behavio*\" OR \"lesion-deficit\" OR \"lesion mapping\" OR \"lesion analys*\" OR \"lesion location*\" OR \"lesion loci\" OR \"lesion locus\" OR \"lesion site*\" OR \"lesion load\" OR \"lesion network mapping\" OR \"strategic infarct*\" OR \"infarct location*\" OR disconnectom* OR \"lesion-based\" OR \"lesion pattern*\")) OR (TS=(prosod* OR aprosodi* OR \"emotion recognition\" OR \"tone of voice\") AND TS=(lesion* OR \"symptom mapping\" OR \"voxel-based\" OR \"voxel-wise\" OR VLSM OR \"lesion load\" OR tractograph* OR \"diffusion tensor\" OR \"white matter\" OR fascicul* OR disconnect* OR connectom* OR \"neural correlate*\" OR neuroanatom* OR \"brain region*\" OR cortical OR subcortical OR MRI OR fMRI OR perfusion OR hypoperfusion OR plasticity OR reorgani*))) AND TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\")) OR (TS=(aphasi* OR dysphasi* OR anomi* OR \"word finding\" OR \"word retrieval\" OR \"naming impairment*\" OR \"naming deficit*\" OR \"language impairment*\" OR \"language deficit*\" OR \"language disorder*\" OR \"apraxia of speech\" OR dysarthri*) AND TS=(therap* OR treatment* OR rehabilit* OR intervention* OR training OR tDCS OR rTMS OR \"brain stimulation\" OR \"transcranial magnetic stimulation\" OR \"transcranial direct current stimulation\" OR pharmacotherap*) AND TS=(\"symptom mapping\" OR \"voxel-based\" OR \"voxel based\" OR \"voxel-wise\" OR VLSM OR \"lesion load\" OR \"lesion location*\" OR \"lesion site*\" OR \"lesion volume\" OR \"lesion size\" OR \"lesion mapping\" OR tractograph* OR \"diffusion tensor\" OR DTI OR \"white matter\" OR fascicul* OR disconnect* OR connectom* OR connectivity OR \"neural correlate*\" OR fMRI OR \"functional MRI\" OR \"functional magnetic\" OR perfusion OR neuroimaging) AND (TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\") OR TS=(\"aphasia therapy\" OR \"aphasia treatment\" OR \"aphasia rehabilitation\" OR \"speech therapy\" OR \"language therapy\" OR \"speech and language therapy\"))) OR (TS=(aphasi* OR dysphasi* OR anomi* OR \"word finding\" OR \"word retrieval\" OR \"naming impairment*\" OR \"naming deficit*\" OR \"language impairment*\" OR \"language deficit*\" OR \"language disorder*\" OR \"apraxia of speech\" OR dysarthri*) AND TS=(therap* OR treatment* OR rehabilit* OR intervention* OR training OR tDCS OR rTMS OR \"brain stimulation\" OR \"transcranial magnetic stimulation\" OR \"transcranial direct current stimulation\" OR pharmacotherap*) AND TS=(respond* OR responder* OR \"treatment response\" OR \"response to treatment\" OR \"response to therapy\" OR \"treatment outcome*\" OR \"treatment-induced\" OR \"treatment gains\" OR \"therapy gains\" OR generali* OR \"treatment effect*\" OR improvement* OR gain* OR benefit* OR \"therapy outcome*\" OR \"treatment success\" OR \"therapy success\") AND TS=(predict* OR prognos* OR moderat* OR determinant* OR \"individual differences\" OR \"individual variability\" OR \"patient characteristics\" OR \"patient factors\" OR \"patient-related\" OR \"baseline characteristics\" OR \"baseline severity\" OR \"factors associated\" OR responsiveness OR \"who benefit*\" OR \"who respond*\") AND (TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\") OR TS=(\"aphasia therapy\" OR \"aphasia treatment\" OR \"aphasia rehabilitation\" OR \"speech therapy\" OR \"language therapy\" OR \"speech and language therapy\"))) OR (TS=(aphasi* OR dysphasi* OR anomi* OR \"word finding\" OR \"word retrieval\" OR \"naming impairment*\" OR \"naming deficit*\" OR \"language impairment*\" OR \"language deficit*\" OR \"language disorder*\" OR \"apraxia of speech\" OR dysarthri*) AND TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\") AND TS=(predict* OR prognos* OR recover* OR longitudinal OR determinant* OR \"risk factor*\") AND TS=(lesion* OR \"symptom mapping\" OR \"voxel-based\" OR \"voxel-wise\" OR VLSM OR \"lesion load\" OR tractograph* OR \"diffusion tensor\" OR \"white matter\" OR fascicul* OR disconnect* OR connectom* OR \"neural correlate*\" OR neuroanatom* OR \"brain region*\" OR cortical OR subcortical OR MRI OR fMRI OR perfusion OR hypoperfusion OR plasticity OR reorgani*)) OR (TS=(aphasi* OR dysphasi* OR anomi* OR \"word finding\" OR \"word retrieval\" OR \"naming impairment*\" OR \"naming deficit*\" OR \"language impairment*\" OR \"language deficit*\" OR \"language disorder*\" OR \"apraxia of speech\" OR dysarthri*) AND (TS=(\"systematic review\" OR meta-analy* OR \"scoping review\") OR (TS=(stroke* OR poststroke OR cerebrovascular OR infarct* OR \"intracerebral hemorrhage\" OR \"intracerebral haemorrhage\" OR \"brain damage*\" OR \"brain-damaged\" OR \"hemisphere damage*\" OR \"left hemisphere lesion*\" OR \"focal damage\" OR \"focal lesion*\") AND TS=(lesion* OR \"symptom mapping\" OR \"voxel-based\" OR \"voxel-wise\" OR VLSM OR \"lesion load\" OR tractograph* OR \"diffusion tensor\" OR \"white matter\" OR fascicul* OR disconnect* OR connectom* OR \"neural correlate*\" OR neuroanatom* OR \"brain region*\" OR cortical OR subcortical OR MRI OR fMRI OR perfusion OR hypoperfusion OR plasticity OR reorgani*) AND DT=(Review)))) OR (TS=(language OR naming OR semantic* OR phonolog* OR syntax OR syntactic OR \"speech production\" OR \"sentence comprehension\" OR \"word production\" OR reading) AND TS=(meta-analy* OR \"activation likelihood\" OR \"coordinate-based\" OR MKDA) AND TS=(fMRI OR \"functional magnetic resonance\" OR \"positron emission\" OR neuroimaging))",
+              "date": "2026-12-24T17:52:34.904Z",
+              "via": "email",
+              "batch": "8c59537fc4bb",
+              "id": "monthly-alert-web_of_science-all_questions-8c59537fc4bb",
+              "status": "partial",
+              "truncated": true,
+              "hits": 39,
+              "retrieved": 5,
+              "new_unique": 5,
+              "outside_window": 0
+            }
+          ]
+        },
+        "dysphagia": {
+          "added": 0,
+          "already_present": 0,
+          "total_added": 36,
+          "searches": [
+            {
+              "chapter": "dysphagia",
+              "database": "web_of_science",
+              "chapter_database": "wos",
+              "strategy": "stroke_swallowing",
+              "alert_id": "dysphagia-web-of-science",
+              "alert_name": "Stroke KB Dysphagia pilot v0.2",
+              "query": "TS=(stroke* OR poststroke OR \"post-stroke\" OR cerebrovascular OR \"cerebral infarct*\" OR \"brain infarct*\" OR \"cerebral hemorrhag*\" OR \"cerebral haemorrhag*\" OR \"intracerebral hemorrhag*\" OR \"intracerebral haemorrhag*\") AND TS=(dysphagi* OR swallow* OR deglutition)",
+              "date": "2026-12-24T17:48:04.357Z",
+              "via": "email",
+              "batch": "fc27cab4a5a9",
+              "id": "monthly-alert-web_of_science-stroke_swallowing-fc27cab4a5a9",
+              "status": "partial",
+              "truncated": true,
+              "hits": 36,
+              "retrieved": 0,
+              "new_unique": 0,
+              "outside_window": 0
+            }
+          ]
+        },
+        "practice": {
+          "added": 7,
+          "already_present": 2,
+          "total_added": 17,
+          "searches": [
+            {
+              "chapter": "practice",
+              "database": "web_of_science",
+              "chapter_database": "web_of_science",
+              "strategy": "q2",
+              "alert_id": "practice-web-of-science-q2",
+              "alert_name": "Stroke KB Practice q2",
+              "query": "(TS=(aphasi* OR dysphasi*) AND (TS=(\"meaningful change*\" OR \"meaningful improvement*\" OR \"meaningful outcome*\" OR \"important change*\" OR \"important difference*\" OR \"important improvement*\" OR \"clinically meaningful\" OR \"clinically important\" OR \"minimal important\" OR \"minimally important\" OR \"minimum important\" OR \"patient defined\" OR \"patient valued\" OR \"personally relevant\" OR \"personally meaningful\" OR \"stakeholder important\" OR \"patient important\" OR \"goal attainment\" OR \"goal setting\" OR \"treatment success\" OR \"successful treatment\" OR \"core outcome*\" OR \"outcome priorit*\" OR \"recovery priorit*\" OR \"rehabilitation priorit*\" OR \"global rating* of change\" OR \"patient global impression*\" OR \"anchor based\" OR \"anchor rating\") OR (TS=(outcome* OR improvement* OR change* OR recovery OR benefit*) AND TS=(priorit* OR prefer* OR valued OR meaningful* OR \"patient perspective*\" OR \"patient perception*\" OR \"patient preference*\" OR \"patient satisfaction\" OR \"patient reported\")) OR (TS=(outcome* OR goal*) AND TS=(consensus OR Delphi OR \"nominal group*\" OR codesign OR \"co-design\" OR \"co design\"))))",
+              "date": "2026-12-24T17:50:55.530Z",
+              "via": "email",
+              "batch": "b8ef7db21c8c",
+              "id": "monthly-alert-web_of_science-q2-b8ef7db21c8c",
+              "status": "partial",
+              "truncated": true,
+              "hits": 10,
+              "retrieved": 5,
+              "new_unique": 5,
+              "outside_window": 0
+            },
+            {
+              "chapter": "practice",
+              "database": "web_of_science",
+              "chapter_database": "web_of_science",
+              "strategy": "q1",
+              "alert_id": "practice-web-of-science-q1",
+              "alert_name": "Stroke KB Practice q1",
+              "query": "(TS=(aphasi* OR dysphasi*) AND TS=(qualitative OR interview* OR \"focus group*\" OR ethnograph* OR phenomenolog* OR \"grounded theory\" OR \"thematic analys*\" OR \"content analys*\" OR \"mixed method*\" OR \"action research\" OR \"participatory research\" OR \"lived experience*\" OR perspective* OR experience* OR perception* OR preference* OR attitude* OR opinion* OR view* OR hope* OR wish* OR \"patient report*\" OR \"self report*\") AND TS=(\"living well\" OR \"living successfully\" OR \"successful living\" OR \"personal recovery\" OR recovery OR meaningful* OR \"quality of life\" OR wellbeing OR \"well-being\" OR \"well being\" OR participat* OR \"everyday life\" OR \"daily life\" OR \"life role*\" OR identity OR adjust* OR adapt* OR coping OR autonomy OR independence OR relationship* OR friend* OR \"social support\" OR \"social inclusion\" OR \"return to work\" OR \"return to employment\" OR \"self management\" OR \"self efficacy\" OR goal* OR priorit* OR need* OR \"life satisfaction\" OR \"emotional wellbeing\" OR \"emotional well-being\"))",
+              "date": "2026-12-24T17:51:25.621Z",
+              "via": "email",
+              "batch": "197ce4ff88d4",
+              "id": "monthly-alert-web_of_science-q1-197ce4ff88d4",
+              "status": "partial",
+              "truncated": true,
+              "hits": 16,
+              "retrieved": 5,
+              "new_unique": 5,
+              "outside_window": 0
+            }
+          ]
+        }
+      },
+      "added": 8,
+      "failed_searches": 0,
+      "scope": "PubMed is re-queried monthly. Saved Scopus, Embase, Web of Science and EBSCOhost alerts are imported when their emails, feeds or exports arrive. Added means new screening candidates, not included studies or approved findings. All chapters are searched in every core database (PubMed, Scopus, APA PsycINFO, Embase, CINAHL, Web of Science). 16 saved alerts have not delivered yet, so their set-up is unconfirmed.",
+      "alerts": {
+        "processed": 4,
+        "records": 15,
+        "quarantined": 0,
+        "failed": 0,
+        "truncated": [
+          "Stroke KB Aphasia questions v7",
+          "Stroke KB Dysphagia pilot v0.2",
+          "Stroke KB Practice q1",
+          "Stroke KB Practice q2"
+        ]
+      }
+    },
+    {
       "run_id": "48963677496",
       "kind": "alerts",
       "date": "2026-12-12T10:32:43+00:00",
@@ -1742,7 +1862,7 @@
   ],
   "coverage": {
     "applies_from": "2026-12-11",
-    "checked": "2026-12-12",
+    "checked": "2026-12-25",
     "core_databases": [
       "pubmed",
       "scopus",
@@ -1962,7 +2082,7 @@
                 "state": "active",
                 "alert_id": "dysphagia-web-of-science",
                 "expires": null,
-                "received": false
+                "received": true
               }
             ]
           }
@@ -1988,11 +2108,6 @@
             "database": "cinahl",
             "strategy": "stroke_swallowing",
             "alert_id": "dysphagia-cinahl"
-          },
-          {
-            "database": "web_of_science",
-            "strategy": "stroke_swallowing",
-            "alert_id": "dysphagia-web-of-science"
           }
         ],
         "additional": [
@@ -2125,7 +2240,7 @@
                 "state": "active",
                 "alert_id": "practice-web-of-science-q2",
                 "expires": null,
-                "received": false
+                "received": true
               }
             ]
           }
@@ -2171,11 +2286,6 @@
             "database": "cinahl",
             "strategy": "q2",
             "alert_id": "practice-cinahl-q2"
-          },
-          {
-            "database": "web_of_science",
-            "strategy": "q2",
-            "alert_id": "practice-web-of-science-q2"
           }
         ],
         "additional": [

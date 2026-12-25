@@ -2685,6 +2685,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43164567",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-8c59537fc4bb",
+        "file": "alerts/web_of_science/8c59537fc4bb",
+        "date": "2026-12-24T17:52:34.904Z",
+        "record": "4",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": true
       }
     ],
     "first_author": "Kumari",
@@ -2755,6 +2765,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43145836",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-8c59537fc4bb",
+        "file": "alerts/web_of_science/8c59537fc4bb",
+        "date": "2026-12-24T17:52:34.904Z",
+        "record": "1",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": true
       }
     ],
     "first_author": "Sologub",
@@ -3243,6 +3263,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43161677",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-8c59537fc4bb",
+        "file": "alerts/web_of_science/8c59537fc4bb",
+        "date": "2026-12-24T17:52:34.904Z",
+        "record": "3",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": true
       }
     ],
     "first_author": "Abramova",
@@ -3434,6 +3464,16 @@
         "file": "pubmed/monthly/48712065080",
         "record": "43103609",
         "date": "2026-12-11T04:21:04+00:00"
+      },
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-8c59537fc4bb",
+        "file": "alerts/web_of_science/8c59537fc4bb",
+        "date": "2026-12-24T17:52:34.904Z",
+        "record": "2",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": true
       }
     ],
     "first_author": "Kim",
@@ -3793,5 +3833,32 @@
     "id": "C22332",
     "discovered_at": "2026-12-12T10:32:43+00:00",
     "discovery_run": "48963677496"
+  },
+  {
+    "title": "Motor-Cognitive Dual-Task Training in Stroke: A Narrative Review of Balance, Cognition, and Motor Outcomes in Older Adults",
+    "authors": "Wang Y, Tang J, Li Q",
+    "first_author": "Wang",
+    "year": 2026,
+    "doi": "10.2147/cia.s643658",
+    "pmid": "43208065",
+    "journal": "Clinical Interventions In Aging",
+    "sources": [
+      {
+        "database": "web_of_science",
+        "strategy": "all_questions",
+        "search": "monthly-alert-web_of_science-all_questions-8c59537fc4bb",
+        "file": "alerts/web_of_science/8c59537fc4bb",
+        "date": "2026-12-24T17:52:34.904Z",
+        "record": "5",
+        "alert_name": "Stroke KB Aphasia questions v7",
+        "truncated": true
+      }
+    ],
+    "abstract_source": "europe_pmc",
+    "identifier_source": "europe_pmc",
+    "enrichment": "europe_pmc+pubmed+crossref+openalex",
+    "id": "C22333",
+    "discovered_at": "2026-12-25T00:15:29+00:00",
+    "discovery_run": "51692358018"
   }
 ]
