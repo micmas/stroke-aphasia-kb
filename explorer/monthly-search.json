@@ -30,7 +30,14 @@
               "new_unique": 5,
               "outside_window": 0
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 1,
+            "available": 1,
+            "not_found": 0,
+            "retry": 0,
+            "excluded": 0
+          }
         },
         "dysphagia": {
           "added": 0,
@@ -56,7 +63,14 @@
               "new_unique": 0,
               "outside_window": 0
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 0,
+            "available": 0,
+            "not_found": 0,
+            "retry": 0,
+            "excluded": 0
+          }
         },
         "practice": {
           "added": 7,
@@ -101,7 +115,14 @@
               "new_unique": 5,
               "outside_window": 0
             }
-          ]
+          ],
+          "pdf": {
+            "attempted": 7,
+            "available": 1,
+            "not_found": 6,
+            "retry": 0,
+            "excluded": 0
+          }
         }
       },
       "added": 8,
@@ -118,7 +139,8 @@
           "Stroke KB Practice q1",
           "Stroke KB Practice q2"
         ]
-      }
+      },
+      "pdf_updated": "2026-12-25T00:19:47.275009+00:00"
     },
     {
       "run_id": "48963677496",
